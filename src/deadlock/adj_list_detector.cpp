@@ -1,0 +1,105 @@
+#include "deadlock/adj_list_detector.hpp"
+#include <algorithm>
+
+void AdjListDetector::add_process(Pid p) {
+    adj_[{true, p}];
+}
+
+void AdjListDetector::add_resource(int r) {
+    adj_[{false, r}];
+}
+
+void AdjListDetector::add_request_edge(Pid p, int r) {
+    adj_[{true, p}].insert({false, r});
+    adj_[{false, r}]; // Ensure resource node exists
+}
+
+void AdjListDetector::add_assignment_edge(int r, Pid p) {
+    adj_[{false, r}].insert({true, p});
+    adj_[{true, p}]; // Ensure process node exists
+}
+
+void AdjListDetector::remove_edge_request(Pid p, int r) {
+    auto it = adj_.find({true, p});
+    if (it != adj_.end()) {
+        it->second.erase({false, r});
+    }
+}
+
+void AdjListDetector::remove_edge_assignment(int r, Pid p) {
+    auto it = adj_.find({false, r});
+    if (it != adj_.end()) {
+        it->second.erase({true, p});
+    }
+}
+
+bool AdjListDetector::dfs(
+    const NodeKey& curr,
+    std::map<NodeKey, int>& color,
+    std::vector<NodeKey>& path,
+    std::vector<Pid>& cycle_pids
+) {
+    color[curr] = 1; // Gray (currently exploring on recursion stack)
+    path.push_back(curr);
+
+    const auto& neighbors = adj_[curr];
+    for (const auto& next : neighbors) {
+        int next_color = color[next];
+        if (next_color == 1) {
+            // Cycle detected! Back-edge to an ancestor on the recursion stack
+            auto it = std::find(path.begin(), path.end(), next);
+            for (auto iter = it; iter != path.end(); ++iter) {
+                if (iter->is_process) {
+                    cycle_pids.push_back(iter->id);
+                }
+            }
+            std::sort(cycle_pids.begin(), cycle_pids.end());
+            return true;
+        } else if (next_color == 0) {
+            if (dfs(next, color, path, cycle_pids)) {
+                return true;
+            }
+        }
+    }
+
+    path.pop_back();
+    color[curr] = 2; // Black (fully explored)
+    return false;
+}
+
+std::vector<Pid> AdjListDetector::detect() {
+    // 0 = White, 1 = Gray, 2 = Black
+    std::map<NodeKey, int> color;
+    for (const auto& kv : adj_) {
+        color[kv.first] = 0;
+    }
+
+    std::vector<NodeKey> path;
+    std::vector<Pid> cycle_pids;
+
+    // Deterministic traversal in sorted node order
+    for (const auto& kv : adj_) {
+        if (color[kv.first] == 0) {
+            if (dfs(kv.first, color, path, cycle_pids)) {
+                return cycle_pids;
+            }
+        }
+    }
+
+    return {};
+}
+
+std::string AdjListDetector::name() const {
+    return "AdjListDetector";
+}
+
+size_t AdjListDetector::memory_bytes() const {
+    size_t bytes = sizeof(*this);
+    for (const auto& kv : adj_) {
+        // Map node overhead: key, set container, and RB-tree node pointers
+        bytes += sizeof(NodeKey) + sizeof(std::set<NodeKey>) + 32;
+        // Each neighbor in the set: NodeKey + 3 pointer node overhead
+        bytes += kv.second.size() * (sizeof(NodeKey) + 24);
+    }
+    return bytes;
+}

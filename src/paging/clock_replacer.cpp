@@ -1,0 +1,68 @@
+#include "paging/clock_replacer.hpp"
+#include <stdexcept>
+
+ClockReplacer::ClockReplacer(size_t capacity)
+    : capacity_(capacity), frames_(capacity) {
+    if (capacity == 0) {
+        throw std::invalid_argument("Capacity must be at least 1");
+    }
+}
+
+bool ClockReplacer::access(int page) {
+    auto it = page_to_frame_.find(page);
+    if (it != page_to_frame_.end()) {
+        // Cache Hit: set reference bit (giving this page a second chance)
+        frames_[it->second].ref_bit = true;
+        return true;
+    }
+
+    // Cache Fault: check if there are empty frame slots available
+    if (count_ < capacity_) {
+        // Locate first unoccupied frame
+        for (size_t i = 0; i < capacity_; ++i) {
+            if (!frames_[i].valid) {
+                frames_[i].page = page;
+                frames_[i].ref_bit = true;
+                frames_[i].valid = true;
+                page_to_frame_[page] = i;
+                count_++;
+                return false;
+            }
+        }
+    }
+
+    // Frames are full: advance the clock hand looking for a frame with ref_bit == 0
+    while (true) {
+        if (!frames_[hand_].ref_bit) {
+            // Victim found: ref_bit is 0
+            int victim_page = frames_[hand_].page;
+            page_to_frame_.erase(victim_page);
+
+            frames_[hand_].page = page;
+            frames_[hand_].ref_bit = true;
+            page_to_frame_[page] = hand_;
+
+            // Hand advances past the replaced frame
+            hand_ = (hand_ + 1) % capacity_;
+            break;
+        } else {
+            // Second chance granted: clear ref_bit and advance hand
+            frames_[hand_].ref_bit = false;
+            hand_ = (hand_ + 1) % capacity_;
+        }
+    }
+
+    return false;
+}
+
+size_t ClockReplacer::frames_used() const {
+    return count_;
+}
+
+size_t ClockReplacer::capacity() const {
+    return capacity_;
+}
+
+std::string ClockReplacer::name() const {
+    return "Clock";
+}

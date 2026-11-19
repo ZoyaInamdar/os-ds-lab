@@ -1,0 +1,142 @@
+cmake_minimum_required(VERSION 3.16)
+project(os_ds_lab VERSION 0.1.0 LANGUAGES CXX)
+
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
+
+if(NOT CMAKE_BUILD_TYPE)
+    set(CMAKE_BUILD_TYPE Release CACHE STRING "Choose build type: Debug Release RelWithDebInfo MinSizeRel" FORCE)
+endif()
+
+# Compiler warnings
+if(MSVC)
+    add_compile_options(/W4 /permissive-)
+else()
+    add_compile_options(-Wall -Wextra -Wpedantic)
+endif()
+
+# Common include directory
+include_directories(
+    ${CMAKE_CURRENT_SOURCE_DIR}/include
+    ${CMAKE_CURRENT_SOURCE_DIR}
+)
+
+# Static libraries for each component
+add_library(os_common STATIC
+    src/common/common.cpp
+)
+target_include_directories(os_common PUBLIC
+    ${CMAKE_CURRENT_SOURCE_DIR}/include
+    ${CMAKE_CURRENT_SOURCE_DIR}
+)
+
+add_library(os_sched STATIC
+    src/scheduler/scheduler.cpp
+    src/scheduler/heap_scheduler.cpp
+    src/scheduler/sorted_list_scheduler.cpp
+    src/scheduler/avl_scheduler.cpp
+    src/scheduler/round_robin_scheduler.cpp
+    src/scheduler/simulator.cpp
+    workloads/process_workloads.cpp
+)
+target_include_directories(os_sched PUBLIC
+    ${CMAKE_CURRENT_SOURCE_DIR}/include
+    ${CMAKE_CURRENT_SOURCE_DIR}
+)
+target_link_libraries(os_sched PUBLIC os_common)
+
+add_library(os_alloc STATIC
+    src/allocator/allocator.cpp
+    src/allocator/free_list_allocator.cpp
+    src/allocator/buddy_allocator.cpp
+    src/allocator/bitmap_allocator.cpp
+    workloads/alloc_workloads.cpp
+)
+target_include_directories(os_alloc PUBLIC
+    ${CMAKE_CURRENT_SOURCE_DIR}/include
+    ${CMAKE_CURRENT_SOURCE_DIR}
+)
+target_link_libraries(os_alloc PUBLIC os_common)
+
+add_library(os_paging STATIC
+    src/paging/page_replacer.cpp
+    src/paging/fifo_replacer.cpp
+    src/paging/lru_replacer.cpp
+    src/paging/clock_replacer.cpp
+    src/paging/optimal_replacer.cpp
+    src/paging/paging_simulation.cpp
+    workloads/paging_workloads.cpp
+)
+target_include_directories(os_paging PUBLIC
+    ${CMAKE_CURRENT_SOURCE_DIR}/include
+    ${CMAKE_CURRENT_SOURCE_DIR}
+)
+target_link_libraries(os_paging PUBLIC os_common)
+
+add_library(os_deadlock STATIC
+    src/deadlock/deadlock_detector.cpp
+    src/deadlock/adj_list_detector.cpp
+    src/deadlock/adj_matrix_detector.cpp
+    src/deadlock/bankers_algorithm.cpp
+    workloads/deadlock_workloads.cpp
+)
+target_include_directories(os_deadlock PUBLIC
+    ${CMAKE_CURRENT_SOURCE_DIR}/include
+    ${CMAKE_CURRENT_SOURCE_DIR}
+)
+target_link_libraries(os_deadlock PUBLIC os_common)
+
+add_library(os_integration STATIC
+    src/integration/integrated_simulation.cpp
+)
+target_include_directories(os_integration PUBLIC
+    ${CMAKE_CURRENT_SOURCE_DIR}/include
+    ${CMAKE_CURRENT_SOURCE_DIR}
+)
+target_link_libraries(os_integration PUBLIC
+    os_sched
+    os_alloc
+    os_paging
+    os_deadlock
+)
+
+# Executables
+add_executable(os_tests
+    tests/test_main.cpp
+    tests/test_smoke.cpp
+    tests/test_paging.cpp
+    tests/test_scheduler.cpp
+    tests/test_allocator.cpp
+    tests/test_deadlock.cpp
+    tests/test_integration.cpp
+)
+target_link_libraries(os_tests PRIVATE
+    os_integration
+    os_sched
+    os_alloc
+    os_paging
+    os_deadlock
+)
+
+add_executable(os_bench
+    harness/main.cpp
+)
+target_link_libraries(os_bench PRIVATE
+    os_integration
+    os_sched
+    os_alloc
+    os_paging
+    os_deadlock
+)
+
+add_executable(os_cli
+    cli/main.cpp
+)
+target_link_libraries(os_cli PRIVATE
+    os_integration
+    os_sched
+    os_alloc
+    os_paging
+    os_deadlock
+)

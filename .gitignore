@@ -1,0 +1,11 @@
+build/
+bin/
+*.o
+*.a
+*.so
+*.dylib
+.DS_Store
+results/*.csv
+!results/.gitkeep
+.vscode/
+.idea/

@@ -1,0 +1,16 @@
+#pragma once
+
+#include "common/types.hpp"
+#include <cstddef>
+#include <string>
+
+class IScheduler {
+public:
+    virtual void add(Process* p) = 0;
+    virtual Process* pick_next() = 0; /*removes and returns, nullptr if empty*/
+    virtual bool remove(Pid pid) = 0;
+    virtual bool empty() const = 0;
+    virtual size_t size() const = 0;
+    virtual std::string name() const = 0;
+    virtual ~IScheduler() = default;
+};
