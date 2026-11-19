@@ -44,7 +44,7 @@ public:
 
         for (const auto& test : tests_) {
             current_test_failed_ = false;
-            std::cout << "[ RUN      ] " << test.name << "\n";
+            std::cout << "[ RUN      ] " << test.name << std::endl;
             try {
                 test.fn();
             } catch (const std::exception& e) {
@@ -54,10 +54,10 @@ public:
             }
 
             if (current_test_failed_) {
-                std::cout << "[  FAILED  ] " << test.name << "\n";
+                std::cout << "[  FAILED  ] " << test.name << std::endl;
                 ++failed;
             } else {
-                std::cout << "[       OK ] " << test.name << "\n";
+                std::cout << "[       OK ] " << test.name << std::endl;
                 ++passed;
             }
         }

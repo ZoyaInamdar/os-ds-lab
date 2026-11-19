@@ -1,0 +1,2 @@
+/usr/bin/ar qc libos_integration.a CMakeFiles/os_integration.dir/src/integration/integrated_simulation.cpp.o
+/opt/homebrew/opt/llvm/bin/llvm-ranlib libos_integration.a
