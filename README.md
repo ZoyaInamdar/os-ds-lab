@@ -82,6 +82,22 @@ cmake -B build -DCMAKE_BUILD_TYPE=Debug
 cmake --build build -j 4
 ```
 
+### Sanitizer Builds (UBSan & ASan)
+The project supports sanitizers configured via `-DOS_SANITIZE=none|ubsan|asan`:
+
+```bash
+# UndefinedBehaviorSanitizer (UBSan)
+cmake -B build_ubsan -DOS_SANITIZE=ubsan -DCMAKE_BUILD_TYPE=Debug
+cmake --build build_ubsan && ./build_ubsan/os_tests
+
+# AddressSanitizer (ASan)
+# NOTE for macOS users: Default Apple Clang has a known ASan runtime startup issue.
+# On macOS, run ASan using Homebrew LLVM (Clang 15+):
+cmake -B build_asan -DOS_SANITIZE=asan -DCMAKE_BUILD_TYPE=Debug \
+  -DCMAKE_CXX_COMPILER=/opt/homebrew/opt/llvm/bin/clang++
+cmake --build build_asan && ./build_asan/os_tests
+```
+
 ---
 
 ## Running

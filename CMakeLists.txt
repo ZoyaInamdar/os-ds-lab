@@ -9,12 +9,17 @@ if(NOT CMAKE_BUILD_TYPE)
     set(CMAKE_BUILD_TYPE Release CACHE STRING "Choose build type: Debug Release RelWithDebInfo MinSizeRel" FORCE)
 endif()
 
-# Sanitizers option
-option(ENABLE_SANITIZERS "Enable AddressSanitizer and UndefinedBehaviorSanitizer" OFF)
-if(ENABLE_SANITIZERS)
-    if(NOT MSVC)
+# Sanitizer configuration: none | ubsan | asan
+set(OS_SANITIZE "none" CACHE STRING "Sanitizer mode: none, ubsan, asan")
+if(NOT MSVC)
+    if(OS_SANITIZE STREQUAL "ubsan")
+        add_compile_options(-fsanitize=undefined -fno-omit-frame-pointer -g)
+        add_link_options(-fsanitize=undefined)
+        message(STATUS "Enabled UndefinedBehaviorSanitizer (UBSan)")
+    elseif(OS_SANITIZE STREQUAL "asan")
         add_compile_options(-fsanitize=address,undefined -fno-omit-frame-pointer -g)
         add_link_options(-fsanitize=address,undefined)
+        message(STATUS "Enabled AddressSanitizer and UndefinedBehaviorSanitizer (ASan/UBSan)")
     endif()
 endif()
 

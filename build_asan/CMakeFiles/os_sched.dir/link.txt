@@ -1,2 +1,0 @@
-/usr/bin/ar qc libos_sched.a CMakeFiles/os_sched.dir/src/scheduler/scheduler.cpp.o CMakeFiles/os_sched.dir/src/scheduler/heap_scheduler.cpp.o CMakeFiles/os_sched.dir/src/scheduler/sorted_list_scheduler.cpp.o CMakeFiles/os_sched.dir/src/scheduler/avl_scheduler.cpp.o CMakeFiles/os_sched.dir/src/scheduler/round_robin_scheduler.cpp.o CMakeFiles/os_sched.dir/src/scheduler/simulator.cpp.o CMakeFiles/os_sched.dir/workloads/process_workloads.cpp.o
-/usr/bin/ranlib libos_sched.a

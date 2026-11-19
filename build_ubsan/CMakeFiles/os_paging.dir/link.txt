@@ -1,2 +1,0 @@
-/usr/bin/ar qc libos_paging.a CMakeFiles/os_paging.dir/src/paging/page_replacer.cpp.o CMakeFiles/os_paging.dir/src/paging/fifo_replacer.cpp.o CMakeFiles/os_paging.dir/src/paging/lru_replacer.cpp.o CMakeFiles/os_paging.dir/src/paging/clock_replacer.cpp.o CMakeFiles/os_paging.dir/src/paging/optimal_replacer.cpp.o CMakeFiles/os_paging.dir/src/paging/paging_simulation.cpp.o CMakeFiles/os_paging.dir/workloads/paging_workloads.cpp.o
-/usr/bin/ranlib libos_paging.a
