@@ -1,4 +1,7 @@
 #include "scheduler/sorted_list_scheduler.hpp"
+#include <cstddef>
+#include <string>
+#include <vector>
 
 SortedListScheduler::SortedListScheduler(SchedKeyType key_type) : key_type_(key_type) {
     head_sentinel_ = new Node(nullptr);

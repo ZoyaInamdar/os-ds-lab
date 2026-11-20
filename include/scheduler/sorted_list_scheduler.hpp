@@ -4,6 +4,7 @@
 #include "scheduler/sched_common.hpp"
 #include <cstddef>
 #include <string>
+#include <vector>
 
 /**
  * SortedListScheduler implements IScheduler using a hand-written doubly linked list

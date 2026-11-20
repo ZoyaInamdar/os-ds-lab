@@ -1,5 +1,8 @@
 #include "scheduler/heap_scheduler.hpp"
 #include <utility>
+#include <cstddef>
+#include <string>
+#include <vector>
 
 HeapScheduler::HeapScheduler(SchedKeyType key_type) : key_type_(key_type) {}
 

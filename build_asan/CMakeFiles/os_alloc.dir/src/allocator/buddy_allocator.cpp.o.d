@@ -654,4 +654,7 @@ CMakeFiles/os_alloc.dir/src/allocator/buddy_allocator.cpp.o: \
   /opt/homebrew/Cellar/llvm/23.1.6/bin/../include/c++/v1/__ostream/put_character_sequence.h \
   /opt/homebrew/Cellar/llvm/23.1.6/bin/../include/c++/v1/bitset \
   /opt/homebrew/Cellar/llvm/23.1.6/bin/../include/c++/v1/__type_traits/is_char_like_type.h \
-  /opt/homebrew/Cellar/llvm/23.1.6/bin/../include/c++/v1/istream
+  /opt/homebrew/Cellar/llvm/23.1.6/bin/../include/c++/v1/istream \
+  /opt/homebrew/Cellar/llvm/23.1.6/bin/../include/c++/v1/utility \
+  /opt/homebrew/Cellar/llvm/23.1.6/bin/../include/c++/v1/__utility/rel_ops.h \
+  /opt/homebrew/Cellar/llvm/23.1.6/bin/../include/c++/v1/__utility/as_const.h

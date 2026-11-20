@@ -5,6 +5,7 @@
 #include "workloads/deadlock_workloads.hpp"
 
 #include <vector>
+#include <cstdint>
 
 TEST_CASE("Deadlock_HandDrawn_2Process_Cycle") {
     // P1 holds R1, requests R2

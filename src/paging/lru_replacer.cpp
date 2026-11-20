@@ -1,5 +1,8 @@
 #include "paging/lru_replacer.hpp"
 #include <stdexcept>
+#include <cstddef>
+#include <string>
+#include <vector>
 
 LruReplacer::LruReplacer(size_t capacity) : capacity_(capacity) {
     if (capacity == 0) {

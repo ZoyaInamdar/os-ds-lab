@@ -4,6 +4,9 @@
 #include <sstream>
 #include <stdexcept>
 #include <vector>
+#include <cstddef>
+#include <string>
+#include <utility>
 
 FreeListAllocator::FreeListAllocator(size_t total_size, FreeListStrategy strategy)
     : total_size_(total_size), strategy_(strategy) {

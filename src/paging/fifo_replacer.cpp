@@ -1,5 +1,8 @@
 #include "paging/fifo_replacer.hpp"
 #include <stdexcept>
+#include <cstddef>
+#include <string>
+#include <vector>
 
 FifoReplacer::FifoReplacer(size_t capacity)
     : capacity_(capacity), queue_(capacity, -1) {

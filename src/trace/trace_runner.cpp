@@ -28,6 +28,9 @@
 #include <memory>
 #include <sstream>
 #include <stdexcept>
+#include <cstddef>
+#include <string>
+#include <vector>
 
 namespace trace {
 

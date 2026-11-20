@@ -1,4 +1,7 @@
 #include "scheduler/round_robin_scheduler.hpp"
+#include <cstddef>
+#include <string>
+#include <vector>
 
 RoundRobinScheduler::RoundRobinScheduler(int quantum) : quantum_(quantum) {
     head_sentinel_ = new Node(nullptr);

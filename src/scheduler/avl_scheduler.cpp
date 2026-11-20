@@ -2,6 +2,9 @@
 #include <algorithm>
 #include <cmath>
 #include <sstream>
+#include <cstddef>
+#include <string>
+#include <vector>
 
 AvlScheduler::AvlScheduler(SchedKeyType key_type) : key_type_(key_type) {}
 

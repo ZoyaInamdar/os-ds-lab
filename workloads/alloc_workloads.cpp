@@ -1,5 +1,8 @@
 #include "workloads/alloc_workloads.hpp"
 #include "common/rng.hpp"
+#include <cstddef>
+#include <cstdint>
+#include <vector>
 
 namespace workloads {
 

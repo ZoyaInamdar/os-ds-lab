@@ -7,6 +7,7 @@
 #include <filesystem>
 #include <fstream>
 #include <string>
+#include <cstddef>
 
 using os_json::JsonValue;
 

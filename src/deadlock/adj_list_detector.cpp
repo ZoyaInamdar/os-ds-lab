@@ -1,5 +1,10 @@
 #include "deadlock/adj_list_detector.hpp"
 #include <algorithm>
+#include <cstddef>
+#include <map>
+#include <set>
+#include <string>
+#include <vector>
 
 void AdjListDetector::add_process(Pid p) {
     adj_[{true, p}];

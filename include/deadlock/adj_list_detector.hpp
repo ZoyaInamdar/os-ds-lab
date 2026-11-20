@@ -5,6 +5,7 @@
 #include <set>
 #include <string>
 #include <vector>
+#include <cstddef>
 
 /**
  * AdjListDetector implements IDeadlockDetector using an adjacency list.

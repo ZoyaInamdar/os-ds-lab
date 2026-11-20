@@ -1,6 +1,9 @@
 #include "workloads/paging_workloads.hpp"
 #include "common/rng.hpp"
 #include <algorithm>
+#include <cstddef>
+#include <cstdint>
+#include <vector>
 
 namespace workloads {
 

@@ -6,6 +6,7 @@
 
 #include <string>
 #include <vector>
+#include <cstddef>
 
 TEST_CASE("Allocator_ExactFit") {
     // 1 MiB total size

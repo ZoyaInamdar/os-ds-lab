@@ -1,5 +1,6 @@
 #include "workloads/deadlock_workloads.hpp"
 #include "common/rng.hpp"
+#include <cstdint>
 
 namespace workloads {
 

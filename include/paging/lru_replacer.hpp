@@ -4,6 +4,7 @@
 #include <cstddef>
 #include <string>
 #include <unordered_map>
+#include <vector>
 
 /**
  * LruReplacer implements Least-Recently-Used page replacement using:

@@ -4,6 +4,9 @@
 #include <iomanip>
 #include <sstream>
 #include <stdexcept>
+#include <cstddef>
+#include <string>
+#include <utility>
 
 namespace os_json {
 

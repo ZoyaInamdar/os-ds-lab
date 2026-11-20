@@ -2,6 +2,9 @@
 #include "paging/optimal_replacer.hpp"
 #include <limits>
 #include <stdexcept>
+#include <cstddef>
+#include <string>
+#include <vector>
 
 OptimalReplacer::OptimalReplacer(size_t capacity, const std::vector<int>& ref_string)
     : capacity_(capacity), ref_string_(ref_string) {

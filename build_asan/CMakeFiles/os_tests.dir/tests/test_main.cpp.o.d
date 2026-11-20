@@ -623,4 +623,7 @@ CMakeFiles/os_tests.dir/tests/test_main.cpp.o: \
   /opt/homebrew/Cellar/llvm/23.1.6/bin/../include/c++/v1/__vector/container_traits.h \
   /opt/homebrew/Cellar/llvm/23.1.6/bin/../include/c++/v1/__vector/layout.h \
   /opt/homebrew/Cellar/llvm/23.1.6/bin/../include/c++/v1/__vector/vector_bool.h \
-  /opt/homebrew/Cellar/llvm/23.1.6/bin/../include/c++/v1/__vector/pmr.h
+  /opt/homebrew/Cellar/llvm/23.1.6/bin/../include/c++/v1/__vector/pmr.h \
+  /opt/homebrew/Cellar/llvm/23.1.6/bin/../include/c++/v1/utility \
+  /opt/homebrew/Cellar/llvm/23.1.6/bin/../include/c++/v1/__utility/rel_ops.h \
+  /opt/homebrew/Cellar/llvm/23.1.6/bin/../include/c++/v1/__utility/as_const.h

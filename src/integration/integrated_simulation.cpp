@@ -3,6 +3,9 @@
 #include <algorithm>
 #include <sstream>
 #include <unordered_map>
+#include <cstddef>
+#include <string>
+#include <vector>
 
 IntegratedMetrics run_integrated_simulation(
     IScheduler& scheduler,

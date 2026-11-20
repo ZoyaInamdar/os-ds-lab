@@ -5,6 +5,7 @@
 #include <cstddef>
 #include <string>
 #include <unordered_map>
+#include <vector>
 
 /**
  * AvlScheduler implements IScheduler using a self-balancing AVL tree.

@@ -1,6 +1,8 @@
 #include "deadlock/bankers_algorithm.hpp"
 #include <algorithm>
 #include <stdexcept>
+#include <cstddef>
+#include <vector>
 
 BankersAlgorithm::BankersAlgorithm(
     const std::vector<Pid>& pids,

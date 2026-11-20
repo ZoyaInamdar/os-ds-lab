@@ -1,5 +1,8 @@
 #include "paging/clock_replacer.hpp"
 #include <stdexcept>
+#include <cstddef>
+#include <string>
+#include <vector>
 
 ClockReplacer::ClockReplacer(size_t capacity)
     : capacity_(capacity), frames_(capacity) {

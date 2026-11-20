@@ -1,6 +1,7 @@
 #include "scheduler/simulator.hpp"
 #include <algorithm>
 #include <vector>
+#include <cstddef>
 
 SchedulerMetrics run_scheduler_simulation(
     IScheduler& scheduler,

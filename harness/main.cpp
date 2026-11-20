@@ -30,6 +30,8 @@
 #include <memory>
 #include <string>
 #include <vector>
+#include <cstddef>
+#include <cstdint>
 
 struct BenchConfig {
     std::string component = "all";

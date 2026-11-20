@@ -7,6 +7,8 @@
 #include "workloads/paging_workloads.hpp"
 
 #include <vector>
+#include <cstddef>
+#include <cstdint>
 
 TEST_CASE("Paging_StandardReferenceString_FaultCounts") {
     // Reference string from classic OS literature:

@@ -2,6 +2,9 @@
 #include <algorithm>
 #include <sstream>
 #include <stdexcept>
+#include <cstddef>
+#include <string>
+#include <vector>
 
 BitmapAllocator::BitmapAllocator(size_t total_size, size_t unit_size)
     : total_size_(total_size), unit_size_(unit_size) {

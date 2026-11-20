@@ -5,6 +5,7 @@
 #include <random>
 #include <type_traits>
 #include <vector>
+#include <cstddef>
 
 class RNG {
 public:

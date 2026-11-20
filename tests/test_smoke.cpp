@@ -9,6 +9,7 @@
 #include <string>
 #include <thread>
 #include <vector>
+#include <cstdint>
 
 TEST_CASE("SmokeTest_BasicAssertions") {
     int a = 42;

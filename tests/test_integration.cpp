@@ -19,6 +19,8 @@
 
 #include <memory>
 #include <vector>
+#include <cstddef>
+#include <cstdint>
 
 TEST_CASE("Integration_DeterministicSimulation_RepeatableOutput") {
     uint64_t seed = 9999ULL;

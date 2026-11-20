@@ -8,6 +8,9 @@
 #include "workloads/process_workloads.hpp"
 
 #include <vector>
+#include <cstddef>
+#include <cstdint>
+#include <string>
 
 TEST_CASE("Scheduler_HandComputed_4Process_SJF_NonPreemptive") {
     // Hand-computed 4-process example:

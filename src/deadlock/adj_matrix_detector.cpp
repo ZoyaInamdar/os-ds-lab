@@ -1,6 +1,10 @@
 #include "deadlock/adj_matrix_detector.hpp"
 #include <algorithm>
 #include <map>
+#include <cstddef>
+#include <string>
+#include <utility>
+#include <vector>
 
 void AdjMatrixDetector::add_process(Pid p) {
     node_set_.insert({true, p});

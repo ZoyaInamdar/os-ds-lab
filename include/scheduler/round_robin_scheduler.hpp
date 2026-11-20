@@ -3,6 +3,7 @@
 #include "scheduler/ischeduler.hpp"
 #include <cstddef>
 #include <string>
+#include <vector>
 
 /**
  * RoundRobinScheduler implements IScheduler as a FIFO queue of ready processes

@@ -1,5 +1,8 @@
 #include "paging/paging_simulation.hpp"
 #include "common/timer.hpp"
+#include <cstddef>
+#include <cstdint>
+#include <vector>
 
 PagingMetrics run_paging_simulation(IPageReplacer& replacer, const std::vector<int>& ref_string) {
     PagingMetrics metrics;
