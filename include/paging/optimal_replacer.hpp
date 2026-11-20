@@ -22,9 +22,12 @@ public:
     size_t frames_used() const override;
     size_t capacity() const override;
     std::string name() const override;
+    std::vector<int> get_frames() const override;
+    int last_evicted() const override { return last_evicted_; }
 
 private:
     size_t capacity_;
+    int last_evicted_{-1};
     std::vector<int> ref_string_;
     size_t cursor_{0};
     std::unordered_set<int> resident_pages_;

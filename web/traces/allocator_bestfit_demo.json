@@ -1,0 +1,154 @@
+{
+  "component": "allocator",
+  "implementation": "FreeList_BestFit",
+  "workload": "demo_frag",
+  "seed": 42,
+  "max_steps": 200,
+  "summary": {
+    "total": 1024,
+    "used": 310,
+    "free_total": 714,
+    "largest_free_block": 664,
+    "free_block_count": 2,
+    "internal_waste": 0,
+    "external_fragmentation": 0.070028,
+    "failed_allocs": 0
+  },
+  "steps": [
+    {
+      "step": 0,
+      "op": "alloc",
+      "requested_size": 100,
+      "offset": 0,
+      "success": true,
+      "blocks": [
+        {
+          "offset": 0,
+          "size": 100,
+          "used": true
+        },
+        {
+          "offset": 100,
+          "size": 924,
+          "used": false
+        }
+      ]
+    },
+    {
+      "step": 1,
+      "op": "alloc",
+      "requested_size": 200,
+      "offset": 100,
+      "success": true,
+      "blocks": [
+        {
+          "offset": 0,
+          "size": 100,
+          "used": true
+        },
+        {
+          "offset": 100,
+          "size": 200,
+          "used": true
+        },
+        {
+          "offset": 300,
+          "size": 724,
+          "used": false
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "op": "alloc",
+      "requested_size": 60,
+      "offset": 300,
+      "success": true,
+      "blocks": [
+        {
+          "offset": 0,
+          "size": 100,
+          "used": true
+        },
+        {
+          "offset": 100,
+          "size": 200,
+          "used": true
+        },
+        {
+          "offset": 300,
+          "size": 60,
+          "used": true
+        },
+        {
+          "offset": 360,
+          "size": 664,
+          "used": false
+        }
+      ]
+    },
+    {
+      "step": 3,
+      "op": "free",
+      "requested_size": 0,
+      "offset": 100,
+      "success": true,
+      "blocks": [
+        {
+          "offset": 0,
+          "size": 100,
+          "used": true
+        },
+        {
+          "offset": 100,
+          "size": 200,
+          "used": false
+        },
+        {
+          "offset": 300,
+          "size": 60,
+          "used": true
+        },
+        {
+          "offset": 360,
+          "size": 664,
+          "used": false
+        }
+      ]
+    },
+    {
+      "step": 4,
+      "op": "alloc",
+      "requested_size": 150,
+      "offset": 100,
+      "success": true,
+      "blocks": [
+        {
+          "offset": 0,
+          "size": 100,
+          "used": true
+        },
+        {
+          "offset": 100,
+          "size": 150,
+          "used": true
+        },
+        {
+          "offset": 250,
+          "size": 50,
+          "used": false
+        },
+        {
+          "offset": 300,
+          "size": 60,
+          "used": true
+        },
+        {
+          "offset": 360,
+          "size": 664,
+          "used": false
+        }
+      ]
+    }
+  ]
+}

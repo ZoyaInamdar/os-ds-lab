@@ -70,3 +70,14 @@ size_t RoundRobinScheduler::size() const {
 std::string RoundRobinScheduler::name() const {
     return "RoundRobinScheduler";
 }
+
+std::vector<Pid> RoundRobinScheduler::get_ready_pids() const {
+    std::vector<Pid> pids;
+    pids.reserve(size_);
+    Node* curr = head_sentinel_->next;
+    while (curr != tail_sentinel_) {
+        pids.push_back(curr->p->pid);
+        curr = curr->next;
+    }
+    return pids;
+}

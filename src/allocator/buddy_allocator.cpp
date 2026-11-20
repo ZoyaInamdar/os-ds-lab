@@ -162,6 +162,23 @@ std::string BuddyAllocator::name() const {
     return "BuddyAllocator";
 }
 
+std::vector<MemoryBlock> BuddyAllocator::get_blocks() const {
+    std::vector<MemoryBlock> blocks;
+    for (const auto& kv : allocated_) {
+        blocks.push_back({static_cast<size_t>(kv.first), kv.second.reserved_size, true});
+    }
+    for (size_t order = 0; order < num_orders_; ++order) {
+        size_t sz = min_block_size_ << order;
+        for (size_t off : free_lists_[order]) {
+            blocks.push_back({off, sz, false});
+        }
+    }
+    std::sort(blocks.begin(), blocks.end(), [](const MemoryBlock& a, const MemoryBlock& b) {
+        return a.offset < b.offset;
+    });
+    return blocks;
+}
+
 bool BuddyAllocator::check_invariants(std::string* error_msg) const {
     size_t free_sum = 0;
     std::vector<std::pair<size_t, size_t>> all_blocks;

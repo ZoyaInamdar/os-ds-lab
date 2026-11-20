@@ -3,6 +3,7 @@
 #include "common/types.hpp"
 #include <cstddef>
 #include <string>
+#include <vector>
 
 class IScheduler {
 public:
@@ -12,5 +13,6 @@ public:
     virtual bool empty() const = 0;
     virtual size_t size() const = 0;
     virtual std::string name() const = 0;
+    virtual std::vector<Pid> get_ready_pids() const { return {}; }
     virtual ~IScheduler() = default;
 };

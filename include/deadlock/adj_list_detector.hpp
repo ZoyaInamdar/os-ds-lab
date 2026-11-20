@@ -27,6 +27,8 @@ public:
 
     std::vector<Pid> detect() override;
     std::string name() const override;
+    std::vector<GraphNode> get_nodes() const override;
+    std::vector<GraphEdge> get_edges() const override;
     size_t memory_bytes() const;
 
 private:

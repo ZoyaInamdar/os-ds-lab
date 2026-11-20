@@ -1,0 +1,2 @@
+/usr/bin/ar qc libos_common.a CMakeFiles/os_common.dir/src/common/common.cpp.o CMakeFiles/os_common.dir/src/common/json.cpp.o
+/opt/homebrew/opt/llvm/bin/llvm-ranlib libos_common.a

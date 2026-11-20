@@ -1,0 +1,2 @@
+/usr/bin/ar qc libos_alloc.a CMakeFiles/os_alloc.dir/src/allocator/allocator.cpp.o CMakeFiles/os_alloc.dir/src/allocator/free_list_allocator.cpp.o CMakeFiles/os_alloc.dir/src/allocator/buddy_allocator.cpp.o CMakeFiles/os_alloc.dir/src/allocator/bitmap_allocator.cpp.o CMakeFiles/os_alloc.dir/workloads/alloc_workloads.cpp.o
+/usr/bin/ranlib libos_alloc.a

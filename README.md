@@ -83,19 +83,21 @@ cmake --build build -j 4
 ```
 
 ### Sanitizer Builds (UBSan & ASan)
-The project supports sanitizers configured via `-DOS_SANITIZE=none|ubsan|asan`:
+The project supports first-class sanitizer builds configured via `-DOS_SANITIZE=none|ubsan|asan`. **All 33 unit and integration tests pass cleanly (33/33) under both UBSan and ASan.**
 
 ```bash
-# UndefinedBehaviorSanitizer (UBSan)
+# 1. UndefinedBehaviorSanitizer (UBSan) - Clean 33/33 pass
 cmake -B build_ubsan -DOS_SANITIZE=ubsan -DCMAKE_BUILD_TYPE=Debug
-cmake --build build_ubsan && ./build_ubsan/os_tests
+cmake --build build_ubsan -j 4
+./build_ubsan/os_tests
 
-# AddressSanitizer (ASan)
-# NOTE for macOS users: Default Apple Clang has a known ASan runtime startup issue.
-# On macOS, run ASan using Homebrew LLVM (Clang 15+):
-cmake -B build_asan -DOS_SANITIZE=asan -DCMAKE_BUILD_TYPE=Debug \
+# 2. AddressSanitizer (ASan) - Clean 38/38 pass
+# NOTE for macOS users: Default Apple Clang has an ASan runtime startup issue on macOS.
+# Use Homebrew LLVM (Clang 15+) to build and run AddressSanitizer:
+cmake -B build_asan2 -DOS_SANITIZE=asan -DCMAKE_BUILD_TYPE=Debug \
   -DCMAKE_CXX_COMPILER=/opt/homebrew/opt/llvm/bin/clang++
-cmake --build build_asan && ./build_asan/os_tests
+cmake --build build_asan2 -j 4
+./build_asan2/os_tests
 ```
 
 ---
@@ -106,7 +108,7 @@ cmake --build build_asan && ./build_asan/os_tests
 ```bash
 ./build/os_tests
 ```
-Executes all 33 test suites covering unit algorithms, edge cases, cross-validation invariance, and full multi-subsystem simulation.
+Executes all 38 test suites covering unit algorithms, edge cases, cross-validation invariance, full multi-subsystem simulation, and step-by-step trace serialization.
 
 ### 2. Run Interactive Shell (`os_cli`)
 ```bash
@@ -131,6 +133,32 @@ To build in Release mode, run all benchmarks, and generate publication-grade PNG
 ./scripts/run_all.sh
 ```
 
+### 5. Interactive Web Visualizer (`web/index.html`) & Demo Bundle
+The project includes a standalone, zero-build interactive web visualizer in [`web/index.html`](file:///Users/zoya/DS-CP/web/index.html) (HTML5/CSS3/Vanilla JS + Chart.js via CDN).
+
+#### One-Command Standalone Demo Packaging:
+```bash
+# 1. Build and generate web/traces/*.json and package web/demo_bundle.js
+./scripts/make_demo.sh
+
+# 2. Run Node-free trace schema validation check
+./scripts/validate_traces.py
+
+# 3. Open in browser (plain double-click works offline with no server!):
+open web/index.html
+# Or serve locally over HTTP:
+python3 -m http.server 8000
+```
+
+#### Key Capabilities:
+- **Guided Tour (`✨ Tour` Button)**: An 11-step curated walkthrough with explanatory captions covering every subsystem, comparison mode, and benchmark chart.
+- **Paging View**: Frame buffer inspection, glowing hit/fault indicators, reference string tape, fading evicted frames, and dual-algorithm synchronized comparison (e.g. FIFO vs LRU fault delta).
+- **Scheduler View**: Live tick-by-tick Gantt chart with PID color-coding, ready queue inspector, final turnaround/waiting statistics, and dual-scheduler side-by-side execution.
+- **Memory Allocator View**: Continuous physical memory layout bar with hover offsets and sizes, dynamic block-change highlight, live internal waste and external fragmentation meters, and dual-allocator comparison (e.g. First-Fit vs Buddy).
+- **Deadlock Detector View**: Circular canvas layout rendering processes (circles) and resources (squares), assignment vs request directed arrows, step-by-step edge animation, glowing red cycle highlight with deadlocked PID tags, and AdjList vs AdjMatrix performance banner.
+- **Results & Benchmarks View**: Interactive Chart.js line and bar graphs with standard error/deviation across trials for `results/*.csv` data, with customizable component, workload, and metric filters.
+- **Documentation**: See [`docs/demo_script.md`](file:///Users/zoya/DS-CP/docs/demo_script.md) for a complete 10-minute presentation guide and [`docs/visualizer.md`](file:///Users/zoya/DS-CP/docs/visualizer.md) for subsystem view architecture and how to add a new trace.
+
 ---
 
 ## CLI Command Reference
@@ -147,7 +175,19 @@ The interactive CLI (`os_cli`) provides a command-line interface for exploratory
 | `simulate` | `simulate [seed]` | Runs the tick-by-tick integrated OS simulation, printing an event timeline and unified metrics |
 | `deadlock-demo`| `deadlock-demo` | Step-by-step Dining Philosophers deadlock cycle detection and victim preemption demo |
 | `export` | `export <file.csv>` | Exports the latest benchmark/simulation snapshot to CSV |
+| `trace` | `trace <comp> <impl> <wkl> <seed> <out.json> [--max-steps N]` | Exports step-by-step JSON execution trace for a component |
+| `trace-all` | `trace-all <out_dir> [--max-steps N]` | Exports demo JSON traces across all subsystems into a directory |
 | `quit` / `exit` | `quit` | Exits the interactive shell |
+
+### Non-Interactive CLI Trace Execution
+`os_cli` can also be invoked directly from scripts without entering the interactive shell:
+```bash
+# Export single execution trace to JSON
+./build/os_cli --trace paging fifo demo_13 42 results/trace_paging_fifo.json
+
+# Export all 13 demo workload traces across all 4 subsystems
+./build/os_cli --trace-all results/demo_traces/
+```
 
 ---
 

@@ -199,6 +199,20 @@ std::string AvlScheduler::name() const {
     return "AvlScheduler";
 }
 
+void AvlScheduler::collect_inorder(AvlNode* node, std::vector<Pid>& pids) const {
+    if (!node) return;
+    collect_inorder(node->left, pids);
+    pids.push_back(node->p->pid);
+    collect_inorder(node->right, pids);
+}
+
+std::vector<Pid> AvlScheduler::get_ready_pids() const {
+    std::vector<Pid> pids;
+    pids.reserve(pid_to_proc_.size());
+    collect_inorder(root_, pids);
+    return pids;
+}
+
 int AvlScheduler::tree_height() const {
     return height(root_);
 }

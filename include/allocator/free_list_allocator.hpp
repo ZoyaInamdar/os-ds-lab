@@ -35,6 +35,7 @@ public:
     bool free(long offset) override;
     AllocStats stats() const override;
     std::string name() const override;
+    std::vector<MemoryBlock> get_blocks() const override;
 
     FreeListStrategy strategy() const { return strategy_; }
     bool check_invariants(std::string* error_msg = nullptr) const;

@@ -27,6 +27,7 @@ public:
     bool empty() const override;
     size_t size() const override;
     std::string name() const override;
+    std::vector<Pid> get_ready_pids() const override;
 
     // Debug verification: asserts AVL balance factor in {-1, 0, 1}, accurate heights, and BST order
     bool is_balanced(std::string* error_msg = nullptr) const;
@@ -40,6 +41,8 @@ private:
         AvlNode* right{nullptr};
         explicit AvlNode(Process* proc) : p(proc), height(1) {}
     };
+
+    void collect_inorder(AvlNode* node, std::vector<Pid>& pids) const;
 
     static int height(AvlNode* n);
     static int balance_factor(AvlNode* n);

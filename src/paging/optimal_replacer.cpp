@@ -1,3 +1,4 @@
+#include <algorithm>
 #include "paging/optimal_replacer.hpp"
 #include <limits>
 #include <stdexcept>
@@ -27,12 +28,14 @@ bool OptimalReplacer::access(int page) {
 
     if (resident_pages_.find(page) != resident_pages_.end()) {
         // Cache Hit
+        last_evicted_ = -1;
         cursor_++;
         return true;
     }
 
     // Cache Fault: check capacity
     if (resident_pages_.size() < capacity_) {
+        last_evicted_ = -1;
         resident_pages_.insert(page);
         cursor_++;
         return false;
@@ -71,16 +74,24 @@ bool OptimalReplacer::access(int page) {
     }
 
     if (victim != -1) {
+        last_evicted_ = victim;
         resident_pages_.erase(victim);
     } else {
         // Fallback (e.g. if all are somehow equal): erase any
         victim = *resident_pages_.begin();
+        last_evicted_ = victim;
         resident_pages_.erase(victim);
     }
 
     resident_pages_.insert(page);
     cursor_++;
     return false;
+}
+
+std::vector<int> OptimalReplacer::get_frames() const {
+    std::vector<int> frames(resident_pages_.begin(), resident_pages_.end());
+    std::sort(frames.begin(), frames.end());
+    return frames;
 }
 
 size_t OptimalReplacer::frames_used() const {

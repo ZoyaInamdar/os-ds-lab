@@ -1,0 +1,285 @@
+{
+  "component": "scheduler",
+  "implementation": "HeapScheduler",
+  "workload": "demo_small",
+  "seed": 42,
+  "max_steps": 200,
+  "summary": {
+    "avg_waiting_time": 5.5,
+    "avg_turnaround_time": 10.75,
+    "avg_response_time": 5.5,
+    "context_switches": 3,
+    "total_simulated_time": 21
+  },
+  "ticks": [
+    {
+      "tick": 0,
+      "running_pid": 1,
+      "ready_queue": [],
+      "event": "Admit P1; Dispatch P1",
+      "finished": []
+    },
+    {
+      "tick": 1,
+      "running_pid": 1,
+      "ready_queue": [
+        2
+      ],
+      "event": "Admit P2",
+      "finished": []
+    },
+    {
+      "tick": 2,
+      "running_pid": 1,
+      "ready_queue": [
+        2,
+        3
+      ],
+      "event": "Admit P3",
+      "finished": []
+    },
+    {
+      "tick": 3,
+      "running_pid": 1,
+      "ready_queue": [
+        4,
+        3,
+        2
+      ],
+      "event": "Admit P4",
+      "finished": []
+    },
+    {
+      "tick": 4,
+      "running_pid": 1,
+      "ready_queue": [
+        4,
+        3,
+        2
+      ],
+      "event": "Execute P1",
+      "finished": []
+    },
+    {
+      "tick": 5,
+      "running_pid": 1,
+      "ready_queue": [
+        4,
+        3,
+        2
+      ],
+      "event": "Execute P1",
+      "finished": []
+    },
+    {
+      "tick": 6,
+      "running_pid": 4,
+      "ready_queue": [
+        2,
+        3
+      ],
+      "event": "Context switch P1 -> P4",
+      "finished": [
+        1
+      ]
+    },
+    {
+      "tick": 7,
+      "running_pid": 4,
+      "ready_queue": [
+        2,
+        3
+      ],
+      "event": "Execute P4",
+      "finished": [
+        1
+      ]
+    },
+    {
+      "tick": 8,
+      "running_pid": 4,
+      "ready_queue": [
+        2,
+        3
+      ],
+      "event": "Execute P4",
+      "finished": [
+        1
+      ]
+    },
+    {
+      "tick": 9,
+      "running_pid": 2,
+      "ready_queue": [
+        3
+      ],
+      "event": "Context switch P4 -> P2",
+      "finished": [
+        1,
+        4
+      ]
+    },
+    {
+      "tick": 10,
+      "running_pid": 2,
+      "ready_queue": [
+        3
+      ],
+      "event": "Execute P2",
+      "finished": [
+        1,
+        4
+      ]
+    },
+    {
+      "tick": 11,
+      "running_pid": 2,
+      "ready_queue": [
+        3
+      ],
+      "event": "Execute P2",
+      "finished": [
+        1,
+        4
+      ]
+    },
+    {
+      "tick": 12,
+      "running_pid": 2,
+      "ready_queue": [
+        3
+      ],
+      "event": "Execute P2",
+      "finished": [
+        1,
+        4
+      ]
+    },
+    {
+      "tick": 13,
+      "running_pid": 3,
+      "ready_queue": [],
+      "event": "Context switch P2 -> P3",
+      "finished": [
+        1,
+        4,
+        2
+      ]
+    },
+    {
+      "tick": 14,
+      "running_pid": 3,
+      "ready_queue": [],
+      "event": "Execute P3",
+      "finished": [
+        1,
+        4,
+        2
+      ]
+    },
+    {
+      "tick": 15,
+      "running_pid": 3,
+      "ready_queue": [],
+      "event": "Execute P3",
+      "finished": [
+        1,
+        4,
+        2
+      ]
+    },
+    {
+      "tick": 16,
+      "running_pid": 3,
+      "ready_queue": [],
+      "event": "Execute P3",
+      "finished": [
+        1,
+        4,
+        2
+      ]
+    },
+    {
+      "tick": 17,
+      "running_pid": 3,
+      "ready_queue": [],
+      "event": "Execute P3",
+      "finished": [
+        1,
+        4,
+        2
+      ]
+    },
+    {
+      "tick": 18,
+      "running_pid": 3,
+      "ready_queue": [],
+      "event": "Execute P3",
+      "finished": [
+        1,
+        4,
+        2
+      ]
+    },
+    {
+      "tick": 19,
+      "running_pid": 3,
+      "ready_queue": [],
+      "event": "Execute P3",
+      "finished": [
+        1,
+        4,
+        2
+      ]
+    },
+    {
+      "tick": 20,
+      "running_pid": 3,
+      "ready_queue": [],
+      "event": "Execute P3",
+      "finished": [
+        1,
+        4,
+        2
+      ]
+    }
+  ],
+  "processes": [
+    {
+      "pid": 1,
+      "arrival": 0,
+      "burst": 6,
+      "start": 0,
+      "finish": 6,
+      "waiting": 0,
+      "turnaround": 6
+    },
+    {
+      "pid": 2,
+      "arrival": 1,
+      "burst": 4,
+      "start": 9,
+      "finish": 13,
+      "waiting": 8,
+      "turnaround": 12
+    },
+    {
+      "pid": 3,
+      "arrival": 2,
+      "burst": 8,
+      "start": 13,
+      "finish": 21,
+      "waiting": 11,
+      "turnaround": 19
+    },
+    {
+      "pid": 4,
+      "arrival": 3,
+      "burst": 3,
+      "start": 6,
+      "finish": 9,
+      "waiting": 3,
+      "turnaround": 6
+    }
+  ]
+}

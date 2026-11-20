@@ -106,6 +106,22 @@ std::string AdjMatrixDetector::name() const {
     return "AdjMatrixDetector";
 }
 
+std::vector<GraphNode> AdjMatrixDetector::get_nodes() const {
+    std::vector<GraphNode> nodes;
+    for (const auto& n : node_set_) {
+        nodes.push_back({n.id, n.is_process ? "process" : "resource"});
+    }
+    return nodes;
+}
+
+std::vector<GraphEdge> AdjMatrixDetector::get_edges() const {
+    std::vector<GraphEdge> edges;
+    for (const auto& e : edge_set_) {
+        edges.push_back({e.first.id, e.second.id, e.first.is_process ? "request" : "assignment"});
+    }
+    return edges;
+}
+
 size_t AdjMatrixDetector::memory_bytes() const {
     size_t n = node_set_.size();
     size_t bytes = sizeof(*this);

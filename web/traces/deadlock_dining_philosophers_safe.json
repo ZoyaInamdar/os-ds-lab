@@ -1,0 +1,774 @@
+{
+  "component": "deadlock",
+  "implementation": "AdjListDetector",
+  "workload": "dining_philosophers_safe",
+  "seed": 42,
+  "max_steps": 200,
+  "summary": {
+    "deadlock_detected": false,
+    "cycle_length": 0,
+    "cycle_pids": []
+  },
+  "steps": [
+    {
+      "step": 0,
+      "event": "Philosopher P1 acquires left fork R1",
+      "nodes": [
+        {
+          "id": 1,
+          "type": "process"
+        },
+        {
+          "id": 2,
+          "type": "process"
+        },
+        {
+          "id": 3,
+          "type": "process"
+        },
+        {
+          "id": 4,
+          "type": "process"
+        },
+        {
+          "id": 5,
+          "type": "process"
+        },
+        {
+          "id": 1,
+          "type": "resource"
+        },
+        {
+          "id": 2,
+          "type": "resource"
+        },
+        {
+          "id": 3,
+          "type": "resource"
+        },
+        {
+          "id": 4,
+          "type": "resource"
+        },
+        {
+          "id": 5,
+          "type": "resource"
+        }
+      ],
+      "edges": [
+        {
+          "from": 1,
+          "to": 1,
+          "kind": "assignment"
+        }
+      ],
+      "cycle": []
+    },
+    {
+      "step": 1,
+      "event": "Philosopher P2 acquires left fork R2",
+      "nodes": [
+        {
+          "id": 1,
+          "type": "process"
+        },
+        {
+          "id": 2,
+          "type": "process"
+        },
+        {
+          "id": 3,
+          "type": "process"
+        },
+        {
+          "id": 4,
+          "type": "process"
+        },
+        {
+          "id": 5,
+          "type": "process"
+        },
+        {
+          "id": 1,
+          "type": "resource"
+        },
+        {
+          "id": 2,
+          "type": "resource"
+        },
+        {
+          "id": 3,
+          "type": "resource"
+        },
+        {
+          "id": 4,
+          "type": "resource"
+        },
+        {
+          "id": 5,
+          "type": "resource"
+        }
+      ],
+      "edges": [
+        {
+          "from": 1,
+          "to": 1,
+          "kind": "assignment"
+        },
+        {
+          "from": 2,
+          "to": 2,
+          "kind": "assignment"
+        }
+      ],
+      "cycle": []
+    },
+    {
+      "step": 2,
+      "event": "Philosopher P3 acquires left fork R3",
+      "nodes": [
+        {
+          "id": 1,
+          "type": "process"
+        },
+        {
+          "id": 2,
+          "type": "process"
+        },
+        {
+          "id": 3,
+          "type": "process"
+        },
+        {
+          "id": 4,
+          "type": "process"
+        },
+        {
+          "id": 5,
+          "type": "process"
+        },
+        {
+          "id": 1,
+          "type": "resource"
+        },
+        {
+          "id": 2,
+          "type": "resource"
+        },
+        {
+          "id": 3,
+          "type": "resource"
+        },
+        {
+          "id": 4,
+          "type": "resource"
+        },
+        {
+          "id": 5,
+          "type": "resource"
+        }
+      ],
+      "edges": [
+        {
+          "from": 1,
+          "to": 1,
+          "kind": "assignment"
+        },
+        {
+          "from": 2,
+          "to": 2,
+          "kind": "assignment"
+        },
+        {
+          "from": 3,
+          "to": 3,
+          "kind": "assignment"
+        }
+      ],
+      "cycle": []
+    },
+    {
+      "step": 3,
+      "event": "Philosopher P4 acquires left fork R4",
+      "nodes": [
+        {
+          "id": 1,
+          "type": "process"
+        },
+        {
+          "id": 2,
+          "type": "process"
+        },
+        {
+          "id": 3,
+          "type": "process"
+        },
+        {
+          "id": 4,
+          "type": "process"
+        },
+        {
+          "id": 5,
+          "type": "process"
+        },
+        {
+          "id": 1,
+          "type": "resource"
+        },
+        {
+          "id": 2,
+          "type": "resource"
+        },
+        {
+          "id": 3,
+          "type": "resource"
+        },
+        {
+          "id": 4,
+          "type": "resource"
+        },
+        {
+          "id": 5,
+          "type": "resource"
+        }
+      ],
+      "edges": [
+        {
+          "from": 1,
+          "to": 1,
+          "kind": "assignment"
+        },
+        {
+          "from": 2,
+          "to": 2,
+          "kind": "assignment"
+        },
+        {
+          "from": 3,
+          "to": 3,
+          "kind": "assignment"
+        },
+        {
+          "from": 4,
+          "to": 4,
+          "kind": "assignment"
+        }
+      ],
+      "cycle": []
+    },
+    {
+      "step": 4,
+      "event": "Philosopher P5 acquires left fork R5",
+      "nodes": [
+        {
+          "id": 1,
+          "type": "process"
+        },
+        {
+          "id": 2,
+          "type": "process"
+        },
+        {
+          "id": 3,
+          "type": "process"
+        },
+        {
+          "id": 4,
+          "type": "process"
+        },
+        {
+          "id": 5,
+          "type": "process"
+        },
+        {
+          "id": 1,
+          "type": "resource"
+        },
+        {
+          "id": 2,
+          "type": "resource"
+        },
+        {
+          "id": 3,
+          "type": "resource"
+        },
+        {
+          "id": 4,
+          "type": "resource"
+        },
+        {
+          "id": 5,
+          "type": "resource"
+        }
+      ],
+      "edges": [
+        {
+          "from": 1,
+          "to": 1,
+          "kind": "assignment"
+        },
+        {
+          "from": 2,
+          "to": 2,
+          "kind": "assignment"
+        },
+        {
+          "from": 3,
+          "to": 3,
+          "kind": "assignment"
+        },
+        {
+          "from": 4,
+          "to": 4,
+          "kind": "assignment"
+        },
+        {
+          "from": 5,
+          "to": 5,
+          "kind": "assignment"
+        }
+      ],
+      "cycle": []
+    },
+    {
+      "step": 5,
+      "event": "Philosopher P1 requests right fork R2",
+      "nodes": [
+        {
+          "id": 1,
+          "type": "process"
+        },
+        {
+          "id": 2,
+          "type": "process"
+        },
+        {
+          "id": 3,
+          "type": "process"
+        },
+        {
+          "id": 4,
+          "type": "process"
+        },
+        {
+          "id": 5,
+          "type": "process"
+        },
+        {
+          "id": 1,
+          "type": "resource"
+        },
+        {
+          "id": 2,
+          "type": "resource"
+        },
+        {
+          "id": 3,
+          "type": "resource"
+        },
+        {
+          "id": 4,
+          "type": "resource"
+        },
+        {
+          "id": 5,
+          "type": "resource"
+        }
+      ],
+      "edges": [
+        {
+          "from": 1,
+          "to": 2,
+          "kind": "request"
+        },
+        {
+          "from": 1,
+          "to": 1,
+          "kind": "assignment"
+        },
+        {
+          "from": 2,
+          "to": 2,
+          "kind": "assignment"
+        },
+        {
+          "from": 3,
+          "to": 3,
+          "kind": "assignment"
+        },
+        {
+          "from": 4,
+          "to": 4,
+          "kind": "assignment"
+        },
+        {
+          "from": 5,
+          "to": 5,
+          "kind": "assignment"
+        }
+      ],
+      "cycle": []
+    },
+    {
+      "step": 6,
+      "event": "Philosopher P2 requests right fork R3",
+      "nodes": [
+        {
+          "id": 1,
+          "type": "process"
+        },
+        {
+          "id": 2,
+          "type": "process"
+        },
+        {
+          "id": 3,
+          "type": "process"
+        },
+        {
+          "id": 4,
+          "type": "process"
+        },
+        {
+          "id": 5,
+          "type": "process"
+        },
+        {
+          "id": 1,
+          "type": "resource"
+        },
+        {
+          "id": 2,
+          "type": "resource"
+        },
+        {
+          "id": 3,
+          "type": "resource"
+        },
+        {
+          "id": 4,
+          "type": "resource"
+        },
+        {
+          "id": 5,
+          "type": "resource"
+        }
+      ],
+      "edges": [
+        {
+          "from": 1,
+          "to": 2,
+          "kind": "request"
+        },
+        {
+          "from": 2,
+          "to": 3,
+          "kind": "request"
+        },
+        {
+          "from": 1,
+          "to": 1,
+          "kind": "assignment"
+        },
+        {
+          "from": 2,
+          "to": 2,
+          "kind": "assignment"
+        },
+        {
+          "from": 3,
+          "to": 3,
+          "kind": "assignment"
+        },
+        {
+          "from": 4,
+          "to": 4,
+          "kind": "assignment"
+        },
+        {
+          "from": 5,
+          "to": 5,
+          "kind": "assignment"
+        }
+      ],
+      "cycle": []
+    },
+    {
+      "step": 7,
+      "event": "Philosopher P3 requests right fork R4",
+      "nodes": [
+        {
+          "id": 1,
+          "type": "process"
+        },
+        {
+          "id": 2,
+          "type": "process"
+        },
+        {
+          "id": 3,
+          "type": "process"
+        },
+        {
+          "id": 4,
+          "type": "process"
+        },
+        {
+          "id": 5,
+          "type": "process"
+        },
+        {
+          "id": 1,
+          "type": "resource"
+        },
+        {
+          "id": 2,
+          "type": "resource"
+        },
+        {
+          "id": 3,
+          "type": "resource"
+        },
+        {
+          "id": 4,
+          "type": "resource"
+        },
+        {
+          "id": 5,
+          "type": "resource"
+        }
+      ],
+      "edges": [
+        {
+          "from": 1,
+          "to": 2,
+          "kind": "request"
+        },
+        {
+          "from": 2,
+          "to": 3,
+          "kind": "request"
+        },
+        {
+          "from": 3,
+          "to": 4,
+          "kind": "request"
+        },
+        {
+          "from": 1,
+          "to": 1,
+          "kind": "assignment"
+        },
+        {
+          "from": 2,
+          "to": 2,
+          "kind": "assignment"
+        },
+        {
+          "from": 3,
+          "to": 3,
+          "kind": "assignment"
+        },
+        {
+          "from": 4,
+          "to": 4,
+          "kind": "assignment"
+        },
+        {
+          "from": 5,
+          "to": 5,
+          "kind": "assignment"
+        }
+      ],
+      "cycle": []
+    },
+    {
+      "step": 8,
+      "event": "Philosopher P4 requests right fork R5",
+      "nodes": [
+        {
+          "id": 1,
+          "type": "process"
+        },
+        {
+          "id": 2,
+          "type": "process"
+        },
+        {
+          "id": 3,
+          "type": "process"
+        },
+        {
+          "id": 4,
+          "type": "process"
+        },
+        {
+          "id": 5,
+          "type": "process"
+        },
+        {
+          "id": 1,
+          "type": "resource"
+        },
+        {
+          "id": 2,
+          "type": "resource"
+        },
+        {
+          "id": 3,
+          "type": "resource"
+        },
+        {
+          "id": 4,
+          "type": "resource"
+        },
+        {
+          "id": 5,
+          "type": "resource"
+        }
+      ],
+      "edges": [
+        {
+          "from": 1,
+          "to": 2,
+          "kind": "request"
+        },
+        {
+          "from": 2,
+          "to": 3,
+          "kind": "request"
+        },
+        {
+          "from": 3,
+          "to": 4,
+          "kind": "request"
+        },
+        {
+          "from": 4,
+          "to": 5,
+          "kind": "request"
+        },
+        {
+          "from": 1,
+          "to": 1,
+          "kind": "assignment"
+        },
+        {
+          "from": 2,
+          "to": 2,
+          "kind": "assignment"
+        },
+        {
+          "from": 3,
+          "to": 3,
+          "kind": "assignment"
+        },
+        {
+          "from": 4,
+          "to": 4,
+          "kind": "assignment"
+        },
+        {
+          "from": 5,
+          "to": 5,
+          "kind": "assignment"
+        }
+      ],
+      "cycle": []
+    },
+    {
+      "step": 9,
+      "event": "Philosopher P5 skips right fork R1 (breaks circular wait)",
+      "nodes": [
+        {
+          "id": 1,
+          "type": "process"
+        },
+        {
+          "id": 2,
+          "type": "process"
+        },
+        {
+          "id": 3,
+          "type": "process"
+        },
+        {
+          "id": 4,
+          "type": "process"
+        },
+        {
+          "id": 5,
+          "type": "process"
+        },
+        {
+          "id": 1,
+          "type": "resource"
+        },
+        {
+          "id": 2,
+          "type": "resource"
+        },
+        {
+          "id": 3,
+          "type": "resource"
+        },
+        {
+          "id": 4,
+          "type": "resource"
+        },
+        {
+          "id": 5,
+          "type": "resource"
+        }
+      ],
+      "edges": [
+        {
+          "from": 1,
+          "to": 2,
+          "kind": "request"
+        },
+        {
+          "from": 2,
+          "to": 3,
+          "kind": "request"
+        },
+        {
+          "from": 3,
+          "to": 4,
+          "kind": "request"
+        },
+        {
+          "from": 4,
+          "to": 5,
+          "kind": "request"
+        },
+        {
+          "from": 1,
+          "to": 1,
+          "kind": "assignment"
+        },
+        {
+          "from": 2,
+          "to": 2,
+          "kind": "assignment"
+        },
+        {
+          "from": 3,
+          "to": 3,
+          "kind": "assignment"
+        },
+        {
+          "from": 4,
+          "to": 4,
+          "kind": "assignment"
+        },
+        {
+          "from": 5,
+          "to": 5,
+          "kind": "assignment"
+        }
+      ],
+      "cycle": []
+    }
+  ]
+}

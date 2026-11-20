@@ -141,6 +141,22 @@ std::string BitmapAllocator::name() const {
     return "BitmapAllocator";
 }
 
+std::vector<MemoryBlock> BitmapAllocator::get_blocks() const {
+    std::vector<MemoryBlock> blocks;
+    if (total_units_ == 0) return blocks;
+    size_t start_unit = 0;
+    bool curr_used = bitmap_[0];
+    for (size_t i = 1; i < total_units_; ++i) {
+        if (bitmap_[i] != curr_used) {
+            blocks.push_back({start_unit * unit_size_, (i - start_unit) * unit_size_, curr_used});
+            start_unit = i;
+            curr_used = bitmap_[i];
+        }
+    }
+    blocks.push_back({start_unit * unit_size_, (total_units_ - start_unit) * unit_size_, curr_used});
+    return blocks;
+}
+
 bool BitmapAllocator::check_invariants(std::string* error_msg) const {
     size_t free_units = 0;
     for (bool bit : bitmap_) {

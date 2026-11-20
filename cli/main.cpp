@@ -27,6 +27,7 @@
 #include "workloads/deadlock_workloads.hpp"
 
 #include "integration/integrated_simulation.hpp"
+#include "trace/trace_runner.hpp"
 
 #include <algorithm>
 #include <iomanip>
@@ -135,6 +136,10 @@ public:
                 cmd_deadlock_demo();
             } else if (cmd == "export") {
                 cmd_export(tokens);
+            } else if (cmd == "trace") {
+                cmd_trace(tokens);
+            } else if (cmd == "trace-all") {
+                cmd_trace_all(tokens);
             } else {
                 std::cout << "Unknown command: '" << cmd << "'. Type 'help' for available commands.\n";
             }
@@ -164,6 +169,8 @@ private:
             {"simulate [seed]", "Run integrated multi-component simulation tick-by-tick"},
             {"deadlock-demo", "Step-by-step Dining Philosophers deadlock & resolution demo"},
             {"export <file.csv>", "Export last simulation / comparison metrics to CSV"},
+            {"trace <comp> <impl> <wkl> <seed> <out.json>", "Export step-by-step JSON execution trace"},
+            {"trace-all <out_dir>", "Export demo JSON execution traces across all subsystems"},
             {"quit / exit", "Terminate the interactive shell"}
         };
         cli::print_table(headers, rows);
@@ -572,13 +579,141 @@ private:
         }
     }
 
+    void cmd_trace(const std::vector<std::string>& tokens) {
+        if (tokens.size() < 6) {
+            std::cout << "Usage: trace <component> <implementation> <workload> <seed> <out.json> [--max-steps N]\n";
+            return;
+        }
+        trace::TraceConfig cfg;
+        cfg.component = tokens[1];
+        cfg.implementation = tokens[2];
+        cfg.workload = tokens[3];
+        try {
+            cfg.seed = std::stoull(tokens[4]);
+        } catch (...) {
+            std::cout << "Error: invalid seed value '" << tokens[4] << "'\n";
+            return;
+        }
+        std::string out_path = tokens[5];
+        cfg.max_steps = 200;
+
+        for (size_t i = 6; i < tokens.size(); ++i) {
+            if (tokens[i] == "--max-steps" && i + 1 < tokens.size()) {
+                cfg.max_steps = std::stoul(tokens[i + 1]);
+                i++;
+            }
+        }
+
+        try {
+            trace::export_trace_to_file(cfg, out_path);
+            std::cout << "Successfully exported trace [" << cfg.component << "/" << cfg.implementation
+                      << "] to " << out_path << "\n";
+        } catch (const std::exception& e) {
+            std::cout << "Trace export error: " << e.what() << "\n";
+        }
+    }
+
+    void cmd_trace_all(const std::vector<std::string>& tokens) {
+        if (tokens.size() < 2) {
+            std::cout << "Usage: trace-all <out_dir> [--max-steps N]\n";
+            return;
+        }
+        std::string out_dir = tokens[1];
+        size_t max_steps = 200;
+        for (size_t i = 2; i < tokens.size(); ++i) {
+            if (tokens[i] == "--max-steps" && i + 1 < tokens.size()) {
+                max_steps = std::stoul(tokens[i + 1]);
+                i++;
+            }
+        }
+
+        try {
+            auto files = trace::generate_all_demo_traces(out_dir, max_steps);
+            std::cout << "Successfully generated " << files.size() << " demo traces in '" << out_dir << "':\n";
+            for (const auto& f : files) {
+                std::cout << "  - " << f << "\n";
+            }
+        } catch (const std::exception& e) {
+            std::cout << "trace-all error: " << e.what() << "\n";
+        }
+    }
+
     std::string active_sched_;
     std::string active_alloc_;
     std::string active_paging_;
     std::string active_deadlock_;
 };
 
-int main() {
+int main(int argc, char* argv[]) {
+    if (argc > 1) {
+        std::string mode = argv[1];
+        if (mode == "--trace") {
+            if (argc < 7) {
+                std::cerr << "Usage: os_cli --trace <component> <implementation> <workload> <seed> <out.json> [--max-steps N]\n";
+                return 1;
+            }
+            trace::TraceConfig cfg;
+            cfg.component = argv[2];
+            cfg.implementation = argv[3];
+            cfg.workload = argv[4];
+            cfg.seed = std::stoull(argv[5]);
+            std::string out_path = argv[6];
+            cfg.max_steps = 200;
+
+            for (int i = 7; i < argc; ++i) {
+                std::string arg = argv[i];
+                if (arg == "--max-steps" && i + 1 < argc) {
+                    cfg.max_steps = std::stoul(argv[i + 1]);
+                    i++;
+                }
+            }
+
+            try {
+                trace::export_trace_to_file(cfg, out_path);
+                std::cout << "Successfully exported trace to " << out_path << "\n";
+                return 0;
+            } catch (const std::exception& e) {
+                std::cerr << "Trace export error: " << e.what() << "\n";
+                return 1;
+            }
+        } else if (mode == "--trace-all") {
+            if (argc < 3) {
+                std::cerr << "Usage: os_cli --trace-all <out_dir> [--max-steps N]\n";
+                return 1;
+            }
+            std::string out_dir = argv[2];
+            size_t max_steps = 200;
+            for (int i = 3; i < argc; ++i) {
+                std::string arg = argv[i];
+                if (arg == "--max-steps" && i + 1 < argc) {
+                    max_steps = std::stoul(argv[i + 1]);
+                    i++;
+                }
+            }
+
+            try {
+                auto files = trace::generate_all_demo_traces(out_dir, max_steps);
+                std::cout << "Generated " << files.size() << " demo traces in " << out_dir << "\n";
+                for (const auto& f : files) {
+                    std::cout << "  - " << f << "\n";
+                }
+                return 0;
+            } catch (const std::exception& e) {
+                std::cerr << "Trace-all error: " << e.what() << "\n";
+                return 1;
+            }
+        } else if (mode == "--help" || mode == "-h") {
+            std::cout << "Usage:\n";
+            std::cout << "  os_cli                                            (Launch interactive shell)\n";
+            std::cout << "  os_cli --trace <comp> <impl> <workload> <seed> <out.json> [--max-steps N]\n";
+            std::cout << "  os_cli --trace-all <out_dir> [--max-steps N]\n";
+            return 0;
+        } else {
+            std::cerr << "Unknown option: " << mode << ". Use --help for usage.\n";
+            return 1;
+        }
+    }
+
     CLIRunner runner;
     runner.run();
     return 0;

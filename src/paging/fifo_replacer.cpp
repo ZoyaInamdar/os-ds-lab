@@ -9,6 +9,7 @@ FifoReplacer::FifoReplacer(size_t capacity)
 }
 
 bool FifoReplacer::access(int page) {
+    last_evicted_ = -1;
     // O(1) membership check using hash set
     if (resident_set_.find(page) != resident_set_.end()) {
         return true; // Cache hit: FIFO ordering remains unchanged
@@ -18,6 +19,7 @@ bool FifoReplacer::access(int page) {
     if (count_ == capacity_) {
         // Evict the oldest resident page at the head of the circular queue in O(1)
         int victim = queue_[head_];
+        last_evicted_ = victim;
         head_ = (head_ + 1) % capacity_;
         resident_set_.erase(victim);
         count_--;
@@ -30,6 +32,15 @@ bool FifoReplacer::access(int page) {
     resident_set_.insert(page);
 
     return false;
+}
+
+std::vector<int> FifoReplacer::get_frames() const {
+    std::vector<int> frames;
+    frames.reserve(count_);
+    for (size_t i = 0; i < count_; ++i) {
+        frames.push_back(queue_[(head_ + i) % capacity_]);
+    }
+    return frames;
 }
 
 size_t FifoReplacer::frames_used() const {

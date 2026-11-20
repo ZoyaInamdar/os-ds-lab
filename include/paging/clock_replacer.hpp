@@ -22,6 +22,8 @@ public:
     size_t frames_used() const override;
     size_t capacity() const override;
     std::string name() const override;
+    std::vector<int> get_frames() const override;
+    int last_evicted() const override { return last_evicted_; }
 
 private:
     struct Frame {
@@ -34,5 +36,6 @@ private:
     std::vector<Frame> frames_;
     size_t hand_{0};
     size_t count_{0};
+    int last_evicted_{-1};
     std::unordered_map<int, size_t> page_to_frame_;
 };

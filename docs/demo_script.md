@@ -1,117 +1,159 @@
-# 10-Minute Presentation & Live CLI Walkthrough
+# 10-Minute Presentation & Live Demo Script
 
-This guide provides a structured, minute-by-minute script for presenting and demonstrating **os-ds-lab** using the interactive terminal shell (`os_cli`).
+This document provides a minute-by-minute presentation and demonstration script for **os-ds-lab**, divided into two synchronized halves:
+1. **Part 1: Interactive Terminal CLI (`os_cli`)** (Minutes 0:00 – 5:00)
+2. **Part 2: Interactive Web Visualizer (`web/index.html`)** (Minutes 5:00 – 10:00)
 
 ---
 
 ## Presentation Outline
 
-| Minute | Segment | Focus | Key Commands |
-| :---: | :--- | :--- | :--- |
-| **0:00 - 2:00** | Introduction & Architecture | Overview, core design rule, component registry | `help`, `components` |
-| **2:00 - 5:00** | Comparative Side-by-Side Analysis | Paging, scheduler scaling, memory fragmentation | `compare paging`, `compare allocator` |
-| **5:00 - 8:00** | Multi-Subsystem Integrated Simulation | CPU, Memory, Paging, and Deadlock running in unison | `simulate 42` |
-| **8:00 - 10:00**| Deadlock Cycle Detection & Recovery | Dining philosophers circular wait and victim resolution | `deadlock-demo`, `quit` |
+| Time | Segment | Medium | Key Actions & Focus |
+| :---: | :--- | :---: | :--- |
+| **0:00 – 1:30** | Architecture & Philosophy | CLI | Core abstraction rule, 4 subsystems, hand-written DS registry (`components`) |
+| **1:30 – 3:30** | Comparative Algorithmic Analysis | CLI | Side-by-side sweeps: Paging hit rates, allocator fragmentation (`compare`) |
+| **3:30 – 5:00** | Integrated Simulation & Deadlock | CLI | Multi-subsystem event timeline (`simulate 42`), cycle recovery (`deadlock-demo`) |
+| **5:00 – 6:30** | Web Visualizer & Guided Tour | Web | Launching `open web/index.html`, starting the 11-step tour (`✨ Tour`) |
+| **6:30 – 8:30** | Deep Dives: Paging, Allocator & Deadlock | Web | FIFO vs LRU compare, Buddy internal waste, animated crimson deadlock cycle |
+| **8:30 – 10:00**| Empirical Benchmark Analytics | Web | Results tab: Chart.js line & bar plots, mean $\pm$ std-dev error bars, conclusion |
 
 ---
 
-## Minute-by-Minute Walkthrough
+## Part 1: Interactive CLI Walkthrough (0:00 – 5:00)
 
-### 1. Launch & Introduction (0:00 – 2:00)
+### 1. Launch & Component Registry (0:00 – 1:30)
 
-**Speaker Action**: Launch the interactive CLI.
+**Action**: Launch the interactive terminal shell.
 ```bash
 ./build/os_cli
 ```
 
 **Talking Points**:
-> *"Welcome to os-ds-lab. This is a user-space C++17 operating system simulator designed to compare different data structure implementations of the same fundamental OS components under identical workloads.
-> The core rule of the project: every component has one abstract interface and multiple interchangeable implementations. The workload runs completely unchanged against every variant."*
+> *"Welcome to os-ds-lab. This is a user-space C++17 simulator designed to rigorously compare data structure implementations of identical operating system subsystems under standardized, reproducible workloads.
+> Our invariant: every subsystem exposes a clean abstract interface, and all implementations compete against the exact same workloads without alteration."*
 
-**Speaker Action**: Inspect registered components.
+**Action**: Inspect the registered algorithms.
 ```text
 os-ds-lab> components
 ```
 
-**Point Out**:
-- Show the 4 core subsystems: Scheduler, Allocator, Paging, and Deadlock Detector.
-- Note that all data structures are hand-written from scratch: binary heaps with reverse index maps, balanced AVL trees, custom doubly linked lists with sentinels, and circular second-chance buffers.
+**Points to Highlight**:
+- Show the 4 core subsystems: **Scheduler** (`IScheduler`), **Allocator** (`IAllocator`), **Paging** (`IPageReplacer`), and **Deadlock Detector** (`IDeadlockDetector`).
+- Emphasize that all data structures are built from scratch: binary heaps with hash maps, balanced AVL trees, custom doubly-linked lists with sentinels, circular clock buffers, and bit matrices.
 
 ---
 
-### 2. Side-by-Side Comparative Analysis (2:00 – 5:00)
+### 2. Side-by-Side Algorithmic Comparisons (1:30 – 3:30)
 
-#### Paging Subsystem Demonstration
-**Speaker Action**: Run side-by-side comparison on virtual page replacement.
+#### Paging Subsystem Sweep
+**Action**: Compare page replacement algorithms on locality-heavy memory accesses.
 ```text
 os-ds-lab> compare paging locality_heavy
 ```
+- **Explain the Output**:
+  - **FIFO**: $\approx 68.6\%$ hit ratio (suffers from age-based eviction).
+  - **Clock**: $\approx 75.1\%$ hit ratio (second-chance approximation).
+  - **LRU**: $\approx 78.5\%$ hit ratio (strict recency tracking).
+  - **Optimal (Bélády MIN)**: $\approx 88.2\%$ hit ratio (theoretical upper bound).
+- **Key Takeaway**:
+  > *"Clock captures 96% of LRU's hit rate with a simple circular buffer and 1-bit use flag, avoiding LRU's pointer rewiring on every hit."*
 
-**Talking Points & Output to Highlight**:
-- Look at the table:
-  - **FIFO**: $\approx 68.6\%$ hit ratio.
-  - **Clock (Second-Chance)**: $\approx 75.1\%$ hit ratio.
-  - **LRU**: $\approx 78.5\%$ hit ratio.
-  - **Optimal (Bélády MIN)**: $\approx 88.2\%$ hit ratio.
-- **Narrative**:
-  > *"Notice how LRU achieves significantly fewer page faults than FIFO on locality-heavy workloads. But notice Clock: with just a single reference bit and a sweeping hand, it captures 96% of LRU's hit rate without any dynamic pointer rewiring overhead on hits."*
-
-#### Memory Allocator Demonstration
-**Speaker Action**: Compare dynamic memory allocation algorithms.
+#### Memory Allocator Sweep
+**Action**: Compare memory allocators under dynamic fragmentation stress.
 ```text
 os-ds-lab> compare allocator
 ```
-
-**Talking Points & Output to Highlight**:
-- Compare **`FirstFit`**, **`BestFit`**, **`Buddy`**, and **`Bitmap`**.
-- **Point out**:
-  - `FreeList_BestFit` has lowest external fragmentation ($\approx 12\%$) and **zero internal waste**.
-  - `BuddyAllocator` has **near-zero external fragmentation**, but incurs **internal waste** due to power-of-two ceiling rounding.
-  - Explain the trade-off: Buddy is over $10\times$ faster in allocation latency because it uses the bitwise XOR trick (`offset ^ size`) instead of linear linked-list traversal.
+- **Explain the Output**:
+  - **`FirstFit` / `BestFit`**: Variable free-list holes; BestFit minimizes external fragmentation to $\approx 12\%$, with zero internal waste.
+  - **`Buddy`**: Rounds allocations up to powers of two. Incurs internal waste ($\approx 25\%$), but delivers over $10\times$ higher throughput via instantaneous $O(\log N)$ bitwise XOR coalescing (`offset ^ size`).
 
 ---
 
-### 3. Full Integrated OS Simulation (5:00 – 8:00)
+### 3. Integrated Simulation & Deadlock Preemption (3:30 – 5:00)
 
-**Speaker Action**: Run the full multi-subsystem simulation with a deterministic seed.
+**Action**: Run full tick-by-tick simulation.
 ```text
 os-ds-lab> simulate 42
 ```
+- **Explain the Timeline**:
+  > *"All 4 subsystems run concurrently in lockstep: running processes request CPU ticks from the scheduler, dynamically allocate memory, fault in virtual pages, and acquire mutex resources."*
 
-**Talking Points & Output to Highlight**:
-- **Point out the Event Timeline Trace**:
-  - Processes arrive with varied burst times and priorities.
-  - Watch as running processes simultaneously:
-    1. Allocate dynamic memory from the memory allocator.
-    2. Access virtual pages causing hits and cold-start faults in the page replacer.
-    3. Compete for shared resources tracked by the deadlock detector.
-- **Point out the Final Metrics Table**:
-  - Review how all four subsystems report clean, unified statistics:
-    - Scheduler: Average turnaround time, waiting time, context switches.
-    - Allocator: Final memory in use, internal waste, external fragmentation.
-    - Paging: Overall hit ratio.
-    - Deadlock: Total cycle events detected.
-
----
-
-### 4. Deadlock Detection & Preemption Recovery (8:00 – 10:00)
-
-**Speaker Action**: Execute the step-by-step Dining Philosophers demo.
+**Action**: Run step-by-step Dining Philosophers deadlock demo.
 ```text
 os-ds-lab> deadlock-demo
 ```
+- **Explain the 4-step sequence**:
+  1. 5 philosophers claim left forks (acyclic forest).
+  2. Each requests right fork (circular wait forms).
+  3. 3-color DFS detector reports cycle: `[P1, P2, P3, P4, P5]`.
+  4. Victim selection preempts lowest-priority philosopher (P5), immediately resolving deadlock.
 
-**Talking Points & Output to Highlight**:
-- **Step 1**: 5 philosophers acquire their left forks. Graph remains an acyclic forest (no deadlock).
-- **Step 2**: Each philosopher contends for their right fork, creating a circular wait condition.
-- **Step 3**: 3-color DFS cycle detector traverses the Resource Allocation Graph and reports the exact back-edge cycle: `[P1, P2, P3, P4, P5]`.
-- **Step 4**: The resolution engine identifies the lowest-priority victim (P5), preempts its held fork (F5), clears its request edge, and re-evaluates the graph:
-  > *"Notice the post-resolution check: DEADLOCK RESOLVED! The circular wait is broken, and the remaining philosophers can proceed to completion."*
-
-**Speaker Action**: Exit the shell.
+**Action**: Exit the CLI.
 ```text
 os-ds-lab> quit
 ```
 
+---
+
+## Part 2: Interactive Web Visualizer Walkthrough (5:00 – 10:00)
+
+### 4. Launching the Web Visualizer & Guided Tour (5:00 – 6:30)
+
+**Action**: Open `web/index.html` in your default browser:
+```bash
+# Offline direct launch (uses web/demo_bundle.js automatically):
+open web/index.html
+
+# Or via local HTTP server:
+python3 -m http.server 8000
+# Open http://localhost:8000/web/
+```
+
+**Talking Points**:
+> *"To make these data structure behaviors tangible, we built a zero-build, single-page web visualizer that consumes step-by-step JSON traces and benchmark CSVs."*
+
+**Action**: Click the **`✨ Tour`** button in the top navigation bar.
+- Show the **Guided Tour Banner** that appears at the top.
+- Explain:
+  > *"The visualizer includes a built-in 11-step tour covering every subsystem, comparison mode, and empirical dataset with concise explanatory captions."*
+- Click **`Next ▶`** to advance through Steps 1, 2, and 3.
+
+---
+
+### 5. Visualizer Subsystem Highlights (6:30 – 8:30)
+
+#### Paging View (Tour Step 2: FIFO vs LRU Compare)
+- **Visuals**:
+  - Point to the **dual frame boxes** stepping in synchronized lockstep.
+  - Show the **glowing red flash on fault** and **emerald flash on hit**.
+  - Show the **fading evicted frame badge** as pages are pushed out of memory.
+  - Highlight the live comparison banner: *"LRU has 1 fewer fault than FIFO on step 8"*.
+
+#### Memory View (Tour Step 8: First-Fit vs Buddy Compare)
+- Switch to the **Memory** tab or advance the Tour.
+- **Visuals**:
+  - Hover over the **physical RAM bar** to reveal offsets and byte sizes.
+  - Note the pulsing neon border on the newly allocated/freed block.
+  - Contrast **First-Fit** (scattered free holes showing external fragmentation) with **Buddy** (power-of-two blocks showing internal waste).
+
+#### Deadlock View (Tour Step 9 & 10: Dining Philosophers)
+- Switch to the **Deadlock** tab.
+- **Visuals**:
+  - Show the **circular topology**: outer blue circles for processes ($P_0 \dots P_4$), inner amber squares for resource forks ($F_0 \dots F_4$).
+  - Show **solid emerald arrows** for assignments ($F \to P$) and **dashed sky-blue arrows** for requests ($P \to F$).
+  - Scrub to Step 9: watch the **crimson glowing cycle** (`#ef4444`) illuminate with red warning rings around deadlocked philosophers.
+  - Step to the Safe variant (Tour Step 10): show how asymmetric resource ordering prevents the cycle from ever closing.
+
+---
+
+### 6. Empirical Benchmark Analytics & Conclusion (8:30 – 10:00)
+
+**Action**: Click the **`Results`** tab (or advance Tour to Step 11).
+- **Visuals**:
+  - Show interactive Chart.js line and grouped bar charts.
+  - Switch dropdown from `fault_rate` to `throughput_ops_per_sec` or `avg_waiting_time`.
+  - Highlight that curves display **mean values across multiple trials with error bars**.
+  - Point out the data summary table below the chart.
+
 **Concluding Statement**:
-> *"In summary, os-ds-lab proves that no single data structure is universally optimal: heaps provide balanced logarithmic scaling, doubly linked lists offer constant-time head extraction at the expense of insertion, binary buddy systems maximize throughput at the cost of internal fragmentation, and adjacency lists minimize memory footprint on sparse graphs. Thank you!"*
+> *"From theoretical complexity claims in our design specifications, through rigorous C++17 implementations tested under AddressSanitizer and UndefinedBehaviorSanitizer, to step-by-step traces and interactive web analytics: os-ds-lab bridges theoretical data structure design with real-world operating systems engineering. Thank you!"*

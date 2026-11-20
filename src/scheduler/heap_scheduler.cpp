@@ -116,3 +116,12 @@ size_t HeapScheduler::size() const {
 std::string HeapScheduler::name() const {
     return "HeapScheduler";
 }
+
+std::vector<Pid> HeapScheduler::get_ready_pids() const {
+    std::vector<Pid> pids;
+    pids.reserve(heap_.size());
+    for (const auto* p : heap_) {
+        pids.push_back(p->pid);
+    }
+    return pids;
+}

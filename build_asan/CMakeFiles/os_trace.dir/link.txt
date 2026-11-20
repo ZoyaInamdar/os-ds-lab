@@ -1,0 +1,2 @@
+/usr/bin/ar qc libos_trace.a CMakeFiles/os_trace.dir/src/trace/trace_runner.cpp.o
+/opt/homebrew/opt/llvm/bin/llvm-ranlib libos_trace.a

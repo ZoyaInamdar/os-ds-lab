@@ -187,6 +187,22 @@ std::string FreeListAllocator::name() const {
     return "FreeList";
 }
 
+std::vector<MemoryBlock> FreeListAllocator::get_blocks() const {
+    std::vector<MemoryBlock> blocks;
+    for (const auto& kv : allocated_) {
+        blocks.push_back({static_cast<size_t>(kv.first), kv.second.size, true});
+    }
+    FreeBlock* curr = head_sentinel_->next;
+    while (curr != tail_sentinel_) {
+        blocks.push_back({curr->offset, curr->size, false});
+        curr = curr->next;
+    }
+    std::sort(blocks.begin(), blocks.end(), [](const MemoryBlock& a, const MemoryBlock& b) {
+        return a.offset < b.offset;
+    });
+    return blocks;
+}
+
 bool FreeListAllocator::check_invariants(std::string* error_msg) const {
     // 1. Check used + free = total
     size_t free_sum = 0;

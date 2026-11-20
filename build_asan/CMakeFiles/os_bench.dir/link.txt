@@ -1,0 +1,1 @@
+/opt/homebrew/opt/llvm/bin/clang++ -g -arch arm64 -Wl,-search_paths_first -Wl,-headerpad_max_install_names -fsanitize=address,undefined CMakeFiles/os_bench.dir/harness/main.cpp.o -o os_bench  libos_integration.a libos_sched.a libos_alloc.a libos_paging.a libos_deadlock.a libos_common.a

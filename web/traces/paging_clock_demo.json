@@ -1,0 +1,156 @@
+{
+  "component": "paging",
+  "implementation": "Clock",
+  "workload": "demo_13",
+  "seed": 42,
+  "max_steps": 200,
+  "summary": {
+    "total_accesses": 13,
+    "hits": 4,
+    "faults": 9,
+    "hit_ratio": 0.307692,
+    "capacity": 3
+  },
+  "steps": [
+    {
+      "step": 0,
+      "page": 7,
+      "hit": false,
+      "frames": [
+        7
+      ],
+      "evicted": null
+    },
+    {
+      "step": 1,
+      "page": 0,
+      "hit": false,
+      "frames": [
+        7,
+        0
+      ],
+      "evicted": null
+    },
+    {
+      "step": 2,
+      "page": 1,
+      "hit": false,
+      "frames": [
+        7,
+        0,
+        1
+      ],
+      "evicted": null
+    },
+    {
+      "step": 3,
+      "page": 2,
+      "hit": false,
+      "frames": [
+        2,
+        0,
+        1
+      ],
+      "evicted": 7
+    },
+    {
+      "step": 4,
+      "page": 0,
+      "hit": true,
+      "frames": [
+        2,
+        0,
+        1
+      ],
+      "evicted": null
+    },
+    {
+      "step": 5,
+      "page": 3,
+      "hit": false,
+      "frames": [
+        2,
+        0,
+        3
+      ],
+      "evicted": 1
+    },
+    {
+      "step": 6,
+      "page": 0,
+      "hit": true,
+      "frames": [
+        2,
+        0,
+        3
+      ],
+      "evicted": null
+    },
+    {
+      "step": 7,
+      "page": 4,
+      "hit": false,
+      "frames": [
+        4,
+        0,
+        3
+      ],
+      "evicted": 2
+    },
+    {
+      "step": 8,
+      "page": 2,
+      "hit": false,
+      "frames": [
+        4,
+        2,
+        3
+      ],
+      "evicted": 0
+    },
+    {
+      "step": 9,
+      "page": 3,
+      "hit": true,
+      "frames": [
+        4,
+        2,
+        3
+      ],
+      "evicted": null
+    },
+    {
+      "step": 10,
+      "page": 0,
+      "hit": false,
+      "frames": [
+        4,
+        2,
+        0
+      ],
+      "evicted": 3
+    },
+    {
+      "step": 11,
+      "page": 3,
+      "hit": false,
+      "frames": [
+        3,
+        2,
+        0
+      ],
+      "evicted": 4
+    },
+    {
+      "step": 12,
+      "page": 2,
+      "hit": true,
+      "frames": [
+        3,
+        2,
+        0
+      ],
+      "evicted": null
+    }
+  ]
+}

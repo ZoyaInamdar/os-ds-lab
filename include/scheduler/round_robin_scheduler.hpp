@@ -23,6 +23,7 @@ public:
     bool empty() const override;
     size_t size() const override;
     std::string name() const override;
+    std::vector<Pid> get_ready_pids() const override;
 
     int quantum() const { return quantum_; }
     void set_quantum(int q) { quantum_ = q; }

@@ -27,6 +27,7 @@ public:
     bool empty() const override;
     size_t size() const override;
     std::string name() const override;
+    std::vector<Pid> get_ready_pids() const override;
 
 private:
     struct Node {

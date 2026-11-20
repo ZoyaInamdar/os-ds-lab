@@ -197,11 +197,19 @@ public:
 | :--- | :--- | :--- | :--- | :--- |
 | **AdjListDetector** | $\mathcal{O}(\log(\text{deg}))$ | $\mathcal{O}(V + E)$ | $\mathcal{O}(V + E)$ | Sparse resource graphs ($\text{density} < 0.1$) |
 | **AdjMatrixDetector**| $\mathcal{O}(1)$ | $\mathcal{O}(V^2)$ | $\mathcal{O}(V^2)$ | Dense resource graphs ($\text{density} > 0.4$) |
-| **BankersAlgorithm**| N/A | $\mathcal{O}(P \times R)$ per request | $\mathcal{O}(P \times R)$ | Deadlock avoidance with declared max claims |
+| **BankersAlgorithm**| N/A | $\mathcal{O}(P^2 \times R)$ per request | $\mathcal{O}(P \times R)$ | Deadlock avoidance with declared max claims |
 
 ### Algorithmic Mechanics
 
-#### 4.1 Bipartite RAG & 3-Color DFS
+#### 4.1 Banker's Algorithm Time Complexity ($\mathcal{O}(P^2 \times R)$)
+In Dijkstra's Banker's Safety Algorithm:
+- The outer `while (completed < P)` loop runs at most $P$ iterations (each successful step permanently marks at least one process as finished).
+- In the worst case, each step must scan through all $P$ candidate processes.
+- For each candidate process, checking if its remaining resource requirements can be satisfied ($\text{Need}[i][j] \le \text{Work}[j]$ for all $j \in [0, R-1]$) takes $\mathcal{O}(R)$ comparisons.
+- Therefore, total safety check time complexity is $\mathcal{O}(P \times P \times R) = \mathcal{O}(P^2 \times R)$, where $P$ is the number of processes and $R$ is the number of resource types.
+- The `request(pid, req)` operation performs $\mathcal{O}(R)$ vector validations followed by one safety evaluation, giving a total time complexity of $\mathcal{O}(P^2 \times R)$.
+
+#### 4.2 Bipartite RAG & 3-Color DFS
 - Resource Allocation Graph consists of bipartite nodes: Process vertices $P$ and Resource vertices $R$.
 - Edges: Request $P \to R$ (process waits), Assignment $R \to P$ (resource allocated).
 - A cycle alternating $P_1 \to R_1 \to P_2 \dots \to P_1$ represents a circular wait.

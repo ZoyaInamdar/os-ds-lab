@@ -1,0 +1,134 @@
+{
+  "component": "allocator",
+  "implementation": "BitmapAllocator",
+  "workload": "demo_frag",
+  "seed": 42,
+  "max_steps": 200,
+  "summary": {
+    "total": 1024,
+    "used": 384,
+    "free_total": 640,
+    "largest_free_block": 576,
+    "free_block_count": 2,
+    "internal_waste": 74,
+    "external_fragmentation": 0.1,
+    "failed_allocs": 0
+  },
+  "steps": [
+    {
+      "step": 0,
+      "op": "alloc",
+      "requested_size": 100,
+      "offset": 0,
+      "success": true,
+      "blocks": [
+        {
+          "offset": 0,
+          "size": 128,
+          "used": true
+        },
+        {
+          "offset": 128,
+          "size": 896,
+          "used": false
+        }
+      ]
+    },
+    {
+      "step": 1,
+      "op": "alloc",
+      "requested_size": 200,
+      "offset": 128,
+      "success": true,
+      "blocks": [
+        {
+          "offset": 0,
+          "size": 384,
+          "used": true
+        },
+        {
+          "offset": 384,
+          "size": 640,
+          "used": false
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "op": "alloc",
+      "requested_size": 60,
+      "offset": 384,
+      "success": true,
+      "blocks": [
+        {
+          "offset": 0,
+          "size": 448,
+          "used": true
+        },
+        {
+          "offset": 448,
+          "size": 576,
+          "used": false
+        }
+      ]
+    },
+    {
+      "step": 3,
+      "op": "free",
+      "requested_size": 0,
+      "offset": 128,
+      "success": true,
+      "blocks": [
+        {
+          "offset": 0,
+          "size": 128,
+          "used": true
+        },
+        {
+          "offset": 128,
+          "size": 256,
+          "used": false
+        },
+        {
+          "offset": 384,
+          "size": 64,
+          "used": true
+        },
+        {
+          "offset": 448,
+          "size": 576,
+          "used": false
+        }
+      ]
+    },
+    {
+      "step": 4,
+      "op": "alloc",
+      "requested_size": 150,
+      "offset": 128,
+      "success": true,
+      "blocks": [
+        {
+          "offset": 0,
+          "size": 320,
+          "used": true
+        },
+        {
+          "offset": 320,
+          "size": 64,
+          "used": false
+        },
+        {
+          "offset": 384,
+          "size": 64,
+          "used": true
+        },
+        {
+          "offset": 448,
+          "size": 576,
+          "used": false
+        }
+      ]
+    }
+  ]
+}

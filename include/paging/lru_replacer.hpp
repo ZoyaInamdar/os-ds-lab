@@ -34,6 +34,8 @@ public:
     size_t frames_used() const override;
     size_t capacity() const override;
     std::string name() const override;
+    std::vector<int> get_frames() const override;
+    int last_evicted() const override { return last_evicted_; }
 
 private:
     struct Node {
@@ -47,6 +49,7 @@ private:
     void push_front(Node* node);
 
     size_t capacity_;
+    int last_evicted_{-1};
     Node* head_sentinel_{nullptr};
     Node* tail_sentinel_{nullptr};
     std::unordered_map<int, Node*> node_map_;

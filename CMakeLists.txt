@@ -39,6 +39,7 @@ include_directories(
 # Static libraries for each component
 add_library(os_common STATIC
     src/common/common.cpp
+    src/common/json.cpp
 )
 target_include_directories(os_common PUBLIC
     ${CMAKE_CURRENT_SOURCE_DIR}/include
@@ -115,6 +116,21 @@ target_link_libraries(os_integration PUBLIC
     os_deadlock
 )
 
+add_library(os_trace STATIC
+    src/trace/trace_runner.cpp
+)
+target_include_directories(os_trace PUBLIC
+    ${CMAKE_CURRENT_SOURCE_DIR}/include
+    ${CMAKE_CURRENT_SOURCE_DIR}
+)
+target_link_libraries(os_trace PUBLIC
+    os_common
+    os_sched
+    os_alloc
+    os_paging
+    os_deadlock
+)
+
 # Executables
 add_executable(os_tests
     tests/test_main.cpp
@@ -124,8 +140,10 @@ add_executable(os_tests
     tests/test_allocator.cpp
     tests/test_deadlock.cpp
     tests/test_integration.cpp
+    tests/test_trace.cpp
 )
 target_link_libraries(os_tests PRIVATE
+    os_trace
     os_integration
     os_sched
     os_alloc
@@ -148,6 +166,7 @@ add_executable(os_cli
     cli/main.cpp
 )
 target_link_libraries(os_cli PRIVATE
+    os_trace
     os_integration
     os_sched
     os_alloc

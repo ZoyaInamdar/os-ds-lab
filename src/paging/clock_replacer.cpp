@@ -9,6 +9,7 @@ ClockReplacer::ClockReplacer(size_t capacity)
 }
 
 bool ClockReplacer::access(int page) {
+    last_evicted_ = -1;
     auto it = page_to_frame_.find(page);
     if (it != page_to_frame_.end()) {
         // Cache Hit: set reference bit (giving this page a second chance)
@@ -36,6 +37,7 @@ bool ClockReplacer::access(int page) {
         if (!frames_[hand_].ref_bit) {
             // Victim found: ref_bit is 0
             int victim_page = frames_[hand_].page;
+            last_evicted_ = victim_page;
             page_to_frame_.erase(victim_page);
 
             frames_[hand_].page = page;
@@ -53,6 +55,16 @@ bool ClockReplacer::access(int page) {
     }
 
     return false;
+}
+
+std::vector<int> ClockReplacer::get_frames() const {
+    std::vector<int> frames;
+    for (const auto& f : frames_) {
+        if (f.valid) {
+            frames.push_back(f.page);
+        }
+    }
+    return frames;
 }
 
 size_t ClockReplacer::frames_used() const {

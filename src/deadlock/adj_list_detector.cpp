@@ -93,6 +93,25 @@ std::string AdjListDetector::name() const {
     return "AdjListDetector";
 }
 
+std::vector<GraphNode> AdjListDetector::get_nodes() const {
+    std::vector<GraphNode> nodes;
+    for (const auto& kv : adj_) {
+        nodes.push_back({kv.first.id, kv.first.is_process ? "process" : "resource"});
+    }
+    return nodes;
+}
+
+std::vector<GraphEdge> AdjListDetector::get_edges() const {
+    std::vector<GraphEdge> edges;
+    for (const auto& kv : adj_) {
+        const auto& u = kv.first;
+        for (const auto& v : kv.second) {
+            edges.push_back({u.id, v.id, u.is_process ? "request" : "assignment"});
+        }
+    }
+    return edges;
+}
+
 size_t AdjListDetector::memory_bytes() const {
     size_t bytes = sizeof(*this);
     for (const auto& kv : adj_) {

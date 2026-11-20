@@ -37,6 +37,7 @@ void LruReplacer::push_front(Node* node) {
 }
 
 bool LruReplacer::access(int page) {
+    last_evicted_ = -1;
     auto it = node_map_.find(page);
     if (it != node_map_.end()) {
         // Cache Hit: direct pointer lookup via node_map_ allows O(1) promotion
@@ -50,6 +51,7 @@ bool LruReplacer::access(int page) {
     if (node_map_.size() == capacity_) {
         // Evict LRU page at tail (node preceding tail_sentinel_) in O(1)
         Node* victim = tail_sentinel_->prev;
+        last_evicted_ = victim->page;
         detach(victim);
         node_map_.erase(victim->page);
         delete victim;
@@ -61,6 +63,16 @@ bool LruReplacer::access(int page) {
     node_map_[page] = new_node;
 
     return false;
+}
+
+std::vector<int> LruReplacer::get_frames() const {
+    std::vector<int> frames;
+    Node* curr = head_sentinel_->next;
+    while (curr != tail_sentinel_) {
+        frames.push_back(curr->page);
+        curr = curr->next;
+    }
+    return frames;
 }
 
 size_t LruReplacer::frames_used() const {
