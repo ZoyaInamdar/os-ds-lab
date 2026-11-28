@@ -1,0 +1,629 @@
+{
+  "component": "scheduler",
+  "implementation": "HeapScheduler",
+  "workload": "adversarial",
+  "seed": 42,
+  "max_steps": 500,
+  "summary": {
+    "avg_waiting_time": 12.75,
+    "avg_turnaround_time": 17.25,
+    "avg_response_time": 12.75,
+    "context_switches": 7,
+    "total_simulated_time": 40
+  },
+  "ticks": [
+    {
+      "tick": 0,
+      "running_pid": null,
+      "ready_queue": [],
+      "event": "Idle",
+      "finished": []
+    },
+    {
+      "tick": 1,
+      "running_pid": null,
+      "ready_queue": [],
+      "event": "Idle",
+      "finished": []
+    },
+    {
+      "tick": 2,
+      "running_pid": null,
+      "ready_queue": [],
+      "event": "Idle",
+      "finished": []
+    },
+    {
+      "tick": 3,
+      "running_pid": null,
+      "ready_queue": [],
+      "event": "Idle",
+      "finished": []
+    },
+    {
+      "tick": 4,
+      "running_pid": 4,
+      "ready_queue": [],
+      "event": "Admit P4; Dispatch P4",
+      "finished": []
+    },
+    {
+      "tick": 5,
+      "running_pid": 4,
+      "ready_queue": [
+        2,
+        6
+      ],
+      "event": "Admit P2; Admit P6",
+      "finished": []
+    },
+    {
+      "tick": 6,
+      "running_pid": 4,
+      "ready_queue": [
+        2,
+        6,
+        5
+      ],
+      "event": "Admit P5",
+      "finished": []
+    },
+    {
+      "tick": 7,
+      "running_pid": 4,
+      "ready_queue": [
+        2,
+        6,
+        5
+      ],
+      "event": "Execute P4",
+      "finished": []
+    },
+    {
+      "tick": 8,
+      "running_pid": 4,
+      "ready_queue": [
+        2,
+        6,
+        5
+      ],
+      "event": "Execute P4",
+      "finished": []
+    },
+    {
+      "tick": 9,
+      "running_pid": 4,
+      "ready_queue": [
+        2,
+        6,
+        5
+      ],
+      "event": "Execute P4",
+      "finished": []
+    },
+    {
+      "tick": 10,
+      "running_pid": 4,
+      "ready_queue": [
+        2,
+        6,
+        5
+      ],
+      "event": "Execute P4",
+      "finished": []
+    },
+    {
+      "tick": 11,
+      "running_pid": 4,
+      "ready_queue": [
+        2,
+        6,
+        5
+      ],
+      "event": "Execute P4",
+      "finished": []
+    },
+    {
+      "tick": 12,
+      "running_pid": 4,
+      "ready_queue": [
+        2,
+        1,
+        5,
+        6
+      ],
+      "event": "Admit P1",
+      "finished": []
+    },
+    {
+      "tick": 13,
+      "running_pid": 4,
+      "ready_queue": [
+        2,
+        1,
+        5,
+        6,
+        3,
+        8
+      ],
+      "event": "Admit P3; Admit P8",
+      "finished": []
+    },
+    {
+      "tick": 14,
+      "running_pid": 4,
+      "ready_queue": [
+        2,
+        1,
+        5,
+        6,
+        3,
+        8
+      ],
+      "event": "Execute P4",
+      "finished": []
+    },
+    {
+      "tick": 15,
+      "running_pid": 4,
+      "ready_queue": [
+        2,
+        1,
+        5,
+        6,
+        3,
+        8,
+        7
+      ],
+      "event": "Admit P7",
+      "finished": []
+    },
+    {
+      "tick": 16,
+      "running_pid": 4,
+      "ready_queue": [
+        2,
+        1,
+        5,
+        6,
+        3,
+        8,
+        7
+      ],
+      "event": "Execute P4",
+      "finished": []
+    },
+    {
+      "tick": 17,
+      "running_pid": 4,
+      "ready_queue": [
+        2,
+        1,
+        5,
+        6,
+        3,
+        8,
+        7
+      ],
+      "event": "Execute P4",
+      "finished": []
+    },
+    {
+      "tick": 18,
+      "running_pid": 4,
+      "ready_queue": [
+        2,
+        1,
+        5,
+        6,
+        3,
+        8,
+        7
+      ],
+      "event": "Execute P4",
+      "finished": []
+    },
+    {
+      "tick": 19,
+      "running_pid": 2,
+      "ready_queue": [
+        1,
+        3,
+        5,
+        6,
+        7,
+        8
+      ],
+      "event": "Context switch P4 -> P2",
+      "finished": [
+        4
+      ]
+    },
+    {
+      "tick": 20,
+      "running_pid": 1,
+      "ready_queue": [
+        3,
+        6,
+        5,
+        8,
+        7
+      ],
+      "event": "Context switch P2 -> P1",
+      "finished": [
+        4,
+        2
+      ]
+    },
+    {
+      "tick": 21,
+      "running_pid": 1,
+      "ready_queue": [
+        3,
+        6,
+        5,
+        8,
+        7
+      ],
+      "event": "Execute P1",
+      "finished": [
+        4,
+        2
+      ]
+    },
+    {
+      "tick": 22,
+      "running_pid": 3,
+      "ready_queue": [
+        5,
+        6,
+        7,
+        8
+      ],
+      "event": "Context switch P1 -> P3",
+      "finished": [
+        4,
+        2,
+        1
+      ]
+    },
+    {
+      "tick": 23,
+      "running_pid": 3,
+      "ready_queue": [
+        5,
+        6,
+        7,
+        8
+      ],
+      "event": "Execute P3",
+      "finished": [
+        4,
+        2,
+        1
+      ]
+    },
+    {
+      "tick": 24,
+      "running_pid": 5,
+      "ready_queue": [
+        6,
+        8,
+        7
+      ],
+      "event": "Context switch P3 -> P5",
+      "finished": [
+        4,
+        2,
+        1,
+        3
+      ]
+    },
+    {
+      "tick": 25,
+      "running_pid": 5,
+      "ready_queue": [
+        6,
+        8,
+        7
+      ],
+      "event": "Execute P5",
+      "finished": [
+        4,
+        2,
+        1,
+        3
+      ]
+    },
+    {
+      "tick": 26,
+      "running_pid": 6,
+      "ready_queue": [
+        8,
+        7
+      ],
+      "event": "Context switch P5 -> P6",
+      "finished": [
+        4,
+        2,
+        1,
+        3,
+        5
+      ]
+    },
+    {
+      "tick": 27,
+      "running_pid": 6,
+      "ready_queue": [
+        8,
+        7
+      ],
+      "event": "Execute P6",
+      "finished": [
+        4,
+        2,
+        1,
+        3,
+        5
+      ]
+    },
+    {
+      "tick": 28,
+      "running_pid": 8,
+      "ready_queue": [
+        7
+      ],
+      "event": "Context switch P6 -> P8",
+      "finished": [
+        4,
+        2,
+        1,
+        3,
+        5,
+        6
+      ]
+    },
+    {
+      "tick": 29,
+      "running_pid": 8,
+      "ready_queue": [
+        7
+      ],
+      "event": "Execute P8",
+      "finished": [
+        4,
+        2,
+        1,
+        3,
+        5,
+        6
+      ]
+    },
+    {
+      "tick": 30,
+      "running_pid": 8,
+      "ready_queue": [
+        7
+      ],
+      "event": "Execute P8",
+      "finished": [
+        4,
+        2,
+        1,
+        3,
+        5,
+        6
+      ]
+    },
+    {
+      "tick": 31,
+      "running_pid": 8,
+      "ready_queue": [
+        7
+      ],
+      "event": "Execute P8",
+      "finished": [
+        4,
+        2,
+        1,
+        3,
+        5,
+        6
+      ]
+    },
+    {
+      "tick": 32,
+      "running_pid": 7,
+      "ready_queue": [],
+      "event": "Context switch P8 -> P7",
+      "finished": [
+        4,
+        2,
+        1,
+        3,
+        5,
+        6,
+        8
+      ]
+    },
+    {
+      "tick": 33,
+      "running_pid": 7,
+      "ready_queue": [],
+      "event": "Execute P7",
+      "finished": [
+        4,
+        2,
+        1,
+        3,
+        5,
+        6,
+        8
+      ]
+    },
+    {
+      "tick": 34,
+      "running_pid": 7,
+      "ready_queue": [],
+      "event": "Execute P7",
+      "finished": [
+        4,
+        2,
+        1,
+        3,
+        5,
+        6,
+        8
+      ]
+    },
+    {
+      "tick": 35,
+      "running_pid": 7,
+      "ready_queue": [],
+      "event": "Execute P7",
+      "finished": [
+        4,
+        2,
+        1,
+        3,
+        5,
+        6,
+        8
+      ]
+    },
+    {
+      "tick": 36,
+      "running_pid": 7,
+      "ready_queue": [],
+      "event": "Execute P7",
+      "finished": [
+        4,
+        2,
+        1,
+        3,
+        5,
+        6,
+        8
+      ]
+    },
+    {
+      "tick": 37,
+      "running_pid": 7,
+      "ready_queue": [],
+      "event": "Execute P7",
+      "finished": [
+        4,
+        2,
+        1,
+        3,
+        5,
+        6,
+        8
+      ]
+    },
+    {
+      "tick": 38,
+      "running_pid": 7,
+      "ready_queue": [],
+      "event": "Execute P7",
+      "finished": [
+        4,
+        2,
+        1,
+        3,
+        5,
+        6,
+        8
+      ]
+    },
+    {
+      "tick": 39,
+      "running_pid": 7,
+      "ready_queue": [],
+      "event": "Execute P7",
+      "finished": [
+        4,
+        2,
+        1,
+        3,
+        5,
+        6,
+        8
+      ]
+    }
+  ],
+  "processes": [
+    {
+      "pid": 1,
+      "arrival": 12,
+      "burst": 2,
+      "start": 20,
+      "finish": 22,
+      "waiting": 8,
+      "turnaround": 10
+    },
+    {
+      "pid": 2,
+      "arrival": 5,
+      "burst": 1,
+      "start": 19,
+      "finish": 20,
+      "waiting": 14,
+      "turnaround": 15
+    },
+    {
+      "pid": 3,
+      "arrival": 13,
+      "burst": 2,
+      "start": 22,
+      "finish": 24,
+      "waiting": 9,
+      "turnaround": 11
+    },
+    {
+      "pid": 4,
+      "arrival": 4,
+      "burst": 15,
+      "start": 4,
+      "finish": 19,
+      "waiting": 0,
+      "turnaround": 15
+    },
+    {
+      "pid": 5,
+      "arrival": 6,
+      "burst": 2,
+      "start": 24,
+      "finish": 26,
+      "waiting": 18,
+      "turnaround": 20
+    },
+    {
+      "pid": 6,
+      "arrival": 5,
+      "burst": 2,
+      "start": 26,
+      "finish": 28,
+      "waiting": 21,
+      "turnaround": 23
+    },
+    {
+      "pid": 7,
+      "arrival": 15,
+      "burst": 8,
+      "start": 32,
+      "finish": 40,
+      "waiting": 17,
+      "turnaround": 25
+    },
+    {
+      "pid": 8,
+      "arrival": 13,
+      "burst": 4,
+      "start": 28,
+      "finish": 32,
+      "waiting": 15,
+      "turnaround": 19
+    }
+  ]
+}

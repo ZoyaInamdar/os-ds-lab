@@ -4,9 +4,11 @@
 #include "paging/fifo_replacer.hpp"
 #include "paging/lru_replacer.hpp"
 
+#include <algorithm>
 #include <filesystem>
 #include <fstream>
 #include <string>
+#include <vector>
 #include <cstddef>
 
 using os_json::JsonValue;
@@ -96,6 +98,35 @@ TEST_CASE("Trace_PagingFaultCount_MatchesReplacerOwnCount") {
     }
     CHECK_EQ(lru_fault_count, 9);
     CHECK_EQ(lru_trace.get("summary").get("faults").as_int(), 9);
+
+    // Assert first divergence between FIFO and LRU frame contents on demo_13
+    const auto& fifo_steps = fifo_trace.get("steps").as_array();
+    const auto& lru_steps = lru_trace.get("steps").as_array();
+    CHECK_EQ(fifo_steps.size(), 13);
+    CHECK_EQ(lru_steps.size(), 13);
+
+    size_t first_divergence_access = 0;
+    for (size_t i = 0; i < fifo_steps.size(); ++i) {
+        std::vector<int> f_frames;
+        for (const auto& v : fifo_steps[i].get("frames").as_array()) f_frames.push_back(v.as_int());
+        std::sort(f_frames.begin(), f_frames.end());
+
+        std::vector<int> l_frames;
+        for (const auto& v : lru_steps[i].get("frames").as_array()) l_frames.push_back(v.as_int());
+        std::sort(l_frames.begin(), l_frames.end());
+
+        if (f_frames != l_frames) {
+            first_divergence_access = i + 1; // 1-based access number
+            break;
+        }
+    }
+    CHECK_EQ(first_divergence_access, 6);
+    // At access 6 (step index 5), FIFO evicted 0, LRU evicted 1
+    CHECK_EQ(fifo_steps[5].get("evicted").as_int(), 0);
+    CHECK_EQ(lru_steps[5].get("evicted").as_int(), 1);
+    // At access 7 (step index 6, page 0), FIFO faults and LRU hits
+    CHECK_EQ(fifo_steps[6].get("hit").as_bool(), false);
+    CHECK_EQ(lru_steps[6].get("hit").as_bool(), true);
 }
 
 TEST_CASE("Trace_Deadlock_DiningDeadlockedVsSafe") {

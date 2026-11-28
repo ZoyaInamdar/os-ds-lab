@@ -23,6 +23,13 @@ if(NOT MSVC)
     endif()
 endif()
 
+# Hardware-independent operation counting
+option(OS_COUNT_OPS "Enable hardware-independent operation counters" OFF)
+if(OS_COUNT_OPS)
+    add_compile_definitions(OS_COUNT_OPS=1)
+    message(STATUS "Enabled Operation Counting (OS_COUNT_OPS)")
+endif()
+
 # Compiler warnings
 if(MSVC)
     add_compile_options(/W4 /permissive-)
@@ -131,6 +138,40 @@ target_link_libraries(os_trace PUBLIC
     os_deadlock
 )
 
+add_library(os_adversary STATIC
+    src/adversary/paging_adversary.cpp
+    src/adversary/allocator_adversary.cpp
+    src/adversary/scheduler_adversary.cpp
+)
+target_include_directories(os_adversary PUBLIC
+    ${CMAKE_CURRENT_SOURCE_DIR}/include
+    ${CMAKE_CURRENT_SOURCE_DIR}
+)
+target_link_libraries(os_adversary PUBLIC
+    os_common
+    os_sched
+    os_alloc
+    os_paging
+    os_deadlock
+)
+
+add_library(os_analysis STATIC
+    src/analysis/mattson.cpp
+    src/analysis/features.cpp
+    src/analysis/recommender.cpp
+)
+target_include_directories(os_analysis PUBLIC
+    ${CMAKE_CURRENT_SOURCE_DIR}/include
+    ${CMAKE_CURRENT_SOURCE_DIR}
+)
+target_link_libraries(os_analysis PUBLIC
+    os_common
+    os_sched
+    os_alloc
+    os_paging
+    os_deadlock
+)
+
 # Executables
 add_executable(os_tests
     tests/test_main.cpp
@@ -141,8 +182,13 @@ add_executable(os_tests
     tests/test_deadlock.cpp
     tests/test_integration.cpp
     tests/test_trace.cpp
+    tests/test_adversary.cpp
+    tests/test_opcount.cpp
+    tests/test_analysis.cpp
 )
 target_link_libraries(os_tests PRIVATE
+    os_analysis
+    os_adversary
     os_trace
     os_integration
     os_sched
@@ -155,6 +201,7 @@ add_executable(os_bench
     harness/main.cpp
 )
 target_link_libraries(os_bench PRIVATE
+    os_analysis
     os_integration
     os_sched
     os_alloc
@@ -166,6 +213,8 @@ add_executable(os_cli
     cli/main.cpp
 )
 target_link_libraries(os_cli PRIVATE
+    os_analysis
+    os_adversary
     os_trace
     os_integration
     os_sched

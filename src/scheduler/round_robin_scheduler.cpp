@@ -1,4 +1,5 @@
 #include "scheduler/round_robin_scheduler.hpp"
+#include "common/opcount.hpp"
 #include <cstddef>
 #include <string>
 #include <vector>
@@ -22,12 +23,14 @@ RoundRobinScheduler::~RoundRobinScheduler() {
 void RoundRobinScheduler::add(Process* p) {
     if (!p) return;
     // Enqueue at tail of queue
+    OS_COUNT_PTR(4);
     Node* new_node = new Node(p);
     new_node->prev = tail_sentinel_->prev;
     new_node->next = tail_sentinel_;
     tail_sentinel_->prev->next = new_node;
     tail_sentinel_->prev = new_node;
     size_++;
+    OS_COUNT_MEM_SET(size_ * sizeof(Node));
 }
 
 Process* RoundRobinScheduler::pick_next() {
@@ -36,6 +39,7 @@ Process* RoundRobinScheduler::pick_next() {
     }
 
     // Dequeue from head of queue
+    OS_COUNT_PTR(3);
     Node* target = head_sentinel_->next;
     Process* p = target->p;
 
@@ -43,6 +47,7 @@ Process* RoundRobinScheduler::pick_next() {
     target->next->prev = head_sentinel_;
     delete target;
     size_--;
+    OS_COUNT_MEM_SET(size_ * sizeof(Node));
 
     return p;
 }
@@ -50,11 +55,15 @@ Process* RoundRobinScheduler::pick_next() {
 bool RoundRobinScheduler::remove(Pid pid) {
     Node* curr = head_sentinel_->next;
     while (curr != tail_sentinel_) {
+        OS_COUNT_PTR(1);
+        OS_COUNT_CMP(1);
         if (curr->p && curr->p->pid == pid) {
+            OS_COUNT_PTR(2);
             curr->prev->next = curr->next;
             curr->next->prev = curr->prev;
             delete curr;
             size_--;
+            OS_COUNT_MEM_SET(size_ * sizeof(Node));
             return true;
         }
         curr = curr->next;

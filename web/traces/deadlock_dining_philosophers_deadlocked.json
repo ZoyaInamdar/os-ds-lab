@@ -68,7 +68,8 @@
           "kind": "assignment"
         }
       ],
-      "cycle": []
+      "cycle": [],
+      "reason": "Philosopher P1 acquires left fork R1; no deadlock cycle."
     },
     {
       "step": 1,
@@ -127,7 +128,8 @@
           "kind": "assignment"
         }
       ],
-      "cycle": []
+      "cycle": [],
+      "reason": "Philosopher P2 acquires left fork R2; no deadlock cycle."
     },
     {
       "step": 2,
@@ -191,7 +193,8 @@
           "kind": "assignment"
         }
       ],
-      "cycle": []
+      "cycle": [],
+      "reason": "Philosopher P3 acquires left fork R3; no deadlock cycle."
     },
     {
       "step": 3,
@@ -260,7 +263,8 @@
           "kind": "assignment"
         }
       ],
-      "cycle": []
+      "cycle": [],
+      "reason": "Philosopher P4 acquires left fork R4; no deadlock cycle."
     },
     {
       "step": 4,
@@ -334,7 +338,8 @@
           "kind": "assignment"
         }
       ],
-      "cycle": []
+      "cycle": [],
+      "reason": "Philosopher P5 acquires left fork R5; no deadlock cycle."
     },
     {
       "step": 5,
@@ -413,7 +418,8 @@
           "kind": "assignment"
         }
       ],
-      "cycle": []
+      "cycle": [],
+      "reason": "Philosopher P1 requests right fork R2; no deadlock cycle."
     },
     {
       "step": 6,
@@ -497,7 +503,8 @@
           "kind": "assignment"
         }
       ],
-      "cycle": []
+      "cycle": [],
+      "reason": "Philosopher P2 requests right fork R3; no deadlock cycle."
     },
     {
       "step": 7,
@@ -586,7 +593,8 @@
           "kind": "assignment"
         }
       ],
-      "cycle": []
+      "cycle": [],
+      "reason": "Philosopher P3 requests right fork R4; no deadlock cycle."
     },
     {
       "step": 8,
@@ -680,7 +688,8 @@
           "kind": "assignment"
         }
       ],
-      "cycle": []
+      "cycle": [],
+      "reason": "Philosopher P4 requests right fork R5; no deadlock cycle."
     },
     {
       "step": 9,
@@ -785,7 +794,8 @@
         3,
         4,
         5
-      ]
+      ],
+      "reason": "Philosopher P5 requests right fork R1; circular wait cycle formed!"
     }
   ]
 }

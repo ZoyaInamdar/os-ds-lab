@@ -72,6 +72,7 @@ static JsonValue generate_paging_trace(const TraceConfig& config) {
     size_t faults = 0;
 
     JsonValue steps = JsonValue::array();
+    std::unordered_map<int, size_t> last_access_step;
 
     for (size_t i = 0; i < total_accesses; ++i) {
         int page = ref_string[i];
@@ -95,10 +96,33 @@ static JsonValue generate_paging_trace(const TraceConfig& config) {
 
         if (evicted >= 0) {
             step_obj.set("evicted", evicted);
+            if (last_access_step.count(evicted)) {
+                size_t prev_step = last_access_step[evicted];
+                step_obj.set("last_used_step", static_cast<long long>(prev_step + 1));
+                size_t ago = i - prev_step;
+                if (config.implementation == "fifo" || config.implementation == "FIFO") {
+                    step_obj.set("reason", "FIFO evicts oldest resident page " + std::to_string(evicted) + ".");
+                } else if (config.implementation == "lru" || config.implementation == "LRU") {
+                    step_obj.set("reason", "LRU evicts least recently used page " + std::to_string(evicted) +
+                                 " (last accessed " + std::to_string(ago) + " access" + (ago == 1 ? "" : "es") + " ago).");
+                } else if (config.implementation == "clock" || config.implementation == "Clock") {
+                    step_obj.set("reason", "Clock swept reference bits and evicted page " + std::to_string(evicted) + ".");
+                } else {
+                    step_obj.set("reason", "Optimal evicts page " + std::to_string(evicted) + " (longest future reference distance).");
+                }
+            } else {
+                step_obj.set("reason", "Evicted page " + std::to_string(evicted) + ".");
+            }
         } else {
             step_obj.set("evicted", nullptr);
+            if (hit) {
+                step_obj.set("reason", "Page " + std::to_string(page) + " is resident in frame buffer (hit).");
+            } else {
+                step_obj.set("reason", "Page " + std::to_string(page) + " loaded into unoccupied frame.");
+            }
         }
 
+        last_access_step[page] = i;
         steps.push_back(step_obj);
     }
 
@@ -241,6 +265,15 @@ static JsonValue generate_scheduler_trace(const TraceConfig& config) {
         }
         tick_obj.set("ready_queue", rq_arr);
         tick_obj.set("event", event);
+
+        std::string sched_reason;
+        if (running != nullptr) {
+            sched_reason = "Process P" + std::to_string(running->pid) + " executing (" +
+                           std::to_string(running->remaining) + " ticks remaining).";
+        } else {
+            sched_reason = "CPU idle (ready queue empty).";
+        }
+        tick_obj.set("reason", sched_reason);
 
         JsonValue fin_arr = JsonValue::array();
         for (Pid fpid : finished_pids) {
@@ -401,6 +434,22 @@ static JsonValue generate_allocator_trace(const TraceConfig& config) {
         step_obj.set("offset", static_cast<long long>(offset));
         step_obj.set("success", success);
 
+        std::string alloc_reason;
+        if (op == "alloc") {
+            if (success) {
+                alloc_reason = "Allocated " + std::to_string(requested_size) + " bytes at offset " + std::to_string(offset) + ".";
+            } else {
+                alloc_reason = "Failed to allocate " + std::to_string(requested_size) + " bytes (insufficient contiguous memory).";
+            }
+        } else {
+            if (success) {
+                alloc_reason = "Freed block at offset " + std::to_string(offset) + " (coalesced with adjacent free memory).";
+            } else {
+                alloc_reason = "Failed to free block at offset " + std::to_string(offset) + ".";
+            }
+        }
+        step_obj.set("reason", alloc_reason);
+
         auto blocks = allocator->get_blocks();
         JsonValue blk_arr = JsonValue::array();
         for (const auto& blk : blocks) {
@@ -502,6 +551,7 @@ static JsonValue generate_deadlock_trace(const TraceConfig& config) {
                 cycle_arr.push_back(cpid);
             }
             step_obj.set("cycle", cycle_arr);
+            step_obj.set("reason", cycle.empty() ? (event + "; acyclic graph.") : (event + "; deadlock cycle formed!"));
 
             steps.push_back(step_obj);
             if (!cycle.empty()) break; // Cycle encountered!
@@ -588,6 +638,7 @@ static JsonValue generate_deadlock_trace(const TraceConfig& config) {
                 cycle_arr.push_back(cpid);
             }
             step_obj.set("cycle", cycle_arr);
+            step_obj.set("reason", cycle.empty() ? (as.event + "; no deadlock cycle.") : (as.event + "; circular wait cycle formed!"));
 
             steps.push_back(step_obj);
         }

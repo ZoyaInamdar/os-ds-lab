@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+	<meta charset="UTF-8" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<link rel="pingback" href="https://www.brailleinstitute.org/xmlrpc.php" />
+
+	<script type="text/javascript">
+		document.documentElement.className = 'js';
+	</script>
+	
+	<title>Page not found | Braille Institute</title>
+		<script id="braille-divi5-bootstrap">
+		(function (html) {
+			if (/[?&]et_fb=/.test(window.location.search)) {
+				html.classList.add('bd-builder');
+				return;
+			}
+			try {
+				var scheme = localStorage.getItem('colorScheme');
+				if (scheme === 'dark') { html.classList.add('js-dark'); }
+				if (scheme === 'light') { html.classList.add('js-light'); }
+				if (localStorage.getItem('largeText') === 'true') { html.classList.add('js-large'); }
+			} catch (e) {}
+		})(document.documentElement);
+		</script>
+		
+<!-- The SEO Framework by Sybre Waaijer -->
+<meta name="robots" content="max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.brailleinstitute.org/#/schema/WebSite","url":"https://www.brailleinstitute.org/","name":"Braille Institute","inLanguage":"en-US","potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://www.brailleinstitute.org/search/{search_term_string}/"},"query-input":"required name=search_term_string"},"publisher":{"@type":"Organization","@id":"https://www.brailleinstitute.org/#/schema/Organization","name":"Braille Institute","url":"https://www.brailleinstitute.org/","logo":{"@type":"ImageObject","url":"https://www.brailleinstitute.org/wp-content/uploads/2026/01/cropped-bia_b_icon.jpg","contentUrl":"https://www.brailleinstitute.org/wp-content/uploads/2026/01/cropped-bia_b_icon.jpg","width":512,"height":512,"contentSize":"14156"}}},{"@type":"WebPage","name":"Page not found | Braille Institute","inLanguage":"en-US","isPartOf":{"@id":"https://www.brailleinstitute.org/#/schema/WebSite"},"breadcrumb":{"@type":"BreadcrumbList","@id":"https://www.brailleinstitute.org/#/schema/BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"item":"https://www.brailleinstitute.org/","name":"Braille Institute"},{"@type":"ListItem","position":2,"name":"Page not found"}]}}]}</script>
+<!-- / The SEO Framework by Sybre Waaijer | 2.41ms meta | 1.43ms boot -->
+
+<script type="text/javascript">
+			let jqueryParams=[],jQuery=function(r){return jqueryParams=[...jqueryParams,r],jQuery},$=function(r){return jqueryParams=[...jqueryParams,r],$};window.jQuery=jQuery,window.$=jQuery;let customHeadScripts=!1;jQuery.fn=jQuery.prototype={},$.fn=jQuery.prototype={},jQuery.noConflict=function(r){if(window.jQuery)return jQuery=window.jQuery,$=window.jQuery,customHeadScripts=!0,jQuery.noConflict},jQuery.ready=function(r){jqueryParams=[...jqueryParams,r]},$.ready=function(r){jqueryParams=[...jqueryParams,r]},jQuery.load=function(r){jqueryParams=[...jqueryParams,r]},$.load=function(r){jqueryParams=[...jqueryParams,r]},jQuery.fn.ready=function(r){jqueryParams=[...jqueryParams,r]},$.fn.ready=function(r){jqueryParams=[...jqueryParams,r]};</script><link rel='dns-prefetch' href='//www.google.com' />
+<link rel="alternate" type="application/rss+xml" title="Braille Institute &raquo; Feed" href="https://www.brailleinstitute.org/feed/" />
+<link rel="alternate" type="application/rss+xml" title="Braille Institute &raquo; Comments Feed" href="https://www.brailleinstitute.org/comments/feed/" />
+<meta content="Braille Divi 5 v.2.1.3" name="generator"/><style id="wp-block-library-inline-css">
+:root{--wp-block-synced-color:#7a00df;--wp-block-synced-color--rgb:122,0,223;--wp-bound-block-color:var(--wp-block-synced-color);--wp-editor-canvas-background:#ddd;--wp-admin-theme-color:#007cba;--wp-admin-theme-color--rgb:0,124,186;--wp-admin-theme-color-darker-10:#006ba1;--wp-admin-theme-color-darker-10--rgb:0,107,160.5;--wp-admin-theme-color-darker-20:#005a87;--wp-admin-theme-color-darker-20--rgb:0,90,135;--wp-admin-border-width-focus:2px}@media (min-resolution:192dpi){:root{--wp-admin-border-width-focus:1.5px}}.wp-element-button{cursor:pointer}:root .has-very-light-gray-background-color{background-color:#eee}:root .has-very-dark-gray-background-color{background-color:#313131}:root .has-very-light-gray-color{color:#eee}:root .has-very-dark-gray-color{color:#313131}:root .has-vivid-green-cyan-to-vivid-cyan-blue-gradient-background{background:linear-gradient(135deg,#00d084,#0693e3)}:root .has-purple-crush-gradient-background{background:linear-gradient(135deg,#34e2e4,#4721fb 50%,#ab1dfe)}:root .has-hazy-dawn-gradient-background{background:linear-gradient(135deg,#faaca8,#dad0ec)}:root .has-subdued-olive-gradient-background{background:linear-gradient(135deg,#fafae1,#67a671)}:root .has-atomic-cream-gradient-background{background:linear-gradient(135deg,#fdd79a,#004a59)}:root .has-nightshade-gradient-background{background:linear-gradient(135deg,#330968,#31cdcf)}:root .has-midnight-gradient-background{background:linear-gradient(135deg,#020381,#2874fc)}:root{--wp--preset--font-size--normal:16px;--wp--preset--font-size--huge:42px}.has-regular-font-size{font-size:1em}.has-larger-font-size{font-size:2.625em}.has-normal-font-size{font-size:var(--wp--preset--font-size--normal)}.has-huge-font-size{font-size:var(--wp--preset--font-size--huge)}:root .has-text-align-center{text-align:center}:root .has-text-align-left{text-align:left}:root .has-text-align-right{text-align:right}.has-fit-text{white-space:nowrap!important}#end-resizable-editor-section{display:none}.aligncenter{clear:both}.items-justified-left{justify-content:flex-start}.items-justified-center{justify-content:center}.items-justified-right{justify-content:flex-end}.items-justified-space-between{justify-content:space-between}.screen-reader-text{word-wrap:normal!important;border:0;clip-path:inset(50%);height:1px;margin:-1px;overflow:hidden;padding:0;position:absolute;width:1px;word-break:normal!important}.screen-reader-text:focus{background-color:#ddd;clip-path:none;color:#444;display:block;font-size:1em;height:auto;left:5px;line-height:normal;padding:15px 23px 14px;text-decoration:none;top:5px;width:auto;z-index:100000}html :where(.has-border-color){border-style:solid}html :where([style^=border-color],[style*=";border-color"],[style*="; border-color"]){border-style:solid}html :where([style^=border-top-color],[style*=";border-top-color"],[style*="; border-top-color"]){border-top-style:solid}html :where([style^=border-right-color],[style*=";border-right-color"],[style*="; border-right-color"]){border-right-style:solid}html :where([style^=border-bottom-color],[style*=";border-bottom-color"],[style*="; border-bottom-color"]){border-bottom-style:solid}html :where([style^=border-left-color],[style*=";border-left-color"],[style*="; border-left-color"]){border-left-style:solid}html :where([style^=border-width],[style*=";border-width"],[style*="; border-width"]){border-style:solid}html :where([style^=border-top-width],[style*=";border-top-width"],[style*="; border-top-width"]){border-top-style:solid}html :where([style^=border-right-width],[style*=";border-right-width"],[style*="; border-right-width"]){border-right-style:solid}html :where([style^=border-bottom-width],[style*=";border-bottom-width"],[style*="; border-bottom-width"]){border-bottom-style:solid}html :where([style^=border-left-width],[style*=";border-left-width"],[style*="; border-left-width"]){border-left-style:solid}html :where(img[class*=wp-image-]){height:auto;max-width:100%}:where(figure){margin:0 0 1em}html :where(.is-position-sticky){--wp-admin--admin-bar--position-offset:var(--wp-admin--admin-bar--height,0px)}@media screen and (max-width:600px){html :where(.is-position-sticky){--wp-admin--admin-bar--position-offset:0px}}
+
+/*# sourceURL=/wp-includes/css/dist/block-library/common.min.css */
+</style>
+<style id="wp-block-library-inline-css-extra">
+.menu li.et-hover>ul,.nav li.et-hover>ul{opacity:1!important;visibility:visible!important}.da11y-submenu-show{visibility:visible!important}
+.keyboard-outline{outline-style:solid!important;outline-width:2px!important;-webkit-transition:none!important;transition:none!important}a[role=tab].keyboard-outline,button:active.keyboard-outline,button:focus.keyboard-outline,input:active.keyboard-outline,input:focus.keyboard-outline{outline-offset:-5px}.et-search-form input:focus.keyboard-outline{padding-left:15px;padding-right:15px}.et_pb_tab{-webkit-animation:none!important;animation:none!important}.et_pb_scroll_top.et-visible:focus{outline-color:Highlight;outline-style:solid;outline-width:2px}@media (-webkit-min-device-pixel-ratio:0){.et_pb_scroll_top.et-visible:focus{outline-color:-webkit-focus-ring-color;outline-style:auto}}
+.et_pb_contact_form_label,.et_pb_search .screen-reader-text,.et_pb_social_media_follow_network_name,.widget_search .screen-reader-text{display:block!important}.da11y-screen-reader-text,.et_pb_contact_form_label,.et_pb_search .screen-reader-text,.et_pb_social_media_follow_network_name,.widget_search .screen-reader-text{clip:rect(1px,1px,1px,1px);-webkit-font-smoothing:subpixel-antialiased;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif;font-size:1em;font-weight:600;height:1px;letter-spacing:normal;line-height:normal;overflow:hidden;position:absolute!important;text-shadow:none;text-transform:none;width:1px}.da11y-screen-reader-text:focus{clip:auto!important;background:#f1f1f1;-webkit-box-shadow:0 0 2px 2px rgba(0,0,0,.6);box-shadow:0 0 2px 2px rgba(0,0,0,.6);color:#00547a;display:block;height:auto;left:5px;padding:15px 23px 14px;text-decoration:none;top:7px;width:auto;z-index:1000000}
+/*# sourceURL=wp-block-library-inline-css */
+</style>
+
+
+<style id="global-styles-inline-css">
+:root{--wp--preset--aspect-ratio--square: 1;--wp--preset--aspect-ratio--4-3: 4/3;--wp--preset--aspect-ratio--3-4: 3/4;--wp--preset--aspect-ratio--3-2: 3/2;--wp--preset--aspect-ratio--2-3: 2/3;--wp--preset--aspect-ratio--16-9: 16/9;--wp--preset--aspect-ratio--9-16: 9/16;--wp--preset--color--black: #000000;--wp--preset--color--cyan-bluish-gray: #abb8c3;--wp--preset--color--white: #ffffff;--wp--preset--color--pale-pink: #f78da7;--wp--preset--color--vivid-red: #cf2e2e;--wp--preset--color--luminous-vivid-orange: #ff6900;--wp--preset--color--luminous-vivid-amber: #fcb900;--wp--preset--color--light-green-cyan: #7bdcb5;--wp--preset--color--vivid-green-cyan: #00d084;--wp--preset--color--pale-cyan-blue: #8ed1fc;--wp--preset--color--vivid-cyan-blue: #0693e3;--wp--preset--color--vivid-purple: #9b51e0;--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple: linear-gradient(135deg,rgb(6,147,227) 0%,rgb(155,81,224) 100%);--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan: linear-gradient(135deg,rgb(122,220,180) 0%,rgb(0,208,130) 100%);--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange: linear-gradient(135deg,rgb(252,185,0) 0%,rgb(255,105,0) 100%);--wp--preset--gradient--luminous-vivid-orange-to-vivid-red: linear-gradient(135deg,rgb(255,105,0) 0%,rgb(207,46,46) 100%);--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray: linear-gradient(135deg,rgb(238,238,238) 0%,rgb(169,184,195) 100%);--wp--preset--gradient--cool-to-warm-spectrum: linear-gradient(135deg,rgb(74,234,220) 0%,rgb(151,120,209) 20%,rgb(207,42,186) 40%,rgb(238,44,130) 60%,rgb(251,105,98) 80%,rgb(254,248,76) 100%);--wp--preset--gradient--blush-light-purple: linear-gradient(135deg,rgb(255,206,236) 0%,rgb(152,150,240) 100%);--wp--preset--gradient--blush-bordeaux: linear-gradient(135deg,rgb(254,205,165) 0%,rgb(254,45,45) 50%,rgb(107,0,62) 100%);--wp--preset--gradient--luminous-dusk: linear-gradient(135deg,rgb(255,203,112) 0%,rgb(199,81,192) 50%,rgb(65,88,208) 100%);--wp--preset--gradient--pale-ocean: linear-gradient(135deg,rgb(255,245,203) 0%,rgb(182,227,212) 50%,rgb(51,167,181) 100%);--wp--preset--gradient--electric-grass: linear-gradient(135deg,rgb(202,248,128) 0%,rgb(113,206,126) 100%);--wp--preset--gradient--midnight: linear-gradient(135deg,rgb(2,3,129) 0%,rgb(40,116,252) 100%);--wp--preset--font-size--small: 13px;--wp--preset--font-size--medium: 20px;--wp--preset--font-size--large: 36px;--wp--preset--font-size--x-large: 42px;--wp--preset--spacing--20: 0.44rem;--wp--preset--spacing--30: 0.67rem;--wp--preset--spacing--40: 1rem;--wp--preset--spacing--50: 1.5rem;--wp--preset--spacing--60: 2.25rem;--wp--preset--spacing--70: 3.38rem;--wp--preset--spacing--80: 5.06rem;--wp--preset--shadow--natural: 6px 6px 9px rgba(0, 0, 0, 0.2);--wp--preset--shadow--deep: 12px 12px 50px rgba(0, 0, 0, 0.4);--wp--preset--shadow--sharp: 6px 6px 0px rgba(0, 0, 0, 0.2);--wp--preset--shadow--outlined: 6px 6px 0px -3px rgb(255, 255, 255), 6px 6px rgb(0, 0, 0);--wp--preset--shadow--crisp: 6px 6px 0px rgb(0, 0, 0);}.wp-block-button{--wp--preset--dimension--25: 25%;--wp--preset--dimension--50: 50%;--wp--preset--dimension--75: 75%;--wp--preset--dimension--100: 100%;}:root { --wp--style--global--content-size: 823px;--wp--style--global--wide-size: 1080px; }:where(body) { margin: 0; }.wp-site-blocks > .alignleft { float: left; margin-right: 2em; }.wp-site-blocks > .alignright { float: right; margin-left: 2em; }.wp-site-blocks > .aligncenter { justify-content: center; margin-left: auto; margin-right: auto; }:where(.is-layout-flex){gap: 0.5em;}:where(.is-layout-grid){gap: 0.5em;}.is-layout-flow > .alignleft{float: left;margin-inline-start: 0;margin-inline-end: 2em;}.is-layout-flow > .alignright{float: right;margin-inline-start: 2em;margin-inline-end: 0;}.is-layout-flow > .aligncenter{margin-left: auto !important;margin-right: auto !important;}.is-layout-constrained > .alignleft{float: left;margin-inline-start: 0;margin-inline-end: 2em;}.is-layout-constrained > .alignright{float: right;margin-inline-start: 2em;margin-inline-end: 0;}.is-layout-constrained > .aligncenter{margin-left: auto !important;margin-right: auto !important;}.is-layout-constrained > :where(:not(.alignleft):not(.alignright):not(.alignfull)){max-width: var(--wp--style--global--content-size);margin-left: auto !important;margin-right: auto !important;}.is-layout-constrained > .alignwide{max-width: var(--wp--style--global--wide-size);}body .is-layout-flex{display: flex;}.is-layout-flex{flex-wrap: wrap;align-items: center;}.is-layout-flex > :is(*, div){margin: 0;}body .is-layout-grid{display: grid;}.is-layout-grid > :is(*, div){margin: 0;}body{padding-top: 0px;padding-right: 0px;padding-bottom: 0px;padding-left: 0px;}:root :where(.wp-element-button, .wp-block-button__link){background-color: #32373c;border-width: 0;color: #fff;font-family: inherit;font-size: inherit;font-style: inherit;font-weight: inherit;letter-spacing: inherit;line-height: inherit;padding-top: calc(0.667em + 2px);padding-right: calc(1.333em + 2px);padding-bottom: calc(0.667em + 2px);padding-left: calc(1.333em + 2px);text-decoration: none;text-transform: inherit;}.has-black-color{color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-color{color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-color{color: var(--wp--preset--color--white) !important;}.has-pale-pink-color{color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-color{color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-color{color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-color{color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-color{color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-color{color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-color{color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-color{color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-color{color: var(--wp--preset--color--vivid-purple) !important;}.has-black-background-color{background-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-background-color{background-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-background-color{background-color: var(--wp--preset--color--white) !important;}.has-pale-pink-background-color{background-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-background-color{background-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-background-color{background-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-background-color{background-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-background-color{background-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-background-color{background-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-background-color{background-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-background-color{background-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-background-color{background-color: var(--wp--preset--color--vivid-purple) !important;}.has-black-border-color{border-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-border-color{border-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-border-color{border-color: var(--wp--preset--color--white) !important;}.has-pale-pink-border-color{border-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-border-color{border-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-border-color{border-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-border-color{border-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-border-color{border-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-border-color{border-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-border-color{border-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-border-color{border-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-border-color{border-color: var(--wp--preset--color--vivid-purple) !important;}.has-vivid-cyan-blue-to-vivid-purple-gradient-background{background: var(--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple) !important;}.has-light-green-cyan-to-vivid-green-cyan-gradient-background{background: var(--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan) !important;}.has-luminous-vivid-amber-to-luminous-vivid-orange-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange) !important;}.has-luminous-vivid-orange-to-vivid-red-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-orange-to-vivid-red) !important;}.has-very-light-gray-to-cyan-bluish-gray-gradient-background{background: var(--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray) !important;}.has-cool-to-warm-spectrum-gradient-background{background: var(--wp--preset--gradient--cool-to-warm-spectrum) !important;}.has-blush-light-purple-gradient-background{background: var(--wp--preset--gradient--blush-light-purple) !important;}.has-blush-bordeaux-gradient-background{background: var(--wp--preset--gradient--blush-bordeaux) !important;}.has-luminous-dusk-gradient-background{background: var(--wp--preset--gradient--luminous-dusk) !important;}.has-pale-ocean-gradient-background{background: var(--wp--preset--gradient--pale-ocean) !important;}.has-electric-grass-gradient-background{background: var(--wp--preset--gradient--electric-grass) !important;}.has-midnight-gradient-background{background: var(--wp--preset--gradient--midnight) !important;}.has-small-font-size{font-size: var(--wp--preset--font-size--small) !important;}.has-medium-font-size{font-size: var(--wp--preset--font-size--medium) !important;}.has-large-font-size{font-size: var(--wp--preset--font-size--large) !important;}.has-x-large-font-size{font-size: var(--wp--preset--font-size--x-large) !important;}
+/*# sourceURL=global-styles-inline-css */
+</style>
+
+<style id="bia-instagram-inline-css">
+/* BIA Instagram */
+		.bia-ig-grid{display:grid;grid-template-columns:repeat(var(--bia-cols,6),1fr);gap:10px}
+		.bia-ig-grid a{display:block;line-height:0}
+		.bia-ig-grid img{width:100%;height:100%;object-fit:cover;aspect-ratio:1/1;display:block}
+		@media (max-width:1024px){.bia-ig-grid{grid-template-columns:repeat(4,1fr)}}
+		@media (max-width:768px){.bia-ig-grid{grid-template-columns:repeat(3,1fr)}}
+		@media (max-width:480px){.bia-ig-grid{grid-template-columns:repeat(2,1fr)}}
+/*# sourceURL=bia-instagram-inline-css */
+</style>
+<link rel='stylesheet' id='bia-loop-engine-css' href='https://www.brailleinstitute.org/wp-content/plugins/bia-loop-engine/assets/css/bia-loop-engine.css?ver=1792704728' media='all' />
+<link rel='stylesheet' id='learndash_quiz_front_css-css' href='//www.brailleinstitute.org/wp-content/plugins/sfwd-lms/themes/legacy/templates/learndash_quiz_front.min.css?ver=4.21.4' media='all' />
+<link rel='stylesheet' id='dashicons-css' href='https://www.brailleinstitute.org/wp-includes/css/dashicons.min.css?ver=7.1.5' media='all' />
+<link rel='stylesheet' id='learndash-css' href='//www.brailleinstitute.org/wp-content/plugins/sfwd-lms/src/assets/dist/css/styles.css?ver=4.21.4' media='all' />
+<link rel='stylesheet' id='jquery-dropdown-css-css' href='//www.brailleinstitute.org/wp-content/plugins/sfwd-lms/assets/css/jquery.dropdown.min.css?ver=4.21.4' media='all' />
+<link rel='stylesheet' id='learndash_lesson_video-css' href='//www.brailleinstitute.org/wp-content/plugins/sfwd-lms/themes/legacy/templates/learndash_lesson_video.min.css?ver=4.21.4' media='all' />
+<link rel='stylesheet' id='learndash-admin-bar-css' href='https://www.brailleinstitute.org/wp-content/plugins/sfwd-lms/src/assets/dist/css/admin-bar/styles.css?ver=4.21.4' media='all' />
+<link rel='stylesheet' id='learndash-front-css' href='//www.brailleinstitute.org/wp-content/plugins/sfwd-lms/themes/ld30/assets/css/learndash.min.css?ver=4.21.4' media='all' />
+<style id="divi-style-parent-inline-inline-css">
+/*!
+Theme Name: Divi
+Theme URI: http://www.elegantthemes.com/gallery/divi/
+Version: 5.19.1
+Requires at least: 6.0
+Requires PHP: 7.4
+Description: Smart. Flexible. Beautiful. Divi is the most powerful theme in our collection.
+Author: Elegant Themes
+Author URI: http://www.elegantthemes.com
+License: GNU General Public License v2
+License URI: http://www.gnu.org/licenses/gpl-2.0.html
+*/
+a,abbr,acronym,address,applet,b,big,blockquote,body,center,cite,code,dd,del,dfn,div,dl,dt,em,fieldset,font,form,h1,h2,h3,h4,h5,h6,html,i,iframe,img,ins,kbd,label,legend,li,menu,object,ol,p,pre,q,s,samp,small,span,strike,strong,sub,sup,tt,u,ul,var{margin:0;padding:0;border:0;outline:0;font-size:100%;-ms-text-size-adjust:100%;-webkit-text-size-adjust:100%;vertical-align:baseline;background:transparent}body{line-height:1}menu,ol,ul{list-style:none}[dir=ltr] menu{padding-left:0}[dir=rtl] menu{padding-right:0}menu{margin-top:0;margin-bottom:0}blockquote,q{quotes:none}blockquote:after,blockquote:before,q:after,q:before{content:"";content:none}blockquote{margin:20px 0 30px;border-left:5px solid;padding-left:20px}:focus{outline:0}del{text-decoration:line-through}pre{overflow:auto;padding:10px}figure{margin:0}table{border-collapse:collapse;border-spacing:0}article,aside,footer,header,hgroup,nav,section{display:block}body{font-family:Open Sans,Arial,sans-serif;font-size:14px;color:#666;background-color:#fff;line-height:1.7em;font-weight:500;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}body.page-template-page-template-blank-php #page-container{padding-top:0!important}body.et_cover_background{background-size:cover!important;background-position:top!important;background-repeat:no-repeat!important;background-attachment:fixed}a{color:#2ea3f2}a,a:hover{text-decoration:none}p{padding-bottom:1em}p:not(.has-background):last-of-type{padding-bottom:0}.et_pb_contact_form p:not(.has-background):last-of-type{padding-bottom:0;margin-bottom:0}p.et_normal_padding{padding-bottom:1em}strong{font-weight:700}cite,em,i{font-style:italic}code,pre{font-family:Courier New,monospace;margin-bottom:10px}ins{text-decoration:none}sub,sup{height:0;line-height:1;position:relative;vertical-align:baseline}sup{bottom:.8em}sub{top:.3em}dl{margin:0 0 1.5em}dl dt{font-weight:700}dd{margin-left:1.5em}blockquote p{padding-bottom:0}embed,iframe,object,video{max-width:100%}h1,h2,h3,h4,h5,h6{color:#333;padding-bottom:10px;line-height:1em;font-weight:500}h1 a,h2 a,h3 a,h4 a,h5 a,h6 a{color:inherit}h1{font-size:30px}h2{font-size:26px}h3{font-size:22px}h4{font-size:18px}h5{font-size:16px}h6{font-size:14px}input{-webkit-appearance:none}input[type=checkbox]{-webkit-appearance:checkbox}input[type=radio]{-webkit-appearance:radio}input.text,input.title,input[type=email],input[type=password],input[type=tel],input[type=text],select,textarea{background-color:#fff;border:1px solid #bbb;padding:2px;color:#4e4e4e}input.text:focus,input.title:focus,input[type=text]:focus,select:focus,textarea:focus{border-color:#2d3940;color:#3e3e3e}input.text,input.title,input[type=text],select,textarea{margin:0}textarea{padding:4px}button,input,select,textarea{font-family:inherit}img{max-width:100%;height:auto}.clear{clear:both}br.clear{margin:0;padding:0}.pagination{clear:both}#et_search_icon:hover,.et-social-icon a:hover,.et_password_protected_form .et_submit_button,.form-submit .et_pb_buttontton.alt.disabled,.nav-single a,.posted_in a{color:#2ea3f2}.et-search-form,blockquote{border-color:#2ea3f2}#main-content{background-color:#fff}.container{width:80%;max-width:1080px;margin:auto;position:relative}body:not(.et-tb) #main-content .container,body:not(.et-tb-has-header) #main-content .container{padding-top:58px}.et_full_width_page #main-content .container:before{display:none}.main_title{margin-bottom:20px}.et_password_protected_form .et_submit_button:hover,.form-submit .et_pb_button:hover{background:rgba(0,0,0,.05)}.et_button_icon_visible .et_pb_button{padding-right:2em;padding-left:.7em}.et_button_icon_visible .et_pb_button:after{opacity:1;margin-left:0}.et_button_left .et_pb_button:hover:after{left:.15em}.et_button_left .et_pb_button:after{margin-left:0;left:1em}.et_button_icon_visible.et_button_left .et_pb_button,.et_button_left .et_pb_button:hover,.et_button_left .et_pb_module .et_pb_button:hover{padding-left:2em;padding-right:.7em}.et_button_icon_visible.et_button_left .et_pb_button:after,.et_button_left .et_pb_button:hover:after{left:.15em}.et_password_protected_form .et_submit_button:hover,.form-submit .et_pb_button:hover{padding:.3em 1em}.et_button_no_icon .et_pb_button:after{display:none}.et_button_no_icon.et_button_icon_visible.et_button_left .et_pb_button,.et_button_no_icon.et_button_left .et_pb_button:hover,.et_button_no_icon .et_pb_button,.et_button_no_icon .et_pb_button:hover{padding:.3em 1em!important}.et_button_custom_icon .et_pb_button:after{line-height:1.7em}.et_button_custom_icon.et_button_icon_visible .et_pb_button:after,.et_button_custom_icon .et_pb_button:hover:after{margin-left:.3em}#left-area .post_format-post-format-gallery .wp-block-gallery:first-of-type{padding:0;margin-bottom:-16px}.entry-content table:not(.variations){border:1px solid #eee;margin:0 0 15px;text-align:left;width:100%}.entry-content thead th,.entry-content tr th{color:#555;font-weight:700;padding:9px 24px}.entry-content tr td{border-top:1px solid #eee;padding:6px 24px}#left-area ul,.entry-content ul,.et-l--body ul,.et-l--footer ul,.et-l--header ul{list-style-type:disc;padding:0 0 23px 1em;line-height:26px}#left-area ol,.entry-content ol,.et-l--body ol,.et-l--footer ol,.et-l--header ol{list-style-type:decimal;list-style-position:inside;padding:0 0 23px;line-height:26px}#left-area ul li ul,.entry-content ul li ol{padding:2px 0 2px 20px}#left-area ol li ul,.entry-content ol li ol,.entry-content ol li ul,.et-l--body ol li ol,.et-l--footer ol li ol,.et-l--header ol li ol{padding:2px 0 2px 35px}#left-area ul.wp-block-gallery{display:flex;flex-wrap:wrap;list-style-type:none;padding:0}#left-area ul.products{padding:0!important;line-height:1.7!important;list-style:none!important}.gallery-item a{display:block}.gallery-caption,.gallery-item a{width:90%}#wpadminbar{z-index:110000}#left-area .post-meta{font-size:14px;padding-bottom:15px}#left-area .post-meta a{text-decoration:none;color:#666}#left-area .et_featured_image{padding-bottom:7px}.single:not(.et-fb) .post{padding-bottom:25px}body.single .et_audio_content{margin-bottom:-6px}.nav-single a{text-decoration:none;color:#2ea3f2;font-size:14px;font-weight:400}.nav-previous{float:left}.nav-next{float:right}.et_password_protected_form p input{background-color:#eee;border:none!important;width:100%!important;border-radius:0!important;font-size:14px;color:#999!important;padding:16px!important;box-sizing:border-box}.et_password_protected_form label{display:none}.et_password_protected_form .et_submit_button{font-family:inherit;display:block;float:right;margin:8px auto 0;cursor:pointer}.post-password-required p.nocomments.container{max-width:100%}.post-password-required p.nocomments.container:before{display:none}.aligncenter,div.post .new-post .aligncenter{display:block;margin-left:auto;margin-right:auto}.wp-caption{border:1px solid #ddd;text-align:center;background-color:#f3f3f3;margin-bottom:10px;max-width:96%;padding:8px}.wp-caption.alignleft{margin:0 30px 20px 0}.wp-caption.alignright{margin:0 0 20px 30px}.wp-caption img{margin:0;padding:0;border:0}.wp-caption p.wp-caption-text{font-size:12px;padding:0 4px 5px;margin:0}.alignright{float:right}.alignleft{float:left}img.alignleft{display:inline;float:left;margin-right:15px}img.alignright{display:inline;float:right;margin-left:15px}.archive.et-tb-has-template #main-content,.et_pb_pagebuilder_layout #main-content{background-color:transparent}body #main-content .et_builder_inner_content>h1,body #main-content .et_builder_inner_content>h2,body #main-content .et_builder_inner_content>h3,body #main-content .et_builder_inner_content>h4,body #main-content .et_builder_inner_content>h5,body #main-content .et_builder_inner_content>h6{line-height:1.4em}body #main-content .et_builder_inner_content>p{line-height:1.7em}.wp-block-pullquote{margin:20px 0 30px}.wp-block-pullquote.has-background blockquote{border-left:none}.wp-block-group.has-background{padding:1.5em 1.5em .5em}@media (min-width:981px){#left-area{width:79.125%;padding-bottom:23px}#main-content .container:before{content:"";position:absolute;top:0;height:100%;width:1px;background-color:#e2e2e2}.et_full_width_page #left-area,.et_no_sidebar #left-area{float:none;width:100%!important}.et_full_width_page #left-area{padding-bottom:0}.et_no_sidebar #main-content .container:before{display:none}}@media (max-width:980px){#page-container{padding-top:80px}.et-tb #page-container,.et-tb-has-header #page-container{padding-top:0!important}#left-area,#sidebar{width:100%!important}#main-content .container:before{display:none!important}.et_full_width_page .et_gallery_item:nth-child(4n+1){clear:none}}@media print{#page-container{padding-top:0!important}}body.et_pb_layout-template-default:not(.et-vb-app-ancestor) #page-container{padding-top:0!important}body.et_pb_layout-template-default:not(.et-vb-app-ancestor) #main-footer,body.et_pb_layout-template-default:not(.et-vb-app-ancestor) #main-header{display:none}#wp-admin-bar-et-use-visual-builder a{padding-left:1px!important}#wp-admin-bar-et-use-visual-builder a:before{font-family:ETmodules!important;content:"";font-size:30px!important;width:28px;padding:1px!important;color:#326bff!important;transition:none!important;margin-right:3px!important}#wp-admin-bar-et-use-visual-builder:hover a:before{color:#fff!important}#wp-admin-bar-et-use-visual-builder:hover a,#wp-admin-bar-et-use-visual-builder a:hover{background-color:#1959ff!important;color:#fff!important}* html .clearfix,:first-child+html .clearfix{zoom:1}.iphone .et_pb_section_video_bg video::-webkit-media-controls-start-playback-button{display:none!important;-webkit-appearance:none}.et_mobile_device .et_pb_section_parallax .et_pb_parallax_css{background-attachment:scroll}.et-social-facebook a.icon:before{content:""}.et-social-twitter a.icon:before{content:""}.et-social-google-plus a.icon:before{content:""}.et-social-instagram a.icon:before{content:""}.et-social-rss a.icon:before{content:""}.ai1ec-single-event:after{content:" ";display:table;clear:both}.evcal_event_details .evcal_evdata_cell .eventon_details_shading_bot.eventon_details_shading_bot{z-index:3}.wp-block-divi-layout{margin-bottom:1em}*{box-sizing:border-box}#et-info-email:before,#et-info-phone:before,#et_search_icon:before,.comment-reply-link:after,.et-cart-info span:before,.et-pb-arrow-next:before,.et-pb-arrow-prev:before,.et-social-icon a:before,.et_audio_container .mejs-playpause-button button:before,.et_audio_container .mejs-volume-button button:before,.et_overlay:before,.et_password_protected_form .et_submit_button:after,.et_pb_button:after,.et_pb_button:before,.et_pb_contact_reset:after,.et_pb_contact_submit:after,.et_pb_font_icon:before,.et_pb_newsletter_button:after,.et_pb_pricing_table_button:after,.et_pb_promo_button:after,.et_pb_testimonial:before,.et_pb_toggle_title:before,.form-submit .et_pb_button:after,.mobile_menu_bar:before,a.et_pb_more_button:after{font-family:ETmodules!important;speak:none;font-style:normal;font-weight:400;font-feature-settings:normal;font-variant:normal;text-transform:none;line-height:1;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-shadow:0 0;direction:ltr}.et-pb-icon,.et_pb_custom_button_icon.et_pb_button:after,.et_pb_login .et_pb_custom_button_icon.et_pb_button:after,.et_pb_woo_custom_button_icon .button.et_pb_custom_button_icon.et_pb_button:after,.et_pb_woo_custom_button_icon .button.et_pb_custom_button_icon.et_pb_button:hover:after{content:attr(data-icon)}.et-pb-icon{font-family:ETmodules;speak:none;font-weight:400;font-feature-settings:normal;font-variant:normal;text-transform:none;line-height:1;-webkit-font-smoothing:antialiased;font-size:96px;font-style:normal;display:inline-block;box-sizing:border-box;direction:ltr}#et-ajax-saving{display:none;transition:background .3s,box-shadow .3s;box-shadow:0 0 60px rgba(0,139,219,.247059);position:fixed;top:50%;left:50%;width:50px;height:50px;background:#fff;border-radius:50px;margin:-25px 0 0 -25px;z-index:999999;text-align:center}#et-ajax-saving img{margin:9px}.et-safe-mode-indicator,.et-safe-mode-indicator:focus,.et-safe-mode-indicator:hover{box-shadow:0 8px 24px 0 rgba(34,44,57,.08);background:#326bff;color:#fff;font-size:12px;font-weight:600;padding:6px 12px;line-height:16px;border-radius:3px;position:fixed;bottom:30px;right:30px;z-index:999999;text-decoration:none;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,Noto Sans,sans-serif,Helvetica Neue,Liberation Sans,Arial;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;border:1px solid #326bff}.et-safe-mode-indicator:hover{border-color:#1959ff}.et_pb_button{font-size:20px;font-weight:500;padding:.3em 1em;line-height:1.7em!important;background-color:transparent;background-size:cover;background-position:50%;background-repeat:no-repeat;border:2px solid;border-radius:3px;transition-duration:.2s;transition-property:all!important;cursor:pointer}.et_pb_button,.et_pb_button_inner{position:relative}.et_pb_button:hover,.et_pb_module .et_pb_button:hover{border:2px solid transparent;padding:.3em 2em .3em .7em}.rtl .et_pb_button:hover,.rtl .et_pb_module .et_pb_button:hover{padding:.3em .7em .3em 2em}.et_pb_button:hover{background-color:hsla(0,0%,100%,.2)}.et_pb_bg_layout_light.et_pb_button:hover,.et_pb_bg_layout_light .et_pb_button:hover{background-color:rgba(0,0,0,.05)}.et_pb_button:after,.et_pb_button:before{font-size:32px;line-height:1em;content:"5";opacity:0;position:absolute;transition:all .2s;text-transform:none;font-feature-settings:"kern" off;font-variant:none;font-style:normal;font-weight:400;text-shadow:none;top:50%;transform:translateY(-50%)}.et_pb_button:before{right:auto}.et_pb_button:after{left:auto}.et_pb_button.et_hover_enabled:hover:after,.et_pb_button.et_pb_hovered:hover:after{transition:none!important}.et_pb_button:before{display:none}.et_pb_button:hover:after{opacity:1}.et_pb_column_1_3 h1,.et_pb_column_1_4 h1,.et_pb_column_1_5 h1,.et_pb_column_1_6 h1,.et_pb_column_2_5 h1{font-size:26px}.et_pb_column_1_3 h2,.et_pb_column_1_4 h2,.et_pb_column_1_5 h2,.et_pb_column_1_6 h2,.et_pb_column_2_5 h2{font-size:23px}.et_pb_column_1_3 h3,.et_pb_column_1_4 h3,.et_pb_column_1_5 h3,.et_pb_column_1_6 h3,.et_pb_column_2_5 h3{font-size:20px}.et_pb_column_1_3 h4,.et_pb_column_1_4 h4,.et_pb_column_1_5 h4,.et_pb_column_1_6 h4,.et_pb_column_2_5 h4{font-size:18px}.et_pb_column_1_3 h5,.et_pb_column_1_4 h5,.et_pb_column_1_5 h5,.et_pb_column_1_6 h5,.et_pb_column_2_5 h5{font-size:16px}.et_pb_column_1_3 h6,.et_pb_column_1_4 h6,.et_pb_column_1_5 h6,.et_pb_column_1_6 h6,.et_pb_column_2_5 h6{font-size:15px}.et_pb_bg_layout_dark,.et_pb_bg_layout_dark h1,.et_pb_bg_layout_dark h2,.et_pb_bg_layout_dark h3,.et_pb_bg_layout_dark h4,.et_pb_bg_layout_dark h5,.et_pb_bg_layout_dark h6{color:#fff!important}.et_pb_module.et_pb_text_align_left{text-align:left}.et_pb_module.et_pb_text_align_center{text-align:center}.et_pb_module.et_pb_text_align_right{text-align:right}.et_pb_module.et_pb_text_align_justified{text-align:justify}.clearfix:after{visibility:hidden;display:block;font-size:0;content:" ";clear:both;height:0}.et_pb_bg_layout_light .et_pb_more_button{color:#2ea3f2}.et_builder_inner_content{position:relative;z-index:1}header .et_builder_inner_content{z-index:3}.et_pb_css_mix_blend_mode_passthrough{mix-blend-mode:unset!important}.et_pb_image_container{margin:-20px -20px 29px}.et_pb_module_inner{position:relative}.et_hover_enabled_preview{z-index:2}.et_hover_enabled:hover{position:relative;z-index:2}.et_pb_all_tabs,.et_pb_circle_counter_inner,.et_pb_module,.et_pb_posts_nav a,.et_pb_tab,.et_pb_with_background{position:relative;background-size:cover;background-position:50%;background-repeat:no-repeat}.et_pb_background_mask,.et_pb_background_pattern{bottom:0;left:0;position:absolute;right:0;top:0;pointer-events:none}.et_pb_background_mask{background-size:calc(100% + 2px) calc(100% + 2px);background-repeat:no-repeat;background-position:50%;overflow:hidden}.et_pb_background_pattern{background-position:0 0;background-repeat:repeat}.et_pb_with_border{position:relative;border:0 solid #333}.post-password-required .et_pb_row{padding:0;width:100%}.post-password-required .et_password_protected_form{min-height:0}body.et_pb_pagebuilder_layout.et_pb_show_title .post-password-required .et_password_protected_form h1,body:not(.et_pb_pagebuilder_layout) .post-password-required .et_password_protected_form h1{display:none}.et_pb_no_bg{padding:0!important}.et_overlay.et_pb_inline_icon:before,.et_pb_inline_icon:before{content:attr(data-icon)}.et_pb_more_button{color:inherit;text-shadow:none;text-decoration:none;display:inline-block;margin-top:20px}.et_parallax_bg_wrap{overflow:hidden;position:absolute;top:0;right:0;bottom:0;left:0}.et_parallax_bg{background-repeat:no-repeat;background-position:top;background-size:cover;position:absolute;bottom:0;left:0;width:100%;height:100%;display:block}.et_parallax_bg.et_parallax_bg__hover,.et_parallax_bg.et_parallax_bg_phone,.et_parallax_bg.et_parallax_bg_tablet,.et_parallax_gradient.et_parallax_gradient__hover,.et_parallax_gradient.et_parallax_gradient_phone,.et_parallax_gradient.et_parallax_gradient_tablet,.et_pb_section_parallax_hover:hover .et_parallax_bg:not(.et_parallax_bg__hover),.et_pb_section_parallax_hover:hover .et_parallax_gradient:not(.et_parallax_gradient__hover){display:none}.et_pb_section_parallax_hover:hover .et_parallax_bg.et_parallax_bg__hover,.et_pb_section_parallax_hover:hover .et_parallax_gradient.et_parallax_gradient__hover{display:block}.et_parallax_gradient{bottom:0;display:block;left:0;position:absolute;right:0;top:0}.et_pb_module.et_pb_section_parallax,.et_pb_posts_nav a.et_pb_section_parallax,.et_pb_section_parallax,.et_pb_tab.et_pb_section_parallax{position:relative}.et_pb_section_parallax .et_pb_parallax_css,.et_pb_slides .et_parallax_bg.et_pb_parallax_css{background-attachment:fixed}body.et-bfb .et_pb_section_parallax .et_pb_parallax_css,body.et-bfb .et_pb_slides .et_parallax_bg.et_pb_parallax_css{background-attachment:scroll;bottom:auto}.et_pb_section_parallax.et_pb_column .et_pb_module,.et_pb_section_parallax.et_pb_row .et_pb_column,.et_pb_section_parallax.et_pb_row .et_pb_module{z-index:9;position:relative}.et_pb_more_button:hover:after{opacity:1;margin-left:0}.et_pb_preload .et_pb_section_video_bg,.et_pb_preload>div{visibility:hidden}.et_pb_preload,.et_pb_section.et_pb_section_video.et_pb_preload{position:relative;background:#464646!important}.et_pb_preload:before{content:"";position:absolute;top:50%;left:50%;background:url(https://www.brailleinstitute.org/wp-content/themes/Divi/includes/builder/styles/images/preloader.gif) no-repeat;border-radius:32px;width:32px;height:32px;margin:-16px 0 0 -16px}.box-shadow-overlay{position:absolute;top:0;left:0;width:100%;height:100%;z-index:10;pointer-events:none}.et_pb_section>.box-shadow-overlay~.et_pb_row{z-index:11}body.safari .section_has_divider{will-change:transform}.et_pb_row>.box-shadow-overlay{z-index:8}.has-box-shadow-overlay{position:relative}.et_clickable{cursor:pointer}.screen-reader-text{border:0;clip:rect(1px,1px,1px,1px);clip-path:inset(50%);height:1px;margin:-1px;overflow:hidden;padding:0;position:absolute!important;width:1px;word-wrap:normal!important}.et_multi_view_hidden,.et_multi_view_hidden_image{display:none!important}@keyframes multi-view-image-fade{0%{opacity:0}10%{opacity:.1}20%{opacity:.2}30%{opacity:.3}40%{opacity:.4}50%{opacity:.5}60%{opacity:.6}70%{opacity:.7}80%{opacity:.8}90%{opacity:.9}to{opacity:1}}.et_multi_view_image__loading{visibility:hidden}.et_multi_view_image__loaded{animation:multi-view-image-fade .5s}#et-pb-motion-effects-offset-tracker{visibility:hidden!important;opacity:0;position:absolute;top:0;left:0}.et-pb-before-scroll-animation{opacity:0}header.et-l.et-l--header:after{clear:both;display:block;content:""}.et_pb_module{animation-timing-function:linear;animation-duration:.2s}@keyframes fadeBottom{0%{opacity:0;transform:translateY(10%)}to{opacity:1;transform:translateY(0)}}@keyframes fadeLeft{0%{opacity:0;transform:translateX(-10%)}to{opacity:1;transform:translateX(0)}}@keyframes fadeRight{0%{opacity:0;transform:translateX(10%)}to{opacity:1;transform:translateX(0)}}@keyframes fadeTop{0%{opacity:0;transform:translateY(-10%)}to{opacity:1;transform:translateX(0)}}@keyframes fadeIn{0%{opacity:0}to{opacity:1}}.et-waypoint:not(.et_pb_counters){opacity:0}@media (min-width:981px){.et_pb_section.et_section_specialty div.et_pb_row .et_pb_column .et_pb_column .et_pb_module.et-last-child:not(:where(.et_pb_post_filter_item)),.et_pb_section.et_section_specialty div.et_pb_row .et_pb_column .et_pb_column .et_pb_module:last-child:not(.et-vb-ui):not(:where(.et_pb_post_filter_item)),.et_pb_section.et_section_specialty div.et_pb_row .et_pb_column .et_pb_row_inner .et_pb_column .et_pb_module.et-last-child:not(:where(.et_pb_post_filter_item)),.et_pb_section.et_section_specialty div.et_pb_row .et_pb_column .et_pb_row_inner .et_pb_column .et_pb_module:last-child:not(.et-vb-ui):not(:where(.et_pb_post_filter_item)),.et_pb_section div.et_pb_row .et_pb_column .et_pb_module.et-last-child:not(:where(.et_pb_post_filter_item)),.et_pb_section div.et_pb_row .et_pb_column .et_pb_module:last-child:not(.et-vb-ui):not(:where(.et_pb_post_filter_item)){--et-post-filter-default-margin-bottom:0}.et_pb_section.et_section_specialty div.et_pb_row .et_pb_column .et_pb_column .et_pb_module.et-last-child:not(:where(.et_pb_post_filter_item,.et_pb_post_filter)),.et_pb_section.et_section_specialty div.et_pb_row .et_pb_column .et_pb_column .et_pb_module:last-child:not(.et-vb-ui):not(:where(.et_pb_post_filter_item,.et_pb_post_filter)),.et_pb_section.et_section_specialty div.et_pb_row .et_pb_column .et_pb_row_inner .et_pb_column .et_pb_module.et-last-child:not(:where(.et_pb_post_filter_item,.et_pb_post_filter)),.et_pb_section.et_section_specialty div.et_pb_row .et_pb_column .et_pb_row_inner .et_pb_column .et_pb_module:last-child:not(.et-vb-ui):not(:where(.et_pb_post_filter_item,.et_pb_post_filter)),.et_pb_section div.et_pb_row .et_pb_column .et_pb_module.et-last-child:not(:where(.et_pb_post_filter_item,.et_pb_post_filter)),.et_pb_section div.et_pb_row .et_pb_column .et_pb_module:last-child:not(.et-vb-ui):not(:where(.et_pb_post_filter_item,.et_pb_post_filter)){margin-bottom:0}}@media (max-width:980px){.et_overlay.et_pb_inline_icon_tablet:before,.et_pb_inline_icon_tablet:before{content:attr(data-icon-tablet)}.et_parallax_bg.et_parallax_bg_tablet_exist,.et_parallax_gradient.et_parallax_gradient_tablet_exist{display:none}.et_parallax_bg.et_parallax_bg_tablet,.et_parallax_gradient.et_parallax_gradient_tablet{display:block}.et_pb_column .et_pb_module:not(:where(.et_pb_post_filter_item)){--et-post-filter-default-margin-bottom:30px}.et_pb_column .et_pb_module:not(:where(.et_pb_post_filter_item,.et_pb_post_filter)){margin-bottom:30px}.et_flex_column>.et_pb_module:not(:where(.et_pb_post_filter)),.et_flex_group>.et_pb_module:not(:where(.et_pb_post_filter)){margin-bottom:unset}.et_pb_row .et_pb_column .et_pb_module.et-last-child:not(:where(.et_pb_post_filter_item)),.et_pb_row .et_pb_column .et_pb_module:last-child:not(:where(.et_pb_post_filter_item)),.et_section_specialty .et_pb_row .et_pb_column .et_pb_module.et-last-child:not(:where(.et_pb_post_filter_item)),.et_section_specialty .et_pb_row .et_pb_column .et_pb_module:last-child:not(:where(.et_pb_post_filter_item)){--et-post-filter-default-margin-bottom:0}.et_pb_row .et_pb_column .et_pb_module.et-last-child:not(:where(.et_pb_post_filter_item,.et_pb_post_filter)),.et_pb_row .et_pb_column .et_pb_module:last-child:not(:where(.et_pb_post_filter_item,.et_pb_post_filter)),.et_section_specialty .et_pb_row .et_pb_column .et_pb_module.et-last-child:not(:where(.et_pb_post_filter_item,.et_pb_post_filter)),.et_section_specialty .et_pb_row .et_pb_column .et_pb_module:last-child:not(:where(.et_pb_post_filter_item,.et_pb_post_filter)){margin-bottom:0}.et_pb_more_button{display:inline-block!important}.et_pb_bg_layout_light_tablet.et_pb_button,.et_pb_bg_layout_light_tablet.et_pb_module.et_pb_button,.et_pb_bg_layout_light_tablet .et_pb_more_button{color:#2ea3f2}.et_pb_bg_layout_light_tablet .et_pb_forgot_password a{color:#666}.et_pb_bg_layout_light_tablet h1,.et_pb_bg_layout_light_tablet h2,.et_pb_bg_layout_light_tablet h3,.et_pb_bg_layout_light_tablet h4,.et_pb_bg_layout_light_tablet h5,.et_pb_bg_layout_light_tablet h6{color:#333!important}.et_pb_module .et_pb_bg_layout_light_tablet.et_pb_button{color:#2ea3f2!important}.et_pb_bg_layout_light_tablet{color:#666!important}.et_pb_bg_layout_dark_tablet,.et_pb_bg_layout_dark_tablet h1,.et_pb_bg_layout_dark_tablet h2,.et_pb_bg_layout_dark_tablet h3,.et_pb_bg_layout_dark_tablet h4,.et_pb_bg_layout_dark_tablet h5,.et_pb_bg_layout_dark_tablet h6{color:#fff!important}.et_pb_bg_layout_dark_tablet.et_pb_button,.et_pb_bg_layout_dark_tablet.et_pb_module.et_pb_button,.et_pb_bg_layout_dark_tablet .et_pb_more_button{color:inherit}.et_pb_bg_layout_dark_tablet .et_pb_forgot_password a{color:#fff}.et_pb_module.et_pb_text_align_left-tablet{text-align:left}.et_pb_module.et_pb_text_align_center-tablet{text-align:center}.et_pb_module.et_pb_text_align_right-tablet{text-align:right}.et_pb_module.et_pb_text_align_justified-tablet{text-align:justify}}@media (max-width:767px){.et_pb_more_button{display:inline-block!important}.et_overlay.et_pb_inline_icon_phone:before,.et_pb_inline_icon_phone:before{content:attr(data-icon-phone)}.et_parallax_bg.et_parallax_bg_phone_exist,.et_parallax_gradient.et_parallax_gradient_phone_exist{display:none}.et_parallax_bg.et_parallax_bg_phone,.et_parallax_gradient.et_parallax_gradient_phone{display:block}.et-hide-mobile{display:none!important}.et_pb_bg_layout_light_phone.et_pb_button,.et_pb_bg_layout_light_phone.et_pb_module.et_pb_button,.et_pb_bg_layout_light_phone .et_pb_more_button{color:#2ea3f2}.et_pb_bg_layout_light_phone .et_pb_forgot_password a{color:#666}.et_pb_bg_layout_light_phone h1,.et_pb_bg_layout_light_phone h2,.et_pb_bg_layout_light_phone h3,.et_pb_bg_layout_light_phone h4,.et_pb_bg_layout_light_phone h5,.et_pb_bg_layout_light_phone h6{color:#333!important}.et_pb_module .et_pb_bg_layout_light_phone.et_pb_button{color:#2ea3f2!important}.et_pb_bg_layout_light_phone{color:#666!important}.et_pb_bg_layout_dark_phone,.et_pb_bg_layout_dark_phone h1,.et_pb_bg_layout_dark_phone h2,.et_pb_bg_layout_dark_phone h3,.et_pb_bg_layout_dark_phone h4,.et_pb_bg_layout_dark_phone h5,.et_pb_bg_layout_dark_phone h6{color:#fff!important}.et_pb_bg_layout_dark_phone.et_pb_button,.et_pb_bg_layout_dark_phone.et_pb_module.et_pb_button,.et_pb_bg_layout_dark_phone .et_pb_more_button{color:inherit}.et_pb_module .et_pb_bg_layout_dark_phone.et_pb_button{color:#fff!important}.et_pb_bg_layout_dark_phone .et_pb_forgot_password a{color:#fff}.et_pb_module.et_pb_text_align_left-phone{text-align:left}.et_pb_module.et_pb_text_align_center-phone{text-align:center}.et_pb_module.et_pb_text_align_right-phone{text-align:right}.et_pb_module.et_pb_text_align_justified-phone{text-align:justify}}@media (max-width:479px){a.et_pb_more_button{display:block}}@media (min-width:768px)and (max-width:980px){[data-et-multi-view-load-tablet-hidden=true]:not(.et_multi_view_swapped){display:none!important}}@media (max-width:767px){[data-et-multi-view-load-phone-hidden=true]:not(.et_multi_view_swapped){display:none!important}}@media (min-width:1440px){[data-et-mv-hidden-ultrawide=true]{display:none!important}}@media (min-width:1280px)and (max-width:1439px){[data-et-mv-hidden-widescreen=true]{display:none!important}}@media (min-width:1280px){[data-et-mv-hidden-widescreen=true]:not([data-et-mv-hidden-ultrawide=true]){display:none!important}}@media (min-width:981px)and (max-width:1024px){[data-et-mv-hidden-tabletwide=true]{display:none!important}}@media (min-width:861px)and (max-width:1024px){[data-et-mv-hidden-tabletwide=true]:not([data-et-mv-hidden-tablet=true]){display:none!important}}@media (min-width:768px)and (max-width:1024px){[data-et-mv-hidden-tabletwide=true]:not([data-et-mv-hidden-tablet=true]):not([data-et-mv-hidden-phonewide=true]){display:none!important}}@media (max-width:1024px){[data-et-mv-hidden-tabletwide=true]:not([data-et-mv-hidden-tablet=true]):not([data-et-mv-hidden-phonewide=true]):not([data-et-mv-hidden-phone=true]){display:none!important}}@media (min-width:861px)and (max-width:980px){[data-et-mv-hidden-tablet=true]{display:none!important}}@media (min-width:768px)and (max-width:980px){[data-et-mv-hidden-tablet=true]:not([data-et-mv-hidden-phonewide=true]){display:none!important}}@media (max-width:980px){[data-et-mv-hidden-tablet=true]:not([data-et-mv-hidden-phonewide=true]):not([data-et-mv-hidden-phone=true]){display:none!important}}@media (min-width:768px)and (max-width:860px){[data-et-mv-hidden-phonewide=true]{display:none!important}}@media (max-width:860px){[data-et-mv-hidden-phonewide=true]:not([data-et-mv-hidden-phone=true]){display:none!important}}@media (max-width:767px){[data-et-mv-hidden-phone=true]{display:none!important}}.et_pb_menu.et_pb_menu--style-inline_centered_logo .et_pb_menu__menu nav ul{justify-content:center}
+/*# sourceURL=divi-style-parent-inline-inline-css */
+</style>
+<link rel='stylesheet' id='divi-dynamic-css' href='https://www.brailleinstitute.org/wp-content/et-cache/notfound/et-divi-dynamic-tb-28018-tb-15282-tb-27950.css?ver=1795133963' media='all' />
+<link rel='stylesheet' id='mediaelement-css' href='https://www.brailleinstitute.org/wp-includes/js/mediaelement/mediaelementplayer-legacy.min.css?ver=4.2.17' media='all' />
+<link rel='stylesheet' id='wp-mediaelement-css' href='https://www.brailleinstitute.org/wp-includes/js/mediaelement/wp-mediaelement.min.css?ver=7.1.5' media='all' />
+<link rel='stylesheet' id='heateor_sss_frontend_css-css' href='https://www.brailleinstitute.org/wp-content/plugins/sassy-social-share/public/css/sassy-social-share-public.css?ver=3.3.79' media='all' />
+<style id="heateor_sss_frontend_css-inline-css">
+.heateor_sss_button_instagram span.heateor_sss_svg,a.heateor_sss_instagram span.heateor_sss_svg{background:radial-gradient(circle at 30% 107%,#fdf497 0,#fdf497 5%,#fd5949 45%,#d6249f 60%,#285aeb 90%)}div.heateor_sss_horizontal_sharing a.heateor_sss_button_instagram span{background:#ffffff!important;}div.heateor_sss_standard_follow_icons_container a.heateor_sss_button_instagram span{background:#ffffff}div.heateor_sss_horizontal_sharing a.heateor_sss_button_instagram span:hover{background:#ffffff!important;}div.heateor_sss_standard_follow_icons_container a.heateor_sss_button_instagram span:hover{background:#ffffff}div.heateor_sss_vertical_sharing  a.heateor_sss_button_instagram span{background:#004D70!important;}div.heateor_sss_floating_follow_icons_container a.heateor_sss_button_instagram span{background:#004D70}.heateor_sss_horizontal_sharing .heateor_sss_svg,.heateor_sss_standard_follow_icons_container .heateor_sss_svg{background-color:#ffffff!important;background:#ffffff!important;color:currentColor;border-width:0px;border-style:solid;border-color:transparent}div.heateor_sss_horizontal_sharing span.heateor_sss_svg svg:hover path:not(.heateor_sss_no_fill),div.heateor_sss_horizontal_sharing span.heateor_sss_svg svg:hover ellipse, div.heateor_sss_horizontal_sharing span.heateor_sss_svg svg:hover circle, div.heateor_sss_horizontal_sharing span.heateor_sss_svg svg:hover polygon, div.heateor_sss_horizontal_sharing span.heateor_sss_svg svg:hover rect:not(.heateor_sss_no_fill){fill:#1142FF}div.heateor_sss_horizontal_sharing span.heateor_sss_svg svg:hover path.heateor_sss_svg_stroke, div.heateor_sss_horizontal_sharing span.heateor_sss_svg svg:hover rect.heateor_sss_svg_stroke{stroke:#1142FF}.heateor_sss_horizontal_sharing span.heateor_sss_svg:hover,.heateor_sss_standard_follow_icons_container span.heateor_sss_svg:hover{background-color:#ffffff!important;background:#ffffff!importantcolor:#1142FF;border-color:transparent;}.heateor_sss_vertical_sharing span.heateor_sss_svg,.heateor_sss_floating_follow_icons_container span.heateor_sss_svg{background-color:#004D70!important;background:#004D70!important;color:#ffffff;border-width:0px;border-style:solid;border-color:transparent;}.heateor_sss_vertical_sharing span.heateor_sss_svg:hover,.heateor_sss_floating_follow_icons_container span.heateor_sss_svg:hover{border-color:transparent;}@media screen and (max-width:783px) {.heateor_sss_vertical_sharing{display:none!important}}
+/*# sourceURL=heateor_sss_frontend_css-inline-css */
+</style>
+<link rel='stylesheet' id='searchwp-forms-css' href='https://www.brailleinstitute.org/wp-content/plugins/searchwp/assets/css/frontend/search-forms.min.css?ver=4.6.1.1' media='all' />
+<link rel='stylesheet' id='divi-style-child-css' href='https://www.brailleinstitute.org/wp-content/themes/braille-divi/style.css?ver=5.19.1' media='all' />
+<link rel='stylesheet' id='main-css-css' href='https://www.brailleinstitute.org/wp-content/themes/braille-divi/dist/main.css?ver=1795047767' media='all' />
+<link rel="https://api.w.org/" href="https://www.brailleinstitute.org/wp-json/" /><link rel="EditURI" type="application/rsd+xml" title="RSD" href="https://www.brailleinstitute.org/xmlrpc.php?rsd" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />		<script type="text/javascript" id="filter-js">
+		(function (paths) {
+			if (paths.indexOf(window.location.pathname) === -1 || window.location.href.indexOf('et_fb') !== -1) {
+				return;
+			}
+			var answers;
+			try {
+				answers = JSON.parse(localStorage.getItem('quizAnswers'));
+			} catch (e) {
+				return;
+			}
+			if (!answers) {
+				return;
+			}
+			var slug = function (value) { return value ? value.replace(' ', '-').toLowerCase() : null; };
+			var deliveryMethods = answers.deliveryMethods && answers.deliveryMethods.length > 0 ? answers.deliveryMethods.join(',').replace(' ', '-') : null;
+			var age = slug(answers.age);
+			var vision = slug(answers.vision);
+			var location = slug(answers.location);
+			var current = new URLSearchParams(window.location.search);
+			var topic = current.get('topic');
+
+			// Filters the quiz controls. A filter the quiz left empty must be absent.
+			var managed = {
+				'filter': 'true',
+				'age-group': age,
+				'vision-status': vision,
+				'location': location,
+				'offering_delivery_method': deliveryMethods
+			};
+			var needsRedirect = Object.keys(managed).some(function (key) {
+				return current.get(key) !== managed[key];
+			});
+			// Divi 4 redirected whenever the URL was not exactly the quiz string, which
+			// also dropped any other filter parameter (only topic survived). Now it
+			// redirects only when a quiz-managed filter is missing or different, and
+			// keeps every other parameter.
+			if (!needsRedirect) {
+				return;
+			}
+
+			var params = '?filter=true';
+			if (age) { params += '&age-group=' + age; }
+			if (vision) { params += '&vision-status=' + vision; }
+			if (location) { params += '&location=' + location; }
+			if (deliveryMethods) { params += '&offering_delivery_method=' + deliveryMethods; }
+			if (topic) { params += '&topic=' + topic; }
+			window.location.search.replace(/^\?/, '').split('&').forEach(function (pair) {
+				var key = decodeURIComponent(pair.split('=')[0] || '');
+				if (pair && !Object.prototype.hasOwnProperty.call(managed, key) && key !== 'topic') {
+					params += '&' + pair;
+				}
+			});
+			if (window.location.search !== params) {
+				window.location.search = params;
+			}
+		})(["\/find-services\/offerings\/","\/stories\/"]);
+		</script>
+		<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+<link href="https://www.brailleinstitute.org/fonts/atkinson.css" rel="stylesheet" crossorigin>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://gtm.brailleinstitute.org/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-TCD3ZS8');</script>
+<!-- End Google Tag Manager -->
+<!-- Funraise Button Code -->
+<script>
+(function(f,u,n,r,a,i,s,e){var data={window:window,document:document,tag:"script",data:"funraise",orgId:f,uri:u,common:n,client:r,script:a};var scripts;var funraiseScript;data.window[data.data]=data.window[data.data]||[];if(data.window[data.data].scriptIsLoading||data.window[data.data].scriptIsLoaded)return;data.window[data.data].loading=true;data.window[data.data].push("init",data);scripts=data.document.getElementsByTagName(data.tag)[0];funraiseScript=data.document.createElement(data.tag);funraiseScript.async=true;funraiseScript.src=data.uri+data.common+data.script+"?orgId="+data.orgId;scripts.parentNode.insertBefore(funraiseScript,scripts)})('119423c9-7c93-4f1e-8dec-70f9747efbc4','https://assets.funraise.io','/widget/common/2.0','/widget/client','/inject-form.js');
+</script>
+<script>
+    window.funraise.push('create', { form: 24595 });
+</script>
+<script>
+  // this custom function is using the donation payment type property as an argument to check for Bitcoin to avoid redirecting Bitcoin donations.
+  function exampleRedirect(donor, donation) {
+    if(donation.paymentType !== 'bitcoin') {
+      window.location.href = '/thanks/';
+    }
+  }
+</script>
+<script>
+  window.Funraise = window.Funraise || {};
+  window.Funraise.form = window.Funraise.form || {};
+  window.Funraise.form.onSuccess = function(donation, donor, form) {
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({
+      event: 'donationSuccess',
+      donationAmount: donation.amount,
+      dedicationType: donation.dedicationType,
+      donationCategory: donation.designation,
+      donationLocation: donation.location,
+      dedication: donation.memorialDedication,
+      companyMatch: donation.companyMatch,
+      referrer: donation.referrer,
+      sourceURL: donation.sourceURL,
+      transactionID: donation.transactionID || donation.pageId,
+      donorCity: donor.city,
+      donorState: donor.state,
+      donorCountry: donor.country,
+      formID: form.id
+    });
+  };
+</script>
+
+<script>
+jQuery( document ).ready(function() {
+    var previousSmoothScroll = window.et_pb_smooth_scroll;
+window.et_pb_smooth_scroll =  function($target, $top_section, speed, easing) {
+    previousSmoothScroll($target, $top_section, 0, 'linear' );
+}
+}); 
+</script>
+<script>
+    // Show content with fade-in effect when the page is fully loaded
+document.addEventListener('DOMContentLoaded', function() {
+  document.body.classList.add('loaded');
+});
+  </script>
+		<style id="braille-da11y-skip-link">
+		.da11y-screen-reader-text{clip:rect(1px,1px,1px,1px);-webkit-font-smoothing:subpixel-antialiased;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif;font-size:1em;font-weight:600;height:1px;letter-spacing:normal;line-height:normal;overflow:hidden;position:absolute!important;text-shadow:none;text-transform:none;width:1px}
+		.da11y-screen-reader-text:focus{clip:auto!important;background:#f1f1f1;-webkit-box-shadow:0 0 2px 2px rgba(0,0,0,.6);box-shadow:0 0 2px 2px rgba(0,0,0,.6);color:#00547a;display:block;height:auto;left:5px;padding:15px 23px 14px;text-decoration:none;top:7px;width:auto;z-index:1000000}
+		</style>
+		<link rel="icon" href="https://www.brailleinstitute.org/wp-content/uploads/2026/01/cropped-bia_b_icon-32x32.jpg" sizes="32x32" />
+<link rel="icon" href="https://www.brailleinstitute.org/wp-content/uploads/2026/01/cropped-bia_b_icon-192x192.jpg" sizes="192x192" />
+<link rel="apple-touch-icon" href="https://www.brailleinstitute.org/wp-content/uploads/2026/01/cropped-bia_b_icon-180x180.jpg" />
+<meta name="msapplication-TileImage" content="https://www.brailleinstitute.org/wp-content/uploads/2026/01/cropped-bia_b_icon-270x270.jpg" />
+<link rel="stylesheet" id="et-divi-customizer-tb-28018-tb-15282-tb-27950-cached-inline-styles" href="https://www.brailleinstitute.org/wp-content/et-cache/global/et-divi-customizer-tb-28018-tb-15282-tb-27950.min.css?ver=1795133963" /><link rel="stylesheet" id="et-core-unified-tb-28018-tb-15282-tb-27950-cached-inline-styles" href="https://www.brailleinstitute.org/wp-content/et-cache/notfound/et-core-unified-tb-28018-tb-15282-tb-27950.min.css?ver=1795133964" /><style class="et-vb-global-data et-vb-global-fonts">:root{--et_global_heading_font: 'Open Sans';--et_global_body_font: 'Open Sans';--et_global_heading_font_weight: 500;--et_global_body_font_weight: 500;--et_global_body_font_size: 24px;--et_global_body_font_height: 1.4em;}body{line-height:var(--et_global_body_font_height);font-size:var(--et_global_body_font_size);}@media only screen and ( max-width: 980px ){:root{--et_global_body_font_size:16px;}}</style><style class="et-vb-global-data et-vb-global-numeric-vars">:root{--et_global_heading_font: '';--et_global_body_font: '';}</style><!-- BIAOM_STYLES_002 -->
+<link rel="stylesheet" id="biaom-styles" href="https://www.brailleinstitute.org/wp-content/plugins/BIA-New-Offering-Manager/src/assets/css/styles.css?ver=1794935754"></stylesheet></head>
+<body class="error404 wp-theme-Divi wp-child-theme-braille-divi et-tb-has-template et-tb-has-header et-tb-has-body et-tb-has-footer et_pb_button_helper_class et_cover_background et_pb_gutter et_pb_gutters3 et_divi_theme et-db">
+	<div id="page-container">
+<div id="et-boc" class="et-boc">
+			
+		<header class="et-l et-l--header">
+			<div class="et_builder_inner_content">
+		<div class="et_pb_section_0_tb_header et_pb_section et_section_regular et_block_section pattern-alert preset--module--divi-section--c3d9fbdc-04cb-4811-85f0-13001a8a559d">
+<div class="et_pb_row_0_tb_header et_pb_row et_pb_gutters2 et_block_row preset--module--divi-row--49bfb566-63c5-456a-b5da-6cc9d7d12d8c">
+<div class="et_pb_column_0_tb_header et_pb_column et_pb_column_4_4 et-last-child et_block_column et_pb_css_mix_blend_mode_passthrough preset--module--divi-column--bbefce03-df97-45d9-8624-7a4b03e44e5c">
+<div class="et_pb_text_0_tb_header et_pb_text et_pb_bg_layout_light et_pb_module et_block_module preset--module--divi-text--bb554217-383b-4180-b5ec-76b6e735a572"><div class="et_pb_text_inner"><h2>Your gift goes 2X as far <span style="font-weight:400;">through our GivingTuesday Match!</span>  <a href="https://www.brailleinstitute.org/give-now/?utm_source=webpage1&utm_medium=alert_bar&utm_campaign=fy27givingtuesday_27DQHAD1&utm_content=alert_bar1-general">Double your impact now.</a></h2>
+</div></div>
+
+<div class="et_pb_text_1_tb_header et_pb_text et_pb_bg_layout_light et_pb_module et_block_module preset--module--divi-text--default"></div>
+</div>
+</div>
+</div>
+
+<div class="et_pb_section_1_tb_header et_pb_section et_section_regular et_block_section preset--module--divi-section--c3d9fbdc-04cb-4811-85f0-13001a8a559d">
+<div class="et_pb_row_1_tb_header et_pb_row et_pb_row_5col et_pb_gutters1 et_block_row et_block_row_5col flex-parent preset--module--divi-row--default">
+<div class="et_pb_column_1_tb_header et_pb_column et_pb_column_1_5 et_block_column et_pb_css_mix_blend_mode_passthrough flex-child preset--module--divi-column--default">
+<div class="et_pb_image_0_tb_header et_pb_image et_pb_module et_block_module preset--module--divi-image--48824e43-c812-488a-9e79-9b3eda708bdf"><a href="https://www.brailleinstitute.org/"><span class="et_pb_image_wrap"><img fetchpriority="high" decoding="async" src="https://www.brailleinstitute.org/wp-content/uploads/2025/03/logo-white_AtkinsonNew.png" width="680" height="232" srcset="https://www.brailleinstitute.org/wp-content/uploads/2025/03/logo-white_AtkinsonNew.png 680w, https://www.brailleinstitute.org/wp-content/uploads/2025/03/logo-white_AtkinsonNew-480x164.png 480w" sizes="(min-width: 0px) and (max-width: 480px) 480px, (min-width: 481px) 680px, 100vw" class="wp-image-18289" alt="Braille Institute logo" title="logo-white_AtkinsonNew" /></span></a></div>
+</div>
+
+<div class="et_pb_column_2_tb_header et_pb_column et_pb_column_1_5 et_block_column et_pb_css_mix_blend_mode_passthrough flex-child flex-grow preset--module--divi-column--default">
+<div class="et_pb_module et_pb_button_module_wrapper et_pb_button_0_tb_header_wrapper preset--module--divi-button--f02c8cf2-094d-4565-a6bd-c095e8f66083_wrapper"><a class="et_pb_button_0_tb_header et_pb_button et_pb_bg_layout_dark et_pb_module et_block_module menu-button preset--module--divi-button--f02c8cf2-094d-4565-a6bd-c095e8f66083"><span class="et-pb-parallax-content">Menu</span></a></div>
+</div>
+
+<div class="et_pb_column_3_tb_header et_pb_column et_pb_column_1_5 et_block_column et_pb_css_mix_blend_mode_passthrough flex-child flex-right preset--module--divi-column--default">
+<div class="et_pb_code_0_tb_header et_pb_code et_pb_module"><div class="et_pb_code_inner"><div class="bd-contrast bd-contrast--bar">
+  <button type="button" class="bd-contrast__toggle" aria-expanded="false" aria-controls="bd-contrast-bar">Text Size &amp; Contrast</button>
+  <div class="bd-contrast__panel" id="bd-contrast-bar" role="group" aria-label="Text size and contrast" hidden>
+    <div class="bd-contrast__option">
+      <input type="checkbox" id="bd-contrast-bar-large" data-bd-contrast="large">
+      <label for="bd-contrast-bar-large">Large Text</label>
+    </div>
+    <div class="bd-contrast__option">
+      <input type="checkbox" id="bd-contrast-bar-light" data-bd-contrast="light">
+      <label for="bd-contrast-bar-light">Light Mode</label>
+    </div>
+    <div class="bd-contrast__option">
+      <input type="checkbox" id="bd-contrast-bar-dark" data-bd-contrast="dark">
+      <label for="bd-contrast-bar-dark">Dark Mode</label>
+    </div>
+  </div>
+</div></div></div>
+</div>
+
+<div class="et_pb_column_4_tb_header et_pb_column et_pb_column_1_5 et_block_column et_pb_css_mix_blend_mode_passthrough flex-child flex-right search-column preset--module--divi-column--default">
+<div class="et_pb_module et_pb_button_module_wrapper et_pb_button_1_tb_header_wrapper preset--module--divi-button--ac048b8b-3e76-4551-83f6-2deb87ce8e08_wrapper"><a class="et_pb_button_1_tb_header et_pb_button et_pb_bg_layout_dark et_pb_module et_block_module button-search preset--module--divi-button--ac048b8b-3e76-4551-83f6-2deb87ce8e08"><span class="et-pb-parallax-content"> </span></a></div>
+
+<div class="et_pb_search_0_tb_header et_pb_search et_pb_bg_layout_light et_pb_module et_block_module preset--module--divi-search--default"><form class="et_pb_searchform" method="get" role="search" action="https://www.brailleinstitute.org/"><div><label class="screen-reader-text" for="s">Search for:</label><input name="s" class="et_pb_s" type="text" placeholder="" value="" /><input name="et_pb_searchform_submit" type="hidden" value="et_search_process" /><input name="et_pb_include_pages" type="hidden" value="yes" /><input name="et_pb_include_posts" type="hidden" value="yes" /><input class="et_pb_searchsubmit" type="submit" value="Search" /></div></form></div>
+
+<div class="et_pb_module et_pb_button_module_wrapper et_pb_button_2_tb_header_wrapper preset--module--divi-button--dec8e7f3-3276-4e26-9418-3e04633819ed_wrapper"><a class="et_pb_button_2_tb_header et_pb_button et_pb_bg_layout_dark et_pb_module et_block_module button-search-close preset--module--divi-button--dec8e7f3-3276-4e26-9418-3e04633819ed"><span class="et-pb-parallax-content"> </span></a></div>
+</div>
+
+<div class="et_pb_column_5_tb_header et_pb_column et_pb_column_1_5 et-last-child et_block_column et_pb_css_mix_blend_mode_passthrough flex-child flex-right preset--module--divi-column--default">
+<div class="et_pb_text_2_tb_header et_pb_text et_pb_bg_layout_light et_pb_module et_block_module text-fit cta cta--sky preset--module--divi-text--7b4a82cf-df6d-47aa-9be3-a0defdf34478"><div class="et_pb_text_inner"><p><a href="/give">Give</a></p>
+</div></div>
+</div>
+</div>
+</div>
+
+<div class="et_pb_section_2_tb_header et_pb_section et_section_regular et_block_section menu-panel preset--module--divi-section--c3d9fbdc-04cb-4811-85f0-13001a8a559d">
+<div class="et_pb_row_2_tb_header et_pb_row et_pb_gutters1 et_block_row flex-parent preset--module--divi-row--74bc92c8-e989-4e9b-949b-3a04c6a43e04">
+<div class="et_pb_column_6_tb_header et_pb_column et_pb_column_1_2 et_block_column et_pb_css_mix_blend_mode_passthrough flex-inline flex-left preset--module--divi-column--default">
+<div class="et_pb_image_1_tb_header et_pb_image et_pb_module et_block_module preset--module--divi-image--48824e43-c812-488a-9e79-9b3eda708bdf"><a href="https://www.brailleinstitute.org/"><span class="et_pb_image_wrap"><img fetchpriority="high" decoding="async" src="https://www.brailleinstitute.org/wp-content/uploads/2025/03/logo-white_AtkinsonNew.png" width="680" height="232" srcset="https://www.brailleinstitute.org/wp-content/uploads/2025/03/logo-white_AtkinsonNew.png 680w, https://www.brailleinstitute.org/wp-content/uploads/2025/03/logo-white_AtkinsonNew-480x164.png 480w" sizes="(min-width: 0px) and (max-width: 480px) 480px, (min-width: 481px) 680px, 100vw" class="wp-image-18289" alt="Braille Institute logo" title="logo-white_AtkinsonNew" /></span></a></div>
+</div>
+
+<div class="et_pb_column_7_tb_header et_pb_column et_pb_column_1_2 et-last-child et_block_column et_pb_css_mix_blend_mode_passthrough flex-inline flex-left preset--module--divi-column--default">
+<div class="et_pb_module et_pb_button_module_wrapper et_pb_button_3_tb_header_wrapper preset--module--divi-button--919b0e5e-9568-439e-9b9b-6d9ed0e5d50d_wrapper"><a class="et_pb_button_3_tb_header et_pb_button et_pb_bg_layout_dark et_pb_module et_block_module menu-button cta-secondary preset--module--divi-button--919b0e5e-9568-439e-9b9b-6d9ed0e5d50d" data-icon=""><span class="et-pb-parallax-content">Menu</span></a></div>
+</div>
+</div>
+
+<div class="et_pb_row_3_tb_header et_pb_row et_pb_gutters2 et_block_row preset--module--divi-row--912df791-d84b-4ce0-88ff-366ab41d7226">
+<div class="et_pb_column_8_tb_header et_pb_column et_pb_column_1_2 et_block_column et_pb_css_mix_blend_mode_passthrough flex-inline flex-left preset--module--divi-column--default">
+<div class="et_pb_code_1_tb_header et_pb_code et_pb_module"><div class="et_pb_code_inner"><div class="bd-contrast bd-contrast--menu">
+  <button type="button" class="bd-contrast__toggle" aria-expanded="false" aria-controls="bd-contrast-menu">Text Size &amp; Contrast</button>
+  <div class="bd-contrast__panel" id="bd-contrast-menu" role="group" aria-label="Text size and contrast" hidden>
+    <div class="bd-contrast__option">
+      <input type="checkbox" id="bd-contrast-menu-large" data-bd-contrast="large">
+      <label for="bd-contrast-menu-large">Large Text</label>
+    </div>
+    <div class="bd-contrast__option">
+      <input type="checkbox" id="bd-contrast-menu-light" data-bd-contrast="light">
+      <label for="bd-contrast-menu-light">Light Mode</label>
+    </div>
+    <div class="bd-contrast__option">
+      <input type="checkbox" id="bd-contrast-menu-dark" data-bd-contrast="dark">
+      <label for="bd-contrast-menu-dark">Dark Mode</label>
+    </div>
+  </div>
+</div></div></div>
+</div>
+
+<div class="et_pb_column_9_tb_header et_pb_column et_pb_column_1_2 et-last-child et_block_column et_pb_css_mix_blend_mode_passthrough preset--module--divi-column--default">
+<div class="et_pb_code_2_tb_header et_pb_code et_pb_module"><div class="et_pb_code_inner"><div class="gtranslate_wrapper" id="gt-wrapper-14221702"></div></div></div>
+</div>
+</div>
+
+<div class="et_pb_row_4_tb_header et_pb_row et_pb_gutters2 et_block_row preset--module--divi-row--912df791-d84b-4ce0-88ff-366ab41d7226">
+<div class="et_pb_column_10_tb_header et_pb_column et_pb_column_4_4 et-last-child et_block_column et_pb_css_mix_blend_mode_passthrough flex-parent preset--module--divi-column--default">
+<div class="et_pb_text_3_tb_header et_pb_text et_pb_bg_layout_light et_pb_module et_block_module text-fit cta flex-child preset--module--divi-text--9c1023d4-3359-4151-9c2b-7917c43b44c6"><div class="et_pb_text_inner"><p><a href="/take-our-quiz">Take Our Quiz</a></p>
+</div></div>
+
+<div class="et_pb_text_4_tb_header et_pb_text et_pb_bg_layout_light et_pb_module et_block_module text-fit cta flex-child preset--module--divi-text--9c1023d4-3359-4151-9c2b-7917c43b44c6"><div class="et_pb_text_inner"><p><a href="/join-braille-institute">Ready to Join?</a></p>
+</div></div>
+</div>
+</div>
+
+<div class="et_pb_row_5_tb_header et_pb_row et_pb_row_3-4_1-4 et_pb_gutters1 et_block_row et_block_row_3-4_1-4 flex-parent preset--module--divi-row--13c04d47-34b2-4e30-bc6a-66f55267d001">
+<div class="et_pb_column_11_tb_header et_pb_column et_pb_column_3_4 et_block_column et_pb_css_mix_blend_mode_passthrough flex-child preset--module--divi-column--default">
+<div class="et_pb_text_5_tb_header et_pb_text et_pb_bg_layout_light et_pb_module et_block_module flex-child preset--module--divi-text--f465b9ee-1e5e-44cd-ba25-fc28d9e92122"><div class="et_pb_text_inner"><p><a href="/who-we-serve">Who We Serve</a></p>
+</div></div>
+</div>
+
+<div class="et_pb_column_12_tb_header et_pb_column et_pb_column_1_4 et-last-child et_block_column et_pb_css_mix_blend_mode_passthrough flex-child preset--module--divi-column--default">
+<div class="et_pb_module et_pb_button_module_wrapper et_pb_button_4_tb_header_wrapper preset--module--divi-button--587dc9eb-6868-4221-9321-ee43d061b18a_wrapper"><a class="et_pb_button_4_tb_header et_pb_button et_pb_bg_layout_dark et_pb_module et_block_module submenu-button flex-child preset--module--divi-button--587dc9eb-6868-4221-9321-ee43d061b18a"><span class="et-pb-parallax-content"> </span></a></div>
+</div>
+</div>
+
+<div class="et_pb_row_6_tb_header et_pb_row et_pb_gutters2 et_block_row preset--module--divi-row--6ca2367b-acdf-4382-9028-f32447f61a59">
+<div class="et_pb_column_13_tb_header et_pb_column et_pb_column_4_4 et-last-child et_block_column et_pb_css_mix_blend_mode_passthrough preset--module--divi-column--default">
+<div class="et_pb_text_6_tb_header et_pb_text et_pb_bg_layout_light et_pb_module et_block_module submenu preset--module--divi-text--813b46da-42fa-4e3f-bade-11c3a4184470"><div class="et_pb_text_inner"><ul>
+<li><a href="/who-we-serve/new-to-braille-institute"><span>New to Braille Institute</span></a></li>
+<li><a href="/who-we-serve/current-student/"><span>Current Braille Institute Student</span></a></li>
+<li><a href="/who-we-serve/healthcare-professional/"><span>Healthcare Professional</span></a></li>
+<li><a href="/who-we-serve/educator/"><span>Educator</span></a></li>
+<li><a href="/who-we-serve/information-for-caregivers/"><span> Caregivers</span></a></li>
+</ul>
+</div></div>
+</div>
+</div>
+
+<div class="et_pb_row_7_tb_header et_pb_row et_pb_row_3-4_1-4 et_pb_gutters1 et_block_row et_block_row_3-4_1-4 flex-parent preset--module--divi-row--13c04d47-34b2-4e30-bc6a-66f55267d001">
+<div class="et_pb_column_14_tb_header et_pb_column et_pb_column_3_4 et_block_column et_pb_css_mix_blend_mode_passthrough flex-child preset--module--divi-column--default">
+<div class="et_pb_text_7_tb_header et_pb_text et_pb_bg_layout_light et_pb_module et_block_module flex-child preset--module--divi-text--f465b9ee-1e5e-44cd-ba25-fc28d9e92122"><div class="et_pb_text_inner"><p><a href="/find-services">Find Services</a></p>
+</div></div>
+</div>
+
+<div class="et_pb_column_15_tb_header et_pb_column et_pb_column_1_4 et-last-child et_block_column et_pb_css_mix_blend_mode_passthrough flex-child preset--module--divi-column--default">
+<div class="et_pb_module et_pb_button_module_wrapper et_pb_button_5_tb_header_wrapper preset--module--divi-button--587dc9eb-6868-4221-9321-ee43d061b18a_wrapper"><a class="et_pb_button_5_tb_header et_pb_button et_pb_bg_layout_dark et_pb_module et_block_module submenu-button flex-child preset--module--divi-button--587dc9eb-6868-4221-9321-ee43d061b18a"><span class="et-pb-parallax-content"> </span></a></div>
+</div>
+</div>
+
+<div class="et_pb_row_8_tb_header et_pb_row et_pb_gutters2 et_block_row preset--module--divi-row--6ca2367b-acdf-4382-9028-f32447f61a59">
+<div class="et_pb_column_16_tb_header et_pb_column et_pb_column_4_4 et-last-child et_block_column et_pb_css_mix_blend_mode_passthrough preset--module--divi-column--default">
+<div class="et_pb_text_8_tb_header et_pb_text et_pb_bg_layout_light et_pb_module et_block_module submenu preset--module--divi-text--813b46da-42fa-4e3f-bade-11c3a4184470"><div class="et_pb_text_inner"><ul>
+<li><a href="/find-services/offerings">All Offerings</a></li>
+<li><a href="/find-services/adults">Services for Adults</a></li>
+<li><a href="/find-services/classes-and-workshops/">Classes &amp; Workshops</a></li>
+<li><a href="/find-services/children/">Services for Children (0–6 years old)</a></li>
+<li><a href="/find-services/youth/">Services for Youth</a></li>
+<li><a href="https://shop.brailleinstitute.org/">Shop</a></li>
+<li><a href="/find-services/ceu-credits/">CEU Credits</a></li>
+</ul>
+</div></div>
+</div>
+</div>
+
+<div class="et_pb_row_9_tb_header et_pb_row et_pb_row_3-4_1-4 et_pb_gutters1 et_block_row et_block_row_3-4_1-4 flex-parent preset--module--divi-row--13c04d47-34b2-4e30-bc6a-66f55267d001">
+<div class="et_pb_column_17_tb_header et_pb_column et_pb_column_3_4 et_block_column et_pb_css_mix_blend_mode_passthrough flex-child preset--module--divi-column--default">
+<div class="et_pb_text_9_tb_header et_pb_text et_pb_bg_layout_light et_pb_module et_block_module flex-child preset--module--divi-text--f465b9ee-1e5e-44cd-ba25-fc28d9e92122"><div class="et_pb_text_inner"><p><a href="/library">Explore Library</a></p>
+</div></div>
+</div>
+
+<div class="et_pb_column_18_tb_header et_pb_column et_pb_column_1_4 et-last-child et_block_column et_pb_css_mix_blend_mode_passthrough flex-child preset--module--divi-column--default">
+<div class="et_pb_module et_pb_button_module_wrapper et_pb_button_6_tb_header_wrapper preset--module--divi-button--587dc9eb-6868-4221-9321-ee43d061b18a_wrapper"><a class="et_pb_button_6_tb_header et_pb_button et_pb_bg_layout_dark et_pb_module et_block_module submenu-button flex-child preset--module--divi-button--587dc9eb-6868-4221-9321-ee43d061b18a"><span class="et-pb-parallax-content"> </span></a></div>
+</div>
+</div>
+
+<div class="et_pb_row_10_tb_header et_pb_row et_pb_gutters2 et_block_row preset--module--divi-row--6ca2367b-acdf-4382-9028-f32447f61a59">
+<div class="et_pb_column_19_tb_header et_pb_column et_pb_column_4_4 et-last-child et_block_column et_pb_css_mix_blend_mode_passthrough preset--module--divi-column--default">
+<div class="et_pb_text_10_tb_header et_pb_text et_pb_bg_layout_light et_pb_module et_block_module submenu preset--module--divi-text--813b46da-42fa-4e3f-bade-11c3a4184470"><div class="et_pb_text_inner"><ul>
+<li><a href="/library/membership/">Become a Library Patron</a></li>
+<li><a href="/library/additional-services/">Additional Library Services</a></li>
+<li><a href="/library/history/">Library History</a></li>
+<li><a href="/library/dots-for-tots/">Dots for Tots</a></li>
+<li><a href="/library/summer-reading/">Summer Reading</a></li>
+<li><a href="/library/telephone-reader-program/">Telephone Reader Program</a></li>
+<li><a href="https://bils.klas.com/" target="_blank">Catalog</a></li>
+<li><a href="/library/download-books-through-bard/">Download Books through BARD</a></li>
+<li><a href="/library/the-librarian/">The Librarian</a></li>
+<li><a href="/library/library-offerings/">Library Classes, Workshops, and Services</a></li>
+</ul>
+</div></div>
+</div>
+</div>
+
+<div class="et_pb_row_11_tb_header et_pb_row et_pb_row_3-4_1-4 et_pb_gutters1 et_block_row et_block_row_3-4_1-4 flex-parent preset--module--divi-row--13c04d47-34b2-4e30-bc6a-66f55267d001">
+<div class="et_pb_column_20_tb_header et_pb_column et_pb_column_3_4 et_block_column et_pb_css_mix_blend_mode_passthrough flex-child preset--module--divi-column--default">
+<div class="et_pb_text_11_tb_header et_pb_text et_pb_bg_layout_light et_pb_module et_block_module flex-child preset--module--divi-text--f465b9ee-1e5e-44cd-ba25-fc28d9e92122"><div class="et_pb_text_inner"><p><a href="/life-with-vision-loss">Life with Vision Loss</a></p>
+</div></div>
+</div>
+
+<div class="et_pb_column_21_tb_header et_pb_column et_pb_column_1_4 et-last-child et_block_column et_pb_css_mix_blend_mode_passthrough flex-child preset--module--divi-column--default">
+<div class="et_pb_module et_pb_button_module_wrapper et_pb_button_7_tb_header_wrapper preset--module--divi-button--587dc9eb-6868-4221-9321-ee43d061b18a_wrapper"><a class="et_pb_button_7_tb_header et_pb_button et_pb_bg_layout_dark et_pb_module et_block_module submenu-button flex-child preset--module--divi-button--587dc9eb-6868-4221-9321-ee43d061b18a"><span class="et-pb-parallax-content"> </span></a></div>
+</div>
+</div>
+
+<div class="et_pb_row_12_tb_header et_pb_row et_pb_gutters2 et_block_row preset--module--divi-row--6ca2367b-acdf-4382-9028-f32447f61a59">
+<div class="et_pb_column_22_tb_header et_pb_column et_pb_column_4_4 et-last-child et_block_column et_pb_css_mix_blend_mode_passthrough preset--module--divi-column--default">
+<div class="et_pb_text_12_tb_header et_pb_text et_pb_bg_layout_light et_pb_module et_block_module submenu preset--module--divi-text--813b46da-42fa-4e3f-bade-11c3a4184470"><div class="et_pb_text_inner"><ul>
+<li><a href="/life-with-vision-loss/conditions-and-symptoms/">Conditions &amp; Symptoms</a></li>
+<li><a href="/find-services/adults/support-groups/">Support Groups</a></li>
+<li><a href="/life-with-vision-loss/learning-materials/">Learning Materials</a></li>
+</ul>
+</div></div>
+</div>
+</div>
+
+<div class="et_pb_row_13_tb_header et_pb_row et_pb_gutters1 et_block_row flex-parent preset--module--divi-row--13c04d47-34b2-4e30-bc6a-66f55267d001">
+<div class="et_pb_column_23_tb_header et_pb_column et_pb_column_4_4 et-last-child et_block_column et_pb_css_mix_blend_mode_passthrough preset--module--divi-column--default">
+<div class="et_pb_text_13_tb_header et_pb_text et_pb_bg_layout_light et_pb_module et_block_module submenu ancillary-links preset--module--divi-text--813b46da-42fa-4e3f-bade-11c3a4184470"><div class="et_pb_text_inner"><ul>
+<li><a href="/access-solutions-consulting/"><strong>Access Solutions Consulting</strong></a></li>
+<li><a href="/about-us/get-involved/"><strong>Get Involved</strong></a></li>
+<li><a href="/experts/"><strong>Our Experts</strong></a></li>
+<li><a href="/locations/"><strong>Locations</strong></a></li>
+<li><a href="/about-us/"><strong>About Us</strong></a></li>
+<li><a href="/give/"><strong>Give</strong></a></li>
+<li><a href="https://shop.brailleinstitute.org/"><strong>Shop</strong></a></li>
+<li><a href="/contact/"><strong>Contact Us</strong></a></li>
+<li><a href="/my-account/"><strong>My Workshops Account</strong></a></li>
+</ul>
+</div></div>
+</div>
+</div>
+
+<div class="et_pb_row_14_tb_header et_pb_row et_pb_gutters1 et_block_row flex-parent preset--module--divi-row--13c04d47-34b2-4e30-bc6a-66f55267d001">
+<div class="et_pb_column_24_tb_header et_pb_column et_pb_column_4_4 et-last-child et_block_column et_pb_css_mix_blend_mode_passthrough preset--module--divi-column--default">
+<div class="et_pb_text_14_tb_header et_pb_text et_pb_bg_layout_light et_pb_module et_block_module text-fit cta cta--sky preset--module--divi-text--7b4a82cf-df6d-47aa-9be3-a0defdf34478"><div class="et_pb_text_inner"><p><a href="/give">Give</a></p>
+</div></div>
+</div>
+</div>
+
+<div class="et_pb_row_15_tb_header et_pb_row et_pb_row_3-4_1-4 et_pb_gutters3 et_block_row et_block_row_3-4_1-4 pattern-font-callout preset--module--divi-row--d5a1a1dc-7f09-4aa7-9353-a0b77dd5ba05">
+<div class="et_pb_column_25_tb_header et_pb_column et_pb_column_3_4 et_block_column et_pb_css_mix_blend_mode_passthrough preset--module--divi-column--bbefce03-df97-45d9-8624-7a4b03e44e5c">
+<div class="et_pb_text_15_tb_header et_pb_text et_pb_bg_layout_light et_pb_module et_block_module preset--module--divi-text--4c2af042-4b2e-47fc-80ce-5a35cd0f89a2"><div class="et_pb_text_inner"><p>Download our free accessible font, <a href="/freefont/">Atkinson Hyperlegible</a></p>
+</div></div>
+</div>
+
+<div class="et_pb_column_26_tb_header et_pb_column et_pb_column_1_4 et-last-child et_block_column et_pb_css_mix_blend_mode_passthrough preset--module--divi-column--default">
+<div class="et_pb_image_2_tb_header et_pb_image et_pb_module et_block_module preset--module--divi-image--48824e43-c812-488a-9e79-9b3eda708bdf"><span class="et_pb_image_wrap"><img decoding="async" src="https://www.brailleinstitute.org/wp-content/uploads/2024/03/Frame-844.png" width="270" height="248" srcset="https://www.brailleinstitute.org/wp-content/uploads/2024/03/Frame-844.png 270w" sizes="(max-width: 270px) 100vw, 270px" class="wp-image-8634" alt="Upper and lowercase letter A set in the Atkinson Hyperlegible font" /></span></div>
+</div>
+</div>
+</div>
+		</div>
+	</header>
+	<div id="et-main-area">
+	
+    <div id="main-content">
+    <div class="et-l et-l--body">
+			<div class="et_builder_inner_content">
+		<div class="et_pb_section_0_tb_body et_pb_section et_section_regular et_block_section preset--module--divi-section--default"><div class="et_pb_row_0_tb_body et_pb_row et_pb_gutters2 et_block_row preset--module--divi-row--default"><div class="et_pb_column_0_tb_body et_pb_column et_pb_column_4_4 et-last-child et_block_column et_pb_css_mix_blend_mode_passthrough preset--module--divi-column--default"><div class="et_pb_text_0_tb_body et_pb_text et_pb_bg_layout_light et_pb_module et_block_module preset--module--divi-text--37c78eec-d31b-4631-affe-1d0b381afff7"><div class="et_pb_text_inner"><h1>404 Page Not Found</h1>
+<p>Oops. Looks like what you are looking for is no longer here.</p>
+</div></div><div class="et_pb_text_1_tb_body et_pb_text et_pb_bg_layout_light et_pb_module et_block_module preset--module--divi-text--default"><div class="et_pb_text_inner"><p>Maybe something below can help...</p>
+</div></div></div></div><div class="et_pb_row_1_tb_body et_pb_row et_pb_gutters2 et_block_row preset--module--divi-row--default"><div class="et_pb_column_1_tb_body et_pb_column et_pb_column_2_5 et_block_column et_pb_css_mix_blend_mode_passthrough preset--module--divi-column--default"><div class="et_pb_text_2_tb_body et_pb_text et_pb_bg_layout_light et_clickable et_pb_module et_block_module text-fit cta preset--module--divi-text--9c1023d4-3359-4151-9c2b-7917c43b44c6"><div class="et_pb_text_inner"><p><a href="https://www.brailleinstitute.org/">Home page</a></p>
+</div></div><div class="et_pb_text_3_tb_body et_pb_text et_pb_bg_layout_light et_clickable et_pb_module et_block_module text-fit cta preset--module--divi-text--9c1023d4-3359-4151-9c2b-7917c43b44c6"><div class="et_pb_text_inner"><p><a href="/find-services/classes-and-workshops/">Classes & Workshops</a></p>
+</div></div><div class="et_pb_text_4_tb_body et_pb_text et_pb_bg_layout_light et_clickable et_pb_module et_block_module text-fit cta preset--module--divi-text--9c1023d4-3359-4151-9c2b-7917c43b44c6"><div class="et_pb_text_inner"><p><a href="/join-braille-institute/">Become a Student</a></p>
+</div></div><div class="et_pb_text_5_tb_body et_pb_text et_pb_bg_layout_light et_clickable et_pb_module et_block_module text-fit cta preset--module--divi-text--9c1023d4-3359-4151-9c2b-7917c43b44c6"><div class="et_pb_text_inner"><p><a href="/contact/">Contact Us</a></p>
+</div></div></div><div class="et_pb_column_2_tb_body et_pb_column et_pb_column_3_5 et-last-child et_block_column et_pb_css_mix_blend_mode_passthrough preset--module--divi-column--default"><div class="et_pb_image_0_tb_body et_pb_image et_pb_module et_block_module preset--module--divi-image--default"><span class="et_pb_image_wrap"><img decoding="async" src="https://www.brailleinstitute.org/wp-content/uploads/2024/09/404.jpg" width="1200" height="793" srcset="https://www.brailleinstitute.org/wp-content/uploads/2024/09/404.jpg 1200w, https://www.brailleinstitute.org/wp-content/uploads/2024/09/404-980x648.jpg 980w, https://www.brailleinstitute.org/wp-content/uploads/2024/09/404-480x317.jpg 480w" sizes="(min-width: 0px) and (max-width: 480px) 480px, (min-width: 481px) and (max-width: 980px) 980px, (min-width: 981px) 1200px, 100vw" class="wp-image-15309" title="404" /></span></div></div></div></div>
+		</div>
+	</div>
+	    </div>
+    
+	<footer class="et-l et-l--footer">
+			<div class="et_builder_inner_content">
+		<div class="et_pb_section_0_tb_footer et_pb_section et_section_regular et_block_section preset--module--divi-section--c3d9fbdc-04cb-4811-85f0-13001a8a559d"><div class="et_pb_row_0_tb_footer et_pb_row et_pb_gutters2 et_block_row preset--module--divi-row--default"><div class="et_pb_column_0_tb_footer et_pb_column et_pb_column_4_4 et-last-child et_block_column et_pb_css_mix_blend_mode_passthrough preset--module--divi-column--default"><div class="et_pb_text_0_tb_footer et_pb_text et_pb_bg_layout_light et_pb_module et_block_module preset--module--divi-text--default"><div class="et_pb_text_inner"><h2>Give Us Your Feedback</h2>
+<p>You may have noticed our new look!<br />
+Help us improve the new website by taking our <a href="https://www.surveymonkey.com/r/5Z8J6ZX" target="_blank">quick survey</a>.</p>
+</div></div></div></div></div>
+
+<div class="et_pb_section_1_tb_footer et_pb_section et_section_regular et_flex_section preset--module--divi-section--default"><div class="et_pb_row_1_tb_footer et_pb_row et_flex_row preset--module--divi-row--default"><div class="et_pb_column_1_tb_footer et_pb_column et_flex_column et_pb_css_mix_blend_mode_passthrough et_flex_column_2_5 et_flex_column_2_5_tablet et_flex_column_24_24_phone preset--module--divi-column--default"><div class="et_pb_image_0_tb_footer et_pb_image et_pb_image_sticky et_pb_module et_block_module preset--module--divi-image--48824e43-c812-488a-9e79-9b3eda708bdf"><span class="et_pb_image_wrap"><img decoding="async" src="https://www.brailleinstitute.org/wp-content/uploads/2025/03/logo-white_AtkinsonNew.png" width="680" height="232" srcset="https://www.brailleinstitute.org/wp-content/uploads/2025/03/logo-white_AtkinsonNew.png 680w, https://www.brailleinstitute.org/wp-content/uploads/2025/03/logo-white_AtkinsonNew-480x164.png 480w" sizes="(min-width: 0px) and (max-width: 480px) 480px, (min-width: 481px) 680px, 100vw" class="wp-image-18289" alt="Braille Institute logo" title="logo-white_AtkinsonNew" /></span></div><div class="et_pb_text_1_tb_footer et_pb_text et_pb_bg_layout_light et_pb_module et_block_module preset--module--divi-text--default"><div class="et_pb_text_inner"><p><a href="tel:1-800-272-4553">1-800-BRAILLE (272-4553)</a></p>
+<p>Braille Institute of America, Inc<br />
+741 N. Vermont Avenue<br />
+Los Angeles, CA 90029</p>
+</div></div><div class="et_pb_text_2_tb_footer et_pb_text et_pb_bg_layout_light et_clickable et_pb_module et_block_module text-fit cta cta--sky preset--module--divi-text--7b4a82cf-df6d-47aa-9be3-a0defdf34478"><div class="et_pb_text_inner"><p><a href="/contact">Contact Us</a></p>
+</div></div></div><div class="et_pb_column_2_tb_footer et_pb_column et-last-child et_flex_column et_pb_css_mix_blend_mode_passthrough et_flex_column_3_5 et_flex_column_24_24_tablet et_flex_column_24_24_phone preset--module--divi-column--default"><div class="et_pb_row_2_tb_footer et_pb_row et_pb_row_nested et_flex_row preset--module--divi-row--default"><div class="et_pb_column_3_tb_footer et_pb_column et_flex_column et_pb_css_mix_blend_mode_passthrough et_flex_column_24_24 et_flex_column_24_24_tablet et_flex_column_24_24_phone column-footer-give-left preset--module--divi-column--bbefce03-df97-45d9-8624-7a4b03e44e5c"><div class="et_pb_text_3_tb_footer et_pb_text et_pb_bg_layout_light et_pb_module et_flex_module preset--module--divi-text--c0ce0524-c004-45bd-a505-8120551d88d1"><div class="et_pb_text_inner"><p>Generous donors create futures with no boundaries in sight.</p>
+</div></div><div class="et_pb_text_4_tb_footer et_pb_text et_pb_bg_layout_light et_pb_module et_flex_module preset--module--divi-text--default"><div class="et_pb_text_inner"><p>Donate today to make a difference. </p>
+</div></div><div class="et_pb_text_5_tb_footer et_pb_text et_pb_bg_layout_light et_clickable et_pb_module et_flex_module text-fit cta preset--module--divi-text--9c1023d4-3359-4151-9c2b-7917c43b44c6"><div class="et_pb_text_inner"><p><a href="/give">Give</a></p>
+</div></div></div><div class="et_pb_column_4_tb_footer et_pb_column et-last-child et_block_column et_pb_css_mix_blend_mode_passthrough et_flex_column_24_24 et_flex_column_24_24_tablet column-footer-give-right preset--module--divi-column--default"><div class="et_pb_image_1_tb_footer et_pb_image et_pb_image_sticky et_pb_module et_flex_module image-fit preset--module--divi-image--48db85d5-4f40-4c17-aaef-b17cc2dfab71"><span class="et_pb_image_wrap"><img decoding="async" src="https://www.brailleinstitute.org/wp-content/uploads/2024/05/girl_on_swing-1.jpg" width="700" height="996" srcset="https://www.brailleinstitute.org/wp-content/uploads/2024/05/girl_on_swing-1.jpg 700w, https://www.brailleinstitute.org/wp-content/uploads/2024/05/girl_on_swing-1-480x683.jpg 480w" sizes="(min-width: 0px) and (max-width: 480px) 480px, (min-width: 481px) 700px, 100vw" class="wp-image-12429" alt="Smiling visually impaired female child in a purple dress swings at a beach park." title="girl_on_swing" /></span></div></div></div><div class="et_pb_row_3_tb_footer et_pb_row et_pb_row_nested et_flex_row preset--module--divi-row--default"><div class="et_pb_column_5_tb_footer et_pb_column et_flex_column et_pb_css_mix_blend_mode_passthrough et_flex_column_3_5 et_flex_column_3_5_tablet et_flex_column_24_24_phone preset--module--divi-column--default"><ul class="et_pb_social_media_follow_0_tb_footer et_pb_social_media_follow clearfix et_pb_bg_layout_light et_pb_text_align_center et_pb_module et_block_module flex-child preset--module--divi-social-media-follow--default"><li class="et_pb_social_media_follow_network_0_tb_footer et_pb_social_media_follow_network et_pb_social_icon et_pb_social_network_link et-social-facebook et_pb_module et_flex_module preset--module--divi-social-media-follow-network--default"><a href="https://www.facebook.com/brailleinstitute" class="icon" title="Follow on Facebook" target="_self" rel="noopener"><span class="et_pb_social_media_follow_network_name">Follow</span></a></li><li class="et_pb_social_media_follow_network_1_tb_footer et_pb_social_media_follow_network et_pb_social_icon et_pb_social_network_link et-social-twitter et_pb_module et_flex_module preset--module--divi-social-media-follow-network--default"><a href="https://twitter.com/brailleinst" class="icon" title="Follow on X" target="_self" rel="noopener"><span class="et_pb_social_media_follow_network_name">Follow</span></a></li><li class="et_pb_social_media_follow_network_2_tb_footer et_pb_social_media_follow_network et_pb_social_icon et_pb_social_network_link et-social-instagram et_pb_module et_flex_module preset--module--divi-social-media-follow-network--default"><a href="https://www.instagram.com/brailleinstitute" class="icon" title="Follow on Instagram" target="_self" rel="noopener"><span class="et_pb_social_media_follow_network_name">Follow</span></a></li><li class="et_pb_social_media_follow_network_3_tb_footer et_pb_social_media_follow_network et_pb_social_icon et_pb_social_network_link et-social-youtube et_pb_module et_flex_module preset--module--divi-social-media-follow-network--default"><a href="https://www.youtube.com/user/BrailleInstitute" class="icon" title="Follow on Youtube" target="_self" rel="noopener"><span class="et_pb_social_media_follow_network_name">Follow</span></a></li><li class="et_pb_social_media_follow_network_4_tb_footer et_pb_social_media_follow_network et_pb_social_icon et_pb_social_network_link et-social-linkedin et_pb_module et_flex_module preset--module--divi-social-media-follow-network--default"><a href="https://www.linkedin.com/company/brailleinstitute/" class="icon" title="Follow on LinkedIn" target="_self" rel="noopener"><span class="et_pb_social_media_follow_network_name">Follow</span></a></li></ul></div><div class="et_pb_column_6_tb_footer et_pb_column et-last-child et_flex_column et_pb_css_mix_blend_mode_passthrough et_flex_column_2_5 et_flex_column_2_5_tablet et_flex_column_24_24_phone preset--module--divi-column--default"><div class="et_pb_text_6_tb_footer et_pb_text et_pb_bg_layout_light et_pb_module et_flex_module preset--module--divi-text--default"><div class="et_pb_text_inner"><div style="float:right;"><a aria-label="Braille Institute of America, Inc." href="https://app.candid.org/profile/8438058/braille-institute-of-america-inc-95-1641426/?pkId=5e177e8c-f19a-4b25-8fd2-4458ee715634" target="_blank"><img decoding="async" alt="" width="80" src="https://widgets.guidestar.org/prod/v1/pdp/transparency-seal/8438058/svg" /></a> <img decoding="async" src="https://www.brailleinstitute.org/wp-content/uploads/2026/05/Four-Star-Rating-Badge_2026.png" width="80" alt="Charity Navigator Logo showing 4 stars" ></a></div>
+</div></div></div></div></div></div><div class="et_pb_row_4_tb_footer et_pb_row et_flex_row preset--module--divi-row--default"><div class="et_pb_column_7_tb_footer et_pb_column et-last-child et_flex_column et_pb_css_mix_blend_mode_passthrough et_flex_column_24_24 et_flex_column_24_24_tablet et_flex_column_24_24_phone preset--module--divi-column--default"><div class="et_pb_image_2_tb_footer et_pb_image et_pb_module et_flex_module preset--module--divi-image--default"><span class="et_pb_image_wrap"><img decoding="async" src="https://www.brailleinstitute.org/wp-content/uploads/2025/07/Site_Badges_2025_webby_honoree.webp" width="668" height="667" srcset="https://www.brailleinstitute.org/wp-content/uploads/2025/07/Site_Badges_2025_webby_honoree.webp 668w, https://www.brailleinstitute.org/wp-content/uploads/2025/07/Site_Badges_2025_webby_honoree-480x479.webp 480w" sizes="(min-width: 0px) and (max-width: 480px) 480px, (min-width: 481px) 668px, 100vw" class="wp-image-21235" alt="Webby Award Logo" title="Site_Badges_2025_webby_honoree" /></span></div><div class="et_pb_text_7_tb_footer et_pb_text et_pb_bg_layout_light et_pb_module et_flex_module preset--module--divi-text--default"><div class="et_pb_text_inner"><p><strong>Braille Institute is a Webby Honoree</strong><br />
+Brailleinstitute.org is a 2025 Honoree for the category of Websites and Mobile Sites, Accessible Technology.</p>
+</div></div></div></div><div class="et_pb_row_5_tb_footer et_pb_row et_flex_row preset--module--divi-row--default"><div class="et_pb_column_8_tb_footer et_pb_column et-last-child et_flex_column et_pb_css_mix_blend_mode_passthrough et_flex_column_24_24 et_flex_column_24_24_tablet et_flex_column_24_24_phone preset--module--divi-column--default"><div class="et_pb_text_8_tb_footer et_pb_text et_pb_bg_layout_light et_pb_module et_flex_module preset--module--divi-text--default"><div class="et_pb_text_inner"><p><a href="/freefont/">Download Accessible Font</a> &nbsp;|&nbsp; <a href="/locations">Locations</a> &nbsp;|&nbsp; <a href="/about-us/careers-at-braille-institute">Careers</a> &nbsp;|&nbsp; <a href="/about-us/get-involved/volunteer/"> Volunteer </a> &nbsp;|&nbsp; <a href="/sign-up/">Join Our Mailing List</a> &nbsp;|&nbsp;  <a href="https://shop.brailleinstitute.org/">Shop</a> &nbsp;|&nbsp;  <a href="/privacy-legal">Privacy & Legal</a> </span></p>
+</div></div><div class="et_pb_divider_0_tb_footer et_pb_divider et_pb_space et_pb_divider_position_top et_pb_module preset--module--divi-divider--default"><div class="et_pb_divider_internal"></div></div><div class="et_pb_text_9_tb_footer et_pb_text et_pb_bg_layout_light et_pb_module et_flex_module preset--module--divi-text--default"><div class="et_pb_text_inner"><p>© 2026 | Braille Institute of America, Inc., a 501(c)(3) Charitable Organization | All Rights Reserved</p>
+</div></div></div></div></div>
+		</div>
+	</footer>
+		</div>
+
+			
+		</div>
+		</div>
+
+			<script>window.bioaPageConfig = {"apiBase":"https:\/\/www.brailleinstitute.org\/wp-json\/biaom\/v1"};</script><script>window.bioaAppConfig = {"apiBase":"https:\/\/www.brailleinstitute.org\/wp-json\/biaom\/v1","apiNonce":"5b5336894b"};</script><script type="speculationrules">
+{"prefetch":[{"source":"document","where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/wp-*.php","/wp-admin/*","/wp-content/uploads/*","/wp-content/*","/wp-content/plugins/*","/wp-content/themes/braille-divi/*","/wp-content/themes/Divi/*","/*\\?(.+)"]}},{"not":{"selector_matches":"a[rel~=\"nofollow\"]"}},{"not":{"selector_matches":".no-prefetch, .no-prefetch a"}}]},"eagerness":"conservative"}]}
+</script>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://gtm.brailleinstitute.org/ns.html?id=GTM-TCD3ZS8" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<!-- Hotjar Tracking Code for brailleinstitute.org -->
+<script>
+    (function(h,o,t,j,a,r){
+        h.hj=h.hj||function(){(h.hj.q=h.hj.q||[]).push(arguments)};
+        h._hjSettings={hjid:1832627,hjsv:6};
+        a=o.getElementsByTagName('head')[0];
+        r=o.createElement('script');r.async=1;
+        r.src=t+h._hjSettings.hjid+j+h._hjSettings.hjsv;
+        a.appendChild(r);
+    })(window,document,'https://static.hotjar.com/c/hotjar-','.js?sv=');
+</script>
+
+<!-- Accessibility: announce links that open a new tab, and add rel="noopener" (added 2026-10-27) -->
+<style>.bd-newtab-sr{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}</style>
+<script>
+(function () {
+	var NOTE = ' (opens in a new tab)';
+	var SAYS_NEW_TAB = /new (tab|window)/i;
+	function mark(a) {
+		if (a.hasAttribute('data-bd-newtab') || a.closest('#wpadminbar')) return;
+		a.setAttribute('data-bd-newtab', '');
+		var rel = (a.getAttribute('rel') || '').trim().split(' ').filter(Boolean);
+		if (rel.indexOf('noopener') === -1) rel.push('noopener');
+		a.setAttribute('rel', rel.join(' '));
+		var label = a.getAttribute('aria-label');
+		if (label) {
+			if (!SAYS_NEW_TAB.test(label)) a.setAttribute('aria-label', label + NOTE);
+			return;
+		}
+		if (SAYS_NEW_TAB.test(a.textContent)) return;
+		var note = document.createElement('span');
+		note.className = 'bd-newtab-sr';
+		note.textContent = NOTE;
+		a.appendChild(note);
+	}
+	function run() {
+		document.querySelectorAll('a[target="_blank"]:not([data-bd-newtab])').forEach(mark);
+	}
+	run();
+	var queued = false;
+	new MutationObserver(function () {
+		if (queued) return;
+		queued = true;
+		requestAnimationFrame(function () { queued = false; run(); });
+	}).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['target'] });
+})();
+</script><script id="jquery-core-js" src="https://www.brailleinstitute.org/wp-includes/js/jquery/jquery.min.js?ver=3.7.1"></script>
+<script id="jquery-migrate-js" src="https://www.brailleinstitute.org/wp-includes/js/jquery/jquery-migrate.min.js?ver=3.4.1"></script>
+<script id="jquery-js-after">
+jqueryParams.length&&$.each(jqueryParams,function(e,r){if("function"==typeof r){var n=String(r);n.replace("$","jQuery");var a=new Function("return "+n)();$(document).ready(a)}});
+//# sourceURL=jquery-js-after
+</script>
+<script id="main-js-js" src="https://www.brailleinstitute.org/wp-content/themes/braille-divi/dist/main.js?ver=1793071200"></script>
+<script id="siteground-optimizer-lazy-sizes-js-js" src="https://www.brailleinstitute.org/wp-content/plugins/sg-cachepress/assets/js/lazysizes.min.js?ver=7.8.6"></script>
+<script id="divi-custom-script-js-extra">
+var DIVI = {"item_count":"%d Item","items_count":"%d Items"};
+//# sourceURL=divi-custom-script-js-extra
+</script>
+<script id="divi-custom-script-js" src="https://www.brailleinstitute.org/wp-content/themes/Divi/js/theme-scripts-library-base.js?ver=5.19.1"></script>
+<script id="learndash-front-js-extra">
+var ldVars = {"postID":"28758","videoReqMsg":"You must watch the video before accessing this content","ajaxurl":"https://www.brailleinstitute.org/wp-admin/admin-ajax.php"};
+//# sourceURL=learndash-front-js-extra
+</script>
+<script id="learndash-front-js" src="//www.brailleinstitute.org/wp-content/plugins/sfwd-lms/themes/ld30/assets/js/learndash.js?ver=4.21.4"></script>
+<script id="divi-script-library-global-functions-js" src="https://www.brailleinstitute.org/wp-content/themes/Divi/includes/builder-5/visual-builder/build/script-library-frontend-global-functions.js?ver=5.19.1"></script>
+<script id="mediaelement-core-js-before">
+var mejsL10n = {"language":"en","strings":{"mejs.download-file":"Download File","mejs.install-flash":"You are using a browser that does not have Flash player enabled or installed. Please turn on your Flash player plugin or download the latest version from https://get.adobe.com/flashplayer/","mejs.fullscreen":"Fullscreen","mejs.play":"Play","mejs.pause":"Pause","mejs.time-slider":"Time Slider","mejs.time-help-text":"Use Left/Right Arrow keys to advance one second, Up/Down arrows to advance ten seconds.","mejs.live-broadcast":"Live Broadcast","mejs.volume-help-text":"Use Up/Down Arrow keys to increase or decrease volume.","mejs.unmute":"Unmute","mejs.mute":"Mute","mejs.volume-slider":"Volume Slider","mejs.video-player":"Video Player","mejs.audio-player":"Audio Player","mejs.captions-subtitles":"Captions/Subtitles","mejs.captions-chapters":"Chapters","mejs.none":"None","mejs.afrikaans":"Afrikaans","mejs.albanian":"Albanian","mejs.arabic":"Arabic","mejs.belarusian":"Belarusian","mejs.bulgarian":"Bulgarian","mejs.catalan":"Catalan","mejs.chinese":"Chinese","mejs.chinese-simplified":"Chinese (Simplified)","mejs.chinese-traditional":"Chinese (Traditional)","mejs.croatian":"Croatian","mejs.czech":"Czech","mejs.danish":"Danish","mejs.dutch":"Dutch","mejs.english":"English","mejs.estonian":"Estonian","mejs.filipino":"Filipino","mejs.finnish":"Finnish","mejs.french":"French","mejs.galician":"Galician","mejs.german":"German","mejs.greek":"Greek","mejs.haitian-creole":"Haitian Creole","mejs.hebrew":"Hebrew","mejs.hindi":"Hindi","mejs.hungarian":"Hungarian","mejs.icelandic":"Icelandic","mejs.indonesian":"Indonesian","mejs.irish":"Irish","mejs.italian":"Italian","mejs.japanese":"Japanese","mejs.korean":"Korean","mejs.latvian":"Latvian","mejs.lithuanian":"Lithuanian","mejs.macedonian":"Macedonian","mejs.malay":"Malay","mejs.maltese":"Maltese","mejs.norwegian":"Norwegian","mejs.persian":"Persian","mejs.polish":"Polish","mejs.portuguese":"Portuguese","mejs.romanian":"Romanian","mejs.russian":"Russian","mejs.serbian":"Serbian","mejs.slovak":"Slovak","mejs.slovenian":"Slovenian","mejs.spanish":"Spanish","mejs.swahili":"Swahili","mejs.swedish":"Swedish","mejs.tagalog":"Tagalog","mejs.thai":"Thai","mejs.turkish":"Turkish","mejs.ukrainian":"Ukrainian","mejs.vietnamese":"Vietnamese","mejs.welsh":"Welsh","mejs.yiddish":"Yiddish"}};
+//# sourceURL=mediaelement-core-js-before
+</script>
+<script id="mediaelement-core-js" src="https://www.brailleinstitute.org/wp-includes/js/mediaelement/mediaelement-and-player.min.js?ver=4.2.17"></script>
+<script id="mediaelement-migrate-js" src="https://www.brailleinstitute.org/wp-includes/js/mediaelement/mediaelement-migrate.min.js?ver=7.1.5"></script>
+<script id="mediaelement-js-extra">
+var _wpmejsSettings = {"pluginPath":"/wp-includes/js/mediaelement/","classPrefix":"mejs-","stretching":"responsive","audioShortcodeLibrary":"mediaelement","videoShortcodeLibrary":"mediaelement"};
+//# sourceURL=mediaelement-js-extra
+</script>
+<script id="wp-mediaelement-js" src="https://www.brailleinstitute.org/wp-includes/js/mediaelement/wp-mediaelement.min.js?ver=7.1.5"></script>
+<script id="divi-script-library-audio-js" src="https://www.brailleinstitute.org/wp-content/themes/Divi/includes/builder-5/visual-builder/build/script-library-audio.js?ver=5.19.1"></script>
+<script id="divi-script-library-video-overlay-js" src="https://www.brailleinstitute.org/wp-content/themes/Divi/includes/builder-5/visual-builder/build/script-library-video-overlay.js?ver=5.19.1"></script>
+<script id="divi-script-library-search-js" src="https://www.brailleinstitute.org/wp-content/themes/Divi/includes/builder-5/visual-builder/build/script-library-search.js?ver=5.19.1"></script>
+<script id="divi-script-library-section-dividers-js" src="https://www.brailleinstitute.org/wp-content/themes/Divi/includes/builder-5/visual-builder/build/script-library-section-dividers.js?ver=5.19.1"></script>
+<script id="divi-script-library-slider-js" src="https://www.brailleinstitute.org/wp-content/themes/Divi/includes/builder-5/visual-builder/build/script-library-slider.js?ver=5.19.1"></script>
+<script id="divi-script-library-gallery-js" src="https://www.brailleinstitute.org/wp-content/themes/Divi/includes/builder-5/visual-builder/build/script-library-gallery.js?ver=5.19.1"></script>
+<script id="divi-script-library-link-js-extra">
+var diviElementLinkData = [{"class":"et_pb_text_2_tb_body","url":"#","target":"_self"},{"class":"et_pb_text_3_tb_body","url":"#","target":"_self"},{"class":"et_pb_text_4_tb_body","url":"#","target":"_self"},{"class":"et_pb_text_5_tb_body","url":"#","target":"_self"},{"class":"et_pb_text_2_tb_footer","url":"#","target":"_self"},{"class":"et_pb_text_5_tb_footer","url":"#","target":"_self"}];
+//# sourceURL=divi-script-library-link-js-extra
+</script>
+<script id="divi-script-library-link-js" src="https://www.brailleinstitute.org/wp-content/themes/Divi/includes/builder-5/visual-builder/build/script-library-link.js?ver=5.19.1"></script>
+<script id="fitvids-js" src="https://www.brailleinstitute.org/wp-content/themes/Divi/includes/builder-5/visual-builder/build/script-library-jquery.fitvids.js?ver=5.19.1"></script>
+<script id="divi-script-library-fitvids-functions-js" src="https://www.brailleinstitute.org/wp-content/themes/Divi/includes/builder-5/visual-builder/build/script-library-fitvids-functions.js?ver=5.19.1"></script>
+<script id="heateor_sss_sharing_js-js-before">
+function heateorSssLoadEvent(e) {var t=window.onload;if (typeof window.onload!="function") {window.onload=e}else{window.onload=function() {t();e()}}};	var heateorSssSharingAjaxUrl = 'https://www.brailleinstitute.org/wp-admin/admin-ajax.php', heateorSssCloseIconPath = 'https://www.brailleinstitute.org/wp-content/plugins/sassy-social-share/public/../images/close.png', heateorSssPluginIconPath = 'https://www.brailleinstitute.org/wp-content/plugins/sassy-social-share/public/../images/logo.png', heateorSssHorizontalSharingCountEnable = 0, heateorSssVerticalSharingCountEnable = 0, heateorSssSharingOffset = -10; var heateorSssMobileStickySharingEnabled = 0;var heateorSssCopyLinkMessage = "Link copied.";var heateorSssUrlCountFetched = [], heateorSssSharesText = 'Shares', heateorSssShareText = 'Share';function heateorSssPopup(e) {window.open(e,"popUpWindow","height=400,width=600,left=400,top=100,resizable,scrollbars,toolbar=0,personalbar=0,menubar=no,location=no,directories=no,status")}
+//# sourceURL=heateor_sss_sharing_js-js-before
+</script>
+<script id="heateor_sss_sharing_js-js" src="https://www.brailleinstitute.org/wp-content/plugins/sassy-social-share/public/js/sassy-social-share-public.js?ver=3.3.79"></script>
+<script id="gforms_recaptcha_recaptcha-js-extra">
+var gforms_recaptcha_recaptcha_strings = {"nonce":"bf079e5d23","disconnect":"Disconnecting","change_connection_type":"Resetting","spinner":"https://www.brailleinstitute.org/wp-content/plugins/gravityforms/images/spinner.svg","connection_type":"classic","disable_badge":"1","change_connection_type_title":"Change Connection Type","change_connection_type_message":"Changing the connection type will delete your current settings.  Do you want to proceed?","disconnect_title":"Disconnect","disconnect_message":"Disconnecting from reCAPTCHA will delete your current settings.  Do you want to proceed?","site_key":"6LeBORoiAAAAABPr-UoLzr2wPi9J23cFNTUhfixh"};
+//# sourceURL=gforms_recaptcha_recaptcha-js-extra
+</script>
+<script data-wp-strategy="defer" defer id="gforms_recaptcha_recaptcha-js" src="https://www.google.com/recaptcha/api.js?render=6LeBORoiAAAAABPr-UoLzr2wPi9J23cFNTUhfixh&#038;ver=2.2.3"></script>
+<script data-wp-strategy="defer" defer id="gforms_recaptcha_frontend-js" src="https://www.brailleinstitute.org/wp-content/plugins/gravityformsrecaptcha/js/frontend.min.js?ver=2.2.3"></script>
+<script id="et-core-common-js" src="https://www.brailleinstitute.org/wp-content/themes/Divi/core/admin/js/common.js?ver=5.19.1"></script>
+<script id="divi-accessibility-da11y-js-extra">
+var _da11y = {"version":"2.0.5","active_outline_color":"#2ea3f2","skip_navigation_link_text":"Skip to content"};
+//# sourceURL=divi-accessibility-da11y-js-extra
+</script>
+<script id="divi-accessibility-da11y-js" src="https://www.brailleinstitute.org/wp-content/plugins/divi-accessibility-master/public/js/da11y.js?ver=2.0.5"></script>
+<script id="divi-accessibility-da11y-js-after">
+jQuery(document).ready((function(e){function n(){const n=e(".et_search_form_container");n.hasClass("et_pb_is_animating")||(e(".et_menu_container").removeClass("et_pb_menu_visible et_pb_no_animation").addClass("et_pb_menu_hidden"),n.removeClass("et_pb_search_form_hidden et_pb_no_animation").addClass("et_pb_search_visible et_pb_is_animating"),setTimeout((function(){e(".et_menu_container").addClass("et_pb_no_animation"),n.addClass("et_pb_no_animation").removeClass("et_pb_is_animating")}),1e3),n.find("input").focus(),function(){const n=e(".et_search_form_container"),a=e("body");if(n.hasClass("et_pb_search_visible")){const s=e("#main-header").innerHeight(),i=e("#top-menu").width(),t=e("#top-menu li a").css("font-size");n.css({height:s+"px"}),n.find("input").css("font-size",t),a.hasClass("et_header_style_left")?n.find("form").css("max-width",i+60):n.css("max-width",i+60)}}())}e(".menu-item-has-children > a").length&&(e(".menu-item-has-children > a").addClass("da11y-submenu"),e(".menu-item-has-children > a").attr("aria-expanded","false")),e(".da11y-submenu").on("focus",(function(){e(this).attr("aria-expanded","true"),e(this).siblings(".sub-menu").addClass("da11y-submenu-show"),e(this).trigger("mouseenter")})),e(".menu-item-has-children a").on("focusout",(function(){e(this).parent().not(".menu-item-has-children").is(":last-child")&&e(this).parents(".menu-item-has-children").children(".da11y-submenu").attr("aria-expanded","false").trigger("mouseleave").siblings(".sub-menu").removeClass("da11y-submenu-show")})),e(".menu-item-has-children a").keyup((function(n){if(27===n.keyCode){var a=e(this).parents(".menu-item-has-children").last();a.length&&(a.children("a").focus(),a.find(".da11y-submenu").attr("aria-expanded","false").trigger("mouseleave").siblings(".sub-menu").removeClass("da11y-submenu-show"))}})),e(this).keyup((function(){e(".et-search-field").focus((function(){n()})).blur((function(){e(".et_search_form_container").hasClass("et_pb_is_animating")||(e(".et_menu_container").removeClass("et_pb_menu_hidden et_pb_no_animation").addClass("et_pb_menu_visible"),e(".et_search_form_container").removeClass("et_pb_search_visible et_pb_no_animation").addClass("et_pb_search_form_hidden et_pb_is_animating"),setTimeout((function(){e(".et_menu_container").addClass("et_pb_no_animation"),e(".et_search_form_container").addClass("et_pb_no_animation").removeClass("et_pb_is_animating")}),1e3))}))}))}));
+jQuery(document).ready((function(n){const t=((window||{})._da11y||{}).skip_navigation_link_text||!1;!function(e){const i='<a href="'+e+'" class="skip-link da11y-screen-reader-text">'+t+"</a>";n(e).attr("tabindex",-1),n("body").prepend(i)}("#main-content"),n('a[href^="#"]').click((function(){n("#"+n(this).attr("href").slice(1)).focus()}))}));
+jQuery(document).ready((function(e){let n=new Date,o=new Date;e(this).on("focusin",(function(t){e(".keyboard-outline").removeClass("keyboard-outline");o<n&&e(t.target).addClass("keyboard-outline")})),e(this).on("mousedown",(function(){o=new Date})),e(this).on("keydown",(function(){n=new Date}))}));
+jQuery(document).ready((function(t){t(".et_pb_toggle").each((function(){t(this).attr("tabindex",0)})),t(".et_pb_toggle").on("keydown",(function(t){32===t.which&&t.preventDefault()})),t(document).on("keyup",(function(e){13!==e.which&&32!==e.which||t(".et_pb_toggle:focus .et_pb_toggle_title").trigger("click")}))}));
+jQuery(document).ready((function(e){e(".et-search-field").each((function(t){e(this).attr("id","et_pb_search_module_input_"+t),e("#et_pb_search_module_input_"+t).before('<label class="da11y-screen-reader-text" for="et_pb_search_module_input_'+t+'">Search for...</label>'),e("#et_pb_search_module_input_"+t).after('<button type="submit" class="da11y-screen-reader-text">Search</button>')})),e(".et_pb_s").each((function(t){e(this).attr("id","et_pb_s_module_input_"+t),e("#et_pb_s_module_input_"+t).before('<label class="da11y-screen-reader-text" for="et_pb_s_module_input_'+t+'">Search for...</label>')})),e(".et_pb_contact_form").each((function(){e(this).find(".et_pb_contact_captcha_question").parent().wrap("<label></label>")})),e(".et-social-facebook a.icon span").text("Facebook"),e(".et-social-twitter a.icon span").text("Twitter"),e(".et-social-google-plus a.icon span").text("Google Plus"),e(".et-social-pinterest a.icon span").text("Pinterest"),e(".et-social-linkedin a.icon span").text("LinkedIn"),e(".et-social-tumblr a.icon span").text("Tumblr"),e(".et-social-instagram a.icon span").text("Instagram"),e(".et-social-skype a.icon span").text("Skype"),e(".et-social-flikr a.icon span").text("Flickr"),e(".et-social-myspace a.icon span").text("Myspace"),e(".et-social-dribbble a.icon span").text("Dribble"),e(".et-social-youtube a.icon span").text("YouTube"),e(".et-social-vimeo a.icon span").text("Vimeo"),e(".et-social-rss a.icon span").text("RSS")}));
+jQuery(document).ready((function(t){t(".et_pb_tabs_controls").each((function(){t(this).attr("role","tablist")})),t(".et_pb_tabs_controls li").each((function(){t(this).attr("role","presentation")})),t(".et_pb_tabs_controls a").each((function(){t(this).attr({role:"tab"})})),t(".et_pb_tab").each((function(){t(this).attr("role","tabpanel")})),t(".et_pb_tabs_controls li:not(.et_pb_tab_active) a").each((function(){t(this).attr({"aria-selected":"false","aria-expanded":"false",tabindex:-1})})),t(".et_pb_tabs_controls li.et_pb_tab_active a").each((function(){t(this).attr({"aria-selected":"true","aria-expanded":"true",tabindex:0})})),t("ul.sub-menu .menu-item a").each((function(){t(this).attr({"aria-haspopup":"true"})})),t("a:not(.et-social-icon a, .wp-block-button__link, figure a, .et_pb_button, .et_pb_video_play a, .et_pb_tabs_controls a)").each((function(){t(this).attr({role:"link"})})),t("#et_search_icon, .et_close_search_field, #et_mobile_nav_menu, #searchsubmit, .icon, .wp-block-button__link, .et_pb_button, .et_pb_video_play a").each((function(){t(this).attr({role:"button"})})),t("#g-recaptcha-response").each((function(){t(this).attr({"aria-hidden":"true","aria-label":"do not use","aria-readonly":"true"})})),t(".et_pb_tabs_controls a").each((function(a){t(this).attr({id:"et_pb_tab_control_"+a,"aria-controls":"et_pb_tab_panel_"+a})})),t(".et_pb_tab").each((function(a){t(this).attr({id:"et_pb_tab_panel_"+a,"aria-labelledby":"et_pb_tab_control_"+a})})),t(".et_pb_tab.et_pb_active_content").each((function(){t(this).attr("aria-hidden","false")})),t(".et_pb_tab:not(.et_pb_active_content)").each((function(){t(this).attr("aria-hidden","true")})),t(".et_pb_tabs").each((function(a){t(this).attr("data-da11y-id","et_pb_tab_module_"+a)})),t(".et_pb_tabs_controls a").on("click",(function(){const a=t(this).attr("id"),e=t(this).closest(".et_pb_tabs").attr("data-da11y-id");t('[data-da11y-id="'+e+'"] .et_pb_tabs_controls a').attr({"aria-selected":"false","aria-expanded":"false",tabindex:-1}),t(this).attr({"aria-selected":"true","aria-expanded":"true",tabindex:0}),t("#"+e+" .et_pb_tab").attr("aria-hidden","true"),t('[aria-labelledby="'+a+'"]').attr("aria-hidden","false")})),t(".et_pb_tabs_controls a").keyup((function(a){const e=t(this).closest(".et_pb_tabs").attr("data-da11y-id"),i=t('[data-da11y-id="'+e+'"]');if(39===a.which){const t=i.find("li.et_pb_tab_active").next();t.length>0?t.find("a").trigger("click"):i.find("li:first a").trigger("click")}else if(37===a.which){const t=i.find("li.et_pb_tab_active").prev();t.length>0?t.find("a").trigger("click"):i.find("li:last a").trigger("click")}t(".et_pb_tabs_controls a").removeClass("keyboard-outline"),i.find("li.et_pb_tab_active a").addClass("keyboard-outline")})),t(".et_pb_search").each((function(a){t(this).attr("data-da11y-id","et_pb_search_module_"+a)})),t('[data-required_mark="required"]').each((function(){t(this).attr("aria-required","true")})),t(".et_pb_contactform_validate_field").attr("type","hidden"),t(".et-pb-contact-message").attr("role","alert"),t("#main-content").attr("role","main"),t(".et_pb_fullwidth_header").each((function(a){t(this).attr("aria-label","Wide Header"+a)})),t("#comment-wrap").attr("aria-label","Comments")}));
+jQuery(document).ready((function(e){e("#et_top_search, .et_close_search_field, .et_pb_main_blurb_image").attr("aria-hidden","true")}));
+jQuery(document).ready((function(e){e(".mobile_menu_bar").attr({role:"button","aria-expanded":"false","aria-label":"Menu",tabindex:0}),e(".mobile_menu_bar").on("click",(function(){e(this).hasClass("a11y-mobile-menu-open")?e(this).removeClass("a11y-mobile-menu-open").attr("aria-expanded","false"):e(this).addClass("a11y-mobile-menu-open").attr("aria-expanded","true")})),e(".mobile_menu_bar").keyup((function(n){13!==n.keyCode&&32!==n.keyCode||e(".mobile_menu_bar").click()})),e(document).keyup((function(n){27===n.keyCode&&e("#et_mobile_nav_menu .mobile_nav").hasClass("opened")&&e(".mobile_menu_bar").click()})),e(this).on("focusin",(function(){e("#et_mobile_nav_menu .mobile_nav").hasClass("opened")&&(e("#et_mobile_nav_menu .et_mobile_menu :focus").length||e("#et_mobile_nav_menu .mobile_menu_bar").click())}))}));
+//# sourceURL=divi-accessibility-da11y-js-after
+</script>
+<script id="gt_widget_script_14221702-js-before">
+window.gtranslateSettings = /* document.write */ window.gtranslateSettings || {};window.gtranslateSettings['14221702'] = {"default_language":"en","languages":["ar","hy","zh-CN","en","tl","fr","hi","ko","fa","ru","es","vi"],"url_structure":"none","wrapper_selector":"#gt-wrapper-14221702","select_language_label":"Select Language","horizontal_position":"inline"};
+//# sourceURL=gt_widget_script_14221702-js-before
+</script><script src="https://cdn.gtranslate.net/widgets/latest/dropdown.js?ver=5.0.2" data-no-optimize="1" data-no-minify="1" data-gt-orig-url="/wp-content/uploads/2020/11/Atkinson-Hyperlegible-Font-License-2020-1104.pdf" data-gt-orig-domain="www.brailleinstitute.org" data-gt-widget-id="14221702" defer></script><script id="divi-script-library-frontend-scripts-js-extra">
+var et_pb_custom = {"ajaxurl":"https://www.brailleinstitute.org/wp-admin/admin-ajax.php","images_uri":"https://www.brailleinstitute.org/wp-content/themes/Divi/images","builder_images_uri":"https://www.brailleinstitute.org/wp-content/themes/Divi/includes/builder-5/images","et_frontend_nonce":"c14a6261fd","subscription_failed":"Please, check the fields below to make sure you entered the correct information.","et_ab_log_nonce":"b2d9c8d281","fill_message":"Please, fill in the following fields:","contact_error_message":"Please, fix the following errors:","invalid":"Invalid email","captcha":"Captcha","prev":"Prev","previous":"Previous","next":"Next","slider_swipe":"SWIPE \u2192","wrong_captcha":"You entered the wrong number in captcha.","wrong_checkbox":"Checkbox","ignore_waypoints":"no","is_divi_theme_used":"1","widget_search_selector":".widget_search","ab_tests":[],"is_ab_testing_active":"","page_id":"28758","unique_test_id":"","ab_bounce_rate":"5","is_cache_plugin_active":"yes","is_shortcode_tracking":"off","tinymce_uri":"https://www.brailleinstitute.org/wp-content/themes/Divi/includes/builder/frontend-builder/assets/vendors","accent_color":"#2ea3f2","waypoints_options":[]};
+var et_frontend_scripts = {"builderCssContainerPrefix":"#et-boc","builderCssLayoutPrefix":"#et-boc .et-l"};
+var et_builder_utils_params = {"condition":{"diviTheme":true,"extraTheme":false},"scrollLocations":["app","top"],"builderScrollLocations":{"desktop":"app","tablet":"app","phone":"app"},"onloadScrollLocation":"app","builderType":"fe"};
+//# sourceURL=divi-script-library-frontend-scripts-js-extra
+</script>
+<script id="divi-script-library-frontend-scripts-js" src="https://www.brailleinstitute.org/wp-content/themes/Divi/includes/builder-5/visual-builder/build/script-library-frontend-scripts.js?ver=5.19.1"></script>
+  <script>
+  (() => {
+    if (!document.querySelector('.et_pb_video iframe[src*="player.vimeo.com"]')) return;
+
+    const CLICK_SEL = '.et_pb_video_overlay_hover, .et_pb_video_overlay, .et_pb_video_play';
+
+    const loadPlayerJs = () =>
+      (window.Vimeo && Vimeo.Player)
+        ? Promise.resolve()
+        : new Promise((res, rej) => {
+            const s = document.createElement('script');
+            s.src = 'https://player.vimeo.com/api/player.js';
+            s.onload = res;
+            s.onerror = rej;
+            document.head.appendChild(s);
+          });
+
+    const GT_CHOSEN_KEY = 'gt_user_chosen_v1';
+
+    const markUserChosen = () => { try { localStorage.setItem(GT_CHOSEN_KEY, '1'); } catch(e) {} };
+    const userHasChosen  = () => { try { return localStorage.getItem(GT_CHOSEN_KEY) === '1'; } catch(e) { return false; } };
+
+    const normLang = (l) => {
+      l = String(l || '').toLowerCase().replace('_','-');
+      l = l.split('-')[0];
+      if (l === 'ua') l = 'uk';
+      if (l === 'tl') l = 'fil';
+      return l;
+    };
+
+	const GT_DEFAULT_VALUE = 'en|en';
+
+	const getHeaderLang = () => {
+	  if (!userHasChosen()) return '';
+
+	  const gt = document.querySelector('.gt_selector');
+	  if (gt && gt.value) {
+		const val = String(gt.value || '');
+
+		if (val === GT_DEFAULT_VALUE) return 'en';
+
+		const parts = val.split('|');
+		const to = parts[1] ? normLang(parts[1]) : '';
+		return to || '';
+	  }
+
+	  const g = document.querySelector('.goog-te-combo');
+	  if (g && g.value) {
+		const to = normLang(g.value);
+		return to || '';
+	  }
+
+	  return '';
+	};
+
+
+    const getBrowserLangs = () => {
+      const arr = (navigator.languages && navigator.languages.length)
+        ? navigator.languages
+        : [navigator.language || 'en'];
+
+      return arr
+        .map(normLang)
+        .filter(Boolean)
+        .filter((v, i, a) => a.indexOf(v) === i);
+    };
+
+    const getPreferredLangs = () => {
+      const header = getHeaderLang();
+      const br = getBrowserLangs();
+      return header ? [header, ...br.filter(x => x !== header)] : br;
+    };
+
+    const pickTrack = (tracks, preferred, allowMain = false) => {
+      const list = (tracks || []).map(t => ({ ...t, _lang: String(t.language || '').toLowerCase() }));
+
+      for (const p of preferred) {
+        const pref = String(p || '').toLowerCase();
+        if (!pref) continue;
+
+        const found = list.find(t => t._lang === pref || t._lang.startsWith(pref));
+        if (found) return found;
+
+        if (allowMain && pref === 'main') {
+          const main = list.find(t => t._lang === 'main');
+          if (main) return main;
+        }
+      }
+      return null;
+    };
+
+    const waitIframeStable = ($mod, timeoutMs = 3000) => new Promise((res, rej) => {
+      const t0 = Date.now();
+      let lastSrc = null, stable = 0;
+
+      (function tick() {
+        const $ifr = $mod.find('iframe[src*="player.vimeo.com"]').first();
+        if ($ifr.length) {
+          const src = $ifr.attr('src') || '';
+          if (src && src === lastSrc) stable++; else stable = 0;
+          lastSrc = src;
+          if (stable >= 2) return res($ifr[0]);
+        }
+        if (Date.now() - t0 > timeoutMs) return rej('iframe not stable / not found');
+        setTimeout(tick, 80);
+      })();
+    });
+
+    const applyAuto = (player) => {
+      const pref = getPreferredLangs();
+      const audioPref = [...pref, 'en', 'main'];
+      const textPref  = [...pref, 'en'];
+
+      const pSubs = player.getTextTracks()
+        .then(tracks => {
+          const t = pickTrack(tracks, textPref, false);
+          if (!t) return;
+          return player.enableTextTrack(t.language, t.kind);
+        })
+        .catch(() => {});
+
+      const pAudio = player.getAudioTracks()
+        .then(tracks => {
+          const a = pickTrack(tracks, audioPref, true);
+          if (!a) return;
+          return player.selectAudioTrack(a.language, a.kind);
+        })
+        .catch(() => {});
+
+      return Promise.allSettled([pSubs, pAudio]);
+    };
+
+    const init = () => {
+      if (!window.jQuery) return console.warn('No jQuery');
+      const states = new WeakMap();
+
+      const getState = ($mod, iframe) => {
+        let st = states.get($mod[0]);
+        if (!st) {
+          st = {
+            player: new Vimeo.Player(iframe),
+            armed: false,
+            applied: false
+          };
+          states.set($mod[0], st);
+        }
+        return st;
+      };
+
+      const resetAllOnLangChange = () => {
+        document.querySelectorAll('.et_pb_video').forEach((mod) => {
+          const st = states.get(mod);
+          if (!st) return;
+          st.applied = false;
+          st.player.getPaused().then((paused) => {
+            if (!paused) {
+              st.player.pause().catch(() => {});
+            }
+          }).catch(() => {});
+          st.player.setCurrentTime(0).catch(() => {});
+        });
+      };
+
+      document.addEventListener('change', (e) => {
+        const t = e.target;
+        if (!t) return;
+
+        if (t.matches('.gt_selector') || t.matches('.goog-te-combo')) {
+			const v = String(t.value || '');
+			if (v) markUserChosen(); 
+          resetAllOnLangChange();
+        }
+      }, true);
+
+      document.addEventListener('click', (e) => {
+        const $t = jQuery(e.target);
+        if (!$t.closest(CLICK_SEL).length) return;
+
+        const $mod = $t.closest('.et_pb_video');
+        if (!$mod.length) return;
+
+        waitIframeStable($mod).then((iframe) => {
+          const st = getState($mod, iframe);
+
+          const tryApplyLate = () => {
+            if (st.applied) return;
+            st.applied = true;
+
+            const run = () => applyAuto(st.player).catch(() => {});
+            setTimeout(run, 20);
+          };
+
+          if (!st.armed) {
+            st.armed = true;
+
+            st.player.on('playing', tryApplyLate);
+            st.player.on('timeupdate', (data) => {
+              if (data && typeof data.seconds === 'number' && data.seconds > 0.05) {
+                tryApplyLate();
+              }
+            });
+          } else {
+          }
+        }).catch(() => {});
+      }, true);
+    };
+
+    loadPlayerJs().then(init).catch(() => {});
+  })();
+  </script>
+  <!-- BIAOM_SCRIPTS_002 -->
+<script id="bioam-functions" src="https://www.brailleinstitute.org/wp-content/plugins/BIA-New-Offering-Manager/src/assets/js/biaom.js?ver=1794935754"></script>	
+	</body>
+</html>

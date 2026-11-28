@@ -21,6 +21,7 @@
       "requested_size": 100,
       "offset": 0,
       "success": true,
+      "reason": "Allocated 100 bytes at offset 0.",
       "blocks": [
         {
           "offset": 0,
@@ -40,6 +41,7 @@
       "requested_size": 200,
       "offset": 100,
       "success": true,
+      "reason": "Allocated 200 bytes at offset 100.",
       "blocks": [
         {
           "offset": 0,
@@ -64,6 +66,7 @@
       "requested_size": 60,
       "offset": 300,
       "success": true,
+      "reason": "Allocated 60 bytes at offset 300.",
       "blocks": [
         {
           "offset": 0,
@@ -93,6 +96,7 @@
       "requested_size": 0,
       "offset": 100,
       "success": true,
+      "reason": "Freed block at offset 100 (coalesced with adjacent free memory).",
       "blocks": [
         {
           "offset": 0,
@@ -122,6 +126,7 @@
       "requested_size": 150,
       "offset": 100,
       "success": true,
+      "reason": "Allocated 150 bytes at offset 100.",
       "blocks": [
         {
           "offset": 0,

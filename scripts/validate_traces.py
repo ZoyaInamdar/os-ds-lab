@@ -185,6 +185,60 @@ def main():
         except Exception as e:
             errors.append(f"FAILED bundle {bundle_path}: {e}")
 
+    # Specific assertion: first divergence between FIFO and LRU demo traces on demo_13
+    traces_dir = os.path.join(repo_root, "web", "traces")
+    fifo_file = os.path.join(traces_dir, "paging_fifo_demo.json")
+    lru_file = os.path.join(traces_dir, "paging_lru_demo.json")
+    if os.path.isfile(fifo_file) and os.path.isfile(lru_file):
+        try:
+            with open(fifo_file, "r", encoding="utf-8") as f:
+                fifo_d = json.load(f)
+            with open(lru_file, "r", encoding="utf-8") as f:
+                lru_d = json.load(f)
+
+            first_div = None
+            for idx, (f_step, l_step) in enumerate(zip(fifo_d["steps"], lru_d["steps"])):
+                if sorted(f_step["frames"]) != sorted(l_step["frames"]):
+                    first_div = idx + 1
+                    break
+
+            assert first_div == 6, f"Expected FIFO vs LRU first divergence at access 6, got {first_div}"
+            assert fifo_d["summary"]["faults"] == 10, f"Expected FIFO faults 10, got {fifo_d['summary']['faults']}"
+            assert lru_d["summary"]["faults"] == 9, f"Expected LRU faults 9, got {lru_d['summary']['faults']}"
+            print(f"  ✓ FIFO vs LRU demo divergence confirmed: first differs at access {first_div}; FIFO faults={fifo_d['summary']['faults']}, LRU faults={lru_d['summary']['faults']}")
+        except Exception as e:
+            errors.append(f"FAILED divergence assertion: {e}")
+            print(f"  ✗ Divergence assertion error: {e}")
+
+    # Validate adversarial trace pairs
+    adv_fifo = os.path.join(traces_dir, "paging_adversarial_fifo.json")
+    adv_lru = os.path.join(traces_dir, "paging_adversarial_lru.json")
+    if os.path.isfile(adv_fifo) and os.path.isfile(adv_lru):
+        try:
+            with open(adv_fifo, "r", encoding="utf-8") as f:
+                af = json.load(f)
+            with open(adv_lru, "r", encoding="utf-8") as f:
+                al = json.load(f)
+            assert len(af["steps"]) == len(al["steps"]), "Adversarial paging step count mismatch"
+            assert af["summary"]["faults"] > al["summary"]["faults"], "Adversarial FIFO must have more faults than LRU"
+            gap = af["summary"]["faults"] - al["summary"]["faults"]
+            print(f"  ✓ Adversarial Paging verified: FIFO faults={af['summary']['faults']}, LRU faults={al['summary']['faults']} (gap={gap})")
+        except Exception as e:
+            errors.append(f"FAILED adversarial paging check: {e}")
+
+    belady_f4 = os.path.join(traces_dir, "paging_belady_fifo_f4.json")
+    belady_f3 = os.path.join(traces_dir, "paging_belady_fifo_f3.json")
+    if os.path.isfile(belady_f4) and os.path.isfile(belady_f3):
+        try:
+            with open(belady_f4, "r", encoding="utf-8") as f:
+                b4 = json.load(f)
+            with open(belady_f3, "r", encoding="utf-8") as f:
+                b3 = json.load(f)
+            assert b4["summary"]["faults"] > b3["summary"]["faults"], "Belady anomaly must have faults(F+1) > faults(F)"
+            print(f"  ✓ Adversarial Belady anomaly verified: FIFO(4 frames)={b4['summary']['faults']} faults > FIFO(3 frames)={b3['summary']['faults']} faults")
+        except Exception as e:
+            errors.append(f"FAILED Belady anomaly check: {e}")
+
     print("==========================================================")
     if errors:
         print(f"VALIDATION FAILED with {len(errors)} error(s):")

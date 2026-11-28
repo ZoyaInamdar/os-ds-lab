@@ -1,4 +1,5 @@
 #include "paging/fifo_replacer.hpp"
+#include "common/opcount.hpp"
 #include <stdexcept>
 #include <cstddef>
 #include <string>
@@ -14,6 +15,7 @@ FifoReplacer::FifoReplacer(size_t capacity)
 bool FifoReplacer::access(int page) {
     last_evicted_ = -1;
     // O(1) membership check using hash set
+    OS_COUNT_HASH(1);
     if (resident_set_.find(page) != resident_set_.end()) {
         return true; // Cache hit: FIFO ordering remains unchanged
     }
@@ -21,18 +23,23 @@ bool FifoReplacer::access(int page) {
     // Cache fault: check if frames are full
     if (count_ == capacity_) {
         // Evict the oldest resident page at the head of the circular queue in O(1)
+        OS_COUNT_PTR(1);
         int victim = queue_[head_];
         last_evicted_ = victim;
         head_ = (head_ + 1) % capacity_;
+        OS_COUNT_HASH(1);
         resident_set_.erase(victim);
         count_--;
     }
 
     // Enqueue the new page at the tail of the circular queue in O(1)
+    OS_COUNT_PTR(1);
     queue_[tail_] = page;
     tail_ = (tail_ + 1) % capacity_;
     count_++;
+    OS_COUNT_HASH(1);
     resident_set_.insert(page);
+    OS_COUNT_MEM_SET(capacity_ * sizeof(int) + resident_set_.size() * 16);
 
     return false;
 }

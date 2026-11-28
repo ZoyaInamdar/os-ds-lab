@@ -1,5 +1,6 @@
 #include <algorithm>
 #include "paging/optimal_replacer.hpp"
+#include "common/opcount.hpp"
 #include <limits>
 #include <stdexcept>
 #include <cstddef>
@@ -20,15 +21,19 @@ OptimalReplacer::OptimalReplacer(size_t capacity, const std::vector<int>& ref_st
 
 bool OptimalReplacer::access(int page) {
     // Advance occurrence cursor for the current page past current position
+    OS_COUNT_HASH(1);
     auto occ_it = future_occurrences_.find(page);
     if (occ_it != future_occurrences_.end()) {
         auto& list = occ_it->second;
         size_t& idx = occurrence_cursor_[page];
         while (idx < list.size() && list[idx] <= cursor_) {
+            OS_COUNT_PTR(1);
+            OS_COUNT_CMP(1);
             idx++;
         }
     }
 
+    OS_COUNT_HASH(1);
     if (resident_pages_.find(page) != resident_pages_.end()) {
         // Cache Hit
         last_evicted_ = -1;
@@ -39,8 +44,10 @@ bool OptimalReplacer::access(int page) {
     // Cache Fault: check capacity
     if (resident_pages_.size() < capacity_) {
         last_evicted_ = -1;
+        OS_COUNT_HASH(1);
         resident_pages_.insert(page);
         cursor_++;
+        OS_COUNT_MEM_SET(resident_pages_.size() * 16);
         return false;
     }
 
@@ -49,6 +56,7 @@ bool OptimalReplacer::access(int page) {
     size_t farthest_time = 0;
 
     for (int resident : resident_pages_) {
+        OS_COUNT_HASH(1);
         auto it = future_occurrences_.find(resident);
         if (it == future_occurrences_.end()) {
             victim = resident;
@@ -59,6 +67,8 @@ bool OptimalReplacer::access(int page) {
         size_t next_idx_ptr = occurrence_cursor_[resident];
         // Advance pointer if behind current cursor
         while (next_idx_ptr < list.size() && list[next_idx_ptr] <= cursor_) {
+            OS_COUNT_PTR(1);
+            OS_COUNT_CMP(1);
             next_idx_ptr++;
         }
         occurrence_cursor_[resident] = next_idx_ptr;
@@ -69,6 +79,8 @@ bool OptimalReplacer::access(int page) {
             break;
         } else {
             size_t next_use_time = list[next_idx_ptr];
+            OS_COUNT_PTR(1);
+            OS_COUNT_CMP(1);
             if (next_use_time > farthest_time) {
                 farthest_time = next_use_time;
                 victim = resident;
@@ -78,16 +90,22 @@ bool OptimalReplacer::access(int page) {
 
     if (victim != -1) {
         last_evicted_ = victim;
+        OS_COUNT_ROT_SWAP(1);
+        OS_COUNT_HASH(1);
         resident_pages_.erase(victim);
     } else {
         // Fallback (e.g. if all are somehow equal): erase any
         victim = *resident_pages_.begin();
         last_evicted_ = victim;
+        OS_COUNT_ROT_SWAP(1);
+        OS_COUNT_HASH(1);
         resident_pages_.erase(victim);
     }
 
+    OS_COUNT_HASH(1);
     resident_pages_.insert(page);
     cursor_++;
+    OS_COUNT_MEM_SET(resident_pages_.size() * 16);
     return false;
 }
 

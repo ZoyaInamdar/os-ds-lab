@@ -17,6 +17,7 @@
       "running_pid": 1,
       "ready_queue": [],
       "event": "Admit P1; Dispatch P1",
+      "reason": "Process P1 executing (6 ticks remaining).",
       "finished": []
     },
     {
@@ -26,6 +27,7 @@
         2
       ],
       "event": "Admit P2",
+      "reason": "Process P1 executing (5 ticks remaining).",
       "finished": []
     },
     {
@@ -36,6 +38,7 @@
         3
       ],
       "event": "Admit P3",
+      "reason": "Process P1 executing (4 ticks remaining).",
       "finished": []
     },
     {
@@ -47,6 +50,7 @@
         3
       ],
       "event": "Admit P4",
+      "reason": "Process P1 executing (3 ticks remaining).",
       "finished": []
     },
     {
@@ -58,6 +62,7 @@
         3
       ],
       "event": "Execute P1",
+      "reason": "Process P1 executing (2 ticks remaining).",
       "finished": []
     },
     {
@@ -69,6 +74,7 @@
         3
       ],
       "event": "Execute P1",
+      "reason": "Process P1 executing (1 ticks remaining).",
       "finished": []
     },
     {
@@ -79,6 +85,7 @@
         3
       ],
       "event": "Context switch P1 -> P4",
+      "reason": "Process P4 executing (3 ticks remaining).",
       "finished": [
         1
       ]
@@ -91,6 +98,7 @@
         3
       ],
       "event": "Execute P4",
+      "reason": "Process P4 executing (2 ticks remaining).",
       "finished": [
         1
       ]
@@ -103,6 +111,7 @@
         3
       ],
       "event": "Execute P4",
+      "reason": "Process P4 executing (1 ticks remaining).",
       "finished": [
         1
       ]
@@ -114,6 +123,7 @@
         3
       ],
       "event": "Context switch P4 -> P2",
+      "reason": "Process P2 executing (4 ticks remaining).",
       "finished": [
         1,
         4
@@ -126,6 +136,7 @@
         3
       ],
       "event": "Execute P2",
+      "reason": "Process P2 executing (3 ticks remaining).",
       "finished": [
         1,
         4
@@ -138,6 +149,7 @@
         3
       ],
       "event": "Execute P2",
+      "reason": "Process P2 executing (2 ticks remaining).",
       "finished": [
         1,
         4
@@ -150,6 +162,7 @@
         3
       ],
       "event": "Execute P2",
+      "reason": "Process P2 executing (1 ticks remaining).",
       "finished": [
         1,
         4
@@ -160,6 +173,7 @@
       "running_pid": 3,
       "ready_queue": [],
       "event": "Context switch P2 -> P3",
+      "reason": "Process P3 executing (8 ticks remaining).",
       "finished": [
         1,
         4,
@@ -171,6 +185,7 @@
       "running_pid": 3,
       "ready_queue": [],
       "event": "Execute P3",
+      "reason": "Process P3 executing (7 ticks remaining).",
       "finished": [
         1,
         4,
@@ -182,6 +197,7 @@
       "running_pid": 3,
       "ready_queue": [],
       "event": "Execute P3",
+      "reason": "Process P3 executing (6 ticks remaining).",
       "finished": [
         1,
         4,
@@ -193,6 +209,7 @@
       "running_pid": 3,
       "ready_queue": [],
       "event": "Execute P3",
+      "reason": "Process P3 executing (5 ticks remaining).",
       "finished": [
         1,
         4,
@@ -204,6 +221,7 @@
       "running_pid": 3,
       "ready_queue": [],
       "event": "Execute P3",
+      "reason": "Process P3 executing (4 ticks remaining).",
       "finished": [
         1,
         4,
@@ -215,6 +233,7 @@
       "running_pid": 3,
       "ready_queue": [],
       "event": "Execute P3",
+      "reason": "Process P3 executing (3 ticks remaining).",
       "finished": [
         1,
         4,
@@ -226,6 +245,7 @@
       "running_pid": 3,
       "ready_queue": [],
       "event": "Execute P3",
+      "reason": "Process P3 executing (2 ticks remaining).",
       "finished": [
         1,
         4,
@@ -237,6 +257,7 @@
       "running_pid": 3,
       "ready_queue": [],
       "event": "Execute P3",
+      "reason": "Process P3 executing (1 ticks remaining).",
       "finished": [
         1,
         4,

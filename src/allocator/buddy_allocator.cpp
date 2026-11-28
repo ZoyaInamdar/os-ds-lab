@@ -1,4 +1,5 @@
 #include "allocator/buddy_allocator.hpp"
+#include "common/opcount.hpp"
 #include <algorithm>
 #include <cmath>
 #include <sstream>
@@ -43,6 +44,7 @@ long BuddyAllocator::allocate(size_t size) {
     size_t target_order = 0;
     size_t block_sz = min_block_size_;
     while (block_sz < size) {
+        OS_COUNT_CMP(1);
         target_order++;
         block_sz <<= 1;
     }
@@ -55,6 +57,7 @@ long BuddyAllocator::allocate(size_t size) {
     // Locate the smallest available order >= target_order
     size_t found_order = target_order;
     while (found_order < num_orders_ && free_lists_[found_order].empty()) {
+        OS_COUNT_PTR(1);
         found_order++;
     }
 
@@ -64,11 +67,14 @@ long BuddyAllocator::allocate(size_t size) {
     }
 
     // Pop block from free_lists_[found_order]
+    OS_COUNT_PTR(1);
     size_t block_offset = free_lists_[found_order].back();
     free_lists_[found_order].pop_back();
 
     // Split block downwards until reaching target_order
     while (found_order > target_order) {
+        OS_COUNT_ROT_SWAP(1); // Buddy split
+        OS_COUNT_PTR(2);
         found_order--;
         size_t half_size = min_block_size_ << found_order;
         size_t buddy_offset = block_offset + half_size;
@@ -81,7 +87,9 @@ long BuddyAllocator::allocate(size_t size) {
     used_bytes_ += reserved_size;
     internal_waste_ += waste;
 
+    OS_COUNT_HASH(1);
     allocated_[static_cast<long>(block_offset)] = {reserved_size, size, target_order};
+    OS_COUNT_MEM_SET(allocated_.size() * 32 + num_orders_ * sizeof(std::vector<size_t>));
 
     return static_cast<long>(block_offset);
 }
@@ -91,6 +99,7 @@ bool BuddyAllocator::free(long offset) {
         return false;
     }
 
+    OS_COUNT_HASH(1);
     auto it = allocated_.find(offset);
     if (it == allocated_.end()) {
         return false; // Double free or invalid offset
@@ -98,6 +107,7 @@ bool BuddyAllocator::free(long offset) {
 
     AllocInfo info = it->second;
     allocated_.erase(it);
+    OS_COUNT_MEM_SET(allocated_.size() * 32 + num_orders_ * sizeof(std::vector<size_t>));
 
     used_bytes_ -= info.reserved_size;
     internal_waste_ -= (info.reserved_size - info.requested_size);
@@ -111,10 +121,13 @@ bool BuddyAllocator::free(long offset) {
         size_t buddy_offset = curr_offset ^ block_sz; // XOR trick
 
         auto& list = free_lists_[curr_order];
+        OS_COUNT_PTR(list.size());
+        OS_COUNT_CMP(list.size());
         auto buddy_it = std::find(list.begin(), list.end(), buddy_offset);
 
         if (buddy_it != list.end()) {
             // Buddy is free! Remove it from free list and merge
+            OS_COUNT_ROT_SWAP(1); // Buddy merge
             list.erase(buddy_it);
             curr_offset = std::min(curr_offset, buddy_offset);
             curr_order++;
@@ -125,6 +138,7 @@ bool BuddyAllocator::free(long offset) {
     }
 
     // Return coalesced block to the free list of curr_order
+    OS_COUNT_PTR(1);
     free_lists_[curr_order].push_back(curr_offset);
 
     return true;

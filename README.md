@@ -151,13 +151,21 @@ python3 -m http.server 8000
 ```
 
 #### Key Capabilities:
-- **Guided Tour (`✨ Tour` Button)**: An 11-step curated walkthrough with explanatory captions covering every subsystem, comparison mode, and benchmark chart.
-- **Paging View**: Frame buffer inspection, glowing hit/fault indicators, reference string tape, fading evicted frames, and dual-algorithm synchronized comparison (e.g. FIFO vs LRU fault delta).
-- **Scheduler View**: Live tick-by-tick Gantt chart with PID color-coding, ready queue inspector, final turnaround/waiting statistics, and dual-scheduler side-by-side execution.
-- **Memory Allocator View**: Continuous physical memory layout bar with hover offsets and sizes, dynamic block-change highlight, live internal waste and external fragmentation meters, and dual-allocator comparison (e.g. First-Fit vs Buddy).
-- **Deadlock Detector View**: Circular canvas layout rendering processes (circles) and resources (squares), assignment vs request directed arrows, step-by-step edge animation, glowing red cycle highlight with deadlocked PID tags, and AdjList vs AdjMatrix performance banner.
-- **Results & Benchmarks View**: Interactive Chart.js line and bar graphs with standard error/deviation across trials for `results/*.csv` data, with customizable component, workload, and metric filters.
-- **Documentation**: See [`docs/demo_script.md`](file:///Users/zoya/DS-CP/docs/demo_script.md) for a complete 10-minute presentation guide and [`docs/visualizer.md`](file:///Users/zoya/DS-CP/docs/visualizer.md) for subsystem view architecture and how to add a new trace.
+- **Timing Diagram Layout**: Light theme (`#EEF0F2`), shared horizontal access/tick timeline, dual-encoded indicators (filled square for hit, crossed square for fault), and stacked implementation comparison.
+- **Guided Tour**: An 11-step curated walkthrough with plain-language captions explaining state transitions, including the first divergence between FIFO and LRU on access 6.
+- **Paging View**: Shared timeline with frame buffer inspection, evicted page indicators, and running fault divergence counters.
+- **Scheduler View**: Live tick-by-tick Gantt chart with PID labels, distinct blue/purple/slate process colors, hatching for $> 5$ processes, ready queue inspector, and turnaround table.
+- **Memory Allocator View**: Continuous physical RAM bar with used/free block inspection, change highlight, and live fragmentation meters.
+- **Deadlock Detector View**: Circular canvas layout rendering processes and resources, assignment and request edge styles, and cycle highlights.
+- **Results & Benchmarks View**: Interactive Chart.js line and bar graphs with trial means for benchmark data.
+- **Documentation**: See [`docs/demo_script.md`](file:///Users/zoya/DS-CP/docs/demo_script.md) for a complete 10-minute presentation guide and [`docs/visualizer.md`](file:///Users/zoya/DS-CP/docs/visualizer.md) for view architecture.
+
+#### Fonts:
+The web visualizer uses two open-source typefaces stored locally in [`web/fonts/`](file:///Users/zoya/DS-CP/web/fonts/) and embedded as base64 in `web/demo_bundle.js` for completely offline execution without network requests:
+- **Atkinson Hyperlegible** (Regular and Bold, `.woff2`): Primary UI and body font, designed for high legibility by the Braille Institute. License: [`web/fonts/Atkinson-Hyperlegible-Font-License-2020-1104.pdf`](file:///Users/zoya/DS-CP/web/fonts/Atkinson-Hyperlegible-Font-License-2020-1104.pdf).
+- **JetBrains Mono** (Regular and Bold, `.ttf`): Monospace font used for addresses, page numbers, PIDs, and offsets. License: [`web/fonts/LICENSE-jetbrains-mono.txt`](file:///Users/zoya/DS-CP/web/fonts/LICENSE-jetbrains-mono.txt) (OFL).
+
+If custom font files fail to load, the visualizer automatically falls back to `system-ui` and `monospace` with zero broken layouts.
 
 ---
 

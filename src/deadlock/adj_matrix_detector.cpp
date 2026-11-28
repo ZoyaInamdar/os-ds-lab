@@ -1,4 +1,5 @@
 #include "deadlock/adj_matrix_detector.hpp"
+#include "common/opcount.hpp"
 #include <algorithm>
 #include <map>
 #include <cstddef>
@@ -42,12 +43,18 @@ bool AdjMatrixDetector::dfs(
     std::vector<size_t>& path,
     std::vector<Pid>& cycle_pids
 ) {
+    OS_COUNT_PTR(1);
     color[u] = 1; // Gray
+    OS_COUNT_PTR(1);
     path.push_back(u);
 
     size_t n = nodes.size();
     for (size_t v = 0; v < n; ++v) {
+        OS_COUNT_PTR(1); // Matrix cell access
+        OS_COUNT_CMP(1);
         if (matrix[u][v]) {
+            OS_COUNT_PTR(1);
+            OS_COUNT_CMP(1);
             if (color[v] == 1) {
                 // Cycle found!
                 auto it = std::find(path.begin(), path.end(), v);
@@ -67,11 +74,13 @@ bool AdjMatrixDetector::dfs(
     }
 
     path.pop_back();
+    OS_COUNT_PTR(1);
     color[u] = 2; // Black
     return false;
 }
 
 std::vector<Pid> AdjMatrixDetector::detect() {
+    OS_COUNT_MEM_SET(memory_bytes());
     size_t n = node_set_.size();
     if (n == 0) return {};
 

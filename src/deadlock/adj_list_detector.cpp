@@ -1,4 +1,5 @@
 #include "deadlock/adj_list_detector.hpp"
+#include "common/opcount.hpp"
 #include <algorithm>
 #include <cstddef>
 #include <map>
@@ -44,12 +45,18 @@ bool AdjListDetector::dfs(
     std::vector<NodeKey>& path,
     std::vector<Pid>& cycle_pids
 ) {
+    OS_COUNT_HASH(1);
     color[curr] = 1; // Gray (currently exploring on recursion stack)
+    OS_COUNT_PTR(1);
     path.push_back(curr);
 
+    OS_COUNT_HASH(1);
     const auto& neighbors = adj_[curr];
     for (const auto& next : neighbors) {
+        OS_COUNT_PTR(1);
+        OS_COUNT_HASH(1);
         int next_color = color[next];
+        OS_COUNT_CMP(1);
         if (next_color == 1) {
             // Cycle detected! Back-edge to an ancestor on the recursion stack
             auto it = std::find(path.begin(), path.end(), next);
@@ -68,11 +75,13 @@ bool AdjListDetector::dfs(
     }
 
     path.pop_back();
+    OS_COUNT_HASH(1);
     color[curr] = 2; // Black (fully explored)
     return false;
 }
 
 std::vector<Pid> AdjListDetector::detect() {
+    OS_COUNT_MEM_SET(memory_bytes());
     // 0 = White, 1 = Gray, 2 = Black
     std::map<NodeKey, int> color;
     for (const auto& kv : adj_) {

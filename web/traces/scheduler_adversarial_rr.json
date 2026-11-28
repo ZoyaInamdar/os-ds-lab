@@ -1,0 +1,645 @@
+{
+  "component": "scheduler",
+  "implementation": "RoundRobinScheduler",
+  "workload": "adversarial",
+  "seed": 42,
+  "max_steps": 500,
+  "summary": {
+    "avg_waiting_time": 6.5,
+    "avg_turnaround_time": 11.0,
+    "avg_response_time": 2.375,
+    "context_switches": 17,
+    "total_simulated_time": 40
+  },
+  "ticks": [
+    {
+      "tick": 0,
+      "running_pid": null,
+      "ready_queue": [],
+      "event": "Idle",
+      "finished": []
+    },
+    {
+      "tick": 1,
+      "running_pid": null,
+      "ready_queue": [],
+      "event": "Idle",
+      "finished": []
+    },
+    {
+      "tick": 2,
+      "running_pid": null,
+      "ready_queue": [],
+      "event": "Idle",
+      "finished": []
+    },
+    {
+      "tick": 3,
+      "running_pid": null,
+      "ready_queue": [],
+      "event": "Idle",
+      "finished": []
+    },
+    {
+      "tick": 4,
+      "running_pid": 4,
+      "ready_queue": [],
+      "event": "Admit P4; Dispatch P4",
+      "finished": []
+    },
+    {
+      "tick": 5,
+      "running_pid": 4,
+      "ready_queue": [
+        2,
+        6
+      ],
+      "event": "Admit P2; Admit P6",
+      "finished": []
+    },
+    {
+      "tick": 6,
+      "running_pid": 2,
+      "ready_queue": [
+        6,
+        5,
+        4
+      ],
+      "event": "Admit P5; Quantum expired P4; Context switch P4 -> P2",
+      "finished": []
+    },
+    {
+      "tick": 7,
+      "running_pid": 6,
+      "ready_queue": [
+        5,
+        4
+      ],
+      "event": "Context switch P2 -> P6",
+      "finished": [
+        2
+      ]
+    },
+    {
+      "tick": 8,
+      "running_pid": 6,
+      "ready_queue": [
+        5,
+        4
+      ],
+      "event": "Execute P6",
+      "finished": [
+        2
+      ]
+    },
+    {
+      "tick": 9,
+      "running_pid": 5,
+      "ready_queue": [
+        4
+      ],
+      "event": "Context switch P6 -> P5",
+      "finished": [
+        2,
+        6
+      ]
+    },
+    {
+      "tick": 10,
+      "running_pid": 5,
+      "ready_queue": [
+        4
+      ],
+      "event": "Execute P5",
+      "finished": [
+        2,
+        6
+      ]
+    },
+    {
+      "tick": 11,
+      "running_pid": 4,
+      "ready_queue": [],
+      "event": "Context switch P5 -> P4",
+      "finished": [
+        2,
+        6,
+        5
+      ]
+    },
+    {
+      "tick": 12,
+      "running_pid": 4,
+      "ready_queue": [
+        1
+      ],
+      "event": "Admit P1",
+      "finished": [
+        2,
+        6,
+        5
+      ]
+    },
+    {
+      "tick": 13,
+      "running_pid": 1,
+      "ready_queue": [
+        3,
+        8,
+        4
+      ],
+      "event": "Admit P3; Admit P8; Quantum expired P4; Context switch P4 -> P1",
+      "finished": [
+        2,
+        6,
+        5
+      ]
+    },
+    {
+      "tick": 14,
+      "running_pid": 1,
+      "ready_queue": [
+        3,
+        8,
+        4
+      ],
+      "event": "Execute P1",
+      "finished": [
+        2,
+        6,
+        5
+      ]
+    },
+    {
+      "tick": 15,
+      "running_pid": 3,
+      "ready_queue": [
+        8,
+        4,
+        7
+      ],
+      "event": "Admit P7; Context switch P1 -> P3",
+      "finished": [
+        2,
+        6,
+        5,
+        1
+      ]
+    },
+    {
+      "tick": 16,
+      "running_pid": 3,
+      "ready_queue": [
+        8,
+        4,
+        7
+      ],
+      "event": "Execute P3",
+      "finished": [
+        2,
+        6,
+        5,
+        1
+      ]
+    },
+    {
+      "tick": 17,
+      "running_pid": 8,
+      "ready_queue": [
+        4,
+        7
+      ],
+      "event": "Context switch P3 -> P8",
+      "finished": [
+        2,
+        6,
+        5,
+        1,
+        3
+      ]
+    },
+    {
+      "tick": 18,
+      "running_pid": 8,
+      "ready_queue": [
+        4,
+        7
+      ],
+      "event": "Execute P8",
+      "finished": [
+        2,
+        6,
+        5,
+        1,
+        3
+      ]
+    },
+    {
+      "tick": 19,
+      "running_pid": 4,
+      "ready_queue": [
+        7,
+        8
+      ],
+      "event": "Quantum expired P8; Context switch P8 -> P4",
+      "finished": [
+        2,
+        6,
+        5,
+        1,
+        3
+      ]
+    },
+    {
+      "tick": 20,
+      "running_pid": 4,
+      "ready_queue": [
+        7,
+        8
+      ],
+      "event": "Execute P4",
+      "finished": [
+        2,
+        6,
+        5,
+        1,
+        3
+      ]
+    },
+    {
+      "tick": 21,
+      "running_pid": 7,
+      "ready_queue": [
+        8,
+        4
+      ],
+      "event": "Quantum expired P4; Context switch P4 -> P7",
+      "finished": [
+        2,
+        6,
+        5,
+        1,
+        3
+      ]
+    },
+    {
+      "tick": 22,
+      "running_pid": 7,
+      "ready_queue": [
+        8,
+        4
+      ],
+      "event": "Execute P7",
+      "finished": [
+        2,
+        6,
+        5,
+        1,
+        3
+      ]
+    },
+    {
+      "tick": 23,
+      "running_pid": 8,
+      "ready_queue": [
+        4,
+        7
+      ],
+      "event": "Quantum expired P7; Context switch P7 -> P8",
+      "finished": [
+        2,
+        6,
+        5,
+        1,
+        3
+      ]
+    },
+    {
+      "tick": 24,
+      "running_pid": 8,
+      "ready_queue": [
+        4,
+        7
+      ],
+      "event": "Execute P8",
+      "finished": [
+        2,
+        6,
+        5,
+        1,
+        3
+      ]
+    },
+    {
+      "tick": 25,
+      "running_pid": 4,
+      "ready_queue": [
+        7
+      ],
+      "event": "Context switch P8 -> P4",
+      "finished": [
+        2,
+        6,
+        5,
+        1,
+        3,
+        8
+      ]
+    },
+    {
+      "tick": 26,
+      "running_pid": 4,
+      "ready_queue": [
+        7
+      ],
+      "event": "Execute P4",
+      "finished": [
+        2,
+        6,
+        5,
+        1,
+        3,
+        8
+      ]
+    },
+    {
+      "tick": 27,
+      "running_pid": 7,
+      "ready_queue": [
+        4
+      ],
+      "event": "Quantum expired P4; Context switch P4 -> P7",
+      "finished": [
+        2,
+        6,
+        5,
+        1,
+        3,
+        8
+      ]
+    },
+    {
+      "tick": 28,
+      "running_pid": 7,
+      "ready_queue": [
+        4
+      ],
+      "event": "Execute P7",
+      "finished": [
+        2,
+        6,
+        5,
+        1,
+        3,
+        8
+      ]
+    },
+    {
+      "tick": 29,
+      "running_pid": 4,
+      "ready_queue": [
+        7
+      ],
+      "event": "Quantum expired P7; Context switch P7 -> P4",
+      "finished": [
+        2,
+        6,
+        5,
+        1,
+        3,
+        8
+      ]
+    },
+    {
+      "tick": 30,
+      "running_pid": 4,
+      "ready_queue": [
+        7
+      ],
+      "event": "Execute P4",
+      "finished": [
+        2,
+        6,
+        5,
+        1,
+        3,
+        8
+      ]
+    },
+    {
+      "tick": 31,
+      "running_pid": 7,
+      "ready_queue": [
+        4
+      ],
+      "event": "Quantum expired P4; Context switch P4 -> P7",
+      "finished": [
+        2,
+        6,
+        5,
+        1,
+        3,
+        8
+      ]
+    },
+    {
+      "tick": 32,
+      "running_pid": 7,
+      "ready_queue": [
+        4
+      ],
+      "event": "Execute P7",
+      "finished": [
+        2,
+        6,
+        5,
+        1,
+        3,
+        8
+      ]
+    },
+    {
+      "tick": 33,
+      "running_pid": 4,
+      "ready_queue": [
+        7
+      ],
+      "event": "Quantum expired P7; Context switch P7 -> P4",
+      "finished": [
+        2,
+        6,
+        5,
+        1,
+        3,
+        8
+      ]
+    },
+    {
+      "tick": 34,
+      "running_pid": 4,
+      "ready_queue": [
+        7
+      ],
+      "event": "Execute P4",
+      "finished": [
+        2,
+        6,
+        5,
+        1,
+        3,
+        8
+      ]
+    },
+    {
+      "tick": 35,
+      "running_pid": 7,
+      "ready_queue": [
+        4
+      ],
+      "event": "Quantum expired P4; Context switch P4 -> P7",
+      "finished": [
+        2,
+        6,
+        5,
+        1,
+        3,
+        8
+      ]
+    },
+    {
+      "tick": 36,
+      "running_pid": 7,
+      "ready_queue": [
+        4
+      ],
+      "event": "Execute P7",
+      "finished": [
+        2,
+        6,
+        5,
+        1,
+        3,
+        8
+      ]
+    },
+    {
+      "tick": 37,
+      "running_pid": 4,
+      "ready_queue": [],
+      "event": "Context switch P7 -> P4",
+      "finished": [
+        2,
+        6,
+        5,
+        1,
+        3,
+        8,
+        7
+      ]
+    },
+    {
+      "tick": 38,
+      "running_pid": 4,
+      "ready_queue": [],
+      "event": "Execute P4",
+      "finished": [
+        2,
+        6,
+        5,
+        1,
+        3,
+        8,
+        7
+      ]
+    },
+    {
+      "tick": 39,
+      "running_pid": 4,
+      "ready_queue": [],
+      "event": "Quantum expired P4; Dispatch P4",
+      "finished": [
+        2,
+        6,
+        5,
+        1,
+        3,
+        8,
+        7
+      ]
+    }
+  ],
+  "processes": [
+    {
+      "pid": 1,
+      "arrival": 12,
+      "burst": 2,
+      "start": 13,
+      "finish": 15,
+      "waiting": 1,
+      "turnaround": 3
+    },
+    {
+      "pid": 2,
+      "arrival": 5,
+      "burst": 1,
+      "start": 6,
+      "finish": 7,
+      "waiting": 1,
+      "turnaround": 2
+    },
+    {
+      "pid": 3,
+      "arrival": 13,
+      "burst": 2,
+      "start": 15,
+      "finish": 17,
+      "waiting": 2,
+      "turnaround": 4
+    },
+    {
+      "pid": 4,
+      "arrival": 4,
+      "burst": 15,
+      "start": 4,
+      "finish": 40,
+      "waiting": 21,
+      "turnaround": 36
+    },
+    {
+      "pid": 5,
+      "arrival": 6,
+      "burst": 2,
+      "start": 9,
+      "finish": 11,
+      "waiting": 3,
+      "turnaround": 5
+    },
+    {
+      "pid": 6,
+      "arrival": 5,
+      "burst": 2,
+      "start": 7,
+      "finish": 9,
+      "waiting": 2,
+      "turnaround": 4
+    },
+    {
+      "pid": 7,
+      "arrival": 15,
+      "burst": 8,
+      "start": 21,
+      "finish": 37,
+      "waiting": 14,
+      "turnaround": 22
+    },
+    {
+      "pid": 8,
+      "arrival": 13,
+      "burst": 4,
+      "start": 17,
+      "finish": 25,
+      "waiting": 8,
+      "turnaround": 12
+    }
+  ]
+}

@@ -1,4 +1,5 @@
 #include "allocator/bitmap_allocator.hpp"
+#include "common/opcount.hpp"
 #include <algorithm>
 #include <sstream>
 #include <stdexcept>
@@ -33,11 +34,14 @@ long BitmapAllocator::allocate(size_t size) {
     bool found = false;
 
     for (size_t i = 0; i < total_units_; ++i) {
+        OS_COUNT_PTR(1);
+        OS_COUNT_CMP(1);
         if (!bitmap_[i]) {
             if (run_length == 0) {
                 run_start = i;
             }
             run_length++;
+            OS_COUNT_CMP(1);
             if (run_length == units_needed) {
                 found = true;
                 break;
@@ -53,6 +57,7 @@ long BitmapAllocator::allocate(size_t size) {
     }
 
     // Mark units as used
+    OS_COUNT_PTR(units_needed);
     for (size_t i = run_start; i < run_start + units_needed; ++i) {
         bitmap_[i] = true;
     }
@@ -64,7 +69,9 @@ long BitmapAllocator::allocate(size_t size) {
     internal_waste_ += waste;
 
     long offset = static_cast<long>(run_start * unit_size_);
+    OS_COUNT_HASH(1);
     allocated_[offset] = {reserved_size, size, units_needed};
+    OS_COUNT_MEM_SET(bitmap_.capacity() / 8 + allocated_.size() * 32);
 
     return offset;
 }
@@ -77,6 +84,7 @@ bool BitmapAllocator::free(long offset) {
         return false;
     }
 
+    OS_COUNT_HASH(1);
     auto it = allocated_.find(offset);
     if (it == allocated_.end()) {
         return false; // Double free or invalid offset
@@ -84,11 +92,13 @@ bool BitmapAllocator::free(long offset) {
 
     AllocInfo info = it->second;
     allocated_.erase(it);
+    OS_COUNT_MEM_SET(bitmap_.capacity() / 8 + allocated_.size() * 32);
 
     used_bytes_ -= info.reserved_size;
     internal_waste_ -= (info.reserved_size - info.requested_size);
 
     size_t start_unit = static_cast<size_t>(offset) / unit_size_;
+    OS_COUNT_PTR(info.units);
     for (size_t i = start_unit; i < start_unit + info.units; ++i) {
         bitmap_[i] = false;
     }

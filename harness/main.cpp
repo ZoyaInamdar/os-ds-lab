@@ -1,6 +1,8 @@
 #include "common/csv_logger.hpp"
 #include "common/timer.hpp"
 #include "common/rng.hpp"
+#include "common/opcount.hpp"
+#include "analysis/mattson.hpp"
 
 #include "paging/fifo_replacer.hpp"
 #include "paging/lru_replacer.hpp"
@@ -38,6 +40,7 @@ struct BenchConfig {
     int trials = 3;
     uint64_t base_seed = 1337ULL;
     std::string out_dir = "results/";
+    bool count_ops = false;
 };
 
 BenchConfig parse_args(int argc, char* argv[]) {
@@ -55,6 +58,8 @@ BenchConfig parse_args(int argc, char* argv[]) {
             if (!cfg.out_dir.empty() && cfg.out_dir.back() != '/') {
                 cfg.out_dir += '/';
             }
+        } else if (arg == "--opcounts" || arg == "--opcount") {
+            cfg.count_ops = true;
         }
     }
     return cfg;
@@ -65,8 +70,10 @@ BenchConfig parse_args(int argc, char* argv[]) {
 // ============================================================================
 void run_paging_benchmark(const BenchConfig& cfg) {
     std::string out_path = cfg.out_dir + "paging.csv";
+    std::string mrc_path = cfg.out_dir + "mrc.csv";
     CSVLogger logger(out_path);
-    std::cout << "[BENCHMARK] Running Paging Suite -> " << out_path << " ...\n";
+    CSVLogger mrc_logger(mrc_path);
+    std::cout << "[BENCHMARK] Running Paging Suite -> " << out_path << " and " << mrc_path << " ...\n";
 
     const std::vector<size_t> frame_capacities = {3, 4, 8, 16, 32, 64};
     const size_t ref_len = 100000;
@@ -94,6 +101,14 @@ void run_paging_benchmark(const BenchConfig& cfg) {
                 ref_string = workloads::generate_working_set_shift(ref_len, num_pages, 20, 10000, seed);
             }
 
+            // Compute Mattson LRU Miss-Ratio Curve in a single pass (frames 1..64)
+            auto mrc = analysis::compute_mattson_mrc(ref_string, 64);
+            for (size_t f = 1; f <= 64; ++f) {
+                std::string param = "frames=" + std::to_string(f);
+                mrc_logger.log("paging", "MattsonLRU", w_name, seed, trial, param, "miss_ratio", mrc.miss_ratio(f));
+                mrc_logger.log("paging", "MattsonLRU", w_name, seed, trial, param, "hit_ratio", mrc.hit_ratio(f));
+            }
+
             for (size_t frames : frame_capacities) {
                 std::string param = "frames=" + std::to_string(frames);
 
@@ -116,6 +131,11 @@ void run_paging_benchmark(const BenchConfig& cfg) {
 
                 OptimalReplacer opt(frames, ref_string);
                 run_policy(opt);
+
+                // Also log Mattson theoretical LRU points in paging.csv
+                logger.log("paging", "MattsonLRU", w_name, seed, trial, param, "page_faults", static_cast<double>(ref_len) * mrc.miss_ratio(frames));
+                logger.log("paging", "MattsonLRU", w_name, seed, trial, param, "hit_ratio", mrc.hit_ratio(frames));
+                logger.log("paging", "MattsonLRU", w_name, seed, trial, param, "ns_per_access", 0.0);
             }
         }
     }
@@ -393,6 +413,208 @@ void run_deadlock_benchmark(const BenchConfig& cfg) {
     }
 }
 
+// ============================================================================
+// HARDWARE-INDEPENDENT COST COUNTERS BENCHMARK
+// ============================================================================
+void run_opcounts_benchmark(const BenchConfig& cfg) {
+    std::string out_path = cfg.out_dir + "opcounts.csv";
+    CSVLogger logger(out_path);
+    std::cout << "[BENCHMARK] Running Hardware-Independent OpCounts Suite -> " << out_path << " ...\n";
+
+    // 1. Paging
+    {
+        const std::vector<size_t> frames_list = {4, 16, 64};
+        const size_t ref_len = 10000;
+        const int num_pages = 50;
+        const std::vector<std::string> workloads = {"uniform_random", "locality_heavy", "sequential_loops", "working_set_shift"};
+
+        for (int trial = 1; trial <= std::min(cfg.trials, 2); ++trial) {
+            uint64_t seed = cfg.base_seed + static_cast<uint64_t>(trial);
+            for (const auto& w_name : workloads) {
+                std::vector<int> ref_string;
+                if (w_name == "uniform_random") ref_string = workloads::generate_uniform_random(ref_len, num_pages, seed);
+                else if (w_name == "locality_heavy") ref_string = workloads::generate_locality_heavy(ref_len, num_pages, seed);
+                else if (w_name == "sequential_loops") ref_string = workloads::generate_sequential_loops(ref_len, 20, seed);
+                else ref_string = workloads::generate_working_set_shift(ref_len, num_pages, 20, 2000, seed);
+
+                for (size_t frames : frames_list) {
+                    std::string param = "frames=" + std::to_string(frames);
+
+                    auto run_paging_op = [&](IPageReplacer& replacer) {
+                        OS_OPCOUNTS_RESET();
+                        auto m = run_paging_simulation(replacer, ref_string);
+                        auto snap = OS_OPCOUNTS_SNAPSHOT();
+
+                        double ops = static_cast<double>(ref_string.size());
+                        logger.log("paging", replacer.name(), w_name, seed, trial, param, "cmp_per_op", static_cast<double>(snap.comparisons) / ops);
+                        logger.log("paging", replacer.name(), w_name, seed, trial, param, "ptr_visits_per_op", static_cast<double>(snap.pointer_visits) / ops);
+                        logger.log("paging", replacer.name(), w_name, seed, trial, param, "rotations_per_op", static_cast<double>(snap.rotations_swaps) / ops);
+                        logger.log("paging", replacer.name(), w_name, seed, trial, param, "hash_lookups_per_op", static_cast<double>(snap.hash_lookups) / ops);
+                        logger.log("paging", replacer.name(), w_name, seed, trial, param, "bookkeeping_bytes", static_cast<double>(snap.bookkeeping_bytes));
+                        logger.log("paging", replacer.name(), w_name, seed, trial, param, "page_faults", static_cast<double>(m.faults));
+                    };
+
+                    FifoReplacer fifo(frames);
+                    run_paging_op(fifo);
+
+                    LruReplacer lru(frames);
+                    run_paging_op(lru);
+
+                    ClockReplacer clock(frames);
+                    run_paging_op(clock);
+
+                    OptimalReplacer opt(frames, ref_string);
+                    run_paging_op(opt);
+                }
+            }
+        }
+    }
+
+    // 2. Scheduler
+    {
+        const std::vector<size_t> proc_counts = {100, 1000, 10000};
+        const std::vector<std::string> workloads = {"many_short", "few_long", "mixed", "burst_arrivals"};
+
+        for (int trial = 1; trial <= std::min(cfg.trials, 2); ++trial) {
+            uint64_t seed = cfg.base_seed + static_cast<uint64_t>(trial);
+            for (const auto& w_name : workloads) {
+                for (size_t n : proc_counts) {
+                    std::string param = "processes=" + std::to_string(n);
+
+                    std::vector<Process> procs;
+                    if (w_name == "many_short") procs = workloads::generate_many_short_jobs(n, seed);
+                    else if (w_name == "few_long") procs = workloads::generate_few_long_jobs(n, seed);
+                    else if (w_name == "mixed") procs = workloads::generate_mixed_jobs(n, seed);
+                    else procs = workloads::generate_burst_arrivals(n, seed);
+
+                    auto run_sched_op = [&](IScheduler& sched) {
+                        OS_OPCOUNTS_RESET();
+                        auto m = run_scheduler_simulation(sched, procs, SimulationMode::PreemptiveSRTF);
+                        auto snap = OS_OPCOUNTS_SNAPSHOT();
+
+                        double ops = static_cast<double>(n);
+                        logger.log("scheduler", sched.name(), w_name, seed, trial, param, "cmp_per_op", static_cast<double>(snap.comparisons) / ops);
+                        logger.log("scheduler", sched.name(), w_name, seed, trial, param, "ptr_visits_per_op", static_cast<double>(snap.pointer_visits) / ops);
+                        logger.log("scheduler", sched.name(), w_name, seed, trial, param, "rotations_per_op", static_cast<double>(snap.rotations_swaps) / ops);
+                        logger.log("scheduler", sched.name(), w_name, seed, trial, param, "hash_lookups_per_op", static_cast<double>(snap.hash_lookups) / ops);
+                        logger.log("scheduler", sched.name(), w_name, seed, trial, param, "bookkeeping_bytes", static_cast<double>(snap.bookkeeping_bytes));
+                        logger.log("scheduler", sched.name(), w_name, seed, trial, param, "avg_waiting", m.avg_waiting_time);
+                    };
+
+                    HeapScheduler heap(SchedKeyType::RemainingTime);
+                    run_sched_op(heap);
+
+                    SortedListScheduler list(SchedKeyType::RemainingTime);
+                    run_sched_op(list);
+
+                    AvlScheduler avl(SchedKeyType::RemainingTime);
+                    run_sched_op(avl);
+                }
+            }
+        }
+    }
+
+    // 3. Allocator
+    {
+        const std::vector<size_t> req_counts = {1000, 5000};
+        const size_t total_ram = 16 * 1024 * 1024;
+        const std::vector<std::string> workloads = {"random_alloc_free", "many_small_then_large", "steady_state_churn", "worst_case_alternating"};
+
+        for (int trial = 1; trial <= std::min(cfg.trials, 2); ++trial) {
+            uint64_t seed = cfg.base_seed + static_cast<uint64_t>(trial);
+            for (const auto& w_name : workloads) {
+                for (size_t req_count : req_counts) {
+                    std::string param = "requests=" + std::to_string(req_count);
+
+                    std::vector<workloads::AllocStep> steps;
+                    if (w_name == "random_alloc_free") steps = workloads::generate_random_alloc_free(req_count, 16, 512, seed);
+                    else if (w_name == "many_small_then_large") steps = workloads::generate_many_small_then_large(req_count, 32, 2048, seed);
+                    else if (w_name == "steady_state_churn") steps = workloads::generate_steady_state_churn(req_count, 100, 32, 512, seed);
+                    else steps = workloads::generate_worst_case_alternating(req_count / 2, 64, 128, seed);
+
+                    auto run_alloc_op = [&](IAllocator& alloc) {
+                        std::vector<long> active_handles;
+                        active_handles.reserve(steps.size());
+
+                        OS_OPCOUNTS_RESET();
+                        for (const auto& step : steps) {
+                            if (step.action == workloads::AllocAction::Allocate) {
+                                long off = alloc.allocate(step.size);
+                                if (off != -1) active_handles.push_back(off);
+                            } else {
+                                if (!active_handles.empty()) {
+                                    size_t idx = step.target_handle_index % active_handles.size();
+                                    long target_off = active_handles[idx];
+                                    active_handles[idx] = active_handles.back();
+                                    active_handles.pop_back();
+                                    alloc.free(target_off);
+                                }
+                            }
+                        }
+                        auto snap = OS_OPCOUNTS_SNAPSHOT();
+                        AllocStats st = alloc.stats();
+
+                        double ops = static_cast<double>(steps.size());
+                        logger.log("allocator", alloc.name(), w_name, seed, trial, param, "cmp_per_op", static_cast<double>(snap.comparisons) / ops);
+                        logger.log("allocator", alloc.name(), w_name, seed, trial, param, "ptr_visits_per_op", static_cast<double>(snap.pointer_visits) / ops);
+                        logger.log("allocator", alloc.name(), w_name, seed, trial, param, "rotations_per_op", static_cast<double>(snap.rotations_swaps) / ops);
+                        logger.log("allocator", alloc.name(), w_name, seed, trial, param, "hash_lookups_per_op", static_cast<double>(snap.hash_lookups) / ops);
+                        logger.log("allocator", alloc.name(), w_name, seed, trial, param, "bookkeeping_bytes", static_cast<double>(snap.bookkeeping_bytes));
+                        logger.log("allocator", alloc.name(), w_name, seed, trial, param, "external_fragmentation", st.external_fragmentation);
+                    };
+
+                    FreeListAllocator ff(total_ram, FreeListStrategy::FirstFit);
+                    run_alloc_op(ff);
+
+                    FreeListAllocator bf(total_ram, FreeListStrategy::BestFit);
+                    run_alloc_op(bf);
+
+                    BuddyAllocator ba(total_ram, 16);
+                    run_alloc_op(ba);
+
+                    BitmapAllocator bm(total_ram, 64);
+                    run_alloc_op(bm);
+                }
+            }
+        }
+    }
+
+    // 4. Deadlock
+    {
+        const std::vector<int> node_sizes = {50, 200};
+        for (int trial = 1; trial <= std::min(cfg.trials, 2); ++trial) {
+            uint64_t seed = cfg.base_seed + static_cast<uint64_t>(trial);
+            for (int nodes : node_sizes) {
+                std::string param = "nodes=" + std::to_string(nodes);
+
+                auto run_deadlock_op = [&](IDeadlockDetector& det, const std::string& w_name, auto builder) {
+                    builder();
+                    OS_OPCOUNTS_RESET();
+                    det.detect();
+                    auto snap = OS_OPCOUNTS_SNAPSHOT();
+
+                    double ops = static_cast<double>(nodes);
+                    logger.log("deadlock", det.name(), w_name, seed, trial, param, "cmp_per_op", static_cast<double>(snap.comparisons) / ops);
+                    logger.log("deadlock", det.name(), w_name, seed, trial, param, "ptr_visits_per_op", static_cast<double>(snap.pointer_visits) / ops);
+                    logger.log("deadlock", det.name(), w_name, seed, trial, param, "rotations_per_op", static_cast<double>(snap.rotations_swaps) / ops);
+                    logger.log("deadlock", det.name(), w_name, seed, trial, param, "hash_lookups_per_op", static_cast<double>(snap.hash_lookups) / ops);
+                    logger.log("deadlock", det.name(), w_name, seed, trial, param, "bookkeeping_bytes", static_cast<double>(snap.bookkeeping_bytes));
+                };
+
+                AdjListDetector list_det;
+                run_deadlock_op(list_det, "random_graph", [&]() {
+                    workloads::build_random_graph(list_det, nodes / 2, nodes / 2, 0.1, seed);
+                });
+
+                AdjMatrixDetector mat_det;
+                run_deadlock_op(mat_det, "random_graph", [&]() {
+                    workloads::build_random_graph(mat_det, nodes / 2, nodes / 2, 0.1, seed);
+                });
+            }
+        }
+    }
+}
+
 int main(int argc, char* argv[]) {
     BenchConfig cfg = parse_args(argc, argv);
 
@@ -401,6 +623,14 @@ int main(int argc, char* argv[]) {
     std::cout << "Component: " << cfg.component << " | Trials: " << cfg.trials
               << " | Base Seed: " << cfg.base_seed << " | Out Dir: " << cfg.out_dir << "\n";
     std::cout << "========================================================\n";
+
+    if (cfg.count_ops) {
+        run_opcounts_benchmark(cfg);
+        std::cout << "========================================================\n";
+        std::cout << "OpCounts Benchmark run completed successfully.\n";
+        std::cout << "========================================================\n";
+        return 0;
+    }
 
     if (cfg.component == "all" || cfg.component == "paging") {
         run_paging_benchmark(cfg);

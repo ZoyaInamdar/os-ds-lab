@@ -28,6 +28,10 @@
 
 #include "integration/integrated_simulation.hpp"
 #include "trace/trace_runner.hpp"
+#include "adversary/adversary.hpp"
+#include "analysis/mattson.hpp"
+#include "analysis/features.hpp"
+#include "analysis/recommender.hpp"
 
 #include <algorithm>
 #include <iomanip>
@@ -107,6 +111,333 @@ public:
         active_deadlock_ = "adj_list";
     }
 
+    void cmd_adversary(const std::vector<std::string>& tokens) {
+        if (tokens.size() < 2) {
+            std::cout << "Usage:\n";
+            std::cout << "  adversary paging <implA> <implB> <N> <K> <F> <iters> <seed> [--restarts R] [--out file.json]\n";
+            std::cout << "  adversary allocator <implA> <implB> <num_ops> <iters> <seed> [--total-mem M] [--restarts R] [--out file.json]\n";
+            std::cout << "  adversary scheduler <implA> <implB> <num_procs> <iters> <seed> [--restarts R] [--out file.json]\n";
+            return;
+        }
+        std::string comp = tokens[1];
+        if (comp == "paging") {
+            if (tokens.size() < 9) {
+                std::cout << "Usage: adversary paging <implA> <implB> <N> <K> <F> <iters> <seed> [--restarts R] [--out file.json]\n";
+                return;
+            }
+            adversary::PagingAdversaryConfig cfg;
+            cfg.impl_a = tokens[2];
+            cfg.impl_b = tokens[3];
+            cfg.length = std::stoul(tokens[4]);
+            cfg.alphabet_size = std::stoul(tokens[5]);
+            cfg.frames = std::stoul(tokens[6]);
+            cfg.iterations = std::stoul(tokens[7]);
+            cfg.seed = std::stoull(tokens[8]);
+            cfg.restarts = 5;
+            if (cfg.impl_b == "belady") {
+                cfg.objective = adversary::PagingObjective::Belady;
+            } else {
+                cfg.objective = adversary::PagingObjective::Difference;
+            }
+
+            std::string out_file = "";
+            std::string out_file_b = "";
+            for (size_t i = 9; i < tokens.size(); ++i) {
+                if (tokens[i] == "--restarts" && i + 1 < tokens.size()) {
+                    cfg.restarts = std::stoul(tokens[i + 1]);
+                    i++;
+                } else if (tokens[i] == "--out" && i + 1 < tokens.size()) {
+                    out_file = tokens[i + 1];
+                    i++;
+                } else if (tokens[i] == "--out-b" && i + 1 < tokens.size()) {
+                    out_file_b = tokens[i + 1];
+                    i++;
+                }
+            }
+
+            auto res = adversary::find_adversarial_paging(cfg);
+
+            std::vector<std::string> headers = {"Metric", "Value"};
+            std::vector<std::vector<std::string>> rows = {
+                {"Component", "paging"},
+                {"Objective", (cfg.objective == adversary::PagingObjective::Belady)
+                                  ? "Belady Anomaly (faults(F+1) - faults(F))"
+                                  : ("Difference (" + cfg.impl_a + " vs " + cfg.impl_b + ")")},
+                {"Implementation A", cfg.impl_a + " (" + std::to_string(cfg.objective == adversary::PagingObjective::Belady ? cfg.frames + 1 : cfg.frames) + " frames)"},
+                {"Implementation B", (cfg.objective == adversary::PagingObjective::Belady ? cfg.impl_a : cfg.impl_b) + " (" + std::to_string(cfg.frames) + " frames)"},
+                {"Best Input Found", res.format_input()},
+                {"Score A (Faults)", std::to_string(res.score_a)},
+                {"Score B (Faults)", std::to_string(res.score_b)},
+                {"Objective Value (Gap)", std::to_string(res.objective_value)},
+                {"Evaluations", std::to_string(res.evaluations)},
+                {"Seed", std::to_string(res.seed)}
+            };
+            cli::print_table(headers, rows);
+
+            if (!out_file.empty()) {
+                try {
+                    res.export_trace_to_file(out_file, "a");
+                    std::cout << "Successfully exported trace JSON A to " << out_file << "\n";
+                } catch (const std::exception& e) {
+                    std::cout << "Failed to export trace JSON A: " << e.what() << "\n";
+                }
+            }
+            if (!out_file_b.empty()) {
+                try {
+                    res.export_trace_to_file(out_file_b, "b");
+                    std::cout << "Successfully exported trace JSON B to " << out_file_b << "\n";
+                } catch (const std::exception& e) {
+                    std::cout << "Failed to export trace JSON B: " << e.what() << "\n";
+                }
+            }
+        } else if (comp == "allocator") {
+            if (tokens.size() < 7) {
+                std::cout << "Usage: adversary allocator <implA> <implB> <num_ops> <iters> <seed> [--total-mem M] [--restarts R] [--out file.json]\n";
+                return;
+            }
+            adversary::AllocatorAdversaryConfig cfg;
+            cfg.impl_a = tokens[2];
+            cfg.impl_b = tokens[3];
+            cfg.num_ops = std::stoul(tokens[4]);
+            cfg.iterations = std::stoul(tokens[5]);
+            cfg.seed = std::stoull(tokens[6]);
+            cfg.total_memory = 1024;
+            cfg.restarts = 5;
+            cfg.objective = adversary::AllocatorObjective::ExternalFragmentation;
+
+            std::string out_file = "";
+            std::string out_file_b = "";
+            for (size_t i = 7; i < tokens.size(); ++i) {
+                if (tokens[i] == "--restarts" && i + 1 < tokens.size()) {
+                    cfg.restarts = std::stoul(tokens[i + 1]);
+                    i++;
+                } else if (tokens[i] == "--total-mem" && i + 1 < tokens.size()) {
+                    cfg.total_memory = std::stoul(tokens[i + 1]);
+                    i++;
+                } else if (tokens[i] == "--out" && i + 1 < tokens.size()) {
+                    out_file = tokens[i + 1];
+                    i++;
+                } else if (tokens[i] == "--out-b" && i + 1 < tokens.size()) {
+                    out_file_b = tokens[i + 1];
+                    i++;
+                }
+            }
+
+            auto res = adversary::find_adversarial_allocator(cfg);
+
+            std::vector<std::string> headers = {"Metric", "Value"};
+            std::vector<std::vector<std::string>> rows = {
+                {"Component", "allocator"},
+                {"Objective", "External Fragmentation Gap (" + cfg.impl_a + " vs " + cfg.impl_b + ")"},
+                {"Implementation A", cfg.impl_a},
+                {"Implementation B", cfg.impl_b},
+                {"Best Input Found", res.format_input()},
+                {"Score A (Ext Frag)", std::to_string(res.score_a * 100.0) + "%"},
+                {"Score B (Ext Frag)", std::to_string(res.score_b * 100.0) + "%"},
+                {"Objective Value (Gap)", std::to_string(res.objective_value * 100.0) + "%"},
+                {"Evaluations", std::to_string(res.evaluations)},
+                {"Seed", std::to_string(res.seed)}
+            };
+            cli::print_table(headers, rows);
+
+            if (!out_file.empty()) {
+                try {
+                    res.export_trace_to_file(out_file, "a");
+                    std::cout << "Successfully exported trace JSON A to " << out_file << "\n";
+                } catch (const std::exception& e) {
+                    std::cout << "Failed to export trace JSON A: " << e.what() << "\n";
+                }
+            }
+            if (!out_file_b.empty()) {
+                try {
+                    res.export_trace_to_file(out_file_b, "b");
+                    std::cout << "Successfully exported trace JSON B to " << out_file_b << "\n";
+                } catch (const std::exception& e) {
+                    std::cout << "Failed to export trace JSON B: " << e.what() << "\n";
+                }
+            }
+        } else if (comp == "scheduler") {
+            if (tokens.size() < 7) {
+                std::cout << "Usage: adversary scheduler <implA> <implB> <num_procs> <iters> <seed> [--restarts R] [--out file.json]\n";
+                return;
+            }
+            adversary::SchedulerAdversaryConfig cfg;
+            cfg.impl_a = tokens[2];
+            cfg.impl_b = tokens[3];
+            cfg.num_processes = std::stoul(tokens[4]);
+            cfg.iterations = std::stoul(tokens[5]);
+            cfg.seed = std::stoull(tokens[6]);
+            cfg.restarts = 5;
+            cfg.objective = adversary::SchedulerObjective::AvgWaitGap;
+
+            std::string out_file = "";
+            std::string out_file_b = "";
+            for (size_t i = 7; i < tokens.size(); ++i) {
+                if (tokens[i] == "--restarts" && i + 1 < tokens.size()) {
+                    cfg.restarts = std::stoul(tokens[i + 1]);
+                    i++;
+                } else if (tokens[i] == "--out" && i + 1 < tokens.size()) {
+                    out_file = tokens[i + 1];
+                    i++;
+                } else if (tokens[i] == "--out-b" && i + 1 < tokens.size()) {
+                    out_file_b = tokens[i + 1];
+                    i++;
+                }
+            }
+
+            auto res = adversary::find_adversarial_scheduler(cfg);
+
+            std::vector<std::string> headers = {"Metric", "Value"};
+            std::vector<std::vector<std::string>> rows = {
+                {"Component", "scheduler"},
+                {"Objective", "Average Waiting Time Gap (" + cfg.impl_a + " vs " + cfg.impl_b + ")"},
+                {"Implementation A", cfg.impl_a},
+                {"Implementation B", cfg.impl_b},
+                {"Best Input Found", res.format_input()},
+                {"Score A (Avg Wait)", std::to_string(res.score_a) + " ticks"},
+                {"Score B (Avg Wait)", std::to_string(res.score_b) + " ticks"},
+                {"Objective Value (Gap)", std::to_string(res.objective_value) + " ticks"},
+                {"Evaluations", std::to_string(res.evaluations)},
+                {"Seed", std::to_string(res.seed)}
+            };
+            cli::print_table(headers, rows);
+
+            if (!out_file.empty()) {
+                try {
+                    res.export_trace_to_file(out_file, "a");
+                    std::cout << "Successfully exported trace JSON A to " << out_file << "\n";
+                } catch (const std::exception& e) {
+                    std::cout << "Failed to export trace JSON A: " << e.what() << "\n";
+                }
+            }
+            if (!out_file_b.empty()) {
+                try {
+                    res.export_trace_to_file(out_file_b, "b");
+                    std::cout << "Successfully exported trace JSON B to " << out_file_b << "\n";
+                } catch (const std::exception& e) {
+                    std::cout << "Failed to export trace JSON B: " << e.what() << "\n";
+                }
+            }
+        } else {
+            std::cout << "Unknown adversary component: '" << comp << "'. Available: paging, allocator, scheduler\n";
+        }
+    }
+
+    void print_recommendation(const analysis::Recommendation& rec) {
+        std::vector<std::string> headers = {"Field", "Value"};
+        std::vector<std::vector<std::string>> rows = {
+            {"Component", rec.component},
+            {"Recommended Implementation", rec.recommended_implementation},
+            {"Confidence", std::to_string(static_cast<int>(rec.confidence * 100)) + "%"},
+            {"Transparent Reasoning", rec.reasoning}
+        };
+        cli::print_table(headers, rows);
+    }
+
+    void cmd_mrc(const std::vector<std::string>& tokens) {
+        std::string workload = (tokens.size() > 1) ? tokens[1] : "locality_heavy";
+        uint64_t seed = (tokens.size() > 2) ? std::stoull(tokens[2]) : 42ULL;
+        int num_pages = (tokens.size() > 3) ? std::stoi(tokens[3]) : 50;
+        size_t length = (tokens.size() > 4) ? std::stoul(tokens[4]) : 10000;
+        size_t max_frames = (tokens.size() > 5) ? std::stoul(tokens[5]) : 32;
+
+        std::vector<int> ref_string;
+        if (workload == "uniform_random") {
+            ref_string = workloads::generate_uniform_random(length, num_pages, seed);
+        } else if (workload == "locality_heavy") {
+            ref_string = workloads::generate_locality_heavy(length, num_pages, seed, 0.8, 0.2);
+        } else if (workload == "sequential_loops") {
+            ref_string = workloads::generate_sequential_loops(length, num_pages, seed);
+        } else if (workload == "working_set_shift") {
+            ref_string = workloads::generate_working_set_shift(length, num_pages, 20, 1000, seed);
+        } else {
+            std::cout << "Unknown paging workload: " << workload << "\n";
+            std::cout << "Available: uniform_random, locality_heavy, sequential_loops, working_set_shift\n";
+            return;
+        }
+
+        auto feat = analysis::extract_paging_features(ref_string);
+        auto mrc = analysis::compute_mattson_mrc(ref_string, max_frames);
+
+        std::cout << "\n[Mattson Stack Algorithm: Workload Features]\n";
+        std::vector<std::string> feat_hdr = {"Feature", "Value"};
+        std::vector<std::vector<std::string>> feat_rows = {
+            {"Workload", workload},
+            {"Total Accesses", std::to_string(feat.total_accesses)},
+            {"Distinct Pages", std::to_string(feat.distinct_pages)},
+            {"Working Set Size", std::to_string(feat.working_set_size)},
+            {"Reuse Distance Median", std::to_string(feat.reuse_distance_median)},
+            {"Fraction Distance <= 8", std::to_string(feat.fraction_distance_le_8 * 100.0) + "%"},
+            {"Scan Fraction", std::to_string(feat.scan_fraction * 100.0) + "%"},
+            {"Cold Miss Fraction", std::to_string(feat.cold_miss_fraction * 100.0) + "%"}
+        };
+        cli::print_table(feat_hdr, feat_rows);
+
+        std::cout << "\n[Miss-Ratio Curve (LRU Stack Distance Single Pass)]\n";
+        std::vector<std::string> mrc_hdr = {"Frames", "Miss Ratio", "Hit Ratio"};
+        std::vector<std::vector<std::string>> mrc_rows;
+        for (size_t f = 1; f <= max_frames; ++f) {
+            std::ostringstream ss_m, ss_h;
+            ss_m << std::fixed << std::setprecision(4) << mrc.miss_ratio(f);
+            ss_h << std::fixed << std::setprecision(4) << mrc.hit_ratio(f);
+            mrc_rows.push_back({std::to_string(f), ss_m.str(), ss_h.str()});
+        }
+        cli::print_table(mrc_hdr, mrc_rows);
+    }
+
+    void cmd_recommend(const std::vector<std::string>& tokens) {
+        std::string target = (tokens.size() > 1) ? tokens[1] : "all";
+        if (target == "all" || target == "evaluate") {
+            std::cout << "\nRunning Workload Recommender evaluation across held-out seeds [2001..2005]...\n";
+            auto report = analysis::evaluate_recommender();
+            std::cout << report.format_summary() << "\n";
+            return;
+        }
+
+        if (target == "paging") {
+            std::string w_name = (tokens.size() > 2) ? tokens[2] : "locality_heavy";
+            uint64_t seed = (tokens.size() > 3) ? std::stoull(tokens[3]) : 42ULL;
+            size_t frames = (tokens.size() > 4) ? std::stoul(tokens[4]) : 16;
+            auto ref = workloads::generate_locality_heavy(5000, 50, seed);
+            if (w_name == "uniform_random") ref = workloads::generate_uniform_random(5000, 50, seed);
+            else if (w_name == "sequential_loops") ref = workloads::generate_sequential_loops(5000, 30, seed);
+            else if (w_name == "working_set_shift") ref = workloads::generate_working_set_shift(5000, 50, 15, 1000, seed);
+            auto feat = analysis::extract_paging_features(ref);
+            auto rec = analysis::recommend_paging(feat, frames);
+            print_recommendation(rec);
+        } else if (target == "scheduler") {
+            std::string w_name = (tokens.size() > 2) ? tokens[2] : "many_short";
+            uint64_t seed = (tokens.size() > 3) ? std::stoull(tokens[3]) : 42ULL;
+            auto procs = workloads::generate_many_short_jobs(100, seed);
+            if (w_name == "few_long") procs = workloads::generate_few_long_jobs(100, seed);
+            else if (w_name == "mixed") procs = workloads::generate_mixed_jobs(100, seed);
+            else if (w_name == "burst_arrivals") procs = workloads::generate_burst_arrivals(100, seed);
+            auto feat = analysis::extract_scheduler_features(procs);
+            auto rec = analysis::recommend_scheduler(feat);
+            print_recommendation(rec);
+        } else if (target == "allocator") {
+            std::string w_name = (tokens.size() > 2) ? tokens[2] : "random_alloc_free";
+            uint64_t seed = (tokens.size() > 3) ? std::stoull(tokens[3]) : 42ULL;
+            auto steps = workloads::generate_random_alloc_free(400, 16, 256, seed);
+            if (w_name == "many_small_then_large") steps = workloads::generate_many_small_then_large(100, 32, 1024, seed);
+            else if (w_name == "steady_state_churn") steps = workloads::generate_steady_state_churn(400, 30, 32, 256, seed);
+            else if (w_name == "worst_case_alternating") steps = workloads::generate_worst_case_alternating(100, 32, 64, seed);
+            auto feat = analysis::extract_allocator_features(steps);
+            auto rec = analysis::recommend_allocator(feat, 65536);
+            print_recommendation(rec);
+        } else if (target == "deadlock") {
+            double density = (tokens.size() > 2) ? std::stod(tokens[2]) : 0.08;
+            analysis::DeadlockFeatures feat;
+            feat.process_count = 20;
+            feat.resource_count = 20;
+            feat.edge_density = density;
+            auto rec = analysis::recommend_deadlock(feat);
+            print_recommendation(rec);
+        } else {
+            std::cout << "Unknown component: " << target << ". Options: all, paging, scheduler, allocator, deadlock\n";
+        }
+    }
+
     void run() {
         print_banner();
         std::string line;
@@ -142,6 +473,12 @@ public:
                 cmd_trace(tokens);
             } else if (cmd == "trace-all") {
                 cmd_trace_all(tokens);
+            } else if (cmd == "adversary") {
+                cmd_adversary(tokens);
+            } else if (cmd == "mrc") {
+                cmd_mrc(tokens);
+            } else if (cmd == "recommend") {
+                cmd_recommend(tokens);
             } else {
                 std::cout << "Unknown command: '" << cmd << "'. Type 'help' for available commands.\n";
             }
@@ -173,6 +510,9 @@ private:
             {"export <file.csv>", "Export last simulation / comparison metrics to CSV"},
             {"trace <comp> <impl> <wkl> <seed> <out.json>", "Export step-by-step JSON execution trace"},
             {"trace-all <out_dir>", "Export demo JSON execution traces across all subsystems"},
+            {"adversary <comp> ...", "Search for adversarial workloads maximizing differences"},
+            {"mrc [wkl] [seed] [K] [N] [F]", "Compute Mattson LRU Miss-Ratio Curve & workload features"},
+            {"recommend [component]", "Run transparent rule-based workload recommender (or held-out eval)"},
             {"quit / exit", "Terminate the interactive shell"}
         };
         cli::print_table(headers, rows);
@@ -649,7 +989,16 @@ private:
 int main(int argc, char* argv[]) {
     if (argc > 1) {
         std::string mode = argv[1];
-        if (mode == "--trace") {
+        if (mode == "--adversary" || mode == "adversary") {
+            std::vector<std::string> tokens;
+            tokens.push_back("adversary");
+            for (int i = 2; i < argc; ++i) {
+                tokens.push_back(argv[i]);
+            }
+            CLIRunner runner;
+            runner.cmd_adversary(tokens);
+            return 0;
+        } else if (mode == "--trace") {
             if (argc < 7) {
                 std::cerr << "Usage: os_cli --trace <component> <implementation> <workload> <seed> <out.json> [--max-steps N]\n";
                 return 1;
@@ -704,11 +1053,32 @@ int main(int argc, char* argv[]) {
                 std::cerr << "Trace-all error: " << e.what() << "\n";
                 return 1;
             }
+        } else if (mode == "--mrc" || mode == "mrc") {
+            std::vector<std::string> tokens;
+            tokens.push_back("mrc");
+            for (int i = 2; i < argc; ++i) {
+                tokens.push_back(argv[i]);
+            }
+            CLIRunner runner;
+            runner.cmd_mrc(tokens);
+            return 0;
+        } else if (mode == "--recommend" || mode == "recommend") {
+            std::vector<std::string> tokens;
+            tokens.push_back("recommend");
+            for (int i = 2; i < argc; ++i) {
+                tokens.push_back(argv[i]);
+            }
+            CLIRunner runner;
+            runner.cmd_recommend(tokens);
+            return 0;
         } else if (mode == "--help" || mode == "-h") {
             std::cout << "Usage:\n";
             std::cout << "  os_cli                                            (Launch interactive shell)\n";
             std::cout << "  os_cli --trace <comp> <impl> <workload> <seed> <out.json> [--max-steps N]\n";
             std::cout << "  os_cli --trace-all <out_dir> [--max-steps N]\n";
+            std::cout << "  os_cli --adversary <comp> <implA> <implB> ...     (Adversarial workload search)\n";
+            std::cout << "  os_cli --mrc [workload] [seed] [pages] [len] [F]  (Mattson stack distance MRC)\n";
+            std::cout << "  os_cli --recommend [comp]                         (Workload recommender evaluation)\n";
             return 0;
         } else {
             std::cerr << "Unknown option: " << mode << ". Use --help for usage.\n";

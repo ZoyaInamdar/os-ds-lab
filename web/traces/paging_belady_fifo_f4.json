@@ -1,0 +1,172 @@
+{
+  "component": "paging",
+  "implementation": "FIFO",
+  "workload": "adversarial",
+  "seed": 32,
+  "max_steps": 12,
+  "summary": {
+    "total_accesses": 12,
+    "hits": 2,
+    "faults": 10,
+    "hit_ratio": 0.166667,
+    "capacity": 4
+  },
+  "steps": [
+    {
+      "step": 0,
+      "page": 2,
+      "hit": false,
+      "frames": [
+        2
+      ],
+      "evicted": null,
+      "reason": "Page 2 loaded into empty frame."
+    },
+    {
+      "step": 1,
+      "page": 5,
+      "hit": false,
+      "frames": [
+        2,
+        5
+      ],
+      "evicted": null,
+      "reason": "Page 5 loaded into empty frame."
+    },
+    {
+      "step": 2,
+      "page": 3,
+      "hit": false,
+      "frames": [
+        2,
+        5,
+        3
+      ],
+      "evicted": null,
+      "reason": "Page 3 loaded into empty frame."
+    },
+    {
+      "step": 3,
+      "page": 1,
+      "hit": false,
+      "frames": [
+        2,
+        5,
+        3,
+        1
+      ],
+      "evicted": null,
+      "reason": "Page 1 loaded into empty frame."
+    },
+    {
+      "step": 4,
+      "page": 2,
+      "hit": true,
+      "frames": [
+        2,
+        5,
+        3,
+        1
+      ],
+      "evicted": null,
+      "reason": "Page 2 is resident (hit)."
+    },
+    {
+      "step": 5,
+      "page": 5,
+      "hit": true,
+      "frames": [
+        2,
+        5,
+        3,
+        1
+      ],
+      "evicted": null,
+      "reason": "Page 5 is resident (hit)."
+    },
+    {
+      "step": 6,
+      "page": 4,
+      "hit": false,
+      "frames": [
+        5,
+        3,
+        1,
+        4
+      ],
+      "evicted": 2,
+      "last_used_step": 5,
+      "reason": "Evicted page 2 (last accessed 2 steps ago)."
+    },
+    {
+      "step": 7,
+      "page": 2,
+      "hit": false,
+      "frames": [
+        3,
+        1,
+        4,
+        2
+      ],
+      "evicted": 5,
+      "last_used_step": 6,
+      "reason": "Evicted page 5 (last accessed 2 steps ago)."
+    },
+    {
+      "step": 8,
+      "page": 5,
+      "hit": false,
+      "frames": [
+        1,
+        4,
+        2,
+        5
+      ],
+      "evicted": 3,
+      "last_used_step": 3,
+      "reason": "Evicted page 3 (last accessed 6 steps ago)."
+    },
+    {
+      "step": 9,
+      "page": 3,
+      "hit": false,
+      "frames": [
+        4,
+        2,
+        5,
+        3
+      ],
+      "evicted": 1,
+      "last_used_step": 4,
+      "reason": "Evicted page 1 (last accessed 6 steps ago)."
+    },
+    {
+      "step": 10,
+      "page": 1,
+      "hit": false,
+      "frames": [
+        2,
+        5,
+        3,
+        1
+      ],
+      "evicted": 4,
+      "last_used_step": 7,
+      "reason": "Evicted page 4 (last accessed 4 steps ago)."
+    },
+    {
+      "step": 11,
+      "page": 4,
+      "hit": false,
+      "frames": [
+        5,
+        3,
+        1,
+        4
+      ],
+      "evicted": 2,
+      "last_used_step": 8,
+      "reason": "Evicted page 2 (last accessed 4 steps ago)."
+    }
+  ]
+}

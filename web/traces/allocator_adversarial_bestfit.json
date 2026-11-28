@@ -1,0 +1,828 @@
+{
+  "component": "allocator",
+  "implementation": "FreeList_BestFit",
+  "workload": "adversarial",
+  "seed": 42,
+  "max_steps": 20,
+  "summary": {
+    "total": 1024,
+    "used": 880,
+    "free_total": 144,
+    "largest_free_block": 144,
+    "internal_waste": 0,
+    "external_fragmentation": 0.0,
+    "failed_allocs": 2
+  },
+  "steps": [
+    {
+      "step": 0,
+      "op": "alloc",
+      "requested_size": 64,
+      "offset": 0,
+      "success": true,
+      "reason": "Allocated 64 bytes at offset 0.",
+      "blocks": [
+        {
+          "offset": 0,
+          "size": 64,
+          "used": true
+        },
+        {
+          "offset": 64,
+          "size": 960,
+          "used": false
+        }
+      ]
+    },
+    {
+      "step": 1,
+      "op": "free",
+      "requested_size": 96,
+      "offset": 0,
+      "success": true,
+      "reason": "Freed block at offset 0.",
+      "blocks": [
+        {
+          "offset": 0,
+          "size": 1024,
+          "used": false
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "op": "alloc",
+      "requested_size": 384,
+      "offset": 0,
+      "success": true,
+      "reason": "Allocated 384 bytes at offset 0.",
+      "blocks": [
+        {
+          "offset": 0,
+          "size": 384,
+          "used": true
+        },
+        {
+          "offset": 384,
+          "size": 640,
+          "used": false
+        }
+      ]
+    },
+    {
+      "step": 3,
+      "op": "alloc",
+      "requested_size": 192,
+      "offset": 384,
+      "success": true,
+      "reason": "Allocated 192 bytes at offset 384.",
+      "blocks": [
+        {
+          "offset": 0,
+          "size": 384,
+          "used": true
+        },
+        {
+          "offset": 384,
+          "size": 192,
+          "used": true
+        },
+        {
+          "offset": 576,
+          "size": 448,
+          "used": false
+        }
+      ]
+    },
+    {
+      "step": 4,
+      "op": "alloc",
+      "requested_size": 96,
+      "offset": 576,
+      "success": true,
+      "reason": "Allocated 96 bytes at offset 576.",
+      "blocks": [
+        {
+          "offset": 0,
+          "size": 384,
+          "used": true
+        },
+        {
+          "offset": 384,
+          "size": 192,
+          "used": true
+        },
+        {
+          "offset": 576,
+          "size": 96,
+          "used": true
+        },
+        {
+          "offset": 672,
+          "size": 352,
+          "used": false
+        }
+      ]
+    },
+    {
+      "step": 5,
+      "op": "alloc",
+      "requested_size": 16,
+      "offset": 672,
+      "success": true,
+      "reason": "Allocated 16 bytes at offset 672.",
+      "blocks": [
+        {
+          "offset": 0,
+          "size": 384,
+          "used": true
+        },
+        {
+          "offset": 384,
+          "size": 192,
+          "used": true
+        },
+        {
+          "offset": 576,
+          "size": 96,
+          "used": true
+        },
+        {
+          "offset": 672,
+          "size": 16,
+          "used": true
+        },
+        {
+          "offset": 688,
+          "size": 336,
+          "used": false
+        }
+      ]
+    },
+    {
+      "step": 6,
+      "op": "free",
+      "requested_size": 128,
+      "offset": 384,
+      "success": true,
+      "reason": "Freed block at offset 384.",
+      "blocks": [
+        {
+          "offset": 0,
+          "size": 384,
+          "used": true
+        },
+        {
+          "offset": 384,
+          "size": 192,
+          "used": false
+        },
+        {
+          "offset": 576,
+          "size": 96,
+          "used": true
+        },
+        {
+          "offset": 672,
+          "size": 16,
+          "used": true
+        },
+        {
+          "offset": 688,
+          "size": 336,
+          "used": false
+        }
+      ]
+    },
+    {
+      "step": 7,
+      "op": "alloc",
+      "requested_size": 32,
+      "offset": 384,
+      "success": true,
+      "reason": "Allocated 32 bytes at offset 384.",
+      "blocks": [
+        {
+          "offset": 0,
+          "size": 384,
+          "used": true
+        },
+        {
+          "offset": 384,
+          "size": 32,
+          "used": true
+        },
+        {
+          "offset": 416,
+          "size": 160,
+          "used": false
+        },
+        {
+          "offset": 576,
+          "size": 96,
+          "used": true
+        },
+        {
+          "offset": 672,
+          "size": 16,
+          "used": true
+        },
+        {
+          "offset": 688,
+          "size": 336,
+          "used": false
+        }
+      ]
+    },
+    {
+      "step": 8,
+      "op": "free",
+      "requested_size": 48,
+      "offset": 0,
+      "success": true,
+      "reason": "Freed block at offset 0.",
+      "blocks": [
+        {
+          "offset": 0,
+          "size": 384,
+          "used": false
+        },
+        {
+          "offset": 384,
+          "size": 32,
+          "used": true
+        },
+        {
+          "offset": 416,
+          "size": 160,
+          "used": false
+        },
+        {
+          "offset": 576,
+          "size": 96,
+          "used": true
+        },
+        {
+          "offset": 672,
+          "size": 16,
+          "used": true
+        },
+        {
+          "offset": 688,
+          "size": 336,
+          "used": false
+        }
+      ]
+    },
+    {
+      "step": 9,
+      "op": "alloc",
+      "requested_size": 128,
+      "offset": 416,
+      "success": true,
+      "reason": "Allocated 128 bytes at offset 416.",
+      "blocks": [
+        {
+          "offset": 0,
+          "size": 384,
+          "used": false
+        },
+        {
+          "offset": 384,
+          "size": 32,
+          "used": true
+        },
+        {
+          "offset": 416,
+          "size": 128,
+          "used": true
+        },
+        {
+          "offset": 544,
+          "size": 32,
+          "used": false
+        },
+        {
+          "offset": 576,
+          "size": 96,
+          "used": true
+        },
+        {
+          "offset": 672,
+          "size": 16,
+          "used": true
+        },
+        {
+          "offset": 688,
+          "size": 336,
+          "used": false
+        }
+      ]
+    },
+    {
+      "step": 10,
+      "op": "alloc",
+      "requested_size": 96,
+      "offset": 688,
+      "success": true,
+      "reason": "Allocated 96 bytes at offset 688.",
+      "blocks": [
+        {
+          "offset": 0,
+          "size": 384,
+          "used": false
+        },
+        {
+          "offset": 384,
+          "size": 32,
+          "used": true
+        },
+        {
+          "offset": 416,
+          "size": 128,
+          "used": true
+        },
+        {
+          "offset": 544,
+          "size": 32,
+          "used": false
+        },
+        {
+          "offset": 576,
+          "size": 96,
+          "used": true
+        },
+        {
+          "offset": 672,
+          "size": 16,
+          "used": true
+        },
+        {
+          "offset": 688,
+          "size": 96,
+          "used": true
+        },
+        {
+          "offset": 784,
+          "size": 240,
+          "used": false
+        }
+      ]
+    },
+    {
+      "step": 11,
+      "op": "alloc",
+      "requested_size": 16,
+      "offset": 544,
+      "success": true,
+      "reason": "Allocated 16 bytes at offset 544.",
+      "blocks": [
+        {
+          "offset": 0,
+          "size": 384,
+          "used": false
+        },
+        {
+          "offset": 384,
+          "size": 32,
+          "used": true
+        },
+        {
+          "offset": 416,
+          "size": 128,
+          "used": true
+        },
+        {
+          "offset": 544,
+          "size": 16,
+          "used": true
+        },
+        {
+          "offset": 560,
+          "size": 16,
+          "used": false
+        },
+        {
+          "offset": 576,
+          "size": 96,
+          "used": true
+        },
+        {
+          "offset": 672,
+          "size": 16,
+          "used": true
+        },
+        {
+          "offset": 688,
+          "size": 96,
+          "used": true
+        },
+        {
+          "offset": 784,
+          "size": 240,
+          "used": false
+        }
+      ]
+    },
+    {
+      "step": 12,
+      "op": "free",
+      "requested_size": 96,
+      "offset": 688,
+      "success": true,
+      "reason": "Freed block at offset 688.",
+      "blocks": [
+        {
+          "offset": 0,
+          "size": 384,
+          "used": false
+        },
+        {
+          "offset": 384,
+          "size": 32,
+          "used": true
+        },
+        {
+          "offset": 416,
+          "size": 128,
+          "used": true
+        },
+        {
+          "offset": 544,
+          "size": 16,
+          "used": true
+        },
+        {
+          "offset": 560,
+          "size": 16,
+          "used": false
+        },
+        {
+          "offset": 576,
+          "size": 96,
+          "used": true
+        },
+        {
+          "offset": 672,
+          "size": 16,
+          "used": true
+        },
+        {
+          "offset": 688,
+          "size": 336,
+          "used": false
+        }
+      ]
+    },
+    {
+      "step": 13,
+      "op": "free",
+      "requested_size": 16,
+      "offset": 576,
+      "success": true,
+      "reason": "Freed block at offset 576.",
+      "blocks": [
+        {
+          "offset": 0,
+          "size": 384,
+          "used": false
+        },
+        {
+          "offset": 384,
+          "size": 32,
+          "used": true
+        },
+        {
+          "offset": 416,
+          "size": 128,
+          "used": true
+        },
+        {
+          "offset": 544,
+          "size": 16,
+          "used": true
+        },
+        {
+          "offset": 560,
+          "size": 112,
+          "used": false
+        },
+        {
+          "offset": 672,
+          "size": 16,
+          "used": true
+        },
+        {
+          "offset": 688,
+          "size": 336,
+          "used": false
+        }
+      ]
+    },
+    {
+      "step": 14,
+      "op": "alloc",
+      "requested_size": 384,
+      "offset": 0,
+      "success": true,
+      "reason": "Allocated 384 bytes at offset 0.",
+      "blocks": [
+        {
+          "offset": 0,
+          "size": 384,
+          "used": true
+        },
+        {
+          "offset": 384,
+          "size": 32,
+          "used": true
+        },
+        {
+          "offset": 416,
+          "size": 128,
+          "used": true
+        },
+        {
+          "offset": 544,
+          "size": 16,
+          "used": true
+        },
+        {
+          "offset": 560,
+          "size": 112,
+          "used": false
+        },
+        {
+          "offset": 672,
+          "size": 16,
+          "used": true
+        },
+        {
+          "offset": 688,
+          "size": 336,
+          "used": false
+        }
+      ]
+    },
+    {
+      "step": 15,
+      "op": "alloc",
+      "requested_size": 384,
+      "offset": -1,
+      "success": false,
+      "reason": "Failed to allocate 384 bytes (insufficient contiguous memory).",
+      "blocks": [
+        {
+          "offset": 0,
+          "size": 384,
+          "used": true
+        },
+        {
+          "offset": 384,
+          "size": 32,
+          "used": true
+        },
+        {
+          "offset": 416,
+          "size": 128,
+          "used": true
+        },
+        {
+          "offset": 544,
+          "size": 16,
+          "used": true
+        },
+        {
+          "offset": 560,
+          "size": 112,
+          "used": false
+        },
+        {
+          "offset": 672,
+          "size": 16,
+          "used": true
+        },
+        {
+          "offset": 688,
+          "size": 336,
+          "used": false
+        }
+      ]
+    },
+    {
+      "step": 16,
+      "op": "alloc",
+      "requested_size": 48,
+      "offset": 560,
+      "success": true,
+      "reason": "Allocated 48 bytes at offset 560.",
+      "blocks": [
+        {
+          "offset": 0,
+          "size": 384,
+          "used": true
+        },
+        {
+          "offset": 384,
+          "size": 32,
+          "used": true
+        },
+        {
+          "offset": 416,
+          "size": 128,
+          "used": true
+        },
+        {
+          "offset": 544,
+          "size": 16,
+          "used": true
+        },
+        {
+          "offset": 560,
+          "size": 48,
+          "used": true
+        },
+        {
+          "offset": 608,
+          "size": 64,
+          "used": false
+        },
+        {
+          "offset": 672,
+          "size": 16,
+          "used": true
+        },
+        {
+          "offset": 688,
+          "size": 336,
+          "used": false
+        }
+      ]
+    },
+    {
+      "step": 17,
+      "op": "alloc",
+      "requested_size": 192,
+      "offset": 688,
+      "success": true,
+      "reason": "Allocated 192 bytes at offset 688.",
+      "blocks": [
+        {
+          "offset": 0,
+          "size": 384,
+          "used": true
+        },
+        {
+          "offset": 384,
+          "size": 32,
+          "used": true
+        },
+        {
+          "offset": 416,
+          "size": 128,
+          "used": true
+        },
+        {
+          "offset": 544,
+          "size": 16,
+          "used": true
+        },
+        {
+          "offset": 560,
+          "size": 48,
+          "used": true
+        },
+        {
+          "offset": 608,
+          "size": 64,
+          "used": false
+        },
+        {
+          "offset": 672,
+          "size": 16,
+          "used": true
+        },
+        {
+          "offset": 688,
+          "size": 192,
+          "used": true
+        },
+        {
+          "offset": 880,
+          "size": 144,
+          "used": false
+        }
+      ]
+    },
+    {
+      "step": 18,
+      "op": "alloc",
+      "requested_size": 256,
+      "offset": -1,
+      "success": false,
+      "reason": "Failed to allocate 256 bytes (insufficient contiguous memory).",
+      "blocks": [
+        {
+          "offset": 0,
+          "size": 384,
+          "used": true
+        },
+        {
+          "offset": 384,
+          "size": 32,
+          "used": true
+        },
+        {
+          "offset": 416,
+          "size": 128,
+          "used": true
+        },
+        {
+          "offset": 544,
+          "size": 16,
+          "used": true
+        },
+        {
+          "offset": 560,
+          "size": 48,
+          "used": true
+        },
+        {
+          "offset": 608,
+          "size": 64,
+          "used": false
+        },
+        {
+          "offset": 672,
+          "size": 16,
+          "used": true
+        },
+        {
+          "offset": 688,
+          "size": 192,
+          "used": true
+        },
+        {
+          "offset": 880,
+          "size": 144,
+          "used": false
+        }
+      ]
+    },
+    {
+      "step": 19,
+      "op": "alloc",
+      "requested_size": 64,
+      "offset": 608,
+      "success": true,
+      "reason": "Allocated 64 bytes at offset 608.",
+      "blocks": [
+        {
+          "offset": 0,
+          "size": 384,
+          "used": true
+        },
+        {
+          "offset": 384,
+          "size": 32,
+          "used": true
+        },
+        {
+          "offset": 416,
+          "size": 128,
+          "used": true
+        },
+        {
+          "offset": 544,
+          "size": 16,
+          "used": true
+        },
+        {
+          "offset": 560,
+          "size": 48,
+          "used": true
+        },
+        {
+          "offset": 608,
+          "size": 64,
+          "used": true
+        },
+        {
+          "offset": 672,
+          "size": 16,
+          "used": true
+        },
+        {
+          "offset": 688,
+          "size": 192,
+          "used": true
+        },
+        {
+          "offset": 880,
+          "size": 144,
+          "used": false
+        }
+      ]
+    }
+  ]
+}

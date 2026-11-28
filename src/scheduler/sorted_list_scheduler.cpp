@@ -1,4 +1,5 @@
 #include "scheduler/sorted_list_scheduler.hpp"
+#include "common/opcount.hpp"
 #include <cstddef>
 #include <string>
 #include <vector>
@@ -25,17 +26,24 @@ void SortedListScheduler::add(Process* p) {
     Node* new_node = new Node(p);
     // Scan from head to tail to locate the first node that is greater than new_node
     Node* curr = head_sentinel_->next;
-    while (curr != tail_sentinel_ && !process_less(p, curr->p, key_type_)) {
+    while (curr != tail_sentinel_) {
+        OS_COUNT_PTR(1);
+        OS_COUNT_CMP(1);
+        if (process_less(p, curr->p, key_type_)) {
+            break;
+        }
         curr = curr->next;
     }
 
     // Insert new_node right before curr
+    OS_COUNT_PTR(4);
     new_node->next = curr;
     new_node->prev = curr->prev;
     curr->prev->next = new_node;
     curr->prev = new_node;
 
     size_++;
+    OS_COUNT_MEM_SET(size_ * sizeof(Node));
 }
 
 Process* SortedListScheduler::pick_next() {
@@ -47,10 +55,12 @@ Process* SortedListScheduler::pick_next() {
     Process* p = target->p;
 
     // Unlink in O(1)
+    OS_COUNT_PTR(2);
     head_sentinel_->next = target->next;
     target->next->prev = head_sentinel_;
     delete target;
     size_--;
+    OS_COUNT_MEM_SET(size_ * sizeof(Node));
 
     return p;
 }
@@ -58,11 +68,15 @@ Process* SortedListScheduler::pick_next() {
 bool SortedListScheduler::remove(Pid pid) {
     Node* curr = head_sentinel_->next;
     while (curr != tail_sentinel_) {
+        OS_COUNT_PTR(1);
+        OS_COUNT_CMP(1);
         if (curr->p && curr->p->pid == pid) {
+            OS_COUNT_PTR(2);
             curr->prev->next = curr->next;
             curr->next->prev = curr->prev;
             delete curr;
             size_--;
+            OS_COUNT_MEM_SET(size_ * sizeof(Node));
             return true;
         }
         curr = curr->next;

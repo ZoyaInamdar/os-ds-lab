@@ -19,7 +19,8 @@
       "frames": [
         7
       ],
-      "evicted": null
+      "evicted": null,
+      "reason": "Page 7 loaded into unoccupied frame."
     },
     {
       "step": 1,
@@ -29,7 +30,8 @@
         7,
         0
       ],
-      "evicted": null
+      "evicted": null,
+      "reason": "Page 0 loaded into unoccupied frame."
     },
     {
       "step": 2,
@@ -40,7 +42,8 @@
         0,
         1
       ],
-      "evicted": null
+      "evicted": null,
+      "reason": "Page 1 loaded into unoccupied frame."
     },
     {
       "step": 3,
@@ -51,7 +54,9 @@
         0,
         1
       ],
-      "evicted": 7
+      "evicted": 7,
+      "last_used_step": 1,
+      "reason": "Clock swept reference bits and evicted page 7."
     },
     {
       "step": 4,
@@ -62,7 +67,8 @@
         0,
         1
       ],
-      "evicted": null
+      "evicted": null,
+      "reason": "Page 0 is resident in frame buffer (hit)."
     },
     {
       "step": 5,
@@ -73,7 +79,9 @@
         0,
         3
       ],
-      "evicted": 1
+      "evicted": 1,
+      "last_used_step": 3,
+      "reason": "Clock swept reference bits and evicted page 1."
     },
     {
       "step": 6,
@@ -84,7 +92,8 @@
         0,
         3
       ],
-      "evicted": null
+      "evicted": null,
+      "reason": "Page 0 is resident in frame buffer (hit)."
     },
     {
       "step": 7,
@@ -95,7 +104,9 @@
         0,
         3
       ],
-      "evicted": 2
+      "evicted": 2,
+      "last_used_step": 4,
+      "reason": "Clock swept reference bits and evicted page 2."
     },
     {
       "step": 8,
@@ -106,7 +117,9 @@
         2,
         3
       ],
-      "evicted": 0
+      "evicted": 0,
+      "last_used_step": 7,
+      "reason": "Clock swept reference bits and evicted page 0."
     },
     {
       "step": 9,
@@ -117,7 +130,8 @@
         2,
         3
       ],
-      "evicted": null
+      "evicted": null,
+      "reason": "Page 3 is resident in frame buffer (hit)."
     },
     {
       "step": 10,
@@ -128,7 +142,9 @@
         2,
         0
       ],
-      "evicted": 3
+      "evicted": 3,
+      "last_used_step": 10,
+      "reason": "Clock swept reference bits and evicted page 3."
     },
     {
       "step": 11,
@@ -139,7 +155,9 @@
         2,
         0
       ],
-      "evicted": 4
+      "evicted": 4,
+      "last_used_step": 8,
+      "reason": "Clock swept reference bits and evicted page 4."
     },
     {
       "step": 12,
@@ -150,7 +168,8 @@
         2,
         0
       ],
-      "evicted": null
+      "evicted": null,
+      "reason": "Page 2 is resident in frame buffer (hit)."
     }
   ]
 }

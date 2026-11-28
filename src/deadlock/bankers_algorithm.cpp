@@ -1,4 +1,5 @@
 #include "deadlock/bankers_algorithm.hpp"
+#include "common/opcount.hpp"
 #include <algorithm>
 #include <stdexcept>
 #include <cstddef>
@@ -44,9 +45,12 @@ bool BankersAlgorithm::is_safe(std::vector<Pid>* safe_sequence) const {
     while (completed < n) {
         bool found = false;
         for (size_t i = 0; i < n; ++i) {
+            OS_COUNT_PTR(1);
             if (!finish[i]) {
                 bool can_satisfy = true;
                 for (size_t j = 0; j < m; ++j) {
+                    OS_COUNT_PTR(2);
+                    OS_COUNT_CMP(1);
                     if (need_[i][j] > work[j]) {
                         can_satisfy = false;
                         break;
@@ -55,6 +59,7 @@ bool BankersAlgorithm::is_safe(std::vector<Pid>* safe_sequence) const {
 
                 if (can_satisfy) {
                     for (size_t j = 0; j < m; ++j) {
+                        OS_COUNT_PTR(2);
                         work[j] += allocation_[i][j];
                     }
                     finish[i] = true;

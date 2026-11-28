@@ -1,4 +1,5 @@
 #include "allocator/free_list_allocator.hpp"
+#include "common/opcount.hpp"
 #include <algorithm>
 #include <limits>
 #include <sstream>
@@ -47,6 +48,8 @@ long FreeListAllocator::allocate(size_t size) {
     if (strategy_ == FreeListStrategy::FirstFit) {
         FreeBlock* curr = head_sentinel_->next;
         while (curr != tail_sentinel_) {
+            OS_COUNT_PTR(1);
+            OS_COUNT_CMP(1);
             if (curr->size >= size) {
                 candidate = curr;
                 break;
@@ -57,8 +60,11 @@ long FreeListAllocator::allocate(size_t size) {
         size_t min_excess = std::numeric_limits<size_t>::max();
         FreeBlock* curr = head_sentinel_->next;
         while (curr != tail_sentinel_) {
+            OS_COUNT_PTR(1);
+            OS_COUNT_CMP(1);
             if (curr->size >= size) {
                 size_t excess = curr->size - size;
+                OS_COUNT_CMP(1);
                 if (excess < min_excess) {
                     min_excess = excess;
                     candidate = curr;
@@ -70,6 +76,8 @@ long FreeListAllocator::allocate(size_t size) {
         size_t max_size = 0;
         FreeBlock* curr = head_sentinel_->next;
         while (curr != tail_sentinel_) {
+            OS_COUNT_PTR(1);
+            OS_COUNT_CMP(1);
             if (curr->size >= size && curr->size > max_size) {
                 max_size = curr->size;
                 candidate = curr;
@@ -88,17 +96,21 @@ long FreeListAllocator::allocate(size_t size) {
 
     if (candidate->size == size) {
         // Exact fit: unlink candidate completely
+        OS_COUNT_PTR(2);
         candidate->prev->next = candidate->next;
         candidate->next->prev = candidate->prev;
         delete candidate;
     } else {
         // Split block: shift remaining block forward
+        OS_COUNT_ROT_SWAP(1);
         candidate->offset += size;
         candidate->size -= size;
     }
 
+    OS_COUNT_HASH(1);
     allocated_[allocated_offset] = {allocated_size, size};
     used_bytes_ += allocated_size;
+    OS_COUNT_MEM_SET(allocated_.size() * 32);
 
     return allocated_offset;
 }
@@ -108,6 +120,7 @@ bool FreeListAllocator::free(long offset) {
         return false;
     }
 
+    OS_COUNT_HASH(1);
     auto it = allocated_.find(offset);
     if (it == allocated_.end()) {
         return false; // Double free or invalid offset
@@ -116,14 +129,21 @@ bool FreeListAllocator::free(long offset) {
     size_t block_size = it->second.size;
     allocated_.erase(it);
     used_bytes_ -= block_size;
+    OS_COUNT_MEM_SET(allocated_.size() * 32);
 
     // Find position in address-sorted linked list
     FreeBlock* curr = head_sentinel_->next;
-    while (curr != tail_sentinel_ && curr->offset < static_cast<size_t>(offset)) {
+    while (curr != tail_sentinel_) {
+        OS_COUNT_PTR(1);
+        OS_COUNT_CMP(1);
+        if (curr->offset >= static_cast<size_t>(offset)) {
+            break;
+        }
         curr = curr->next;
     }
 
     // Insert new free block right before curr
+    OS_COUNT_PTR(4);
     FreeBlock* new_block = new FreeBlock(static_cast<size_t>(offset), block_size);
     new_block->prev = curr->prev;
     new_block->next = curr;
@@ -131,20 +151,32 @@ bool FreeListAllocator::free(long offset) {
     curr->prev = new_block;
 
     // Coalesce with right neighbor if adjacent
-    if (curr != tail_sentinel_ && (new_block->offset + new_block->size == curr->offset)) {
-        new_block->size += curr->size;
-        new_block->next = curr->next;
-        curr->next->prev = new_block;
-        delete curr;
+    if (curr != tail_sentinel_) {
+        OS_COUNT_PTR(1);
+        OS_COUNT_CMP(1);
+        if (new_block->offset + new_block->size == curr->offset) {
+            OS_COUNT_ROT_SWAP(1);
+            OS_COUNT_PTR(2);
+            new_block->size += curr->size;
+            new_block->next = curr->next;
+            curr->next->prev = new_block;
+            delete curr;
+        }
     }
 
     // Coalesce with left neighbor if adjacent
     FreeBlock* left = new_block->prev;
-    if (left != head_sentinel_ && (left->offset + left->size == new_block->offset)) {
-        left->size += new_block->size;
-        left->next = new_block->next;
-        new_block->next->prev = left;
-        delete new_block;
+    if (left != head_sentinel_) {
+        OS_COUNT_PTR(1);
+        OS_COUNT_CMP(1);
+        if (left->offset + left->size == new_block->offset) {
+            OS_COUNT_ROT_SWAP(1);
+            OS_COUNT_PTR(2);
+            left->size += new_block->size;
+            left->next = new_block->next;
+            new_block->next->prev = left;
+            delete new_block;
+        }
     }
 
     return true;

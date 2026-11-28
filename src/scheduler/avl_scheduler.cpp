@@ -1,4 +1,5 @@
 #include "scheduler/avl_scheduler.hpp"
+#include "common/opcount.hpp"
 #include <algorithm>
 #include <cmath>
 #include <sstream>
@@ -35,6 +36,8 @@ void AvlScheduler::update_height(AvlNode* n) {
 }
 
 AvlScheduler::AvlNode* AvlScheduler::rotate_right(AvlNode* y) {
+    OS_COUNT_ROT_SWAP(1);
+    OS_COUNT_PTR(4);
     AvlNode* x = y->left;
     AvlNode* t2 = x->right;
 
@@ -48,6 +51,8 @@ AvlScheduler::AvlNode* AvlScheduler::rotate_right(AvlNode* y) {
 }
 
 AvlScheduler::AvlNode* AvlScheduler::rotate_left(AvlNode* x) {
+    OS_COUNT_ROT_SWAP(1);
+    OS_COUNT_PTR(4);
     AvlNode* y = x->right;
     AvlNode* t2 = y->left;
 
@@ -88,6 +93,7 @@ AvlScheduler::AvlNode* AvlScheduler::rebalance(AvlNode* node) {
 AvlScheduler::AvlNode* AvlScheduler::find_min(AvlNode* node) {
     AvlNode* curr = node;
     while (curr && curr->left != nullptr) {
+        OS_COUNT_PTR(1);
         curr = curr->left;
     }
     return curr;
@@ -98,6 +104,8 @@ AvlScheduler::AvlNode* AvlScheduler::insert_node(AvlNode* node, Process* p) {
         return new AvlNode(p);
     }
 
+    OS_COUNT_PTR(1);
+    OS_COUNT_CMP(1);
     if (process_less(p, node->p, key_type_)) {
         node->left = insert_node(node->left, p);
     } else {
@@ -110,8 +118,10 @@ AvlScheduler::AvlNode* AvlScheduler::insert_node(AvlNode* node, Process* p) {
 void AvlScheduler::add(Process* p) {
     if (!p) return;
     root_ = insert_node(root_, p);
+    OS_COUNT_HASH(1);
     pid_to_proc_[p->pid] = p;
     size_++;
+    OS_COUNT_MEM_SET(size_ * sizeof(AvlNode) + pid_to_proc_.size() * 32);
 }
 
 AvlScheduler::AvlNode* AvlScheduler::extract_min(AvlNode* node, Process*& out_proc) {
@@ -120,6 +130,7 @@ AvlScheduler::AvlNode* AvlScheduler::extract_min(AvlNode* node, Process*& out_pr
         return nullptr;
     }
 
+    OS_COUNT_PTR(1);
     if (node->left == nullptr) {
         out_proc = node->p;
         AvlNode* right_child = node->right;
@@ -139,8 +150,10 @@ Process* AvlScheduler::pick_next() {
     Process* p = nullptr;
     root_ = extract_min(root_, p);
     if (p) {
+        OS_COUNT_HASH(1);
         pid_to_proc_.erase(p->pid);
         size_--;
+        OS_COUNT_MEM_SET(size_ * sizeof(AvlNode) + pid_to_proc_.size() * 32);
     }
     return p;
 }
@@ -150,23 +163,28 @@ AvlScheduler::AvlNode* AvlScheduler::remove_node(AvlNode* node, Process* p, bool
         return nullptr;
     }
 
+    OS_COUNT_PTR(1);
+    OS_COUNT_CMP(1);
     if (process_less(p, node->p, key_type_)) {
         node->left = remove_node(node->left, p, removed);
-    } else if (process_less(node->p, p, key_type_)) {
-        node->right = remove_node(node->right, p, removed);
     } else {
-        // Node found
-        removed = true;
-        if (!node->left || !node->right) {
-            AvlNode* child = node->left ? node->left : node->right;
-            delete node;
-            return child;
+        OS_COUNT_CMP(1);
+        if (process_less(node->p, p, key_type_)) {
+            node->right = remove_node(node->right, p, removed);
         } else {
-            // Node with two children: replace with inorder successor
-            AvlNode* succ = find_min(node->right);
-            node->p = succ->p;
-            bool dummy = false;
-            node->right = remove_node(node->right, succ->p, dummy);
+            // Node found
+            removed = true;
+            if (!node->left || !node->right) {
+                AvlNode* child = node->left ? node->left : node->right;
+                delete node;
+                return child;
+            } else {
+                // Node with two children: replace with inorder successor
+                AvlNode* succ = find_min(node->right);
+                node->p = succ->p;
+                bool dummy = false;
+                node->right = remove_node(node->right, succ->p, dummy);
+            }
         }
     }
 
@@ -174,6 +192,7 @@ AvlScheduler::AvlNode* AvlScheduler::remove_node(AvlNode* node, Process* p, bool
 }
 
 bool AvlScheduler::remove(Pid pid) {
+    OS_COUNT_HASH(1);
     auto it = pid_to_proc_.find(pid);
     if (it == pid_to_proc_.end()) {
         return false;
@@ -186,6 +205,7 @@ bool AvlScheduler::remove(Pid pid) {
     root_ = remove_node(root_, p, removed);
     if (removed) {
         size_--;
+        OS_COUNT_MEM_SET(size_ * sizeof(AvlNode) + pid_to_proc_.size() * 32);
     }
     return removed;
 }
