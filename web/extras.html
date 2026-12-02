@@ -1,0 +1,2696 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Analytics, worst case &amp; tour — Operating system data structure laboratory</title>
+  <!-- Embedded demo bundle (traces, CSVs, base64 fonts) -->
+  <script src="demo_bundle.js"></script>
+  <style>
+    /* LOCAL FONT FACES */
+    @font-face {
+      font-family: "Atkinson Hyperlegible";
+      src: url("fonts/Atkinson-Hyperlegible-Regular-102a.woff2") format("woff2");
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Atkinson Hyperlegible";
+      src: url("fonts/Atkinson-Hyperlegible-Bold-102a.woff2") format("woff2");
+      font-weight: 700;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "JetBrains Mono";
+      src: url("fonts/JetBrainsMono-Regular.ttf") format("truetype");
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "JetBrains Mono";
+      src: url("fonts/JetBrainsMono-Bold.ttf") format("truetype");
+      font-weight: 700;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    :root {
+      /* Palette Tokens */
+      --canvas-bg: #EEF0F2;
+      --rail-bg: #E4E7EB;
+      --surface: #FFFFFF;
+      --ink-primary: #1F2933;
+      --ink-secondary: #3E4C59;
+      --line-border: #CBD2D9;
+      --line-focus: #1F2933;
+
+      /* Semantic State Colors */
+      --hit: #1F8A70;
+      --fault: #D1495B;
+      --evicted: #E0A100;
+
+      /* Process Identity */
+      --p1: #1E40AF;
+      --p2: #60A5FA;
+      --p3: #6D28D9;
+      --p4: #475569;
+      --p5: #C084FC;
+      --p6: #312E81;
+      --idle: #D8DEE4;
+
+      /* Typography */
+      --font-body: "Atkinson Hyperlegible", system-ui, -apple-system, sans-serif;
+      --font-code: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--canvas-bg);
+      color: var(--ink-primary);
+      font-family: var(--font-body);
+      font-size: 18px;
+      line-height: 1.45;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    *:focus-visible {
+      outline: 2px solid var(--line-focus);
+      outline-offset: 2px;
+    }
+
+    /* TOP HEADER */
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--line-border);
+      padding: 0.75rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .brand-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--ink-primary);
+      display: flex;
+      align-items: baseline;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .brand-sub {
+      font-size: 1rem;
+      font-weight: 400;
+      color: var(--ink-secondary);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    /* BUTTONS */
+    .btn {
+      background: var(--surface);
+      color: var(--ink-primary);
+      border: 1px solid var(--line-border);
+      padding: 0.45rem 0.9rem;
+      font-family: var(--font-body);
+      font-size: 1rem;
+      font-weight: 600;
+      border-radius: 4px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+    }
+
+    .btn:hover {
+      background: #F8F9FA;
+      border-color: var(--line-focus);
+    }
+
+    .btn-primary {
+      background: var(--ink-primary);
+      color: #FFFFFF;
+      border-color: var(--ink-primary);
+    }
+
+    .btn-primary:hover {
+      background: #323F4B;
+      border-color: #323F4B;
+    }
+
+    /* TOUR BANNER */
+    .tour-strip {
+      background: #FFFFFF;
+      border-bottom: 2px solid var(--line-focus);
+      padding: 0.75rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .tour-content {
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+      max-width: 80ch;
+    }
+
+    .tour-meta {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--ink-secondary);
+    }
+
+    .tour-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+
+    .tour-caption {
+      font-size: 1rem;
+      color: var(--ink-secondary);
+    }
+
+    .tour-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    /* MAIN LAYOUT */
+    .app-layout {
+      flex: 1;
+      display: flex;
+      min-height: calc(100vh - 130px);
+    }
+
+    aside.rail {
+      width: 290px;
+      background: var(--rail-bg);
+      border-right: 1px solid var(--line-border);
+      padding: 1.25rem 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      flex-shrink: 0;
+    }
+
+    .rail-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .rail-label {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--ink-secondary);
+    }
+
+    .rail-select {
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--line-border);
+      color: var(--ink-primary);
+      padding: 0.45rem 0.65rem;
+      border-radius: 4px;
+      font-family: var(--font-body);
+      font-size: 1rem;
+    }
+
+    .rail-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .rail-tab-btn {
+      text-align: left;
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--ink-primary);
+      padding: 0.5rem 0.75rem;
+      border-radius: 4px;
+      font-family: var(--font-body);
+      font-size: 1.05rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .rail-tab-btn:hover {
+      background: #D8DEE4;
+    }
+
+    .rail-tab-btn.active {
+      background: var(--surface);
+      border-color: var(--line-border);
+      color: var(--ink-primary);
+    }
+
+    main.stage {
+      flex: 1;
+      background: var(--canvas-bg);
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+      overflow-y: auto;
+    }
+
+    .timing-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      border-bottom: 1px solid var(--line-border);
+      padding-bottom: 0.75rem;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .timing-title {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+
+    .timing-status {
+      font-size: 1.05rem;
+      color: var(--ink-secondary);
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+    }
+
+    .status-badge {
+      font-family: var(--font-code);
+      font-weight: 700;
+      padding: 0.15rem 0.5rem;
+      border-radius: 4px;
+      border: 1px solid var(--line-border);
+    }
+
+    .status-badge.divergence {
+      background: #FEF3C7;
+      border-color: #F59E0B;
+      color: #92400E;
+    }
+
+    .status-badge.pareto {
+      background: #EBF8FF;
+      color: #2B6CB0;
+      border: 1px solid #BEE3F8;
+      padding: 0.15rem 0.4rem;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .step-axis-container {
+      background: var(--surface);
+      border: 1px solid var(--line-border);
+      border-radius: 4px;
+      padding: 0.75rem 1rem;
+      overflow-x: auto;
+    }
+
+    .step-axis-label {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--ink-secondary);
+      margin-bottom: 0.5rem;
+    }
+
+    .axis-tape {
+      display: flex;
+      gap: 0.35rem;
+      align-items: flex-end;
+    }
+
+    .axis-node {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.25rem;
+      min-width: 42px;
+      padding: 0.35rem 0.25rem;
+      border-radius: 4px;
+      border: 1px solid transparent;
+      cursor: pointer;
+    }
+
+    .axis-node:hover {
+      background: #F1F5F9;
+    }
+
+    .axis-node.active {
+      border-color: var(--line-focus);
+      background: #E2E8F0;
+    }
+
+    .axis-node.divergence-node {
+      border-bottom: 3px solid #D97706;
+    }
+
+    .axis-node-num {
+      font-family: var(--font-code);
+      font-size: 0.85rem;
+      color: var(--ink-secondary);
+    }
+
+    .axis-node-val {
+      font-family: var(--font-code);
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+
+    .axis-node-marker {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 14px;
+      height: 14px;
+      line-height: 1;
+    }
+
+    .lanes-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .lane {
+      background: var(--surface);
+      border: 1px solid var(--line-border);
+      border-radius: 4px;
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .lane-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      border-bottom: 1px solid #E2E8F0;
+      padding-bottom: 0.5rem;
+    }
+
+    .lane-name {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+
+    .lane-metrics {
+      font-family: var(--font-code);
+      font-size: 1.05rem;
+      color: var(--ink-secondary);
+    }
+
+    /* PAGING */
+    .frames-row {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .frame-box {
+      border: 1px solid var(--line-border);
+      background: var(--canvas-bg);
+      border-radius: 4px;
+      padding: 0.6rem 0.85rem;
+      min-width: 90px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+    }
+
+    .frame-box.occupied {
+      background: var(--surface);
+      border-color: #94A3B8;
+    }
+
+    .frame-box.updated {
+      border-color: var(--evicted);
+      border-width: 2px;
+    }
+
+    .frame-idx {
+      font-size: 0.8rem;
+      color: var(--ink-secondary);
+      font-family: var(--font-code);
+    }
+
+    .frame-page {
+      font-family: var(--font-code);
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+
+    .eviction-indicator {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.4rem 0.75rem;
+      border-radius: 4px;
+      background: #FEF3C7;
+      border: 1px solid var(--evicted);
+      color: #92400E;
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+
+    /* SCHEDULER */
+    .gantt-chart {
+      display: flex;
+      height: 48px;
+      border: 1px solid var(--line-border);
+      border-radius: 4px;
+      background: var(--canvas-bg);
+      overflow-x: auto;
+    }
+
+    .gantt-block {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 38px;
+      font-family: var(--font-code);
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: #FFFFFF;
+      border-right: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .gantt-block.idle { background: var(--idle); color: var(--ink-secondary); }
+    .gantt-block.p1 { background: var(--p1); color: #FFFFFF; }
+    .gantt-block.p2 { background: var(--p2); color: #0F172A; }
+    .gantt-block.p3 { background: var(--p3); color: #FFFFFF; }
+    .gantt-block.p4 { background: var(--p4); color: #FFFFFF; }
+    .gantt-block.p5 { background: var(--p5); color: #0F172A; }
+    .gantt-block.p6 { background: var(--p6); color: #FFFFFF; }
+
+    .gantt-block.hatched {
+      background-image: repeating-linear-gradient(45deg, transparent, transparent 4px, rgba(255,255,255,0.35) 4px, rgba(255,255,255,0.35) 8px);
+    }
+
+    .ready-queue-bar {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 1rem;
+      color: var(--ink-secondary);
+      flex-wrap: wrap;
+    }
+
+    .queue-pill {
+      font-family: var(--font-code);
+      font-weight: 700;
+      background: #E2E8F0;
+      padding: 0.2rem 0.5rem;
+      border-radius: 4px;
+      color: var(--ink-primary);
+    }
+
+    .proc-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: var(--font-code);
+      font-size: 0.95rem;
+      margin-top: 0.5rem;
+    }
+
+    .proc-table th, .proc-table td {
+      border: 1px solid var(--line-border);
+      padding: 0.4rem 0.6rem;
+      text-align: left;
+    }
+
+    .proc-table th {
+      background: var(--canvas-bg);
+      font-family: var(--font-body);
+      font-weight: 700;
+      color: var(--ink-secondary);
+    }
+
+    /* MEMORY */
+    .ram-bar-container {
+      border: 1px solid var(--line-border);
+      border-radius: 4px;
+      background: #CBD2D9;
+      height: 52px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+    }
+
+    .ram-segment {
+      height: 100%;
+      position: absolute;
+      top: 0;
+      border-right: 1px solid rgba(255, 255, 255, 0.4);
+      cursor: pointer;
+    }
+
+    .ram-segment.used { background: var(--p1); }
+    .ram-segment.free { background: #E2E8F0; }
+    .ram-segment.changed { outline: 2px solid var(--evicted); z-index: 2; }
+
+    .ram-metrics-row {
+      display: flex;
+      gap: 1.5rem;
+      font-size: 1rem;
+      color: var(--ink-secondary);
+      flex-wrap: wrap;
+    }
+
+    .ram-metric-val {
+      font-family: var(--font-code);
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+
+    /* DEADLOCK CANVAS (for Tour preview) */
+    .canvas-container {
+      background: var(--surface);
+      border: 1px solid var(--line-border);
+      border-radius: 4px;
+      display: flex;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    canvas.deadlock-canvas {
+      display: block;
+      background: #FAFAFA;
+      border: 1px solid var(--line-border);
+    }
+
+    /* NARRATIVE CAPTION */
+    .step-narrative {
+      background: var(--surface);
+      border: 1px solid var(--line-border);
+      border-left: 4px solid var(--line-focus);
+      border-radius: 4px;
+      padding: 0.9rem 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .narrative-label {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--ink-secondary);
+    }
+
+    .narrative-text {
+      font-size: 1.05rem;
+      color: var(--ink-primary);
+      max-width: 76ch;
+      line-height: 1.45;
+    }
+
+    /* TRANSPORT BAR */
+    footer.transport {
+      background: var(--rail-bg);
+      border-top: 1px solid var(--line-border);
+      padding: 0.75rem 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      position: sticky;
+      bottom: 0;
+      z-index: 100;
+    }
+
+    .transport-buttons {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .scrubber-zone {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+    }
+
+    .scrubber-axis-bar {
+      width: 100%;
+      height: 20px;
+      position: relative;
+      cursor: pointer;
+    }
+
+    .scrubber-slider {
+      width: 100%;
+      accent-color: var(--line-focus);
+      cursor: pointer;
+    }
+
+    .scrubber-tick-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 6px;
+      pointer-events: none;
+    }
+
+    .scrubber-fault-tick {
+      position: absolute;
+      width: 2px;
+      height: 8px;
+      background: var(--fault);
+    }
+
+    .transport-meta {
+      font-family: var(--font-code);
+      font-size: 0.95rem;
+      color: var(--ink-secondary);
+      min-width: 130px;
+      text-align: right;
+    }
+
+    /* RESULTS, MRC & TRADE-OFFS */
+    .results-layout, .mrc-layout, .tradeoffs-layout {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+      width: 100%;
+    }
+
+    .chart-box, .mrc-chart-box, .tradeoffs-chart-box {
+      background: var(--surface);
+      border: 1px solid var(--line-border);
+      border-radius: 4px;
+      padding: 1rem;
+      width: 100%;
+      height: 400px;
+      position: relative;
+    }
+
+    .mrc-readout-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      padding: 0.75rem 1rem;
+      background: var(--surface);
+      border: 1px solid var(--line-border);
+      font-size: 0.95rem;
+    }
+
+    .mrc-readout-item {
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+    }
+
+    .mrc-readout-label {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--ink-secondary);
+    }
+
+    .mrc-readout-val {
+      font-family: var(--font-code);
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand-title">
+      Operating system data structure laboratory
+      <span class="brand-sub">Analytics, worst case &amp; guided tour</span>
+    </div>
+
+    <div class="header-actions">
+      <a class="btn" href="index.html">&larr; Component visualizer</a>
+      <button class="btn btn-primary" id="btnTour">Tour</button>
+      <input type="file" id="filePicker" accept=".json" style="display: none;">
+      <button class="btn" id="btnUpload">Load trace</button>
+    </div>
+  </header>
+
+  <div id="tourStrip" class="tour-strip" style="display: none;">
+    <div class="tour-content">
+      <div class="tour-meta" id="tourStepBadge">Step 1 of 15</div>
+      <div class="tour-title" id="tourTitle">FIFO page replacement</div>
+      <div class="tour-caption" id="tourCaption">Walkthrough caption</div>
+    </div>
+    <div class="tour-controls">
+      <button class="btn" id="tourPrevBtn">Previous step</button>
+      <button class="btn btn-primary" id="tourNextBtn">Next step</button>
+      <button class="btn" id="tourPlayBtn">Play</button>
+      <button class="btn" id="tourExitBtn">Exit tour</button>
+    </div>
+  </div>
+
+  <div class="app-layout">
+    <aside class="rail">
+      <div class="rail-group">
+        <label class="rail-label">Analytics &amp; demos</label>
+        <nav class="rail-nav">
+          <button class="rail-tab-btn active" data-tab="worst_case">Worst case</button>
+          <button class="rail-tab-btn" data-tab="mrc">Miss-ratio curve</button>
+          <button class="rail-tab-btn" data-tab="tradeoffs">Trade-offs</button>
+          <button class="rail-tab-btn" data-tab="results">Results</button>
+        </nav>
+      </div>
+
+      <div class="rail-group" id="railWorstCaseGroup">
+        <label class="rail-label" for="worstCaseSelect">Adversarial scenario</label>
+        <select class="rail-select" id="worstCaseSelect">
+          <option value="paging_fifo_lru" selected>Paging: FIFO vs LRU gap</option>
+          <option value="paging_belady">Paging: Belady anomaly (4 vs 3 frames)</option>
+          <option value="allocator_first_best">Memory: FirstFit vs BestFit fragmentation</option>
+          <option value="scheduler_sjf_rr">Scheduler: SJF vs RoundRobin starvation</option>
+        </select>
+      </div>
+
+      <div class="rail-group" id="railMrcFilters" style="display: none;">
+        <label class="rail-label" for="mrcWorkloadSelect">Workload</label>
+        <select class="rail-select" id="mrcWorkloadSelect">
+          <option value="locality_heavy" selected>Locality heavy</option>
+          <option value="uniform_random">Uniform random</option>
+          <option value="sequential_loops">Sequential loops</option>
+          <option value="working_set_shift">Working set shift</option>
+        </select>
+
+        <label class="rail-label" for="mrcMetricSelect">Metric</label>
+        <select class="rail-select" id="mrcMetricSelect">
+          <option value="hit_ratio" selected>Hit ratio</option>
+          <option value="miss_ratio">Miss ratio</option>
+        </select>
+
+        <label class="rail-label" for="mrcFrameSlider">Frame marker: <span id="mrcFrameLabel">16</span></label>
+        <input type="range" class="scrubber-slider" id="mrcFrameSlider" min="1" max="64" value="16">
+      </div>
+
+      <div class="rail-group" id="railTradeoffFilters" style="display: none;">
+        <label class="rail-label" for="tradeoffCompSelect">Component</label>
+        <select class="rail-select" id="tradeoffCompSelect">
+          <option value="paging" selected>Paging</option>
+          <option value="scheduler">Scheduler</option>
+          <option value="allocator">Memory</option>
+          <option value="deadlock">Deadlock</option>
+        </select>
+
+        <label class="rail-label" for="tradeoffWorkloadSelect">Workload</label>
+        <select class="rail-select" id="tradeoffWorkloadSelect"></select>
+      </div>
+
+      <div class="rail-group" id="railResultsFilters" style="display: none;">
+        <label class="rail-label" for="resComponentSelect">Component</label>
+        <select class="rail-select" id="resComponentSelect"></select>
+
+        <label class="rail-label" for="resWorkloadSelect">Workload</label>
+        <select class="rail-select" id="resWorkloadSelect"></select>
+
+        <label class="rail-label" for="resMetricSelect">Metric</label>
+        <select class="rail-select" id="resMetricSelect"></select>
+
+        <label class="rail-label" for="resChartTypeSelect">Chart type</label>
+        <select class="rail-select" id="resChartTypeSelect">
+          <option value="line">Line plot</option>
+          <option value="bar">Bar plot</option>
+        </select>
+      </div>
+    </aside>
+
+    <main class="stage">
+      <div class="timing-header">
+        <div class="timing-title" id="stageTitle">Adversarial worst-case comparison</div>
+        <div class="timing-status">
+          <span id="divergenceCallout" class="status-badge divergence" style="display: none;">First divergence</span>
+          <span id="stageRunningDiff" style="font-weight: 600;"></span>
+        </div>
+      </div>
+
+      <div class="step-axis-container" id="stepAxisContainer">
+        <div class="step-axis-label" id="axisLabel">Access sequence</div>
+        <div class="axis-tape" id="axisTape"></div>
+      </div>
+
+      <div class="lanes-stack" id="lanesStack">
+        <div class="lane" id="laneA">
+          <div class="lane-header">
+            <span class="lane-name" id="laneNameA">Implementation A</span>
+            <span class="lane-metrics" id="laneMetricsA"></span>
+          </div>
+          <div class="lane-content" id="laneContentA"></div>
+        </div>
+
+        <div class="lane" id="laneB">
+          <div class="lane-header">
+            <span class="lane-name" id="laneNameB">Implementation B</span>
+            <span class="lane-metrics" id="laneMetricsB"></span>
+          </div>
+          <div class="lane-content" id="laneContentB"></div>
+        </div>
+      </div>
+
+      <div class="canvas-container" id="deadlockCanvasContainer" style="display: none;">
+        <canvas class="deadlock-canvas" id="dlCanvas" width="600" height="420"></canvas>
+      </div>
+
+      <div class="results-layout" id="resultsContainer" style="display: none;">
+        <div class="chart-box">
+          <canvas id="resultsChart" width="900" height="360" style="width: 100%; height: 360px; display: block;"></canvas>
+        </div>
+        <table class="proc-table" id="resultsTable">
+          <thead>
+            <tr id="resultsTableHead"></tr>
+          </thead>
+          <tbody id="resultsTableBody"></tbody>
+        </table>
+      </div>
+
+      <div class="mrc-layout" id="mrcContainer" style="display: none;">
+        <div class="mrc-readout-strip" id="mrcReadoutStrip">
+          <div class="mrc-readout-item">
+            <span class="mrc-readout-label">Frame marker (F)</span>
+            <span class="mrc-readout-val" id="mrcValFrames">16</span>
+          </div>
+          <div class="mrc-readout-item">
+            <span class="mrc-readout-label">Mattson LRU</span>
+            <span class="mrc-readout-val" id="mrcValMattson">48.2%</span>
+          </div>
+          <div class="mrc-readout-item">
+            <span class="mrc-readout-label">Measured LRU</span>
+            <span class="mrc-readout-val" id="mrcValLru">48.2%</span>
+          </div>
+          <div class="mrc-readout-item">
+            <span class="mrc-readout-label">Measured Clock</span>
+            <span class="mrc-readout-val" id="mrcValClock">46.4%</span>
+          </div>
+          <div class="mrc-readout-item">
+            <span class="mrc-readout-label">Measured FIFO</span>
+            <span class="mrc-readout-val" id="mrcValFifo">44.4%</span>
+          </div>
+          <div class="mrc-readout-item">
+            <span class="mrc-readout-label">Theoretical Optimal</span>
+            <span class="mrc-readout-val" id="mrcValOptimal">74.3%</span>
+          </div>
+        </div>
+
+        <div class="mrc-chart-box">
+          <canvas id="mrcCanvas" width="900" height="368" style="width: 100%; height: 368px; display: block; cursor: ew-resize;"></canvas>
+        </div>
+
+        <table class="proc-table" id="mrcFeaturesTable">
+          <thead>
+            <tr>
+              <th>Workload</th>
+              <th>Total accesses</th>
+              <th>Distinct pages</th>
+              <th>Working set size</th>
+              <th>Reuse distance median</th>
+              <th>Distance &le; 8 fraction</th>
+              <th>Scan fraction</th>
+              <th>Cold miss fraction</th>
+            </tr>
+          </thead>
+          <tbody id="mrcFeaturesBody"></tbody>
+        </table>
+      </div>
+
+      <div class="tradeoffs-layout" id="tradeoffsContainer" style="display: none;">
+        <div class="tradeoffs-chart-box">
+          <canvas id="tradeoffsCanvas" width="900" height="368" style="width: 100%; height: 368px; display: block;"></canvas>
+        </div>
+
+        <table class="proc-table" id="tradeoffsTable">
+          <thead>
+            <tr>
+              <th>Implementation</th>
+              <th>Cost per operation</th>
+              <th>Quality metric</th>
+              <th>Bookkeeping memory</th>
+              <th>Pareto status</th>
+            </tr>
+          </thead>
+          <tbody id="tradeoffsTableBody"></tbody>
+        </table>
+      </div>
+
+      <div class="step-narrative" id="stepNarrativeContainer">
+        <div class="narrative-label">Step explanation</div>
+        <div class="narrative-text" id="stepNarrativeText">Loading step data...</div>
+      </div>
+    </main>
+  </div>
+
+  <footer class="transport">
+    <div class="transport-buttons">
+      <button class="btn" id="btnReset">Reset</button>
+      <button class="btn" id="btnStepBack">Step back</button>
+      <button class="btn btn-primary" id="btnPlayPause">Play</button>
+      <button class="btn" id="btnStepForward">Step forward</button>
+    </div>
+
+    <div class="scrubber-zone">
+      <div class="scrubber-axis-bar" id="scrubberAxisBar">
+        <input type="range" class="scrubber-slider" id="scrubber" min="0" max="0" value="0">
+        <div class="scrubber-tick-overlay" id="scrubberTickOverlay"></div>
+      </div>
+    </div>
+
+    <div style="display: flex; align-items: center; gap: 0.5rem;">
+      <label class="rail-label" for="speedSelect" style="font-size: 0.9rem;">Speed</label>
+      <select class="rail-select" id="speedSelect" style="width: auto; padding: 0.2rem 0.5rem; font-size: 0.95rem;">
+        <option value="1200">0.5x</option>
+        <option value="600" selected>1.0x</option>
+        <option value="250">2.0x</option>
+      </select>
+    </div>
+
+    <div class="transport-meta" id="transportMeta">Access 1 of 13</div>
+  </footer>
+
+  <script>
+    const EMBEDDED_TRACES = {};
+
+    function initEmbeddedFonts() {
+      if (window.DEMO_BUNDLE && window.DEMO_BUNDLE.fonts) {
+        const f = window.DEMO_BUNDLE.fonts;
+        let css = "";
+        if (f["Atkinson-Hyperlegible-Regular-102a.woff2"]) {
+          css += `@font-face { font-family: "Atkinson Hyperlegible"; src: url("data:font/woff2;base64,${f["Atkinson-Hyperlegible-Regular-102a.woff2"]}") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }\n`;
+        }
+        if (f["Atkinson-Hyperlegible-Bold-102a.woff2"]) {
+          css += `@font-face { font-family: "Atkinson Hyperlegible"; src: url("data:font/woff2;base64,${f["Atkinson-Hyperlegible-Bold-102a.woff2"]}") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }\n`;
+        }
+        if (f["JetBrainsMono-Regular.ttf"]) {
+          css += `@font-face { font-family: "JetBrains Mono"; src: url("data:font/truetype;base64,${f["JetBrainsMono-Regular.ttf"]}") format("truetype"); font-weight: 400; font-style: normal; font-display: swap; }\n`;
+        }
+        if (f["JetBrainsMono-Bold.ttf"]) {
+          css += `@font-face { font-family: "JetBrains Mono"; src: url("data:font/truetype;base64,${f["JetBrainsMono-Bold.ttf"]}") format("truetype"); font-weight: 700; font-style: normal; font-display: swap; }\n`;
+        }
+        if (css) {
+          const styleEl = document.createElement("style");
+          styleEl.id = "bundle-fonts-style";
+          styleEl.textContent = css;
+          document.head.appendChild(styleEl);
+        }
+      }
+    }
+
+    function getHitSvg(size = 14) {
+      return `<svg class="shape-marker shape-hit" width="${size}" height="${size}" viewBox="0 0 14 14" aria-hidden="true" style="display:inline-block;vertical-align:middle;"><rect x="1" y="1" width="12" height="12" fill="#1F8A70" rx="1"/></svg>`;
+    }
+
+    function getFaultSvg(size = 14) {
+      return `<svg class="shape-marker shape-fault" width="${size}" height="${size}" viewBox="0 0 14 14" aria-hidden="true" style="display:inline-block;vertical-align:middle;"><rect x="1" y="1" width="12" height="12" fill="none" stroke="#D1495B" stroke-width="2" rx="1"/><line x1="2.5" y1="2.5" x2="11.5" y2="11.5" stroke="#D1495B" stroke-width="2"/><line x1="11.5" y1="2.5" x2="2.5" y2="11.5" stroke="#D1495B" stroke-width="2"/></svg>`;
+    }
+
+    let activeTab = "worst_case";
+    let isCompareMode = true;
+    let currentStep = 0;
+    let isPlaying = false;
+    let playTimer = null;
+
+    const store = {
+      paging: { a: null, b: null },
+      scheduler: { a: null, b: null },
+      memory: { a: null, b: null },
+      deadlock: { a: null, b: null },
+      worst_case: { a: null, b: null }
+    };
+
+    const parsedCsvStore = { paging: [], scheduler: [], allocator: [], deadlock: [] };
+    let mrcStore = [];
+    let opcountsStore = [];
+    let mrcMarkerF = 16;
+    let isDraggingMrcMarker = false;
+
+    let isTourActive = false;
+    let currentTourIndex = 0;
+
+    const TOUR_STEPS = [
+      {
+        title: "Paging: FIFO frame replacement",
+        tab: "paging",
+        compare: false,
+        traceA: "traces/paging_fifo_demo.json",
+        step: 5,
+        caption: "At access 6, page 3 is requested. FIFO evicts page 0 because it was the oldest loaded frame, even though page 0 will be referenced next."
+      },
+      {
+        title: "Paging: FIFO vs LRU divergence",
+        tab: "paging",
+        compare: true,
+        traceA: "traces/paging_fifo_demo.json",
+        traceB: "traces/paging_lru_demo.json",
+        step: 5,
+        caption: "Access 6 is the first access where frame contents differ: FIFO evicted page 0, while LRU evicted page 1. As a consequence, on access 7 FIFO faults on page 0 while LRU hits."
+      },
+      {
+        title: "Paging: Clock second-chance algorithm",
+        tab: "paging",
+        compare: false,
+        traceA: "traces/paging_clock_demo.json",
+        step: 6,
+        caption: "Clock replacer sweeps reference bits in a circular queue, providing a low-overhead approximation of LRU with simple 1-bit flags."
+      },
+      {
+        title: "Paging: Belady's optimal MIN baseline",
+        tab: "paging",
+        compare: false,
+        traceA: "traces/paging_optimal_demo.json",
+        step: 12,
+        caption: "Optimal algorithm peeks into future accesses to replace the page not needed for the longest future duration, achieving the minimum 9 faults."
+      },
+      {
+        title: "Adversarial: FIFO vs LRU gap",
+        tab: "worst_case",
+        scenario: "paging_fifo_lru",
+        step: 19,
+        caption: "Adversarial search crafts a reference string where FIFO incurs 12 page faults due to unmitigated recency blindness, while LRU retains active pages achieving 7 faults (5 fewer faults)."
+      },
+      {
+        title: "Adversarial: Belady's anomaly",
+        tab: "worst_case",
+        scenario: "paging_belady",
+        step: 11,
+        caption: "Belady's anomaly on FIFO: allocating 4 frames incurs 10 page faults, whereas allocating only 3 frames incurs 9 faults (1 fewer fault with less physical memory!)."
+      },
+      {
+        title: "Miss-Ratio Curve: Stack distance",
+        tab: "mrc",
+        caption: "Mattson's stack algorithm calculates the exact LRU miss and hit ratio for all frame counts (1 to 64) in a single pass, overlaid with empirical policy measurements."
+      },
+      {
+        title: "Trade-offs: Pareto frontier",
+        tab: "tradeoffs",
+        caption: "Hardware-independent cost analysis plotting total algorithmic operations per call against quality, highlighting non-dominated implementations on the Pareto frontier."
+      },
+      {
+        title: "Scheduler: Min-Heap SRTF dispatch",
+        tab: "scheduler",
+        compare: false,
+        traceA: "traces/scheduler_heap_demo.json",
+        step: 7,
+        caption: "Preemptive SRTF selects the process with the shortest remaining burst time in logarithmic time using a binary min-heap."
+      },
+      {
+        title: "Scheduler: Heap vs AVL tree compare",
+        tab: "scheduler",
+        compare: true,
+        traceA: "traces/scheduler_heap_demo.json",
+        traceB: "traces/scheduler_avl_demo.json",
+        step: 13,
+        caption: "Both schedulers make identical dispatch choices, but the AVL tree guarantees strict logarithmic bounds for random insertions and deletions."
+      },
+      {
+        title: "Memory: Free-list first-fit fragmentation",
+        tab: "memory",
+        compare: false,
+        traceA: "traces/allocator_firstfit_demo.json",
+        step: 3,
+        caption: "Freeing an intermediate memory block leaves an isolated free hole, demonstrating external fragmentation in continuous memory."
+      },
+      {
+        title: "Memory: First-fit vs buddy compare",
+        tab: "memory",
+        compare: true,
+        traceA: "traces/allocator_firstfit_demo.json",
+        traceB: "traces/allocator_buddy_demo.json",
+        step: 4,
+        caption: "Buddy allocator allocates power-of-two chunks, incurring internal waste to achieve instantaneous bitwise buddy coalescing."
+      },
+      {
+        title: "Deadlock: Dining philosophers cycle",
+        tab: "deadlock",
+        compare: false,
+        traceA: "traces/deadlock_dining_philosophers_deadlocked.json",
+        step: 9,
+        caption: "All philosophers hold left forks and request right forks, producing a circular wait cycle detected by depth-first search."
+      },
+      {
+        title: "Deadlock: Resource hierarchy safety",
+        tab: "deadlock",
+        compare: false,
+        traceA: "traces/deadlock_dining_philosophers_safe.json",
+        step: 9,
+        caption: "An asymmetric resource acquisition ordering breaks the circular wait condition, allowing philosophers to dine safely."
+      },
+      {
+        title: "Results: Empirical benchmark sweeps",
+        tab: "results",
+        compare: false,
+        caption: "Empirical benchmark charts showing multi-trial mean values across parameterized workload sweeps."
+      }
+    ];
+
+    window.addEventListener("DOMContentLoaded", () => {
+      initEmbeddedFonts();
+      if (window.DEMO_BUNDLE) {
+        if (window.DEMO_BUNDLE.traces) {
+          for (const [k, v] of Object.entries(window.DEMO_BUNDLE.traces)) {
+            EMBEDDED_TRACES[k] = v;
+            if (!k.startsWith("traces/")) EMBEDDED_TRACES["traces/" + k] = v;
+          }
+        }
+        if (window.DEMO_BUNDLE.csvs) {
+          for (const [csvName, csvStr] of Object.entries(window.DEMO_BUNDLE.csvs)) {
+            parseAndMergeCsvText(csvStr, csvName);
+          }
+        }
+      }
+
+      setupTabs();
+      setupEventListeners();
+      seedInitialTraces();
+      if (parsedCsvStore.paging.length === 0) seedSampleCsvData();
+      initResultsTab();
+
+      const hashTab = window.location.hash.replace("#", "");
+      if (["worst_case", "mrc", "tradeoffs", "results"].includes(hashTab)) {
+        selectTab(hashTab);
+      } else {
+        selectTab("worst_case");
+      }
+    });
+
+    function seedInitialTraces() {
+      store.paging.a = resolveTrace("traces/paging_fifo_demo.json");
+      store.paging.b = resolveTrace("traces/paging_lru_demo.json");
+      store.scheduler.a = resolveTrace("traces/scheduler_heap_demo.json");
+      store.scheduler.b = resolveTrace("traces/scheduler_avl_demo.json");
+      store.memory.a = resolveTrace("traces/allocator_firstfit_demo.json");
+      store.memory.b = resolveTrace("traces/allocator_buddy_demo.json");
+      store.deadlock.a = resolveTrace("traces/deadlock_dining_philosophers_deadlocked.json");
+      loadWorstCaseScenario("paging_fifo_lru");
+    }
+
+    function resolveTrace(path) {
+      if (!path) return null;
+      if (window.DEMO_BUNDLE && window.DEMO_BUNDLE.traces) {
+        if (window.DEMO_BUNDLE.traces[path]) return window.DEMO_BUNDLE.traces[path];
+        const base = path.replace(/^traces\//, "");
+        if (window.DEMO_BUNDLE.traces[base]) return window.DEMO_BUNDLE.traces[base];
+      }
+      return EMBEDDED_TRACES[path] || null;
+    }
+
+    function selectTab(tabName) {
+      pause();
+      activeTab = tabName;
+      currentStep = 0;
+      document.querySelectorAll(".rail-tab-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.tab === tabName);
+      });
+      updateStageVisibility();
+      loadActiveTrace();
+    }
+
+    function setupTabs() {
+      document.querySelectorAll(".rail-tab-btn").forEach(btn => {
+        btn.addEventListener("click", () => selectTab(btn.dataset.tab));
+      });
+    }
+
+    function updateStageVisibility() {
+      const isResults = (activeTab === "results");
+      const isDeadlock = (activeTab === "deadlock");
+      const isWorstCase = (activeTab === "worst_case");
+      const isMrc = (activeTab === "mrc");
+      const isTradeoffs = (activeTab === "tradeoffs");
+      const isTimingDiagram = (!isResults && !isMrc && !isTradeoffs);
+
+      document.getElementById("railWorstCaseGroup").style.display = isWorstCase ? "flex" : "none";
+      document.getElementById("railMrcFilters").style.display = isMrc ? "flex" : "none";
+      document.getElementById("railTradeoffFilters").style.display = isTradeoffs ? "flex" : "none";
+      document.getElementById("railResultsFilters").style.display = isResults ? "flex" : "none";
+
+      document.getElementById("stepAxisContainer").style.display = (isTimingDiagram && !isDeadlock) ? "block" : "none";
+      document.getElementById("lanesStack").style.display = (isTimingDiagram && !isDeadlock) ? "flex" : "none";
+      document.getElementById("deadlockCanvasContainer").style.display = isDeadlock ? "flex" : "none";
+      document.getElementById("mrcContainer").style.display = isMrc ? "flex" : "none";
+      document.getElementById("tradeoffsContainer").style.display = isTradeoffs ? "flex" : "none";
+      document.getElementById("resultsContainer").style.display = isResults ? "flex" : "none";
+      document.getElementById("stepNarrativeContainer").style.display = isTimingDiagram ? "flex" : "none";
+      document.querySelector("footer.transport").style.display = isTimingDiagram ? "flex" : "none";
+
+      if (!isTimingDiagram) {
+        document.getElementById("divergenceCallout").style.display = "none";
+        document.getElementById("stageRunningDiff").textContent = "";
+      }
+
+      if (isWorstCase) {
+        isCompareMode = true;
+        document.getElementById("laneB").style.display = "flex";
+        const scenario = document.getElementById("worstCaseSelect").value || "paging_fifo_lru";
+        loadWorstCaseScenario(scenario);
+      } else if (isMrc) {
+        document.getElementById("stageTitle").textContent = "Miss-ratio curve (Mattson LRU vs measured policies)";
+        initMrcTab();
+      } else if (isTradeoffs) {
+        document.getElementById("stageTitle").textContent = "Algorithmic trade-offs (Pareto frontier)";
+        initTradeoffsTab();
+      } else if (isResults) {
+        document.getElementById("stageTitle").textContent = "Empirical benchmark results";
+        updateResultsDropdowns();
+        updateResultsChart();
+      } else {
+        document.getElementById("laneB").style.display = isCompareMode ? "flex" : "none";
+      }
+    }
+
+    function setupEventListeners() {
+      document.getElementById("btnPlayPause").addEventListener("click", togglePlayPause);
+      document.getElementById("btnStepForward").addEventListener("click", () => { pause(); stepForward(); });
+      document.getElementById("btnStepBack").addEventListener("click", () => { pause(); stepBack(); });
+      document.getElementById("btnReset").addEventListener("click", () => { pause(); goToStep(0); });
+
+      document.getElementById("scrubber").addEventListener("input", (e) => {
+        pause();
+        goToStep(parseInt(e.target.value, 10));
+      });
+
+      window.addEventListener("keydown", (e) => {
+        if (e.target.tagName === "INPUT" || e.target.tagName === "SELECT") return;
+        if (e.code === "Space") { e.preventDefault(); togglePlayPause(); }
+        else if (e.code === "ArrowRight") { pause(); stepForward(); }
+        else if (e.code === "ArrowLeft") { pause(); stepBack(); }
+        else if (e.key === "r" || e.key === "R") { pause(); goToStep(0); }
+        else if (e.key === "Escape" && isTourActive) { exitTour(); }
+      });
+
+      document.getElementById("btnUpload").addEventListener("click", () => document.getElementById("filePicker").click());
+      document.getElementById("filePicker").addEventListener("change", handleFileUpload);
+
+      document.getElementById("btnTour").addEventListener("click", startTour);
+      document.getElementById("tourPrevBtn").addEventListener("click", prevTourStep);
+      document.getElementById("tourNextBtn").addEventListener("click", nextTourStep);
+      document.getElementById("tourPlayBtn").addEventListener("click", toggleTourPlay);
+      document.getElementById("tourExitBtn").addEventListener("click", exitTour);
+
+      document.getElementById("worstCaseSelect").addEventListener("change", (e) => {
+        loadWorstCaseScenario(e.target.value);
+      });
+
+      document.getElementById("mrcWorkloadSelect").addEventListener("change", renderMrcChart);
+      document.getElementById("mrcMetricSelect").addEventListener("change", renderMrcChart);
+      document.getElementById("mrcFrameSlider").addEventListener("input", (e) => {
+        mrcMarkerF = parseInt(e.target.value, 10);
+        document.getElementById("mrcFrameLabel").textContent = mrcMarkerF;
+        renderMrcChart();
+      });
+      setupMrcCanvasDragging();
+
+      document.getElementById("tradeoffCompSelect").addEventListener("change", () => {
+        updateTradeoffsDropdown();
+        renderTradeoffsChart();
+      });
+      document.getElementById("tradeoffWorkloadSelect").addEventListener("change", renderTradeoffsChart);
+
+      document.getElementById("resComponentSelect").addEventListener("change", () => {
+        updateResultsDropdowns();
+        updateResultsChart();
+      });
+      document.getElementById("resWorkloadSelect").addEventListener("change", updateResultsChart);
+      document.getElementById("resMetricSelect").addEventListener("change", updateResultsChart);
+      document.getElementById("resChartTypeSelect").addEventListener("change", updateResultsChart);
+    }
+
+    function handleFileUpload(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (event) => {
+        try {
+          const data = JSON.parse(event.target.result);
+          handleLoadedData(data);
+        } catch (err) {
+          alert("Could not parse trace JSON: " + err.message);
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function handleLoadedData(data) {
+      pause();
+      if (!data.component) {
+        alert("Invalid trace JSON: missing component header");
+        return;
+      }
+      const comp = data.component === "allocator" ? "memory" : data.component;
+      if (store[comp]) store[comp].a = data;
+      selectTab(comp);
+    }
+
+    function loadActiveTrace() {
+      const dataA = store[activeTab] ? store[activeTab].a : null;
+      if (!dataA) return;
+      currentStep = 0;
+      updateScrubberTicks();
+      renderTimingView();
+    }
+
+    function getActiveLength() {
+      const dataA = store[activeTab] ? store[activeTab].a : null;
+      if (!dataA) return 0;
+      if (dataA.steps) return dataA.steps.length;
+      if (dataA.ticks) return dataA.ticks.length;
+      return 0;
+    }
+
+    function renderTimingView() {
+      const len = getActiveLength();
+      if (len === 0) return;
+      if (currentStep >= len) currentStep = len - 1;
+      if (currentStep < 0) currentStep = 0;
+
+      const scrubber = document.getElementById("scrubber");
+      scrubber.max = len - 1;
+      scrubber.value = currentStep;
+
+      const dataA = store[activeTab] ? store[activeTab].a : null;
+      const comp = (activeTab === "worst_case" && dataA) ? dataA.component : activeTab;
+      const labelType = (comp === "scheduler") ? "Tick" : ((comp === "allocator" || comp === "memory") ? "Step" : "Access");
+      document.getElementById("transportMeta").textContent = `${labelType} ${currentStep + 1} of ${len}`;
+
+      renderStepAxis(len);
+
+      if (activeTab === "worst_case") renderWorstCaseTiming();
+      else if (activeTab === "paging") renderPagingTiming();
+      else if (activeTab === "scheduler") renderSchedulerTiming();
+      else if (activeTab === "memory") renderMemoryTiming();
+      else if (activeTab === "deadlock") renderDeadlockView();
+    }
+
+    function computeFirstDivergence(comp, dataA, dataB) {
+      if (!dataA || !dataB) return null;
+      if (comp === "paging" && dataA.steps && dataB.steps) {
+        const limit = Math.min(dataA.steps.length, dataB.steps.length);
+        for (let i = 0; i < limit; ++i) {
+          const setA = [...(dataA.steps[i].frames || [])].sort();
+          const setB = [...(dataB.steps[i].frames || [])].sort();
+          if (JSON.stringify(setA) !== JSON.stringify(setB)) return i + 1;
+        }
+      } else if ((comp === "allocator" || comp === "memory") && dataA.steps && dataB.steps) {
+        const limit = Math.min(dataA.steps.length, dataB.steps.length);
+        for (let i = 0; i < limit; ++i) {
+          if (dataA.steps[i].offset !== dataB.steps[i].offset || dataA.steps[i].success !== dataB.steps[i].success) {
+            return i + 1;
+          }
+        }
+      } else if (comp === "scheduler" && dataA.ticks && dataB.ticks) {
+        const limit = Math.min(dataA.ticks.length, dataB.ticks.length);
+        for (let i = 0; i < limit; ++i) {
+          if (dataA.ticks[i].running_pid !== dataB.ticks[i].running_pid) return i + 1;
+        }
+      }
+      return null;
+    }
+
+    function renderStepAxis(totalSteps) {
+      const axisTape = document.getElementById("axisTape");
+      axisTape.innerHTML = "";
+
+      const dataA = store[activeTab] ? store[activeTab].a : null;
+      const dataB = (isCompareMode && store[activeTab]) ? store[activeTab].b : null;
+      if (!dataA) return;
+
+      const comp = (activeTab === "worst_case") ? dataA.component : activeTab;
+      const divergenceAccess = computeFirstDivergence(comp, dataA, dataB);
+
+      const divBadge = document.getElementById("divergenceCallout");
+      if (divergenceAccess !== null) {
+        divBadge.style.display = "inline-block";
+        const divWord = (comp === "scheduler") ? "tick" : "access";
+        divBadge.textContent = `First divergence at ${divWord} ${divergenceAccess}`;
+      } else {
+        divBadge.style.display = "none";
+      }
+
+      const labelType = (comp === "scheduler") ? "Tick" : ((comp === "allocator" || comp === "memory") ? "Step" : "Access");
+      document.getElementById("axisLabel").textContent = `${labelType} sequence (1 to ${totalSteps})`;
+
+      for (let i = 0; i < totalSteps; ++i) {
+        const node = document.createElement("div");
+        node.className = "axis-node" + (i === currentStep ? " active" : "");
+        if (divergenceAccess === (i + 1)) {
+          node.classList.add("divergence-node");
+          node.title = `${labelType} ${i + 1}: first divergence between implementations`;
+        }
+
+        const numSpan = document.createElement("span");
+        numSpan.className = "axis-node-num";
+        numSpan.textContent = i + 1;
+        node.appendChild(numSpan);
+
+        if (comp === "paging" && dataA.steps && dataA.steps[i]) {
+          const valSpan = document.createElement("span");
+          valSpan.className = "axis-node-val";
+          valSpan.textContent = dataA.steps[i].page;
+          node.appendChild(valSpan);
+
+          const mSpan = document.createElement("span");
+          mSpan.className = "axis-node-marker";
+          mSpan.innerHTML = dataA.steps[i].hit ? getHitSvg(13) : getFaultSvg(13);
+          mSpan.title = dataA.steps[i].hit ? "Hit" : "Fault";
+          node.appendChild(mSpan);
+        } else if (comp === "scheduler" && dataA.ticks && dataA.ticks[i]) {
+          const valSpan = document.createElement("span");
+          valSpan.className = "axis-node-val";
+          const pid = dataA.ticks[i].running_pid;
+          valSpan.textContent = pid !== null ? `P${pid}` : "—";
+          node.appendChild(valSpan);
+        } else if ((comp === "memory" || comp === "allocator") && dataA.steps && dataA.steps[i]) {
+          const valSpan = document.createElement("span");
+          valSpan.className = "axis-node-val";
+          valSpan.textContent = dataA.steps[i].op === "alloc" ? "A" : "F";
+          node.appendChild(valSpan);
+        }
+
+        node.addEventListener("click", () => {
+          pause();
+          goToStep(i);
+        });
+        axisTape.appendChild(node);
+      }
+    }
+
+    function renderPagingTiming() {
+      const dataA = (activeTab === "worst_case") ? store.worst_case.a : store.paging.a;
+      const dataB = (activeTab === "worst_case") ? store.worst_case.b : (isCompareMode ? store.paging.b : null);
+      if (!dataA || !dataA.steps) return;
+
+      const stepA = dataA.steps[currentStep];
+      const capA = (dataA.summary && dataA.summary.capacity) ? dataA.summary.capacity : 3;
+      const capB = (dataB && dataB.summary && dataB.summary.capacity) ? dataB.summary.capacity : capA;
+
+      document.getElementById("stageTitle").textContent = (activeTab === "worst_case")
+        ? `Adversarial paging: ${dataA.implementation} (${capA} frames) vs ${dataB ? dataB.implementation : ""} (${capB} frames)`
+        : "Paging subsystem timing diagram";
+      document.getElementById("laneNameA").textContent = dataA.implementation;
+
+      let faultsA = 0;
+      for (let i = 0; i <= currentStep && i < dataA.steps.length; ++i) {
+        if (!dataA.steps[i].hit) faultsA++;
+      }
+      document.getElementById("laneMetricsA").textContent = `Faults: ${faultsA} | Capacity: ${capA}`;
+      renderPagingLaneContent("laneContentA", stepA, capA);
+
+      if (dataB && dataB.steps && dataB.steps[currentStep]) {
+        const stepB = dataB.steps[currentStep];
+        document.getElementById("laneNameB").textContent = dataB.implementation;
+        let faultsB = 0;
+        for (let i = 0; i <= currentStep && i < dataB.steps.length; ++i) {
+          if (!dataB.steps[i].hit) faultsB++;
+        }
+        document.getElementById("laneMetricsB").textContent = `Faults: ${faultsB} | Capacity: ${capB}`;
+        renderPagingLaneContent("laneContentB", stepB, capB);
+
+        const diff = faultsA - faultsB;
+        const diffBadge = document.getElementById("stageRunningDiff");
+        if (diff > 0) diffBadge.textContent = `${dataB.implementation}: ${diff} fewer fault${diff > 1 ? "s" : ""}`;
+        else if (diff < 0) diffBadge.textContent = `${dataA.implementation}: ${Math.abs(diff)} fewer fault${Math.abs(diff) > 1 ? "s" : ""}`;
+        else diffBadge.textContent = "Equal fault count";
+      } else {
+        document.getElementById("stageRunningDiff").textContent = "";
+      }
+
+      let narrative = stepA.reason || `Access ${currentStep + 1}: page ${stepA.page} referenced (${stepA.hit ? "hit" : "fault"}).`;
+      if (isCompareMode && currentStep === 5 && activeTab === "paging") {
+        narrative = "Access 6: FIFO evicted page 0 even though it was just used, so it faults on page 0 next. LRU evicted page 1 and retains page 0.";
+      }
+      document.getElementById("stepNarrativeText").textContent = narrative;
+    }
+
+    function renderPagingLaneContent(containerId, stepData, capacity) {
+      const container = document.getElementById(containerId);
+      container.innerHTML = "";
+      const row = document.createElement("div");
+      row.className = "frames-row";
+      const frames = stepData.frames || [];
+
+      for (let f = 0; f < capacity; ++f) {
+        const fBox = document.createElement("div");
+        fBox.className = "frame-box";
+        const fIdx = document.createElement("div");
+        fIdx.className = "frame-idx";
+        fIdx.textContent = `Frame ${f}`;
+        fBox.appendChild(fIdx);
+
+        const fVal = document.createElement("div");
+        fVal.className = "frame-page";
+        if (f < frames.length) {
+          fBox.classList.add("occupied");
+          fVal.textContent = frames[f];
+          if (frames[f] === stepData.page) fBox.classList.add("updated");
+        } else {
+          fVal.textContent = "—";
+        }
+        fBox.appendChild(fVal);
+        row.appendChild(fBox);
+      }
+
+      const resBadge = document.createElement("div");
+      resBadge.className = "eviction-indicator";
+      if (stepData.hit) {
+        resBadge.style.background = "#E6F4EA";
+        resBadge.style.borderColor = "#1F8A70";
+        resBadge.style.color = "#134E4A";
+        resBadge.innerHTML = `${getHitSvg(14)} <span>Page ${stepData.page} hit</span>`;
+      } else {
+        resBadge.style.background = "#FEE2E2";
+        resBadge.style.borderColor = "#D1495B";
+        resBadge.style.color = "#7F1D1D";
+        resBadge.innerHTML = `${getFaultSvg(14)} <span>Page ${stepData.page} fault</span>`;
+      }
+      row.appendChild(resBadge);
+
+      if (stepData.evicted !== null && stepData.evicted !== undefined) {
+        const evictBadge = document.createElement("div");
+        evictBadge.className = "eviction-indicator";
+        evictBadge.textContent = `Evicted page ${stepData.evicted}`;
+        row.appendChild(evictBadge);
+      }
+      container.appendChild(row);
+    }
+
+    function renderSchedulerTiming() {
+      const dataA = (activeTab === "worst_case") ? store.worst_case.a : store.scheduler.a;
+      const dataB = (activeTab === "worst_case") ? store.worst_case.b : (isCompareMode ? store.scheduler.b : null);
+      if (!dataA || !dataA.ticks) return;
+
+      const tickA = dataA.ticks[currentStep];
+      document.getElementById("stageTitle").textContent = (activeTab === "worst_case")
+        ? "Adversarial scheduler: SJF convoy starvation vs RoundRobin"
+        : "Scheduler subsystem timing diagram";
+      document.getElementById("laneNameA").textContent = (activeTab === "worst_case") ? "Non-preemptive SJF" : dataA.implementation;
+      document.getElementById("laneMetricsA").textContent = (activeTab === "worst_case")
+        ? `Avg wait: ${dataA.summary.avg_waiting_time || 12.75} ticks`
+        : `Context switches: ${dataA.summary.context_switches || 0}`;
+
+      renderSchedulerLaneContent("laneContentA", dataA, currentStep);
+
+      if (dataB && dataB.ticks && dataB.ticks[currentStep]) {
+        document.getElementById("laneNameB").textContent = (activeTab === "worst_case") ? "RoundRobin" : dataB.implementation;
+        document.getElementById("laneMetricsB").textContent = (activeTab === "worst_case")
+          ? `Avg wait: ${dataB.summary.avg_waiting_time || 6.50} ticks`
+          : `Context switches: ${dataB.summary.context_switches || 0}`;
+        renderSchedulerLaneContent("laneContentB", dataB, currentStep);
+      }
+
+      if (activeTab === "worst_case") {
+        document.getElementById("stageRunningDiff").textContent = "RoundRobin: 6.25 ticks lower avg waiting time";
+        document.getElementById("stepNarrativeText").textContent =
+          `Tick ${currentStep + 1}: Adversarial process arrivals force non-preemptive SJF into convoy starvation behind an initial burst. RoundRobin shares CPU slices to ensure fairness.`;
+      } else {
+        const reason = tickA.reason || tickA.event || `Tick ${currentStep + 1}: ${tickA.running_pid !== null ? `P${tickA.running_pid} executing` : "CPU idle"}.`;
+        document.getElementById("stepNarrativeText").textContent = reason;
+        document.getElementById("stageRunningDiff").textContent = "";
+      }
+    }
+
+    function renderSchedulerLaneContent(containerId, traceData, currentTickIdx) {
+      const container = document.getElementById(containerId);
+      container.innerHTML = "";
+      const gantt = document.createElement("div");
+      gantt.className = "gantt-chart";
+
+      for (let i = 0; i <= currentTickIdx; ++i) {
+        const t = traceData.ticks[i];
+        const block = document.createElement("div");
+        block.className = "gantt-block";
+        if (t.running_pid !== null) {
+          const pid = t.running_pid;
+          block.textContent = `P${pid}`;
+          block.classList.add(`p${((pid - 1) % 6) + 1}`);
+          if (pid > 6) block.classList.add("hatched");
+        } else {
+          block.className += " idle";
+          block.textContent = "—";
+        }
+        gantt.appendChild(block);
+      }
+      container.appendChild(gantt);
+
+      const qBar = document.createElement("div");
+      qBar.className = "ready-queue-bar";
+      qBar.innerHTML = "<span>Ready queue:</span>";
+      const rq = traceData.ticks[currentTickIdx].ready_queue || [];
+      if (rq.length === 0) {
+        qBar.innerHTML += "<span>Empty</span>";
+      } else {
+        rq.forEach(pid => {
+          const p = document.createElement("span");
+          p.className = "queue-pill";
+          p.textContent = `P${pid}`;
+          qBar.appendChild(p);
+        });
+      }
+      container.appendChild(qBar);
+
+      if (traceData.processes && traceData.processes.length > 0) {
+        const table = document.createElement("table");
+        table.className = "proc-table";
+        table.innerHTML = `
+          <thead>
+            <tr><th>Process</th><th>Arrival</th><th>Burst</th><th>Start</th><th>Finish</th><th>Waiting</th><th>Turnaround</th></tr>
+          </thead>
+          <tbody>
+            ${traceData.processes.map(p => `
+              <tr><td><strong>P${p.pid}</strong></td><td>${p.arrival}</td><td>${p.burst}</td><td>${p.start}</td><td>${p.finish}</td><td>${p.waiting}</td><td>${p.turnaround}</td></tr>
+            `).join("")}
+          </tbody>
+        `;
+        container.appendChild(table);
+      }
+    }
+
+    function renderMemoryTiming() {
+      const dataA = (activeTab === "worst_case") ? store.worst_case.a : store.memory.a;
+      const dataB = (activeTab === "worst_case") ? store.worst_case.b : (isCompareMode ? store.memory.b : null);
+      if (!dataA || !dataA.steps) return;
+
+      const stepA = dataA.steps[currentStep];
+      document.getElementById("stageTitle").textContent = (activeTab === "worst_case")
+        ? "Adversarial memory: FirstFit vs BestFit fragmentation"
+        : "Memory allocator timing diagram";
+      document.getElementById("laneNameA").textContent = (activeTab === "worst_case") ? "FirstFit" : dataA.implementation;
+      renderMemoryLaneContent("laneContentA", stepA, dataA.summary.total || 1024);
+
+      if (dataB && dataB.steps && dataB.steps[currentStep]) {
+        const stepB = dataB.steps[currentStep];
+        document.getElementById("laneNameB").textContent = (activeTab === "worst_case") ? "BestFit" : dataB.implementation;
+        renderMemoryLaneContent("laneContentB", stepB, dataB.summary.total || 1024);
+      }
+
+      if (activeTab === "worst_case") {
+        document.getElementById("stageRunningDiff").textContent = "BestFit: 0% external fragmentation vs FirstFit 70.6%";
+        document.getElementById("stepNarrativeText").textContent =
+          `Step ${currentStep + 1}: Adversarial allocate/free sequence splits memory into small isolated holes under FirstFit. BestFit places requests tightly to preserve contiguous free memory.`;
+      } else {
+        document.getElementById("stepNarrativeText").textContent =
+          stepA.reason || `Step ${currentStep + 1}: ${stepA.op} ${stepA.requested_size} B at offset ${stepA.offset}.`;
+        document.getElementById("stageRunningDiff").textContent = "";
+      }
+    }
+
+    function renderMemoryLaneContent(containerId, stepData, ramTotal) {
+      const container = document.getElementById(containerId);
+      container.innerHTML = "";
+      const ramBar = document.createElement("div");
+      ramBar.className = "ram-bar-container";
+      const blocks = stepData.blocks || [];
+
+      blocks.forEach(b => {
+        const seg = document.createElement("div");
+        seg.className = "ram-segment " + (b.used ? "used" : "free");
+        seg.style.left = `${(b.offset / ramTotal) * 100}%`;
+        seg.style.width = `${Math.max((b.size / ramTotal) * 100, 0.4)}%`;
+        seg.title = `${b.used ? "Allocated" : "Free"} block: [${b.offset}, ${b.offset + b.size}) (${b.size} B)`;
+        if (stepData.offset === b.offset) seg.classList.add("changed");
+        ramBar.appendChild(seg);
+      });
+      container.appendChild(ramBar);
+
+      let usedBytes = 0;
+      let freeBytes = 0;
+      let maxFree = 0;
+      blocks.forEach(b => {
+        if (b.used) usedBytes += b.size;
+        else {
+          freeBytes += b.size;
+          if (b.size > maxFree) maxFree = b.size;
+        }
+      });
+      const extFrag = freeBytes > 0 ? (1.0 - maxFree / freeBytes) * 100 : 0;
+
+      const metricsRow = document.createElement("div");
+      metricsRow.className = "ram-metrics-row";
+      metricsRow.innerHTML = `
+        <div>In use: <span class="ram-metric-val">${usedBytes} B</span></div>
+        <div>Free total: <span class="ram-metric-val">${freeBytes} B</span></div>
+        <div>External fragmentation: <span class="ram-metric-val">${extFrag.toFixed(1)}%</span></div>
+      `;
+      container.appendChild(metricsRow);
+    }
+
+    function renderDeadlockView() {
+      const data = store.deadlock.a;
+      if (!data || !data.steps) return;
+      const step = data.steps[currentStep];
+      document.getElementById("stageTitle").textContent = "Deadlock detection graph";
+
+      const canvas = document.getElementById("dlCanvas");
+      const ctx = canvas.getContext("2d");
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      const nodes = step.nodes || [];
+      const edges = step.edges || [];
+      const cycle = step.cycle || [];
+      const cx = canvas.width / 2;
+      const cy = canvas.height / 2;
+      const procNodes = nodes.filter(n => n.type === "process");
+      const resNodes = nodes.filter(n => n.type === "resource");
+      const nodePos = {};
+
+      procNodes.forEach((n, idx) => {
+        const angle = (idx / procNodes.length) * 2 * Math.PI - Math.PI / 2;
+        nodePos[`p_${n.id}`] = { x: cx + 140 * Math.cos(angle), y: cy + 140 * Math.sin(angle) };
+      });
+      resNodes.forEach((n, idx) => {
+        const angle = (idx / resNodes.length) * 2 * Math.PI - Math.PI / 2 + (Math.PI / resNodes.length);
+        nodePos[`r_${n.id}`] = { x: cx + 75 * Math.cos(angle), y: cy + 75 * Math.sin(angle) };
+      });
+
+      edges.forEach(e => {
+        const fromPos = (e.kind === "request") ? nodePos[`p_${e.from}`] : nodePos[`r_${e.from}`];
+        const toPos = (e.kind === "request") ? nodePos[`r_${e.to}`] : nodePos[`p_${e.to}`];
+        if (!fromPos || !toPos) return;
+        const isCycleEdge = (cycle.length > 0) && ((e.kind === "request" && cycle.includes(e.from)) || (e.kind === "assignment" && cycle.includes(e.to)));
+        ctx.beginPath();
+        ctx.lineWidth = isCycleEdge ? 3.5 : 2;
+        ctx.strokeStyle = isCycleEdge ? "#D1495B" : (e.kind === "assignment" ? "#1F8A70" : "#1D4ED8");
+        ctx.setLineDash((e.kind === "request" && !isCycleEdge) ? [4, 4] : []);
+        ctx.moveTo(fromPos.x, fromPos.y);
+        ctx.lineTo(toPos.x, toPos.y);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        const angle = Math.atan2(toPos.y - fromPos.y, toPos.x - fromPos.x);
+        const arrowX = toPos.x - 18 * Math.cos(angle);
+        const arrowY = toPos.y - 18 * Math.sin(angle);
+        ctx.beginPath();
+        ctx.fillStyle = ctx.strokeStyle;
+        ctx.moveTo(toPos.x, toPos.y);
+        ctx.lineTo(arrowX - 6 * Math.sin(angle), arrowY + 6 * Math.cos(angle));
+        ctx.lineTo(arrowX + 6 * Math.sin(angle), arrowY - 6 * Math.cos(angle));
+        ctx.closePath();
+        ctx.fill();
+      });
+
+      resNodes.forEach(n => {
+        const pos = nodePos[`r_${n.id}`];
+        if (!pos) return;
+        ctx.fillStyle = "#E4E7EB";
+        ctx.strokeStyle = "#3E4C59";
+        ctx.lineWidth = 2;
+        ctx.fillRect(pos.x - 14, pos.y - 14, 28, 28);
+        ctx.strokeRect(pos.x - 14, pos.y - 14, 28, 28);
+        ctx.fillStyle = "#1F2933";
+        ctx.font = "bold 13px 'JetBrains Mono', monospace";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText(`R${n.id}`, pos.x, pos.y);
+      });
+
+      procNodes.forEach(n => {
+        const pos = nodePos[`p_${n.id}`];
+        if (!pos) return;
+        const inCycle = cycle.includes(n.id);
+        ctx.beginPath();
+        ctx.arc(pos.x, pos.y, 18, 0, 2 * Math.PI);
+        ctx.fillStyle = inCycle ? "#FEE2E2" : "#FFFFFF";
+        ctx.fill();
+        ctx.strokeStyle = inCycle ? "#D1495B" : "#1D4ED8";
+        ctx.lineWidth = inCycle ? 3 : 2;
+        ctx.stroke();
+        ctx.fillStyle = inCycle ? "#D1495B" : "#1F2933";
+        ctx.font = "bold 14px 'JetBrains Mono', monospace";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText(`P${n.id}`, pos.x, pos.y);
+      });
+
+      document.getElementById("stepNarrativeText").textContent = step.reason || step.event || "Graph state updated.";
+    }
+
+    function updateScrubberTicks() {
+      const overlay = document.getElementById("scrubberTickOverlay");
+      overlay.innerHTML = "";
+      const dataA = store[activeTab] ? store[activeTab].a : null;
+      if (!dataA || !dataA.steps) return;
+      if (activeTab !== "paging" && !(activeTab === "worst_case" && dataA.component === "paging")) return;
+      const total = dataA.steps.length;
+      if (total <= 1) return;
+      dataA.steps.forEach((s, idx) => {
+        if (!s.hit) {
+          const tick = document.createElement("div");
+          tick.className = "scrubber-fault-tick";
+          tick.style.left = `${(idx / (total - 1)) * 100}%`;
+          overlay.appendChild(tick);
+        }
+      });
+    }
+
+    function togglePlayPause() {
+      if (isPlaying) pause();
+      else play();
+    }
+
+    function play() {
+      const len = getActiveLength();
+      if (len === 0) return;
+      if (currentStep >= len - 1) currentStep = 0;
+      isPlaying = true;
+      document.getElementById("btnPlayPause").textContent = "Pause";
+      document.getElementById("tourPlayBtn").textContent = "Pause";
+      const interval = parseInt(document.getElementById("speedSelect").value, 10) || 600;
+      clearInterval(playTimer);
+      playTimer = setInterval(() => {
+        const total = getActiveLength();
+        if (currentStep < total - 1) {
+          currentStep++;
+          renderTimingView();
+        } else {
+          pause();
+        }
+      }, interval);
+    }
+
+    function pause() {
+      isPlaying = false;
+      clearInterval(playTimer);
+      document.getElementById("btnPlayPause").textContent = "Play";
+      document.getElementById("tourPlayBtn").textContent = "Play";
+    }
+
+    function stepForward() {
+      const len = getActiveLength();
+      if (currentStep < len - 1) {
+        currentStep++;
+        renderTimingView();
+      }
+    }
+
+    function stepBack() {
+      if (currentStep > 0) {
+        currentStep--;
+        renderTimingView();
+      }
+    }
+
+    function goToStep(stepIdx) {
+      currentStep = stepIdx;
+      renderTimingView();
+    }
+
+    // --- GUIDED TOUR ENGINE ---
+    function startTour() {
+      isTourActive = true;
+      document.getElementById("tourStrip").style.display = "flex";
+      applyTourStep(0);
+    }
+
+    function exitTour() {
+      isTourActive = false;
+      pause();
+      document.getElementById("tourStrip").style.display = "none";
+      if (!["worst_case", "mrc", "tradeoffs", "results"].includes(activeTab)) {
+        selectTab("worst_case");
+      }
+    }
+
+    function nextTourStep() {
+      if (currentTourIndex < TOUR_STEPS.length - 1) applyTourStep(currentTourIndex + 1);
+      else exitTour();
+    }
+
+    function prevTourStep() {
+      if (currentTourIndex > 0) applyTourStep(currentTourIndex - 1);
+    }
+
+    function toggleTourPlay() {
+      if (isPlaying) pause();
+      else play();
+    }
+
+    function applyTourStep(index) {
+      if (index < 0) index = 0;
+      if (index >= TOUR_STEPS.length) index = TOUR_STEPS.length - 1;
+      currentTourIndex = index;
+      const t = TOUR_STEPS[index];
+
+      document.getElementById("tourStepBadge").textContent = `Step ${index + 1} of ${TOUR_STEPS.length}`;
+      document.getElementById("tourTitle").textContent = t.title;
+      document.getElementById("tourCaption").textContent = t.caption;
+      document.getElementById("tourPrevBtn").disabled = (index === 0);
+      document.getElementById("tourNextBtn").textContent = (index === TOUR_STEPS.length - 1) ? "Finish" : "Next step";
+
+      if (t.compare !== undefined) isCompareMode = t.compare;
+      if (t.traceA && store[t.tab]) store[t.tab].a = resolveTrace(t.traceA);
+      if (t.traceB && store[t.tab]) store[t.tab].b = resolveTrace(t.traceB);
+
+      selectTab(t.tab);
+
+      if (t.scenario) {
+        document.getElementById("worstCaseSelect").value = t.scenario;
+        loadWorstCaseScenario(t.scenario);
+      }
+      if (t.step !== undefined) goToStep(t.step);
+    }
+
+    // --- WORST CASE VIEW ---
+    function loadWorstCaseScenario(scenarioKey) {
+      if (scenarioKey === "paging_fifo_lru") {
+        store.worst_case.a = resolveTrace("traces/paging_adversarial_fifo.json");
+        store.worst_case.b = resolveTrace("traces/paging_adversarial_lru.json");
+      } else if (scenarioKey === "paging_belady") {
+        store.worst_case.a = resolveTrace("traces/paging_belady_fifo_f4.json");
+        store.worst_case.b = resolveTrace("traces/paging_belady_fifo_f3.json");
+      } else if (scenarioKey === "allocator_first_best") {
+        store.worst_case.a = resolveTrace("traces/allocator_adversarial_firstfit.json");
+        store.worst_case.b = resolveTrace("traces/allocator_adversarial_bestfit.json");
+      } else if (scenarioKey === "scheduler_sjf_rr") {
+        store.worst_case.a = resolveTrace("traces/scheduler_adversarial_sjf.json");
+        store.worst_case.b = resolveTrace("traces/scheduler_adversarial_rr.json");
+      }
+      isCompareMode = true;
+      currentStep = 0;
+      updateScrubberTicks();
+      renderTimingView();
+    }
+
+    function renderWorstCaseTiming() {
+      const dataA = store.worst_case.a;
+      if (!dataA) return;
+      const comp = dataA.component;
+      if (comp === "paging") renderPagingTiming();
+      else if (comp === "scheduler") renderSchedulerTiming();
+      else if (comp === "allocator" || comp === "memory") renderMemoryTiming();
+    }
+
+    // --- MISS-RATIO CURVE VIEW ---
+    const PAGING_WORKLOAD_FEATURES = {
+      locality_heavy: { accesses: 10000, distinct: 50, wss: 50, median: "9.0", le8: "48.99%", scan: "6.38%", cold: "0.50%" },
+      uniform_random: { accesses: 10000, distinct: 50, wss: 50, median: "25.0", le8: "15.85%", scan: "1.93%", cold: "0.50%" },
+      sequential_loops: { accesses: 10000, distinct: 50, wss: 50, median: "50.0", le8: "0.00%", scan: "98.01%", cold: "0.50%" },
+      working_set_shift: { accesses: 10000, distinct: 41, wss: 41, median: "10.0", le8: "40.05%", scan: "4.69%", cold: "0.41%" }
+    };
+
+    function initMrcTab() {
+      populateMrcFeaturesTable();
+      renderMrcChart();
+    }
+
+    function populateMrcFeaturesTable() {
+      const activeWkl = document.getElementById("mrcWorkloadSelect").value;
+      const tbody = document.getElementById("mrcFeaturesBody");
+      tbody.innerHTML = "";
+      Object.entries(PAGING_WORKLOAD_FEATURES).forEach(([wkl, f]) => {
+        const tr = document.createElement("tr");
+        if (wkl === activeWkl) tr.style.backgroundColor = "rgba(30, 64, 175, 0.08)";
+        tr.innerHTML = `
+          <td><strong>${wkl}</strong></td><td>${f.accesses.toLocaleString()}</td><td>${f.distinct}</td><td>${f.wss}</td>
+          <td>${f.median}</td><td>${f.le8}</td><td>${f.scan}</td><td>${f.cold}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function setupMrcCanvasDragging() {
+      const canvas = document.getElementById("mrcCanvas");
+      if (!canvas) return;
+      function getFrameFromMouseX(clientX) {
+        const rect = canvas.getBoundingClientRect();
+        const ratio = Math.max(0, Math.min(1, (clientX - rect.left - 60) / (rect.width - 90)));
+        return Math.max(1, Math.min(64, Math.round(1 + ratio * 63)));
+      }
+      canvas.addEventListener("mousedown", (e) => {
+        isDraggingMrcMarker = true;
+        mrcMarkerF = getFrameFromMouseX(e.clientX);
+        document.getElementById("mrcFrameSlider").value = mrcMarkerF;
+        document.getElementById("mrcFrameLabel").textContent = mrcMarkerF;
+        renderMrcChart();
+      });
+      window.addEventListener("mousemove", (e) => {
+        if (!isDraggingMrcMarker) return;
+        mrcMarkerF = getFrameFromMouseX(e.clientX);
+        document.getElementById("mrcFrameSlider").value = mrcMarkerF;
+        document.getElementById("mrcFrameLabel").textContent = mrcMarkerF;
+        renderMrcChart();
+      });
+      window.addEventListener("mouseup", () => { isDraggingMrcMarker = false; });
+    }
+
+    function getNearestPolicyVal(implMap, f) {
+      if (implMap[f] !== undefined) return implMap[f];
+      const keys = Object.keys(implMap).map(Number);
+      if (keys.length === 0) return null;
+      const nearest = keys.reduce((prev, curr) => Math.abs(curr - f) < Math.abs(prev - f) ? curr : prev);
+      return implMap[nearest];
+    }
+
+    function renderMrcChart() {
+      populateMrcFeaturesTable();
+      const canvas = document.getElementById("mrcCanvas");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      const rect = canvas.getBoundingClientRect();
+      const dpr = window.devicePixelRatio || 1;
+      const w = rect.width || 900;
+      const h = 368;
+      canvas.width = w * dpr;
+      canvas.height = h * dpr;
+      ctx.resetTransform();
+      ctx.scale(dpr, dpr);
+
+      const padLeft = 60, padRight = 30, padTop = 30, padBottom = 45;
+      const chartW = w - padLeft - padRight;
+      const chartH = h - padTop - padBottom;
+      const workload = document.getElementById("mrcWorkloadSelect").value;
+      const metric = document.getElementById("mrcMetricSelect").value;
+
+      ctx.fillStyle = "#FFFFFF";
+      ctx.fillRect(0, 0, w, h);
+      ctx.strokeStyle = "#E4E7EB";
+      ctx.lineWidth = 1;
+      ctx.font = "12px 'JetBrains Mono', monospace";
+      ctx.fillStyle = "#3E4C59";
+
+      for (let p = 0; p <= 5; ++p) {
+        const val = p / 5.0;
+        const y = padTop + chartH - val * chartH;
+        ctx.beginPath();
+        ctx.moveTo(padLeft, y);
+        ctx.lineTo(padLeft + chartW, y);
+        ctx.stroke();
+        ctx.textAlign = "right";
+        ctx.textBaseline = "middle";
+        ctx.fillText(`${(val * 100).toFixed(0)}%`, padLeft - 10, y);
+      }
+
+      [1, 8, 16, 24, 32, 40, 48, 56, 64].forEach(f => {
+        const x = padLeft + ((f - 1) / 63) * chartW;
+        ctx.beginPath();
+        ctx.moveTo(x, padTop);
+        ctx.lineTo(x, padTop + chartH);
+        ctx.stroke();
+        ctx.textAlign = "center";
+        ctx.textBaseline = "top";
+        ctx.fillText(f, x, padTop + chartH + 8);
+      });
+
+      ctx.font = "bold 13px 'Atkinson Hyperlegible', sans-serif";
+      ctx.fillStyle = "#1F2933";
+      ctx.textAlign = "center";
+      ctx.fillText("Allocated Frames (F)", padLeft + chartW / 2, h - 10);
+      ctx.save();
+      ctx.translate(16, padTop + chartH / 2);
+      ctx.rotate(-Math.PI / 2);
+      ctx.fillText(metric === "hit_ratio" ? "Hit Ratio" : "Miss Ratio", 0, 0);
+      ctx.restore();
+
+      const mattsonByFrame = {};
+      mrcStore.filter(r => r.workload === workload).forEach(r => {
+        const match = String(r.param).match(/frames=(\d+)|^(\d+)$/);
+        const f = match ? parseInt(match[1] || match[2], 10) : null;
+        if (f !== null) {
+          if (r.metric === metric) mattsonByFrame[f] = r.value;
+          else if ((r.metric === "hit_ratio" || r.metric === "miss_ratio") && r.metric !== metric) mattsonByFrame[f] = 1.0 - r.value;
+        }
+      });
+
+      const framesList = Object.keys(mattsonByFrame).map(Number).sort((a, b) => a - b);
+      if (framesList.length > 0) {
+        ctx.beginPath();
+        ctx.strokeStyle = "#1E40AF";
+        ctx.lineWidth = 2.5;
+        framesList.forEach((f, idx) => {
+          const x = padLeft + ((f - 1) / 63) * chartW;
+          const y = padTop + chartH - Math.max(0, Math.min(1, mattsonByFrame[f])) * chartH;
+          if (idx === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        });
+        ctx.stroke();
+      }
+
+      const pagingRows = (parsedCsvStore.paging || []).filter(r => r.workload === workload);
+      const policyColors = { Optimal: "#1F8A70", LRU: "#6D28D9", Clock: "#60A5FA", FIFO: "#D1495B" };
+      const measuredByImpl = {};
+
+      ["Optimal", "LRU", "Clock", "FIFO"].forEach(impl => {
+        measuredByImpl[impl] = {};
+        pagingRows.filter(r => r.implementation === impl).forEach(r => {
+          const match = String(r.param).match(/frames=(\d+)|^(\d+)$/);
+          const f = match ? parseInt(match[1] || match[2], 10) : null;
+          if (f !== null && f <= 64 && r.metric === "hit_ratio") {
+            measuredByImpl[impl][f] = (metric === "hit_ratio") ? r.value : (1.0 - r.value);
+          }
+        });
+        const pFrames = Object.keys(measuredByImpl[impl]).map(Number).sort((a, b) => a - b);
+        if (pFrames.length > 0) {
+          ctx.beginPath();
+          ctx.strokeStyle = policyColors[impl];
+          ctx.lineWidth = 1.5;
+          ctx.setLineDash([4, 4]);
+          pFrames.forEach((f, idx) => {
+            const x = padLeft + ((f - 1) / 63) * chartW;
+            const y = padTop + chartH - measuredByImpl[impl][f] * chartH;
+            if (idx === 0) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+          });
+          ctx.stroke();
+          ctx.setLineDash([]);
+          pFrames.forEach(f => {
+            const x = padLeft + ((f - 1) / 63) * chartW;
+            const y = padTop + chartH - measuredByImpl[impl][f] * chartH;
+            ctx.fillStyle = policyColors[impl];
+            ctx.strokeStyle = "#FFFFFF";
+            ctx.lineWidth = 1.5;
+            ctx.beginPath();
+            if (impl === "Optimal") {
+              ctx.moveTo(x, y - 5); ctx.lineTo(x + 5, y); ctx.lineTo(x, y + 5); ctx.lineTo(x - 5, y); ctx.closePath();
+            } else if (impl === "FIFO") {
+              ctx.rect(x - 4, y - 4, 8, 8);
+            } else if (impl === "Clock") {
+              ctx.moveTo(x, y - 5); ctx.lineTo(x + 5, y + 4); ctx.lineTo(x - 5, y + 4); ctx.closePath();
+            } else {
+              ctx.arc(x, y, 4.5, 0, 2 * Math.PI);
+            }
+            ctx.fill();
+            ctx.stroke();
+          });
+        }
+      });
+
+      const markerF = Math.max(1, Math.min(64, mrcMarkerF));
+      const markerX = padLeft + ((markerF - 1) / 63) * chartW;
+      ctx.beginPath();
+      ctx.strokeStyle = "#1F2933";
+      ctx.lineWidth = 2;
+      ctx.setLineDash([3, 3]);
+      ctx.moveTo(markerX, padTop);
+      ctx.lineTo(markerX, padTop + chartH);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      ctx.fillStyle = "#1F2933";
+      ctx.fillRect(markerX - 22, padTop - 20, 44, 18);
+      ctx.fillStyle = "#FFFFFF";
+      ctx.font = "bold 11px 'JetBrains Mono', monospace";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText(`F=${markerF}`, markerX, padTop - 11);
+
+      const mattsonVal = getNearestPolicyVal(mattsonByFrame, markerF);
+      const lruVal = getNearestPolicyVal(measuredByImpl.LRU, markerF);
+      const clockVal = getNearestPolicyVal(measuredByImpl.Clock, markerF);
+      const fifoVal = getNearestPolicyVal(measuredByImpl.FIFO, markerF);
+      const optVal = getNearestPolicyVal(measuredByImpl.Optimal, markerF);
+
+      document.getElementById("mrcValFrames").textContent = markerF;
+      document.getElementById("mrcValMattson").textContent = (mattsonVal !== null) ? `${(mattsonVal * 100).toFixed(1)}%` : "—";
+      document.getElementById("mrcValLru").textContent = (lruVal !== null) ? `${(lruVal * 100).toFixed(1)}%` : "—";
+      document.getElementById("mrcValClock").textContent = (clockVal !== null) ? `${(clockVal * 100).toFixed(1)}%` : "—";
+      document.getElementById("mrcValFifo").textContent = (fifoVal !== null) ? `${(fifoVal * 100).toFixed(1)}%` : "—";
+      document.getElementById("mrcValOptimal").textContent = (optVal !== null) ? `${(optVal * 100).toFixed(1)}%` : "—";
+
+      const legendX = padLeft + chartW - 240;
+      const legendY = padTop + 14;
+      ctx.fillStyle = "rgba(255, 255, 255, 0.92)";
+      ctx.fillRect(legendX - 8, legendY - 8, 240, 110);
+      ctx.strokeStyle = "#CBD2D9";
+      ctx.lineWidth = 1;
+      ctx.strokeRect(legendX - 8, legendY - 8, 240, 110);
+
+      [
+        { label: "Mattson LRU (Curve)", color: "#1E40AF", dash: false },
+        { label: "Measured Optimal", color: "#1F8A70", dash: true },
+        { label: "Measured LRU", color: "#6D28D9", dash: true },
+        { label: "Measured Clock", color: "#60A5FA", dash: true },
+        { label: "Measured FIFO", color: "#D1495B", dash: true }
+      ].forEach((it, idx) => {
+        const itemY = legendY + idx * 20;
+        ctx.beginPath();
+        ctx.strokeStyle = it.color;
+        ctx.lineWidth = 2;
+        ctx.setLineDash(it.dash ? [4, 3] : []);
+        ctx.moveTo(legendX, itemY);
+        ctx.lineTo(legendX + 22, itemY);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.fillStyle = "#1F2933";
+        ctx.font = "12px 'Atkinson Hyperlegible', sans-serif";
+        ctx.textAlign = "left";
+        ctx.textBaseline = "middle";
+        ctx.fillText(it.label, legendX + 28, itemY);
+      });
+    }
+
+    // --- TRADE-OFFS PARETO VIEW ---
+    function initTradeoffsTab() {
+      updateTradeoffsDropdown();
+      renderTradeoffsChart();
+    }
+
+    function updateTradeoffsDropdown() {
+      const comp = document.getElementById("tradeoffCompSelect").value;
+      const wklSelect = document.getElementById("tradeoffWorkloadSelect");
+      let workloads = [...new Set(opcountsStore.filter(r => r.component === comp).map(r => r.workload))];
+      if (workloads.length === 0) {
+        if (comp === "paging") workloads = ["uniform_random", "locality_heavy", "sequential_loops", "working_set_shift"];
+        else if (comp === "scheduler") workloads = ["many_short", "few_long", "burst_arrivals", "mixed"];
+        else if (comp === "allocator") workloads = ["random_alloc_free", "steady_state_churn", "worst_case_alternating", "many_small_then_large"];
+        else workloads = ["random_graph"];
+      }
+      wklSelect.innerHTML = "";
+      workloads.forEach(w => wklSelect.add(new Option(w, w)));
+    }
+
+    function computeParetoFrontier(points) {
+      const sorted = [...points].sort((a, b) => a.cost - b.cost || a.quality - b.quality);
+      const frontier = [];
+      let minY = Infinity;
+      sorted.forEach(p => {
+        if (p.quality < minY) {
+          frontier.push(p);
+          minY = p.quality;
+        }
+      });
+      return frontier;
+    }
+
+    function renderTradeoffsChart() {
+      const comp = document.getElementById("tradeoffCompSelect").value;
+      const workload = document.getElementById("tradeoffWorkloadSelect").value;
+      const rows = opcountsStore.filter(r => r.component === comp && r.workload === workload);
+      const implGroups = {};
+
+      rows.forEach(r => {
+        if (!implGroups[r.implementation]) {
+          implGroups[r.implementation] = { cmps: [], ptrs: [], rots: [], mems: [], quals: [] };
+        }
+        const g = implGroups[r.implementation];
+        if (r.metric === "cmp_per_op") g.cmps.push(r.value);
+        else if (r.metric === "ptr_visits_per_op") g.ptrs.push(r.value);
+        else if (r.metric === "rotations_per_op") g.rots.push(r.value);
+        else if (r.metric === "bookkeeping_bytes") g.mems.push(r.value);
+        else if (
+          (comp === "scheduler" && r.metric === "avg_waiting") ||
+          (comp === "paging" && r.metric === "page_faults") ||
+          (comp === "allocator" && r.metric === "external_fragmentation") ||
+          (comp === "deadlock" && r.metric === "ptr_visits_per_op")
+        ) {
+          g.quals.push(r.value);
+        }
+      });
+
+      const points = [];
+      Object.entries(implGroups).forEach(([impl, g]) => {
+        const avg = arr => arr.length > 0 ? arr.reduce((a, b) => a + b, 0) / arr.length : 0;
+        const qual = (comp === "deadlock" && g.quals.length === 0) ? avg(g.ptrs) : avg(g.quals);
+        points.push({ cost: avg(g.cmps) + avg(g.ptrs) + avg(g.rots), quality: qual, impl: impl, mem: avg(g.mems) });
+      });
+
+      if (points.length === 0 && comp === "paging") {
+        points.push(
+          { cost: 1.84, quality: 9177, impl: "FIFO", mem: 80 },
+          { cost: 7.00, quality: 9176, impl: "LRU", mem: 224 },
+          { cost: 4.76, quality: 9171, impl: "Clock", mem: 160 },
+          { cost: 8.54, quality: 7304, impl: "Optimal", mem: 64 }
+        );
+      }
+
+      const frontier = computeParetoFrontier(points);
+      const frontierImpls = new Set(frontier.map(p => p.impl));
+      const canvas = document.getElementById("tradeoffsCanvas");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      const rect = canvas.getBoundingClientRect();
+      const dpr = window.devicePixelRatio || 1;
+      const w = rect.width || 900;
+      const h = 368;
+      canvas.width = w * dpr;
+      canvas.height = h * dpr;
+      ctx.resetTransform();
+      ctx.scale(dpr, dpr);
+
+      const padLeft = 80, padRight = 40, padTop = 30, padBottom = 50;
+      const chartW = w - padLeft - padRight;
+      const chartH = h - padTop - padBottom;
+      ctx.fillStyle = "#FFFFFF";
+      ctx.fillRect(0, 0, w, h);
+
+      const maxCost = Math.max(...points.map(p => p.cost), 10) * 1.25;
+      const maxQual = Math.max(...points.map(p => p.quality), 1) * 1.2;
+      ctx.strokeStyle = "#E4E7EB";
+      ctx.lineWidth = 1;
+      ctx.font = "12px 'JetBrains Mono', monospace";
+      ctx.fillStyle = "#3E4C59";
+
+      for (let i = 0; i <= 5; ++i) {
+        const qVal = (i / 5.0) * maxQual;
+        const y = padTop + chartH - (i / 5.0) * chartH;
+        ctx.beginPath(); ctx.moveTo(padLeft, y); ctx.lineTo(padLeft + chartW, y); ctx.stroke();
+        ctx.textAlign = "right"; ctx.textBaseline = "middle";
+        ctx.fillText((qVal > 100) ? Math.round(qVal).toLocaleString() : qVal.toFixed(2), padLeft - 10, y);
+
+        const cVal = (i / 5.0) * maxCost;
+        const x = padLeft + (i / 5.0) * chartW;
+        ctx.beginPath(); ctx.moveTo(x, padTop); ctx.lineTo(x, padTop + chartH); ctx.stroke();
+        ctx.textAlign = "center"; ctx.textBaseline = "top";
+        ctx.fillText(cVal.toFixed(1), x, padTop + chartH + 8);
+      }
+
+      const qualLabels = {
+        scheduler: "Avg Waiting Time (Ticks)",
+        paging: "Page Faults",
+        allocator: "External Fragmentation",
+        deadlock: "Pointer Visits per Query"
+      };
+      ctx.font = "bold 13px 'Atkinson Hyperlegible', sans-serif";
+      ctx.fillStyle = "#1F2933";
+      ctx.textAlign = "center";
+      ctx.fillText("Cost per operation (Comparisons + Pointer visits + Swaps)", padLeft + chartW / 2, h - 12);
+      ctx.save();
+      ctx.translate(18, padTop + chartH / 2);
+      ctx.rotate(-Math.PI / 2);
+      ctx.fillText(qualLabels[comp] || "Quality (Lower is Better)", 0, 0);
+      ctx.restore();
+
+      if (frontier.length > 1) {
+        ctx.beginPath();
+        ctx.strokeStyle = "#D1495B";
+        ctx.lineWidth = 2.5;
+        ctx.setLineDash([6, 4]);
+        frontier.forEach((p, idx) => {
+          const x = padLeft + (p.cost / maxCost) * chartW;
+          const y = padTop + chartH - (p.quality / maxQual) * chartH;
+          if (idx === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        });
+        ctx.stroke();
+        ctx.setLineDash([]);
+      }
+
+      const colors = ["#1E40AF", "#60A5FA", "#6D28D9", "#475569", "#C084FC", "#312E81"];
+      points.forEach((p, idx) => {
+        const x = padLeft + (p.cost / maxCost) * chartW;
+        const y = padTop + chartH - (p.quality / maxQual) * chartH;
+        const r = Math.max(6, Math.min(22, 6 + Math.sqrt(p.mem) * 0.6));
+        ctx.beginPath();
+        ctx.arc(x, y, r, 0, 2 * Math.PI);
+        ctx.fillStyle = colors[idx % colors.length];
+        ctx.fill();
+        ctx.lineWidth = 1.5;
+        ctx.strokeStyle = "#1F2933";
+        ctx.stroke();
+        ctx.fillStyle = "#1F2933";
+        ctx.font = "bold 11px 'JetBrains Mono', monospace";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "bottom";
+        ctx.fillText(`${p.impl} (${Math.round(p.mem)}B)`, x, y - r - 4);
+      });
+
+      const legX = padLeft + chartW - 220;
+      const legY = padTop + 14;
+      ctx.fillStyle = "rgba(255, 255, 255, 0.94)";
+      ctx.fillRect(legX - 8, legY - 8, 220, 54);
+      ctx.strokeStyle = "#CBD2D9";
+      ctx.strokeRect(legX - 8, legY - 8, 220, 54);
+      ctx.beginPath(); ctx.strokeStyle = "#D1495B"; ctx.lineWidth = 2.5; ctx.setLineDash([5, 3]);
+      ctx.moveTo(legX, legY + 8); ctx.lineTo(legX + 24, legY + 8); ctx.stroke(); ctx.setLineDash([]);
+      ctx.fillStyle = "#1F2933"; ctx.font = "12px 'Atkinson Hyperlegible', sans-serif";
+      ctx.textAlign = "left"; ctx.textBaseline = "middle";
+      ctx.fillText("Pareto frontier (optimal)", legX + 30, legY + 8);
+      ctx.beginPath(); ctx.arc(legX + 12, legY + 30, 6, 0, 2 * Math.PI);
+      ctx.fillStyle = "#60A5FA"; ctx.fill(); ctx.strokeStyle = "#1F2933"; ctx.stroke();
+      ctx.fillText("Point radius ~ Memory", legX + 30, legY + 30);
+
+      const tbody = document.getElementById("tradeoffsTableBody");
+      tbody.innerHTML = "";
+      [...points].sort((a, b) => a.cost - b.cost).forEach(p => {
+        const isPareto = frontierImpls.has(p.impl);
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td><strong>${p.impl}</strong></td>
+          <td>${p.cost.toFixed(2)} ops/call</td>
+          <td>${(p.quality > 100) ? Math.round(p.quality).toLocaleString() : p.quality.toFixed(3)}</td>
+          <td>${Math.round(p.mem).toLocaleString()} B</td>
+          <td><span class="status-badge ${isPareto ? "pareto" : ""}">${isPareto ? "Pareto optimal" : "Dominated"}</span></td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    // --- RESULTS TAB & QUOTE-AWARE CSV PARSING ---
+    function splitCsvLine(line) {
+      const fields = [];
+      let cur = "";
+      let inQuotes = false;
+      for (let i = 0; i < line.length; ++i) {
+        const ch = line[i];
+        if (ch === '"') inQuotes = !inQuotes;
+        else if (ch === "," && !inQuotes) {
+          fields.push(cur.trim());
+          cur = "";
+        } else {
+          cur += ch;
+        }
+      }
+      fields.push(cur.trim());
+      return fields;
+    }
+
+    function parseAndMergeCsvText(text, csvName = "") {
+      const lines = text.trim().split(/\r?\n/);
+      if (lines.length < 2) return;
+      lines.slice(1).forEach(line => {
+        if (!line.trim()) return;
+        const p = splitCsvLine(line);
+        if (p.length >= 8) {
+          const row = {
+            component: p[0],
+            implementation: p[1],
+            workload: p[2],
+            seed: p[3],
+            trial: parseInt(p[4], 10),
+            param: p[5],
+            metric: p[6],
+            value: parseFloat(p[7])
+          };
+          if (row.implementation === "MattsonLRU" || csvName === "mrc.csv") mrcStore.push(row);
+          else if (csvName === "opcounts.csv" || row.metric.endsWith("_per_op") || row.metric === "bookkeeping_bytes") opcountsStore.push(row);
+          if (parsedCsvStore[row.component]) parsedCsvStore[row.component].push(row);
+        }
+      });
+    }
+
+    function initResultsTab() {
+      updateResultsDropdowns();
+      updateResultsChart();
+    }
+
+    function updateResultsDropdowns() {
+      const compSelect = document.getElementById("resComponentSelect");
+      const wklSelect = document.getElementById("resWorkloadSelect");
+      const metSelect = document.getElementById("resMetricSelect");
+
+      if (compSelect.options.length === 0) {
+        ["paging", "scheduler", "allocator", "deadlock"].forEach(c => compSelect.add(new Option(c, c)));
+      }
+      const activeComp = compSelect.value || "paging";
+      const rows = parsedCsvStore[activeComp] || [];
+      const workloads = [...new Set(rows.map(r => r.workload))];
+      const metrics = [...new Set(rows.map(r => r.metric))];
+
+      wklSelect.innerHTML = "";
+      workloads.forEach(w => wklSelect.add(new Option(w, w)));
+      metSelect.innerHTML = "";
+      metrics.forEach(m => metSelect.add(new Option(m, m)));
+    }
+
+    function drawOfflineResultsChart(canvas, chartType, params, seriesList) {
+      const ctx = canvas.getContext("2d");
+      const rect = canvas.getBoundingClientRect();
+      const dpr = window.devicePixelRatio || 1;
+      const w = rect.width || 900;
+      const h = 360;
+      canvas.width = w * dpr;
+      canvas.height = h * dpr;
+      ctx.resetTransform();
+      ctx.scale(dpr, dpr);
+
+      const padLeft = 75, padRight = 30, padTop = 44, padBottom = 55;
+      const chartW = w - padLeft - padRight;
+      const chartH = h - padTop - padBottom;
+
+      ctx.fillStyle = "#FFFFFF";
+      ctx.fillRect(0, 0, w, h);
+
+      const allVals = seriesList.flatMap(s => s.data.filter(v => v !== null));
+      const maxY = Math.max(...allVals, 1) * 1.15;
+      const minY = Math.min(0, ...allVals);
+      const spanY = (maxY - minY) || 1;
+
+      ctx.strokeStyle = "#CBD2D9";
+      ctx.lineWidth = 1;
+      ctx.font = "12px 'JetBrains Mono', monospace";
+      ctx.fillStyle = "#3E4C59";
+
+      for (let i = 0; i <= 5; ++i) {
+        const v = minY + (i / 5.0) * spanY;
+        const y = padTop + chartH - (i / 5.0) * chartH;
+        ctx.beginPath(); ctx.moveTo(padLeft, y); ctx.lineTo(padLeft + chartW, y); ctx.stroke();
+        ctx.textAlign = "right"; ctx.textBaseline = "middle";
+        ctx.fillText(Math.abs(v) >= 100 ? Math.round(v).toLocaleString() : v.toFixed(2), padLeft - 8, y);
+      }
+
+      const maxTicks = Math.min(params.length, 12);
+      const tickStep = Math.max(1, Math.ceil(params.length / maxTicks));
+      const groupW = chartW / Math.max(params.length, 1);
+
+      params.forEach((lbl, idx) => {
+        const cx = chartType === "bar" ? padLeft + (idx + 0.5) * groupW : padLeft + (params.length > 1 ? (idx / (params.length - 1)) * chartW : chartW / 2);
+        if (idx % tickStep === 0 || idx === params.length - 1) {
+          ctx.beginPath(); ctx.moveTo(cx, padTop); ctx.lineTo(cx, padTop + chartH); ctx.strokeStyle = "#EEF0F2"; ctx.stroke();
+          ctx.fillStyle = "#3E4C59"; ctx.textAlign = "center"; ctx.textBaseline = "top";
+          ctx.fillText(String(lbl).slice(0, 14), cx, padTop + chartH + 8);
+        }
+      });
+
+      if (chartType === "bar") {
+        const barSlotW = (groupW * 0.78) / Math.max(seriesList.length, 1);
+        seriesList.forEach((s, sIdx) => {
+          ctx.fillStyle = s.color;
+          params.forEach((_, pIdx) => {
+            const val = s.data[pIdx];
+            if (val === null) return;
+            const bx = padLeft + pIdx * groupW + groupW * 0.11 + sIdx * barSlotW;
+            const barH = ((val - minY) / spanY) * chartH;
+            ctx.fillRect(bx, padTop + chartH - barH, Math.max(barSlotW - 2, 2), barH);
+          });
+        });
+      } else {
+        seriesList.forEach(s => {
+          ctx.beginPath();
+          ctx.strokeStyle = s.color;
+          ctx.lineWidth = 2;
+          let started = false;
+          params.forEach((_, pIdx) => {
+            const val = s.data[pIdx];
+            if (val === null) return;
+            const x = padLeft + (params.length > 1 ? (pIdx / (params.length - 1)) * chartW : chartW / 2);
+            const y = padTop + chartH - ((val - minY) / spanY) * chartH;
+            if (!started) { ctx.moveTo(x, y); started = true; }
+            else ctx.lineTo(x, y);
+          });
+          ctx.stroke();
+
+          ctx.fillStyle = s.color;
+          params.forEach((_, pIdx) => {
+            const val = s.data[pIdx];
+            if (val === null || params.length > 40) return;
+            const x = padLeft + (params.length > 1 ? (pIdx / (params.length - 1)) * chartW : chartW / 2);
+            const y = padTop + chartH - ((val - minY) / spanY) * chartH;
+            ctx.beginPath(); ctx.arc(x, y, 3.5, 0, 2 * Math.PI); ctx.fill();
+          });
+        });
+      }
+
+      // Legend row at top
+      let lx = padLeft;
+      ctx.font = "13px 'Atkinson Hyperlegible', sans-serif";
+      ctx.textAlign = "left";
+      ctx.textBaseline = "middle";
+      seriesList.forEach(s => {
+        ctx.fillStyle = s.color;
+        ctx.fillRect(lx, 12, 14, 10);
+        ctx.fillStyle = "#1F2933";
+        ctx.fillText(s.label, lx + 18, 17);
+        lx += Math.max(95, ctx.measureText(s.label).width + 36);
+      });
+    }
+
+    function updateResultsChart() {
+      const comp = document.getElementById("resComponentSelect").value || "paging";
+      const workload = document.getElementById("resWorkloadSelect").value;
+      const metric = document.getElementById("resMetricSelect").value;
+      const chartType = document.getElementById("resChartTypeSelect").value || "line";
+
+      const rows = (parsedCsvStore[comp] || []).filter(r => r.workload === workload && r.metric === metric);
+      if (rows.length === 0) return;
+
+      const extractNum = s => {
+        const m = String(s).match(/-?\d+(\.\d+)?/);
+        return m ? parseFloat(m[0]) : 0;
+      };
+      const params = [...new Set(rows.map(r => r.param))].sort((a, b) => extractNum(a) - extractNum(b));
+      const impls = [...new Set(rows.map(r => r.implementation))];
+      const palette = ["#1E40AF", "#60A5FA", "#6D28D9", "#475569", "#C084FC", "#312E81"];
+
+      const seriesList = impls.map((impl, idx) => ({
+        label: impl,
+        color: palette[idx % palette.length],
+        data: params.map(param => {
+          const matchRows = rows.filter(r => r.implementation === impl && r.param === param);
+          if (matchRows.length === 0) return null;
+          return matchRows.reduce((acc, r) => acc + r.value, 0) / matchRows.length;
+        })
+      }));
+
+      drawOfflineResultsChart(document.getElementById("resultsChart"), chartType, params, seriesList);
+
+      const head = document.getElementById("resultsTableHead");
+      head.innerHTML = `<th>Parameter</th>` + impls.map(i => `<th>${i}</th>`).join("");
+      const body = document.getElementById("resultsTableBody");
+      body.innerHTML = "";
+      params.forEach((param, pIdx) => {
+        const tr = document.createElement("tr");
+        let html = `<td><strong>${param}</strong></td>`;
+        seriesList.forEach(s => {
+          html += `<td>${s.data[pIdx] !== null ? s.data[pIdx].toFixed(3) : "—"}</td>`;
+        });
+        tr.innerHTML = html;
+        body.appendChild(tr);
+      });
+    }
+
+    function seedSampleCsvData() {
+      parseAndMergeCsvText(`component,implementation,workload,seed,trial,param,metric,value
+paging,FIFO,locality_heavy,1337,1,frames=4,fault_rate,0.686
+paging,LRU,locality_heavy,1337,1,frames=4,fault_rate,0.592
+paging,Clock,locality_heavy,1337,1,frames=4,fault_rate,0.615
+paging,Optimal,locality_heavy,1337,1,frames=4,fault_rate,0.485`);
+    }
+  </script>
+</body>
+</html>

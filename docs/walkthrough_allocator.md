@@ -1,4 +1,4 @@
-# Presenter Walkthrough: Dynamic Memory Allocator
+git add -A# Presenter Walkthrough: Dynamic Memory Allocator
 
 This walkthrough is written for a student presenting the **Dynamic Memory Allocator** subsystem to an evaluator or technical audience. It breaks down the architecture file-by-file, illustrates operations with worked numerical memory traces, and provides concise answers to typical defense questions.
 

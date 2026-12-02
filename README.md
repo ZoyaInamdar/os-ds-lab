@@ -63,7 +63,6 @@ graph TD
 
 - **C++ Compiler**: Modern C++17 compliant compiler (`Clang` $\ge$ 10 or `GCC` $\ge$ 9)
 - **CMake**: Version 3.16+
-- **Python 3** (for visualization): `pandas` and `matplotlib`
 - **Make** or **Ninja**
 
 ---
@@ -128,36 +127,38 @@ Executes all 38 test suites covering unit algorithms, edge cases, cross-validati
 ```
 
 ### 4. Automated Reproduction Pipeline
-To build in Release mode, run all benchmarks, and generate publication-grade PNG plots:
+To build in Release mode, run all tests and benchmarks, and package the offline web demo:
 ```bash
 ./scripts/run_all.sh
 ```
 
-### 5. Interactive Web Visualizer (`web/index.html`) & Demo Bundle
-The project includes a standalone, zero-build interactive web visualizer in [`web/index.html`](file:///Users/zoya/DS-CP/web/index.html) (HTML5/CSS3/Vanilla JS + Chart.js via CDN).
+### 5. Interactive Web Visualizer (`web/index.html` & `web/extras.html`) & Demo Bundle
+The project includes a two-page, zero-build, completely offline interactive web visualizer (plain HTML5/CSS3/Vanilla JS + Canvas/SVG, with zero network dependencies):
+- [`web/index.html`](file:///Users/zoya/DS-CP/web/index.html): Minimal 4-component timing-diagram visualizer (**Paging**, **Scheduler**, **Memory**, **Deadlock**), featuring workload + dual implementation selectors, two side-by-side lanes on a shared step axis with first-divergence marker, step captions, and a transport bar.
+- [`web/extras.html`](file:///Users/zoya/DS-CP/web/extras.html): Companion analytics & tour page containing **Worst case** adversarial trace comparisons, interactive **Miss-ratio curve** (Mattson LRU + policy overlays), **Trade-offs** Pareto frontier charts, **Results** benchmark explorer, and the 15-step **Guided Tour**.
+
+Both pages read from [`web/demo_bundle.js`](file:///Users/zoya/DS-CP/web/demo_bundle.js) and link to one another so they work identically via double-click on `file://` without any network access.
 
 #### One-Command Standalone Demo Packaging:
 ```bash
-# 1. Build and generate web/traces/*.json and package web/demo_bundle.js
+# 1. Build, generate web/traces/*.json, package web/demo_bundle.js, and validate in C++
 ./scripts/make_demo.sh
 
-# 2. Run Node-free trace schema validation check
-./scripts/validate_traces.py
+# 2. Or run the C++ validator directly
+./build/os_cli --validate
 
 # 3. Open in browser (plain double-click works offline with no server!):
 open web/index.html
-# Or serve locally over HTTP:
-python3 -m http.server 8000
+open web/extras.html
 ```
 
 #### Key Capabilities:
-- **Timing Diagram Layout**: Light theme (`#EEF0F2`), shared horizontal access/tick timeline, dual-encoded indicators (filled square for hit, crossed square for fault), and stacked implementation comparison.
-- **Guided Tour**: An 11-step curated walkthrough with plain-language captions explaining state transitions, including the first divergence between FIFO and LRU on access 6.
-- **Paging View**: Shared timeline with frame buffer inspection, evicted page indicators, and running fault divergence counters.
-- **Scheduler View**: Live tick-by-tick Gantt chart with PID labels, distinct blue/purple/slate process colors, hatching for $> 5$ processes, ready queue inspector, and turnaround table.
-- **Memory Allocator View**: Continuous physical RAM bar with used/free block inspection, change highlight, and live fragmentation meters.
-- **Deadlock Detector View**: Circular canvas layout rendering processes and resources, assignment and request edge styles, and cycle highlights.
-- **Results & Benchmarks View**: Interactive Chart.js line and bar graphs with trial means for benchmark data.
+- **Timing Diagram Layout (`web/index.html`)**: Light theme (`#EEF0F2`), shared horizontal access/tick timeline, dual-encoded SVG hit/fault indicators (filled square for hit, crossed square for fault), and stacked two-implementation comparison with first-divergence highlighting.
+- **Paging View (`web/index.html`)**: Shared timeline with frame buffer inspection, evicted page indicators, and running fault divergence counters.
+- **Scheduler View (`web/index.html`)**: Live tick-by-tick Gantt chart with PID labels, process palette, hatching for $> 6$ processes, ready queue inspector, and turnaround table.
+- **Memory Allocator View (`web/index.html`)**: Continuous physical RAM bar with used/free block inspection, change highlight, and live fragmentation meters.
+- **Deadlock Detector View (`web/index.html`)**: Dual-lane inline SVG Resource Allocation Graphs comparing deadlocked vs. safe resource ordering on a shared step axis.
+- **Analytics & Guided Tour (`web/extras.html`)**: 15-step curated walkthrough (`Tour`), Worst case adversarial replays (including Bélády's anomaly), draggable Mattson Miss-Ratio Curve, Pareto Trade-offs view, and offline Results benchmark charts.
 - **Documentation**: See [`docs/demo_script.md`](file:///Users/zoya/DS-CP/docs/demo_script.md) for a complete 10-minute presentation guide and [`docs/visualizer.md`](file:///Users/zoya/DS-CP/docs/visualizer.md) for view architecture.
 
 #### Fonts:
@@ -231,14 +232,15 @@ All random workloads take explicit 64-bit seeds (`std::mt19937_64`) for exact ma
 
 ```bash
 # 1. Clean previous results
-rm -rf results/*.csv results/plots/*.png
+rm -rf results/*.csv
 
 # 2. Run the automated pipeline
 ./scripts/run_all.sh
 ```
 Results will populate in:
-- `results/paging.csv`: Capacity sweeps across FIFO, LRU, Clock, and Optimal.
+- `results/paging.csv` & `results/mrc.csv`: Capacity sweeps across FIFO, LRU, Clock, MRU, and Optimal, plus Mattson's single-pass MRC.
 - `results/scheduler.csv`: Process count scaling across Heap, Sorted List, and AVL.
 - `results/allocator.csv`: Fragmentation, internal waste, and throughput across FreeList, Buddy, and Bitmap.
 - `results/deadlock.csv`: Detection latency and memory scaling across Adjacency List and Matrix detectors.
-- `results/plots/*.png`: Visualization charts with error bars (mean $\pm$ standard deviation).
+- `results/opcounts.csv`: Hardware-independent operation counts generated via `OS_COUNT_OPS=ON`.
+- [`web/extras.html`](file:///Users/zoya/DS-CP/web/extras.html): Interactive browser charts for all benchmark CSVs, MRC, and Pareto trade-offs.

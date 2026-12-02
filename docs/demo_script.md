@@ -2,7 +2,7 @@
 
 This document provides a minute-by-minute presentation and demonstration script for **os-ds-lab**, divided into two synchronized halves:
 1. **Part 1: Interactive Terminal CLI (`os_cli`)** (Minutes 0:00 – 5:00)
-2. **Part 2: Interactive Web Visualizer (`web/index.html`)** (Minutes 5:00 – 10:00)
+2. **Part 2: Interactive Web Visualizer (`web/index.html` & `web/extras.html`)** (Minutes 5:00 – 10:00)
 
 ---
 
@@ -13,9 +13,9 @@ This document provides a minute-by-minute presentation and demonstration script 
 | **0:00 – 1:30** | Architecture & Philosophy | CLI | Core abstraction rule, 4 subsystems, hand-written DS registry (`components`) |
 | **1:30 – 3:30** | Comparative Algorithmic Analysis | CLI | Side-by-side sweeps: Paging hit rates, allocator fragmentation (`compare`) |
 | **3:30 – 5:00** | Integrated Simulation & Deadlock | CLI | Multi-subsystem event timeline (`simulate 42`), cycle recovery (`deadlock-demo`) |
-| **5:00 – 6:30** | Web Visualizer & Guided Tour | Web | Launching `open web/index.html`, starting the 11-step tour (`✨ Tour`) |
-| **6:30 – 8:30** | Deep Dives: Paging, Allocator & Deadlock | Web | FIFO vs LRU compare, Buddy internal waste, animated crimson deadlock cycle |
-| **8:30 – 10:00**| Empirical Benchmark Analytics | Web | Results tab: Chart.js line & bar plots, mean $\pm$ std-dev error bars, conclusion |
+| **5:00 – 6:30** | Core 4-Component Timing Diagrams | Web (`index.html`) | Launching `open web/index.html`, dual-lane paging/memory/deadlock step comparison |
+| **6:30 – 8:30** | Guided Tour & Worst-Case Inputs | Web (`extras.html`) | Clicking **Analytics, worst case & tour**, running the 15-step **Tour**, Bélády's anomaly |
+| **8:30 – 10:00**| MRC, Pareto Trade-offs & Results | Web (`extras.html`) | Miss-ratio curve slider, Pareto frontier op-counts, empirical benchmark sweeps |
 
 ---
 
@@ -97,63 +97,41 @@ os-ds-lab> quit
 
 ## Part 2: Interactive Web Visualizer Walkthrough (5:00 – 10:00)
 
-### 4. Launching the Web Visualizer & Guided Tour (5:00 – 6:30)
+### 4. Launching the Core Component Visualizer (5:00 – 6:30)
 
 **Action**: Open `web/index.html` in your default browser:
 ```bash
-# Offline direct launch (uses web/demo_bundle.js automatically):
+# Offline direct launch (uses web/demo_bundle.js automatically, zero network required):
 open web/index.html
 
 # Or via local HTTP server:
-python3 -m http.server 8000
-# Open http://localhost:8000/web/
+python3 -m http.server 8000 --directory web
+# Open http://localhost:8000/
 ```
 
 **Talking Points**:
-> *"To make these data structure behaviors tangible, we built a zero-build, single-page web visualizer that consumes step-by-step JSON traces and benchmark CSVs."*
+> *"To keep the core teaching views focused, `web/index.html` shows only the four subsystems — Paging, Scheduler, Memory, and Deadlock — each with a workload selector, two implementations side by side on a shared 1-based step axis, a first-divergence badge, a one-line caption, and a transport scrubber."*
 
-**Action**: Click the **`✨ Tour`** button in the top navigation bar.
-- Show the **Guided Tour Banner** that appears at the top.
-- Explain:
-  > *"The visualizer includes a built-in 11-step tour covering every subsystem, comparison mode, and empirical dataset with concise explanatory captions."*
-- Click **`Next ▶`** to advance through Steps 1, 2, and 3.
+- **Paging View**: Show `FIFO replacer` vs `LRU replacer` on the 13-access demo (`7,0,1,2,0,3,...`). Step to **Access 6** to highlight the amber `First divergence at access 6` marker (`FIFO: 10 faults` vs `LRU: 9 faults` overall).
+- **Memory View**: Switch to **Memory** (`Free-list first-fit` vs `Buddy allocator`) to compare external fragmentation holes against power-of-two internal quantization.
+- **Deadlock View**: Switch to **Deadlock** (`Deadlocked order` vs `Resource hierarchy safe`) to inspect both Resource Allocation Graphs side by side as inline SVGs.
 
 ---
 
-### 5. Visualizer Subsystem Highlights (6:30 – 8:30)
+### 5. Analytics, Worst-Case Search & Guided Tour (6:30 – 8:30)
 
-#### Paging View (Tour Step 2: FIFO vs LRU Compare)
-- **Visuals**:
-  - Point to the **dual frame boxes** stepping in synchronized lockstep.
-  - Show the **glowing red flash on fault** and **emerald flash on hit**.
-  - Show the **fading evicted frame badge** as pages are pushed out of memory.
-  - Highlight the live comparison banner: *"LRU has 1 fewer fault than FIFO on step 8"*.
-
-#### Memory View (Tour Step 8: First-Fit vs Buddy Compare)
-- Switch to the **Memory** tab or advance the Tour.
-- **Visuals**:
-  - Hover over the **physical RAM bar** to reveal offsets and byte sizes.
-  - Note the pulsing neon border on the newly allocated/freed block.
-  - Contrast **First-Fit** (scattered free holes showing external fragmentation) with **Buddy** (power-of-two blocks showing internal waste).
-
-#### Deadlock View (Tour Step 9 & 10: Dining Philosophers)
-- Switch to the **Deadlock** tab.
-- **Visuals**:
-  - Show the **circular topology**: outer blue circles for processes ($P_0 \dots P_4$), inner amber squares for resource forks ($F_0 \dots F_4$).
-  - Show **solid emerald arrows** for assignments ($F \to P$) and **dashed sky-blue arrows** for requests ($P \to F$).
-  - Scrub to Step 9: watch the **crimson glowing cycle** (`#ef4444`) illuminate with red warning rings around deadlocked philosophers.
-  - Step to the Safe variant (Tour Step 10): show how asymmetric resource ordering prevents the cycle from ever closing.
+**Action**: Click **`Analytics, worst case & tour ->`** in the header to open [`web/extras.html`](file:///Users/zoya/DS-CP/web/extras.html), then click **`Tour`**.
+- **Guided Tour**: Step through the 15-step walkthrough highlighting FIFO vs LRU divergence, Bélády's anomaly (`4` frames causing 10 faults vs `3` frames causing 9 faults), Scheduler convoy starvation, Memory churn, and Dining Philosophers cycle detection.
+- **Worst Case View**: Use the **Adversarial scenario** dropdown to inspect inputs discovered by `os_cli --adversary`.
 
 ---
 
-### 6. Empirical Benchmark Analytics & Conclusion (8:30 – 10:00)
+### 6. Miss-Ratio Curve, Trade-offs & Results (8:30 – 10:00)
 
-**Action**: Click the **`Results`** tab (or advance Tour to Step 11).
-- **Visuals**:
-  - Show interactive Chart.js line and grouped bar charts.
-  - Switch dropdown from `fault_rate` to `throughput_ops_per_sec` or `avg_waiting_time`.
-  - Highlight that curves display **mean values across multiple trials with error bars**.
-  - Point out the data summary table below the chart.
+**Action**: Explore the remaining tabs on `web/extras.html`:
+- **Miss-ratio curve**: Drag the frame marker (`F = 1..64`) across Mattson's single-pass LRU curve and compare live readouts against Optimal, LRU, Clock, and FIFO.
+- **Trade-offs**: View operation cost (`cmp + ptr + rotations`) against quality on the Pareto frontier chart.
+- **Results**: Switch between `paging`, `scheduler`, `allocator`, and `deadlock` CSV sweeps in line or bar mode with the parameter summary table below.
 
 **Concluding Statement**:
-> *"From theoretical complexity claims in our design specifications, through rigorous C++17 implementations tested under AddressSanitizer and UndefinedBehaviorSanitizer, to step-by-step traces and interactive web analytics: os-ds-lab bridges theoretical data structure design with real-world operating systems engineering. Thank you!"*
+> *"From theoretical complexity claims in our design specifications, through rigorous C++17 implementations tested under AddressSanitizer and UndefinedBehaviorSanitizer, to step-by-step traces and offline web analytics: os-ds-lab bridges data structure design with real-world operating systems engineering. Thank you!"*

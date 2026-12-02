@@ -1,9 +1,13 @@
 #include "trace/trace_runner.hpp"
 
 #include <algorithm>
+#include <cctype>
 #include <cstddef>
+#include <cstdint>
 #include <filesystem>
 #include <fstream>
+#include <iomanip>
+#include <iostream>
 #include <memory>
 #include <sstream>
 #include <stdexcept>
@@ -741,6 +745,444 @@ std::vector<std::string> generate_all_demo_traces(const std::string& out_dir, si
                "deadlock_dining_philosophers_safe.json");
 
     return files;
+}
+
+namespace {
+
+std::string read_file_contents(const std::filesystem::path& path, bool binary = false) {
+    std::ios::openmode mode = binary ? (std::ios::in | std::ios::binary) : std::ios::in;
+    std::ifstream ifs(path, mode);
+    if (!ifs.is_open()) {
+        throw std::runtime_error("Cannot open file: " + path.string());
+    }
+    return std::string((std::istreambuf_iterator<char>(ifs)), std::istreambuf_iterator<char>());
+}
+
+std::string base64_encode(const std::string& raw) {
+    static constexpr char kAlphabet[] =
+        "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+    std::string out;
+    out.reserve(((raw.size() + 2) / 3) * 4);
+    uint32_t val = 0;
+    int valb = -6;
+    for (unsigned char c : raw) {
+        val = (val << 8) + c;
+        valb += 8;
+        while (valb >= 0) {
+            out.push_back(kAlphabet[(val >> valb) & 0x3F]);
+            valb -= 6;
+        }
+    }
+    if (valb > -6) {
+        out.push_back(kAlphabet[((val << 8) >> (valb + 8)) & 0x3F]);
+    }
+    while (out.size() % 4 != 0) {
+        out.push_back('=');
+    }
+    return out;
+}
+
+std::vector<std::filesystem::path> sorted_files_with_exts(
+    const std::string& dir_path, const std::vector<std::string>& exts) {
+    std::vector<std::filesystem::path> matched;
+    if (!std::filesystem::exists(dir_path)) return matched;
+    for (const auto& entry : std::filesystem::directory_iterator(dir_path)) {
+        if (!entry.is_regular_file()) continue;
+        std::string ext = entry.path().extension().string();
+        if (std::find(exts.begin(), exts.end(), ext) != exts.end()) {
+            matched.push_back(entry.path());
+        }
+    }
+    std::sort(matched.begin(), matched.end(),
+              [](const auto& a, const auto& b) { return a.filename() < b.filename(); });
+    return matched;
+}
+
+void require_true(bool cond, const std::string& msg) {
+    if (!cond) throw std::runtime_error(msg);
+}
+
+void validate_paging_schema(const JsonValue& data, const std::string& name) {
+    require_true(data.has_key("summary") && data.get("summary").is_object(),
+                 name + ": missing 'summary'");
+    const auto& s = data.get("summary");
+    for (const char* k : {"total_accesses", "hits", "faults", "hit_ratio", "capacity"}) {
+        require_true(s.has_key(k), name + ": summary missing '" + k + "'");
+    }
+    require_true(data.has_key("steps") && data.get("steps").is_array(),
+                 name + ": missing 'steps' array");
+    const auto& steps = data.get("steps").as_array();
+    require_true(!steps.empty(), name + ": 'steps' array is empty");
+    for (size_t i = 0; i < steps.size(); ++i) {
+        const auto& st = steps[i];
+        require_true(st.has_key("step") && st.get("step").is_int(), name + ": invalid step");
+        require_true(st.has_key("page") && st.get("page").is_int(), name + ": invalid page");
+        require_true(st.has_key("hit") && st.get("hit").is_bool(), name + ": invalid hit");
+        require_true(st.has_key("frames") && st.get("frames").is_array(), name + ": invalid frames");
+        require_true(st.has_key("evicted") &&
+                         (st.get("evicted").is_null() || st.get("evicted").is_int()),
+                     name + ": invalid evicted");
+    }
+}
+
+void validate_scheduler_schema(const JsonValue& data, const std::string& name) {
+    require_true(data.has_key("summary") && data.get("summary").is_object(),
+                 name + ": missing 'summary'");
+    const auto& s = data.get("summary");
+    for (const char* k : {"avg_waiting_time", "avg_turnaround_time", "avg_response_time",
+                          "context_switches", "total_simulated_time"}) {
+        require_true(s.has_key(k), name + ": summary missing '" + k + "'");
+    }
+    require_true(data.has_key("ticks") && data.get("ticks").is_array(),
+                 name + ": missing 'ticks' array");
+    const auto& ticks = data.get("ticks").as_array();
+    require_true(!ticks.empty(), name + ": 'ticks' array is empty");
+    for (const auto& t : ticks) {
+        require_true(t.has_key("tick") && t.get("tick").is_int(), name + ": invalid tick");
+        require_true(t.has_key("running_pid") &&
+                         (t.get("running_pid").is_null() || t.get("running_pid").is_int()),
+                     name + ": invalid running_pid");
+        require_true(t.has_key("ready_queue") && t.get("ready_queue").is_array(),
+                     name + ": invalid ready_queue");
+        require_true(t.has_key("event") && t.get("event").is_string(), name + ": invalid event");
+        require_true(t.has_key("finished") && t.get("finished").is_array(),
+                     name + ": invalid finished");
+    }
+    require_true(data.has_key("processes") && data.get("processes").is_array(),
+                 name + ": missing 'processes'");
+    for (const auto& p : data.get("processes").as_array()) {
+        for (const char* k : {"pid", "arrival", "burst", "start", "finish", "waiting", "turnaround"}) {
+            require_true(p.has_key(k) && p.get(k).is_int(),
+                         name + ": process missing int '" + k + "'");
+        }
+    }
+}
+
+void validate_allocator_schema(const JsonValue& data, const std::string& name) {
+    require_true(data.has_key("summary") && data.get("summary").is_object(),
+                 name + ": missing 'summary'");
+    const auto& s = data.get("summary");
+    for (const char* k : {"total", "used", "free_total", "internal_waste", "external_fragmentation"}) {
+        require_true(s.has_key(k), name + ": summary missing '" + k + "'");
+    }
+    require_true(data.has_key("steps") && data.get("steps").is_array(),
+                 name + ": missing 'steps' array");
+    const auto& steps = data.get("steps").as_array();
+    require_true(!steps.empty(), name + ": 'steps' array is empty");
+    for (const auto& st : steps) {
+        require_true(st.has_key("step") && st.get("step").is_int(), name + ": invalid step");
+        require_true(st.has_key("op") && st.get("op").is_string() &&
+                         (st.get("op").as_string() == "alloc" || st.get("op").as_string() == "free"),
+                     name + ": invalid op");
+        require_true(st.has_key("requested_size") && st.get("requested_size").is_int(),
+                     name + ": invalid requested_size");
+        require_true(st.has_key("offset") && st.get("offset").is_int(), name + ": invalid offset");
+        require_true(st.has_key("success") && st.get("success").is_bool(),
+                     name + ": invalid success");
+        require_true(st.has_key("blocks") && st.get("blocks").is_array(), name + ": invalid blocks");
+        for (const auto& b : st.get("blocks").as_array()) {
+            require_true(b.has_key("offset") && b.get("offset").is_int(), name + ": block offset");
+            require_true(b.has_key("size") && b.get("size").is_int(), name + ": block size");
+            require_true(b.has_key("used") && b.get("used").is_bool(), name + ": block used");
+        }
+    }
+}
+
+void validate_deadlock_schema(const JsonValue& data, const std::string& name) {
+    require_true(data.has_key("summary") && data.get("summary").is_object(),
+                 name + ": missing 'summary'");
+    const auto& s = data.get("summary");
+    bool has_valid_summary = s.has_key("deadlock_detected") || s.has_key("deadlocks_detected") ||
+                             s.has_key("deadlock_found") || s.has_key("total_steps") ||
+                             s.has_key("detection_time_us");
+    require_true(has_valid_summary, name + ": invalid deadlock summary");
+    require_true(data.has_key("steps") && data.get("steps").is_array(),
+                 name + ": missing 'steps' array");
+    const auto& steps = data.get("steps").as_array();
+    require_true(!steps.empty(), name + ": 'steps' array is empty");
+    for (const auto& st : steps) {
+        require_true(st.has_key("step") && st.get("step").is_int(), name + ": invalid step");
+        require_true(st.has_key("event") && st.get("event").is_string(), name + ": invalid event");
+        require_true(st.has_key("nodes") && st.get("nodes").is_array(), name + ": invalid nodes");
+        for (const auto& n : st.get("nodes").as_array()) {
+            require_true(n.has_key("id") && n.has_key("type") &&
+                             (n.get("type").as_string() == "process" ||
+                              n.get("type").as_string() == "resource"),
+                         name + ": invalid node");
+        }
+        require_true(st.has_key("edges") && st.get("edges").is_array(), name + ": invalid edges");
+        for (const auto& e : st.get("edges").as_array()) {
+            require_true(e.has_key("from") && e.has_key("to") && e.has_key("kind") &&
+                             (e.get("kind").as_string() == "request" ||
+                              e.get("kind").as_string() == "assignment"),
+                         name + ": invalid edge");
+        }
+        require_true(st.has_key("cycle") && st.get("cycle").is_array(), name + ": invalid cycle");
+    }
+}
+
+void validate_trace_object(const JsonValue& data, const std::string& name) {
+    require_true(data.is_object(), name + ": root must be JSON object");
+    for (const char* k : {"component", "implementation", "workload", "seed", "summary"}) {
+        require_true(data.has_key(k), name + ": missing root property '" + k + "'");
+    }
+    const std::string comp = data.get("component").as_string();
+    if (comp == "paging") validate_paging_schema(data, name);
+    else if (comp == "scheduler") validate_scheduler_schema(data, name);
+    else if (comp == "allocator") validate_allocator_schema(data, name);
+    else if (comp == "deadlock") validate_deadlock_schema(data, name);
+    else throw std::runtime_error(name + ": unrecognized component '" + comp + "'");
+}
+
+void validate_csv_text(const std::string& csv_text, const std::string& name) {
+    std::istringstream iss(csv_text);
+    std::string header;
+    require_true(static_cast<bool>(std::getline(iss, header)), name + ": empty CSV");
+    while (!header.empty() && (header.back() == '\r' || header.back() == ' ')) header.pop_back();
+    require_true(header == "component,implementation,workload,seed,trial,param,metric,value",
+                 name + ": unexpected CSV header '" + header + "'");
+    std::string second;
+    require_true(static_cast<bool>(std::getline(iss, second)), name + ": fewer than 2 lines");
+}
+
+bool contains_external_script(const std::string& html) {
+    std::string lower = html;
+    std::transform(lower.begin(), lower.end(), lower.begin(),
+                   [](unsigned char c) { return static_cast<char>(std::tolower(c)); });
+    return lower.find("src=\"http://") != std::string::npos ||
+           lower.find("src=\"https://") != std::string::npos ||
+           lower.find("src='http://") != std::string::npos ||
+           lower.find("src='https://") != std::string::npos;
+}
+
+size_t count_lines(const std::string& text) {
+    if (text.empty()) return 0;
+    size_t lines = static_cast<size_t>(std::count(text.begin(), text.end(), '\n'));
+    if (text.back() != '\n') lines++;
+    return lines;
+}
+
+}  // namespace
+
+void build_demo_bundle(const std::string& traces_dir,
+                       const std::string& results_dir,
+                       const std::string& fonts_dir,
+                       const std::string& out_js_path) {
+    JsonValue traces_obj = JsonValue::object();
+    auto trace_files = sorted_files_with_exts(traces_dir, {".json"});
+    for (const auto& p : trace_files) {
+        std::string content = read_file_contents(p);
+        traces_obj.set(p.filename().string(), JsonValue::parse(content));
+    }
+
+    JsonValue csvs_obj = JsonValue::object();
+    auto csv_files = sorted_files_with_exts(results_dir, {".csv"});
+    for (const auto& p : csv_files) {
+        csvs_obj.set(p.filename().string(), JsonValue(read_file_contents(p)));
+    }
+
+    JsonValue fonts_obj = JsonValue::object();
+    auto font_files = sorted_files_with_exts(fonts_dir, {".woff2", ".ttf"});
+    for (const auto& p : font_files) {
+        fonts_obj.set(p.filename().string(), JsonValue(base64_encode(read_file_contents(p, true))));
+    }
+
+    JsonValue bundle = JsonValue::object();
+    bundle.set("traces", std::move(traces_obj));
+    bundle.set("csvs", std::move(csvs_obj));
+    bundle.set("fonts", std::move(fonts_obj));
+
+    std::filesystem::path out_p(out_js_path);
+    if (out_p.has_parent_path()) {
+        std::filesystem::create_directories(out_p.parent_path());
+    }
+    std::ofstream ofs(out_js_path);
+    if (!ofs.is_open()) {
+        throw std::runtime_error("Cannot open output bundle path: " + out_js_path);
+    }
+    ofs << "// Auto-generated demo bundle by scripts/make_demo.sh (C++ bundler)\n";
+    ofs << "window.DEMO_BUNDLE = " << bundle.dump(2) << ";\n";
+    ofs.close();
+
+    std::cout << "Successfully bundled " << trace_files.size() << " traces, "
+              << csv_files.size() << " benchmark CSVs, and "
+              << font_files.size() << " embedded fonts into " << out_js_path << "\n";
+}
+
+bool validate_demo_artifacts(const std::string& traces_dir,
+                             const std::string& bundle_path,
+                             const std::string& web_dir) {
+    std::cout << "==========================================================\n"
+              << "os-ds-lab: C++ Trace, Demo Bundle & Web Split Validator\n"
+              << "==========================================================\n";
+
+    std::vector<std::string> errors;
+    size_t validated_count = 0;
+
+    for (const auto& p : sorted_files_with_exts(traces_dir, {".json"})) {
+        std::string fname = p.filename().string();
+        try {
+            JsonValue data = JsonValue::parse(read_file_contents(p));
+            validate_trace_object(data, fname);
+            validated_count++;
+            std::cout << "  [OK] " << std::left << std::setw(44) << fname
+                      << " [" << data.get("component").as_string() << " - "
+                      << data.get("implementation").as_string() << "]\n";
+        } catch (const std::exception& e) {
+            errors.push_back(std::string("FAILED ") + fname + ": " + e.what());
+            std::cout << "  [FAIL] " << fname << ": " << e.what() << "\n";
+        }
+    }
+
+    if (std::filesystem::exists(bundle_path)) {
+        try {
+            std::string raw = read_file_contents(bundle_path);
+            const std::string prefix = "window.DEMO_BUNDLE = ";
+            size_t pos = raw.find(prefix);
+            require_true(pos != std::string::npos, bundle_path + ": missing assignment prefix");
+            std::string json_part = raw.substr(pos + prefix.size());
+            while (!json_part.empty() &&
+                   (json_part.back() == '\n' || json_part.back() == '\r' ||
+                    json_part.back() == ' ' || json_part.back() == ';')) {
+                json_part.pop_back();
+            }
+            JsonValue bundle = JsonValue::parse(json_part);
+            const auto& traces = bundle.get("traces").as_object();
+            const auto& csvs = bundle.get("csvs").as_object();
+            require_true(traces.size() >= 13, "Bundle has fewer than 13 traces");
+            require_true(csvs.size() >= 4, "Bundle has fewer than 4 CSVs");
+            for (const auto& kv : traces) validate_trace_object(kv.second, "bundle:" + kv.first);
+            for (const auto& kv : csvs) validate_csv_text(kv.second.as_string(), "bundle:" + kv.first);
+            std::cout << "  [OK] Bundle passed validation (" << traces.size()
+                      << " traces, " << csvs.size() << " CSVs).\n";
+        } catch (const std::exception& e) {
+            errors.push_back(std::string("FAILED bundle: ") + e.what());
+            std::cout << "  [FAIL] Bundle: " << e.what() << "\n";
+        }
+    }
+
+    std::filesystem::path index_p = std::filesystem::path(web_dir) / "index.html";
+    std::filesystem::path extras_p = std::filesystem::path(web_dir) / "extras.html";
+    if (std::filesystem::exists(index_p) && std::filesystem::exists(extras_p)) {
+        try {
+            std::string idx_text = read_file_contents(index_p);
+            std::string ext_text = read_file_contents(extras_p);
+            size_t idx_lines = count_lines(idx_text);
+            size_t ext_lines = count_lines(ext_text);
+            require_true(idx_lines < 1200, "web/index.html exceeds 1200 lines");
+            require_true(idx_text.find("src=\"demo_bundle.js\"") != std::string::npos,
+                         "web/index.html missing demo_bundle.js");
+            require_true(idx_text.find("href=\"extras.html\"") != std::string::npos,
+                         "web/index.html missing link to extras.html");
+            require_true(idx_text.find("<canvas") == std::string::npos,
+                         "web/index.html must not contain <canvas>");
+            require_true(idx_text.find("TOUR_STEPS") == std::string::npos &&
+                             idx_text.find("btnTour") == std::string::npos,
+                         "web/index.html must not contain Tour");
+            require_true(!contains_external_script(idx_text),
+                         "web/index.html must not reference external scripts");
+            for (const char* tab : {"paging", "scheduler", "memory", "deadlock"}) {
+                require_true(idx_text.find(std::string("data-tab=\"") + tab + "\"") != std::string::npos,
+                             std::string("web/index.html missing tab ") + tab);
+            }
+
+            require_true(ext_text.find("src=\"demo_bundle.js\"") != std::string::npos,
+                         "web/extras.html missing demo_bundle.js");
+            require_true(ext_text.find("href=\"index.html\"") != std::string::npos,
+                         "web/extras.html missing link to index.html");
+            require_true(!contains_external_script(ext_text),
+                         "web/extras.html must not reference external scripts");
+            for (const char* tab : {"worst_case", "mrc", "tradeoffs", "results"}) {
+                require_true(ext_text.find(std::string("data-tab=\"") + tab + "\"") != std::string::npos,
+                             std::string("web/extras.html missing tab ") + tab);
+            }
+            require_true(ext_text.find("TOUR_STEPS") != std::string::npos &&
+                             ext_text.find("id=\"btnTour\"") != std::string::npos,
+                         "web/extras.html missing Guided Tour");
+            std::cout << "  [OK] Web split verified: web/index.html (" << idx_lines
+                      << " lines), web/extras.html (" << ext_lines << " lines).\n";
+        } catch (const std::exception& e) {
+            errors.push_back(std::string("FAILED web check: ") + e.what());
+            std::cout << "  [FAIL] Web split: " << e.what() << "\n";
+        }
+    }
+
+    auto load_json = [&](const std::string& filename) {
+        return JsonValue::parse(read_file_contents(std::filesystem::path(traces_dir) / filename));
+    };
+
+    std::filesystem::path fifo_p = std::filesystem::path(traces_dir) / "paging_fifo_demo.json";
+    std::filesystem::path lru_p = std::filesystem::path(traces_dir) / "paging_lru_demo.json";
+    if (std::filesystem::exists(fifo_p) && std::filesystem::exists(lru_p)) {
+        try {
+            JsonValue fd = load_json("paging_fifo_demo.json");
+            JsonValue ld = load_json("paging_lru_demo.json");
+            const auto& fs = fd.get("steps").as_array();
+            const auto& ls = ld.get("steps").as_array();
+            size_t first_div = 0;
+            for (size_t i = 0; i < std::min(fs.size(), ls.size()); ++i) {
+                std::vector<long long> ff, lf;
+                for (const auto& v : fs[i].get("frames").as_array()) ff.push_back(v.as_int());
+                for (const auto& v : ls[i].get("frames").as_array()) lf.push_back(v.as_int());
+                std::sort(ff.begin(), ff.end());
+                std::sort(lf.begin(), lf.end());
+                if (ff != lf) {
+                    first_div = i + 1;
+                    break;
+                }
+            }
+            require_true(first_div == 6, "Expected FIFO vs LRU first divergence at access 6");
+            require_true(fd.get("summary").get("faults").as_int() == 10, "Expected FIFO faults 10");
+            require_true(ld.get("summary").get("faults").as_int() == 9, "Expected LRU faults 9");
+            std::cout << "  [OK] FIFO vs LRU demo divergence confirmed: access 6 (10 vs 9 faults).\n";
+        } catch (const std::exception& e) {
+            errors.push_back(std::string("FAILED divergence check: ") + e.what());
+        }
+    }
+
+    std::filesystem::path adv_f = std::filesystem::path(traces_dir) / "paging_adversarial_fifo.json";
+    std::filesystem::path adv_l = std::filesystem::path(traces_dir) / "paging_adversarial_lru.json";
+    if (std::filesystem::exists(adv_f) && std::filesystem::exists(adv_l)) {
+        try {
+            JsonValue af = load_json("paging_adversarial_fifo.json");
+            JsonValue al = load_json("paging_adversarial_lru.json");
+            long long ff = af.get("summary").get("faults").as_int();
+            long long lf = al.get("summary").get("faults").as_int();
+            require_true(af.get("steps").as_array().size() == al.get("steps").as_array().size(),
+                         "Adversarial paging step count mismatch");
+            require_true(ff > lf, "Adversarial FIFO faults must exceed LRU faults");
+            std::cout << "  [OK] Adversarial paging verified: FIFO=" << ff << ", LRU=" << lf
+                      << " (gap=" << (ff - lf) << ").\n";
+        } catch (const std::exception& e) {
+            errors.push_back(std::string("FAILED adversarial paging check: ") + e.what());
+        }
+    }
+
+    std::filesystem::path bel4 = std::filesystem::path(traces_dir) / "paging_belady_fifo_f4.json";
+    std::filesystem::path bel3 = std::filesystem::path(traces_dir) / "paging_belady_fifo_f3.json";
+    if (std::filesystem::exists(bel4) && std::filesystem::exists(bel3)) {
+        try {
+            JsonValue b4 = load_json("paging_belady_fifo_f4.json");
+            JsonValue b3 = load_json("paging_belady_fifo_f3.json");
+            long long f4 = b4.get("summary").get("faults").as_int();
+            long long f3 = b3.get("summary").get("faults").as_int();
+            require_true(f4 > f3, "Belady anomaly must have faults(F+1) > faults(F)");
+            std::cout << "  [OK] Adversarial Belady anomaly verified: 4 frames=" << f4
+                      << " > 3 frames=" << f3 << ".\n";
+        } catch (const std::exception& e) {
+            errors.push_back(std::string("FAILED Belady check: ") + e.what());
+        }
+    }
+
+    std::cout << "==========================================================\n";
+    if (!errors.empty()) {
+        std::cout << "VALIDATION FAILED with " << errors.size() << " error(s):\n";
+        for (const auto& err : errors) std::cout << "  - " << err << "\n";
+        return false;
+    }
+    std::cout << "SUCCESS: All " << validated_count
+              << " standalone traces, bundle, and web pages verified in C++!\n";
+    return true;
 }
 
 }  // namespace trace

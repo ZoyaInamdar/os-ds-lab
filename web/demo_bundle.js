@@ -1,4 +1,4 @@
-// Auto-generated demo bundle by scripts/make_demo.sh
+// Auto-generated demo bundle by scripts/make_demo.sh (C++ bundler)
 window.DEMO_BUNDLE = {
   "traces": {
     "allocator_adversarial_bestfit.json": {

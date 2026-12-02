@@ -1384,13 +1384,33 @@ int main(int argc, char* argv[]) {
             }
             CLIRunner runner;
             return runner.cmd_recommend(tokens);
+        } else if (mode == "--bundle" || mode == "bundle") {
+            std::string traces_dir = (argc > 2) ? argv[2] : "web/traces";
+            std::string results_dir = (argc > 3) ? argv[3] : "results";
+            std::string fonts_dir = (argc > 4) ? argv[4] : "web/fonts";
+            std::string out_js = (argc > 5) ? argv[5] : "web/demo_bundle.js";
+            try {
+                trace::build_demo_bundle(traces_dir, results_dir, fonts_dir, out_js);
+                return 0;
+            } catch (const std::exception& e) {
+                std::cerr << "Bundle error: " << e.what() << "\n";
+                return 2;
+            }
+        } else if (mode == "--validate" || mode == "validate") {
+            std::string traces_dir = (argc > 2) ? argv[2] : "web/traces";
+            std::string bundle_path = (argc > 3) ? argv[3] : "web/demo_bundle.js";
+            std::string web_dir = (argc > 4) ? argv[4] : "web";
+            bool ok = trace::validate_demo_artifacts(traces_dir, bundle_path, web_dir);
+            return ok ? 0 : 1;
         } else if (mode == "--help" || mode == "-h" || mode == "help") {
-            std::cout
-                << "Usage: os_cli [--adversary|--trace|--trace-all|--mrc|--recommend|--help]\n";
+            std::cout << "Usage: os_cli "
+                         "[--adversary|--trace|--trace-all|--bundle|--validate|--mrc|--recommend|"
+                         "--help]\n";
             return 0;
         } else {
-            std::cerr
-                << "Usage: os_cli [--adversary|--trace|--trace-all|--mrc|--recommend|--help]\n";
+            std::cerr << "Usage: os_cli "
+                         "[--adversary|--trace|--trace-all|--bundle|--validate|--mrc|--recommend|"
+                         "--help]\n";
             return 2;
         }
     }

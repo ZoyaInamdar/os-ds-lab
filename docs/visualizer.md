@@ -144,27 +144,20 @@ my_cfg.workload = "your_workload";
 export_trace_to_file(my_cfg, out_dir + "/your_component_your_impl_demo.json");
 ```
 
-### Step 3: Add Validation Rules to the Sanity Checker
-In [`scripts/validate_traces.py`](file:///Users/zoya/DS-CP/scripts/validate_traces.py):
-1. Add a validator function `validate_<your_component>_trace(data, filename)`.
+### Step 3: Add Validation Rules to the C++ Validator
+In [`src/trace/trace_runner.cpp`](file:///Users/zoya/DS-CP/src/trace/trace_runner.cpp):
+1. Add a validator function `validate_<your_component>_schema(const JsonValue& data, const std::string& name)`.
 2. Check that all expected summary metrics and step properties exist with valid types.
-3. Call `validate_<your_component>_trace` from `validate_trace_object()`.
+3. Call `validate_<your_component>_schema` from `validate_trace_object()`.
 
 ### Step 4: Register in `web/index.html`
-1. Add an `<option>` to `<select id="traceSelect">`:
-   ```html
-   <option value="traces/your_trace.json">Your Algorithm Name</option>
-   ```
-2. If rendering an existing subsystem (Paging, Scheduler, Memory, Deadlock), the existing rendering engine automatically renders the new trace.
-3. If creating a brand new subsystem tab:
-   - Add a `<button class="tab-btn" data-tab="your_component">` in `<nav class="tabs">`.
-   - Add a `<div class="tab-panel" id="panel-your_component">` container.
-   - Implement `renderYourComponentView(trace, stageId)` in JavaScript.
+1. Add an entry to `CATALOG.<component>` in [`web/index.html`](file:///Users/zoya/DS-CP/web/index.html).
+2. If rendering an existing subsystem (Paging, Scheduler, Memory, Deadlock), the existing lane renderer automatically displays the new trace.
 
-### Step 5: Regenerate the Standalone Demo Bundle
-Run the bundle script:
+### Step 5: Regenerate & Validate the Standalone Demo Bundle
+Run the pure-C++ bundle and validation pipeline:
 ```bash
 ./scripts/make_demo.sh
-./scripts/validate_traces.py
+./build/os_cli --validate
 ```
-This automatically updates `web/traces/`, writes `web/demo_bundle.js`, and verifies all JSON schemas!
+This updates `web/traces/`, writes `web/demo_bundle.js`, and verifies all JSON schemas and web pages!

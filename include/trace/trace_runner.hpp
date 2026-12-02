@@ -40,4 +40,21 @@ void export_trace_to_file(const TraceConfig& config, const std::string& out_path
 std::vector<std::string> generate_all_demo_traces(const std::string& out_dir,
                                                   size_t max_steps = 200);
 
+/**
+ * Packages JSON traces, benchmark CSVs, and binary font files into a standalone
+ * JS bundle assigning window.DEMO_BUNDLE.
+ */
+void build_demo_bundle(const std::string& traces_dir,
+                       const std::string& results_dir,
+                       const std::string& fonts_dir,
+                       const std::string& out_js_path);
+
+/**
+ * Validates standalone JSON traces, demo_bundle.js, FIFO-vs-LRU divergence,
+ * adversarial invariants, and web/index.html + web/extras.html rules.
+ */
+bool validate_demo_artifacts(const std::string& traces_dir,
+                             const std::string& bundle_path,
+                             const std::string& web_dir);
+
 }  // namespace trace

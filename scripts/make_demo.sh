@@ -45,41 +45,13 @@ if [ ! -f results/mrc.csv ]; then
     ./build/os_bench --component paging --trials 2 --out results/
 fi
 
-# 4. Package demo bundle
-echo "[4/4] Packaging web/demo_bundle.js..."
-python3 -c "
-import base64, glob, json, os
-
-traces = {}
-for p in sorted(glob.glob('web/traces/*.json')):
-    fname = os.path.basename(p)
-    with open(p, 'r', encoding='utf-8') as f:
-        traces[fname] = json.load(f)
-
-csvs = {}
-for p in sorted(glob.glob('results/*.csv')):
-    fname = os.path.basename(p)
-    with open(p, 'r', encoding='utf-8') as f:
-        csvs[fname] = f.read()
-
-fonts = {}
-for p in sorted(glob.glob('web/fonts/*.*')):
-    if p.endswith('.woff2') or p.endswith('.ttf'):
-        fname = os.path.basename(p)
-        with open(p, 'rb') as f:
-            fonts[fname] = base64.b64encode(f.read()).decode('ascii')
-
-bundle = {'traces': traces, 'csvs': csvs, 'fonts': fonts}
-with open('web/demo_bundle.js', 'w', encoding='utf-8') as f:
-    f.write('// Auto-generated demo bundle by scripts/make_demo.sh\n')
-    f.write('window.DEMO_BUNDLE = ')
-    json.dump(bundle, f, indent=2)
-    f.write(';\n')
-
-print(f'Successfully bundled {len(traces)} traces, {len(csvs)} benchmark CSVs, and {len(fonts)} embedded fonts into web/demo_bundle.js')
-"
+# 4. Package demo bundle and validate (pure C++)
+echo "[4/4] Packaging web/demo_bundle.js and validating..."
+./build/os_cli --bundle web/traces results web/fonts web/demo_bundle.js
+./build/os_cli --validate web/traces web/demo_bundle.js web
 
 echo "=========================================================="
-echo "Demo bundle ready! You can now double-click or open web/index.html directly:"
-echo "  open web/index.html"
+echo "Demo bundle ready! Open either page directly (no network required):"
+echo "  open web/index.html    # Core 4-component timing diagrams (paging, scheduler, memory, deadlock)"
+echo "  open web/extras.html   # Worst case, miss-ratio curve, trade-offs, results & guided tour"
 echo "=========================================================="

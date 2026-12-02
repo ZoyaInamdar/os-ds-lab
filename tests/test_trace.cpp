@@ -162,3 +162,30 @@ TEST_CASE("Trace_GenerateAllDemoTraces_WritesAllFiles") {
     // Clean up test dir
     std::filesystem::remove_all(test_dir);
 }
+
+TEST_CASE("Trace_BundleAndValidateRoundTrip") {
+    std::string tmp_root = "results/test_bundle_tmp";
+    std::string traces_dir = tmp_root + "/traces";
+    std::string csv_dir = tmp_root + "/results";
+    std::string fonts_dir = tmp_root + "/fonts";
+    std::string bundle_js = tmp_root + "/demo_bundle.js";
+
+    std::filesystem::remove_all(tmp_root);
+    std::filesystem::create_directories(csv_dir);
+    std::filesystem::create_directories(fonts_dir);
+
+    auto files = trace::generate_all_demo_traces(traces_dir, 50);
+    CHECK_EQ(files.size(), 13);
+
+    for (const char* name : {"paging.csv", "scheduler.csv", "allocator.csv", "deadlock.csv"}) {
+        std::ofstream ofs(csv_dir + "/" + name);
+        ofs << "component,implementation,workload,seed,trial,param,metric,value\n";
+        ofs << "paging,FIFO,locality_heavy,42,1,frames=4,hit_ratio,0.5\n";
+    }
+
+    trace::build_demo_bundle(traces_dir, csv_dir, fonts_dir, bundle_js);
+    CHECK(std::filesystem::exists(bundle_js));
+    CHECK(trace::validate_demo_artifacts(traces_dir, bundle_js, tmp_root));
+
+    std::filesystem::remove_all(tmp_root);
+}

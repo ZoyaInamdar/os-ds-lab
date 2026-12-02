@@ -4,8 +4,6 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Operating system data structure laboratory</title>
-  <!-- Chart.js for empirical benchmark results -->
-  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <!-- Embedded demo bundle (traces, CSVs, base64 fonts) -->
   <script src="demo_bundle.js"></script>
   <style>
@@ -40,7 +38,6 @@
     }
 
     :root {
-      /* Palette Tokens */
       --canvas-bg: #EEF0F2;
       --rail-bg: #E4E7EB;
       --surface: #FFFFFF;
@@ -49,12 +46,10 @@
       --line-border: #CBD2D9;
       --line-focus: #1F2933;
 
-      /* Semantic State Colors */
       --hit: #1F8A70;
       --fault: #D1495B;
       --evicted: #E0A100;
 
-      /* Process Identity (Blues, Purples, Slates only) */
       --p1: #1E40AF;
       --p2: #60A5FA;
       --p3: #6D28D9;
@@ -63,16 +58,11 @@
       --p6: #312E81;
       --idle: #D8DEE4;
 
-      /* Typography */
       --font-body: "Atkinson Hyperlegible", system-ui, -apple-system, sans-serif;
       --font-code: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       background-color: var(--canvas-bg);
@@ -86,13 +76,8 @@
       overflow-x: hidden;
     }
 
-    /* ACCESSIBILITY & FOCUS */
-    *:focus-visible {
-      outline: 2px solid var(--line-focus);
-      outline-offset: 2px;
-    }
+    *:focus-visible { outline: 2px solid var(--line-focus); outline-offset: 2px; }
 
-    /* TOP HEADER */
     header {
       background: var(--surface);
       border-bottom: 1px solid var(--line-border);
@@ -104,28 +89,10 @@
       flex-wrap: wrap;
     }
 
-    .brand-title {
-      font-size: 1.25rem;
-      font-weight: 700;
-      color: var(--ink-primary);
-      display: flex;
-      align-items: baseline;
-      gap: 0.75rem;
-    }
+    .brand-title { font-size: 1.25rem; font-weight: 700; display: flex; align-items: baseline; gap: 0.75rem; flex-wrap: wrap; }
+    .brand-sub { font-size: 1rem; font-weight: 400; color: var(--ink-secondary); }
+    .header-actions { display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; }
 
-    .brand-sub {
-      font-size: 1rem;
-      font-weight: 400;
-      color: var(--ink-secondary);
-    }
-
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-    }
-
-    /* BUTTONS */
     .btn {
       background: var(--surface);
       color: var(--ink-primary);
@@ -141,72 +108,12 @@
       justify-content: center;
       text-decoration: none;
     }
+    .btn:hover { background: #F8F9FA; border-color: var(--line-focus); }
+    .btn-primary { background: var(--ink-primary); color: #FFFFFF; border-color: var(--ink-primary); }
+    .btn-primary:hover { background: #323F4B; border-color: #323F4B; }
 
-    .btn:hover {
-      background: #F8F9FA;
-      border-color: var(--line-focus);
-    }
+    .app-layout { flex: 1; display: flex; min-height: calc(100vh - 130px); }
 
-    .btn-primary {
-      background: var(--ink-primary);
-      color: #FFFFFF;
-      border-color: var(--ink-primary);
-    }
-
-    .btn-primary:hover {
-      background: #323F4B;
-      border-color: #323F4B;
-    }
-
-    /* TOUR BANNER */
-    .tour-strip {
-      background: #FFFFFF;
-      border-bottom: 2px solid var(--line-focus);
-      padding: 0.75rem 1.5rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 1.5rem;
-    }
-
-    .tour-content {
-      display: flex;
-      flex-direction: column;
-      gap: 0.2rem;
-      max-width: 80ch;
-    }
-
-    .tour-meta {
-      font-size: 0.95rem;
-      font-weight: 700;
-      color: var(--ink-secondary);
-    }
-
-    .tour-title {
-      font-size: 1.15rem;
-      font-weight: 700;
-      color: var(--ink-primary);
-    }
-
-    .tour-caption {
-      font-size: 1rem;
-      color: var(--ink-secondary);
-    }
-
-    .tour-controls {
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-    }
-
-    /* MAIN APP LAYOUT: RAIL + STAGE */
-    .app-layout {
-      flex: 1;
-      display: flex;
-      min-height: calc(100vh - 130px);
-    }
-
-    /* LEFT CONFIGURATION RAIL */
     aside.rail {
       width: 290px;
       background: var(--rail-bg);
@@ -214,23 +121,13 @@
       padding: 1.25rem 1rem;
       display: flex;
       flex-direction: column;
-      gap: 1.5rem;
+      gap: 1.25rem;
       flex-shrink: 0;
     }
 
-    .rail-group {
-      display: flex;
-      flex-direction: column;
-      gap: 0.5rem;
-    }
-
-    .rail-label {
-      font-size: 0.95rem;
-      font-weight: 700;
-      color: var(--ink-secondary);
-    }
-
-    .rail-select, .rail-input {
+    .rail-group { display: flex; flex-direction: column; gap: 0.45rem; }
+    .rail-label { font-size: 0.95rem; font-weight: 700; color: var(--ink-secondary); }
+    .rail-select {
       width: 100%;
       background: var(--surface);
       border: 1px solid var(--line-border);
@@ -241,12 +138,7 @@
       font-size: 1rem;
     }
 
-    .rail-nav {
-      display: flex;
-      flex-direction: column;
-      gap: 0.25rem;
-    }
-
+    .rail-nav { display: flex; flex-direction: column; gap: 0.25rem; }
     .rail-tab-btn {
       text-align: left;
       background: transparent;
@@ -259,62 +151,30 @@
       font-weight: 600;
       cursor: pointer;
     }
+    .rail-tab-btn:hover { background: #D8DEE4; }
+    .rail-tab-btn.active { background: var(--surface); border-color: var(--line-border); }
 
-    .rail-tab-btn:hover {
-      background: #D8DEE4;
-    }
-
-    .rail-tab-btn.active {
-      background: var(--surface);
-      border-color: var(--line-border);
-      color: var(--ink-primary);
-    }
-
-    .checkbox-label {
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      font-size: 1rem;
-      font-weight: 600;
-      color: var(--ink-primary);
-      cursor: pointer;
-    }
-
-    /* CENTRAL STAGE */
     main.stage {
       flex: 1;
       background: var(--canvas-bg);
       padding: 1.5rem;
       display: flex;
       flex-direction: column;
-      gap: 1.25rem;
+      gap: 1.15rem;
       overflow-y: auto;
     }
 
-    /* STAGE HEADER & TIMELINE AXIS */
     .timing-header {
       display: flex;
       justify-content: space-between;
       align-items: baseline;
       border-bottom: 1px solid var(--line-border);
-      padding-bottom: 0.75rem;
+      padding-bottom: 0.65rem;
       flex-wrap: wrap;
-      gap: 1rem;
+      gap: 0.75rem;
     }
-
-    .timing-title {
-      font-size: 1.4rem;
-      font-weight: 700;
-      color: var(--ink-primary);
-    }
-
-    .timing-status {
-      font-size: 1.05rem;
-      color: var(--ink-secondary);
-      display: flex;
-      align-items: center;
-      gap: 1.25rem;
-    }
+    .timing-title { font-size: 1.35rem; font-weight: 700; }
+    .timing-status { font-size: 1rem; color: var(--ink-secondary); display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
 
     .status-badge {
       font-family: var(--font-code);
@@ -323,14 +183,8 @@
       border-radius: 4px;
       border: 1px solid var(--line-border);
     }
+    .status-badge.divergence { background: #FEF3C7; border-color: #F59E0B; color: #92400E; }
 
-    .status-badge.divergence {
-      background: #FEF3C7;
-      border-color: #F59E0B;
-      color: #92400E;
-    }
-
-    /* HORIZONTAL STEP AXIS */
     .step-axis-container {
       background: var(--surface);
       border: 1px solid var(--line-border);
@@ -338,20 +192,8 @@
       padding: 0.75rem 1rem;
       overflow-x: auto;
     }
-
-    .step-axis-label {
-      font-size: 0.95rem;
-      font-weight: 700;
-      color: var(--ink-secondary);
-      margin-bottom: 0.5rem;
-    }
-
-    .axis-tape {
-      display: flex;
-      gap: 0.35rem;
-      align-items: flex-end;
-    }
-
+    .step-axis-label { font-size: 0.95rem; font-weight: 700; color: var(--ink-secondary); margin-bottom: 0.45rem; }
+    .axis-tape { display: flex; gap: 0.35rem; align-items: flex-end; }
     .axis-node {
       display: flex;
       flex-direction: column;
@@ -363,130 +205,51 @@
       border: 1px solid transparent;
       cursor: pointer;
     }
+    .axis-node:hover { background: #F1F5F9; }
+    .axis-node.active { border-color: var(--line-focus); background: #E2E8F0; }
+    .axis-node.divergence-node { border-bottom: 3px solid #D97706; }
+    .axis-node-num { font-family: var(--font-code); font-size: 0.85rem; color: var(--ink-secondary); }
+    .axis-node-val { font-family: var(--font-code); font-size: 1.1rem; font-weight: 700; }
+    .axis-node-marker { display: inline-flex; align-items: center; justify-content: center; width: 14px; height: 14px; }
 
-    .axis-node:hover {
-      background: #F1F5F9;
-    }
-
-    .axis-node.active {
-      border-color: var(--line-focus);
-      background: #E2E8F0;
-    }
-
-    .axis-node.divergence-node {
-      border-bottom: 3px solid #D97706;
-    }
-
-    .axis-node-num {
-      font-family: var(--font-code);
-      font-size: 0.85rem;
-      color: var(--ink-secondary);
-    }
-
-    .axis-node-val {
-      font-family: var(--font-code);
-      font-size: 1.15rem;
-      font-weight: 700;
-      color: var(--ink-primary);
-    }
-
-    .axis-node-marker {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 14px;
-      height: 14px;
-      line-height: 1;
-    }
-
-    .shape-marker {
-      display: inline-block;
-      vertical-align: middle;
-      flex-shrink: 0;
-    }
-
-    /* IMPLEMENTATION LANES */
-    .lanes-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 1rem;
-    }
-
+    .lanes-stack { display: flex; flex-direction: column; gap: 1rem; }
     .lane {
       background: var(--surface);
       border: 1px solid var(--line-border);
       border-radius: 4px;
-      padding: 1.25rem;
+      padding: 1.1rem 1.25rem;
       display: flex;
       flex-direction: column;
-      gap: 0.85rem;
+      gap: 0.8rem;
+    }
+    .lane-header { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 1px solid #E2E8F0; padding-bottom: 0.45rem; gap: 1rem; flex-wrap: wrap; }
+    .lane-name { font-size: 1.15rem; font-weight: 700; }
+    .lane-metrics { font-family: var(--font-code); font-size: 1rem; color: var(--ink-secondary); }
+
+    @keyframes changedPulse {
+      0% { transform: scale(1.04); }
+      100% { transform: scale(1); }
     }
 
-    .lane-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      border-bottom: 1px solid #E2E8F0;
-      padding-bottom: 0.5rem;
-    }
-
-    .lane-name {
-      font-size: 1.2rem;
-      font-weight: 700;
-      color: var(--ink-primary);
-    }
-
-    .lane-metrics {
-      font-family: var(--font-code);
-      font-size: 1.05rem;
-      color: var(--ink-secondary);
-    }
-
-    /* FRAMES GRID FOR PAGING */
-    .frames-row {
-      display: flex;
-      gap: 0.75rem;
-      flex-wrap: wrap;
-      align-items: center;
-    }
-
+    .frames-row { display: flex; gap: 0.75rem; flex-wrap: wrap; align-items: center; }
     .frame-box {
       border: 1px solid var(--line-border);
       background: var(--canvas-bg);
       border-radius: 4px;
-      padding: 0.6rem 0.85rem;
-      min-width: 90px;
+      padding: 0.55rem 0.85rem;
+      min-width: 88px;
       text-align: center;
       display: flex;
       flex-direction: column;
       gap: 0.2rem;
     }
-
-    .frame-box.occupied {
-      background: var(--surface);
-      border-color: #94A3B8;
-    }
-
-    .frame-box.updated {
-      border-color: var(--evicted);
-      border-width: 2px;
-    }
-
-    .frame-idx {
-      font-size: 0.8rem;
-      color: var(--ink-secondary);
-      font-family: var(--font-code);
-    }
-
-    .frame-page {
-      font-family: var(--font-code);
-      font-size: 1.35rem;
-      font-weight: 700;
-      color: var(--ink-primary);
-    }
+    .frame-box.occupied { background: var(--surface); border-color: #94A3B8; }
+    .frame-box.updated { border-color: var(--evicted); border-width: 2px; animation: changedPulse 180ms ease-out; }
+    .frame-idx { font-size: 0.8rem; color: var(--ink-secondary); font-family: var(--font-code); }
+    .frame-page { font-family: var(--font-code); font-size: 1.3rem; font-weight: 700; }
 
     .eviction-indicator {
-      display: flex;
+      display: inline-flex;
       align-items: center;
       gap: 0.5rem;
       padding: 0.4rem 0.75rem;
@@ -498,16 +261,14 @@
       font-weight: 600;
     }
 
-    /* SCHEDULER GANTT CHART */
     .gantt-chart {
       display: flex;
-      height: 48px;
+      height: 46px;
       border: 1px solid var(--line-border);
       border-radius: 4px;
       background: var(--canvas-bg);
       overflow-x: auto;
     }
-
     .gantt-block {
       display: flex;
       align-items: center;
@@ -516,331 +277,101 @@
       font-family: var(--font-code);
       font-weight: 700;
       font-size: 0.95rem;
-      color: #FFFFFF;
       border-right: 1px solid rgba(255, 255, 255, 0.2);
     }
-
-    .gantt-block.idle {
-      background: var(--idle);
-      color: var(--ink-secondary);
-    }
-
+    .gantt-block.changed { outline: 2px solid var(--evicted); outline-offset: -2px; animation: changedPulse 180ms ease-out; }
+    .gantt-block.idle { background: var(--idle); color: var(--ink-secondary); }
     .gantt-block.p1 { background: var(--p1); color: #FFFFFF; }
     .gantt-block.p2 { background: var(--p2); color: #0F172A; }
     .gantt-block.p3 { background: var(--p3); color: #FFFFFF; }
     .gantt-block.p4 { background: var(--p4); color: #FFFFFF; }
     .gantt-block.p5 { background: var(--p5); color: #0F172A; }
     .gantt-block.p6 { background: var(--p6); color: #FFFFFF; }
-
-    /* HATCHING FOR OVER 6 PROCESSES */
     .gantt-block.hatched {
-      background-image: repeating-linear-gradient(45deg, transparent, transparent 4px, rgba(255,255,255,0.35) 4px, rgba(255,255,255,0.35) 8px);
+      background-image: repeating-linear-gradient(45deg, transparent, transparent 4px, rgba(255, 255, 255, 0.35) 4px, rgba(255, 255, 255, 0.35) 8px);
     }
 
-    .ready-queue-bar {
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      font-size: 1rem;
-      color: var(--ink-secondary);
-    }
+    .ready-queue-bar { display: flex; align-items: center; gap: 0.5rem; font-size: 0.98rem; color: var(--ink-secondary); flex-wrap: wrap; }
+    .queue-pill { font-family: var(--font-code); font-weight: 700; background: #E2E8F0; padding: 0.2rem 0.5rem; border-radius: 4px; color: var(--ink-primary); }
 
-    .queue-pill {
-      font-family: var(--font-code);
-      font-weight: 700;
-      background: #E2E8F0;
-      padding: 0.2rem 0.5rem;
-      border-radius: 4px;
-      color: var(--ink-primary);
-    }
+    .proc-table { width: 100%; border-collapse: collapse; font-family: var(--font-code); font-size: 0.92rem; }
+    .proc-table th, .proc-table td { border: 1px solid var(--line-border); padding: 0.35rem 0.55rem; text-align: left; }
+    .proc-table th { background: var(--canvas-bg); font-family: var(--font-body); font-weight: 700; color: var(--ink-secondary); }
 
-    /* PROCESS SUMMARY TABLE */
-    .proc-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-family: var(--font-code);
-      font-size: 0.95rem;
-      margin-top: 0.5rem;
-    }
-
-    .proc-table th, .proc-table td {
-      border: 1px solid var(--line-border);
-      padding: 0.4rem 0.6rem;
-      text-align: left;
-    }
-
-    .proc-table th {
-      background: var(--canvas-bg);
-      font-family: var(--font-body);
-      font-weight: 700;
-      color: var(--ink-secondary);
-    }
-
-    /* MEMORY BAR */
     .ram-bar-container {
       border: 1px solid var(--line-border);
       border-radius: 4px;
       background: #CBD2D9;
-      height: 52px;
+      height: 50px;
       position: relative;
       overflow: hidden;
-      display: flex;
     }
+    .ram-segment { height: 100%; position: absolute; top: 0; border-right: 1px solid rgba(255, 255, 255, 0.4); }
+    .ram-segment.used { background: var(--p1); }
+    .ram-segment.free { background: #E2E8F0; }
+    .ram-segment.changed { outline: 2px solid var(--evicted); z-index: 2; animation: changedPulse 180ms ease-out; }
+    .ram-metrics-row { display: flex; gap: 1.5rem; font-size: 0.98rem; color: var(--ink-secondary); flex-wrap: wrap; }
+    .ram-metric-val { font-family: var(--font-code); font-weight: 700; color: var(--ink-primary); }
 
-    .ram-segment {
-      height: 100%;
-      position: absolute;
-      top: 0;
-      border-right: 1px solid rgba(255, 255, 255, 0.4);
-      cursor: pointer;
-    }
+    .deadlock-svg-wrap { display: flex; align-items: center; justify-content: center; gap: 1.5rem; flex-wrap: wrap; }
+    .deadlock-svg { background: #FAFAFA; border: 1px solid var(--line-border); border-radius: 4px; max-width: 100%; height: auto; }
+    .dl-edge-changed { animation: changedPulse 180ms ease-out; }
 
-    .ram-segment.used {
-      background: var(--p1);
-    }
-
-    .ram-segment.free {
-      background: #E2E8F0;
-    }
-
-    .ram-segment.changed {
-      outline: 2px solid var(--evicted);
-      z-index: 2;
-    }
-
-    .ram-metrics-row {
-      display: flex;
-      gap: 1.5rem;
-      font-size: 1rem;
-      color: var(--ink-secondary);
-      flex-wrap: wrap;
-    }
-
-    .ram-metric-val {
-      font-family: var(--font-code);
-      font-weight: 700;
-      color: var(--ink-primary);
-    }
-
-    /* DEADLOCK CANVAS */
-    .canvas-container {
-      background: var(--surface);
-      border: 1px solid var(--line-border);
-      border-radius: 4px;
-      display: flex;
-      justify-content: center;
-      padding: 1rem;
-    }
-
-    canvas.deadlock-canvas {
-      display: block;
-      background: #FAFAFA;
-      border: 1px solid var(--line-border);
-    }
-
-    /* PLAIN-LANGUAGE STEP CAPTION */
     .step-narrative {
       background: var(--surface);
       border: 1px solid var(--line-border);
       border-left: 4px solid var(--line-focus);
       border-radius: 4px;
-      padding: 0.9rem 1.25rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.25rem;
+      padding: 0.85rem 1.25rem;
     }
-
-    .narrative-label {
-      font-size: 0.9rem;
-      font-weight: 700;
-      color: var(--ink-secondary);
-    }
-
     .narrative-text {
       font-size: 1.05rem;
       color: var(--ink-primary);
-      max-width: 76ch;
-      line-height: 1.45;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
-    /* BOTTOM TRANSPORT BAR */
     footer.transport {
       background: var(--rail-bg);
       border-top: 1px solid var(--line-border);
       padding: 0.75rem 1.5rem;
       display: flex;
       align-items: center;
-      gap: 1.5rem;
+      gap: 1.25rem;
       position: sticky;
       bottom: 0;
       z-index: 100;
-    }
-
-    .transport-buttons {
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-    }
-
-    .scrubber-zone {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      gap: 0.2rem;
-    }
-
-    .scrubber-axis-bar {
-      width: 100%;
-      height: 20px;
-      position: relative;
-      cursor: pointer;
-    }
-
-    .scrubber-slider {
-      width: 100%;
-      accent-color: var(--line-focus);
-      cursor: pointer;
-    }
-
-    .scrubber-tick-overlay {
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 6px;
-      pointer-events: none;
-    }
-
-    .scrubber-fault-tick {
-      position: absolute;
-      width: 2px;
-      height: 8px;
-      background: var(--fault);
-    }
-
-    .transport-meta {
-      font-family: var(--font-code);
-      font-size: 0.95rem;
-      color: var(--ink-secondary);
-      min-width: 130px;
-      text-align: right;
-    }
-
-    /* RESULTS VIEW */
-    .results-layout {
-      display: flex;
-      flex-direction: column;
-      gap: 1rem;
-    }
-
-    .chart-box {
-      background: var(--surface);
-      border: 1px solid var(--line-border);
-      border-radius: 4px;
-      padding: 1.25rem;
-      height: 380px;
-      position: relative;
-    }
-
-    /* MISS-RATIO CURVE & TRADEOFFS VIEWS */
-    .mrc-layout, .tradeoffs-layout {
-      display: flex;
-      flex-direction: column;
-      gap: 1.25rem;
-      width: 100%;
-    }
-
-    .mrc-chart-box, .tradeoffs-chart-box {
-      background: var(--surface);
-      border: 1px solid var(--line-border);
-      padding: 1rem;
-      width: 100%;
-      height: 400px;
-      position: relative;
-    }
-
-    .mrc-readout-strip {
-      display: flex;
       flex-wrap: wrap;
-      gap: 1.5rem;
-      padding: 0.75rem 1rem;
-      background: var(--surface);
-      border: 1px solid var(--line-border);
-      font-size: 0.95rem;
     }
+    .transport-buttons { display: flex; align-items: center; gap: 0.5rem; }
+    .scrubber-zone { flex: 1; min-width: 160px; }
+    .scrubber-axis-bar { width: 100%; height: 20px; position: relative; }
+    .scrubber-slider { width: 100%; accent-color: var(--line-focus); cursor: pointer; }
+    .scrubber-tick-overlay { position: absolute; top: 0; left: 0; right: 0; height: 6px; pointer-events: none; }
+    .scrubber-fault-tick { position: absolute; width: 2px; height: 8px; background: var(--fault); }
+    .transport-meta { font-family: var(--font-code); font-size: 0.95rem; color: var(--ink-secondary); min-width: 130px; text-align: right; }
 
-    .mrc-readout-item {
-      display: flex;
-      flex-direction: column;
-      gap: 0.15rem;
-    }
-
-    .mrc-readout-label {
-      font-size: 0.85rem;
-      font-weight: 700;
-      color: var(--ink-secondary);
-    }
-
-    .mrc-readout-val {
-      font-family: var(--font-code);
-      font-size: 1.15rem;
-      font-weight: 700;
-      color: var(--ink-primary);
-    }
-
-    .status-badge.pareto {
-      background: #EBF8FF;
-      color: #2B6CB0;
-      border: 1px solid #BEE3F8;
-      padding: 0.15rem 0.4rem;
-      font-size: 0.85rem;
-      font-weight: 700;
-    }
-
-    /* REDUCED MOTION */
     @media (prefers-reduced-motion: reduce) {
-      * {
-        animation-duration: 0.01ms !important;
-        transition-duration: 0.01ms !important;
-      }
+      * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
     }
   </style>
 </head>
 <body>
 
-  <!-- TOP HEADER -->
   <header>
     <div class="brand-title">
       Operating system data structure laboratory
       <span class="brand-sub">Timing diagram visualizer</span>
     </div>
-
     <div class="header-actions">
-      <button class="btn" id="btnTour">Tour</button>
+      <a class="btn" href="extras.html">Analytics, worst case &amp; tour &rarr;</a>
       <input type="file" id="filePicker" accept=".json" style="display: none;">
       <button class="btn" id="btnUpload">Load trace</button>
     </div>
   </header>
 
-  <!-- GUIDED TOUR STRIP -->
-  <div id="tourStrip" class="tour-strip" style="display: none;">
-    <div class="tour-content">
-      <div class="tour-meta" id="tourStepBadge">Step 1 of 11</div>
-      <div class="tour-title" id="tourTitle">FIFO page replacement</div>
-      <div class="tour-caption" id="tourCaption">Walkthrough caption</div>
-    </div>
-    <div class="tour-controls">
-      <button class="btn" id="tourPrevBtn">Previous step</button>
-      <button class="btn btn-primary" id="tourNextBtn">Next step</button>
-      <button class="btn" id="tourPlayBtn">Play</button>
-      <button class="btn" id="tourExitBtn">Exit tour</button>
-    </div>
-  </div>
-
-  <!-- MAIN VIEWPORT: RAIL + STAGE -->
   <div class="app-layout">
-
-    <!-- LEFT RAIL -->
     <aside class="rail">
       <div class="rail-group">
         <label class="rail-label">Subsystem</label>
@@ -849,247 +380,63 @@
           <button class="rail-tab-btn" data-tab="scheduler">Scheduler</button>
           <button class="rail-tab-btn" data-tab="memory">Memory</button>
           <button class="rail-tab-btn" data-tab="deadlock">Deadlock</button>
-          <button class="rail-tab-btn" data-tab="worst_case">Worst case</button>
-          <button class="rail-tab-btn" data-tab="mrc">Miss-ratio curve</button>
-          <button class="rail-tab-btn" data-tab="tradeoffs">Trade-offs</button>
-          <button class="rail-tab-btn" data-tab="results">Results</button>
         </nav>
       </div>
 
-      <div class="rail-group" id="railWorstCaseGroup" style="display: none;">
-        <label class="rail-label" for="worstCaseSelect">Adversarial scenario</label>
-        <select class="rail-select" id="worstCaseSelect">
-          <option value="paging_fifo_lru" selected>Paging: FIFO vs LRU gap</option>
-          <option value="paging_belady">Paging: Belady anomaly (4 vs 3 frames)</option>
-          <option value="allocator_first_best">Memory: FirstFit vs BestFit fragmentation</option>
-          <option value="scheduler_sjf_rr">Scheduler: SJF vs RoundRobin starvation</option>
-        </select>
+      <div class="rail-group">
+        <label class="rail-label" for="workloadSelect">Workload</label>
+        <select class="rail-select" id="workloadSelect"></select>
       </div>
 
-      <div class="rail-group" id="railMrcFilters" style="display: none;">
-        <label class="rail-label" for="mrcWorkloadSelect">Workload</label>
-        <select class="rail-select" id="mrcWorkloadSelect">
-          <option value="locality_heavy" selected>Locality heavy</option>
-          <option value="uniform_random">Uniform random</option>
-          <option value="sequential_loops">Sequential loops</option>
-          <option value="working_set_shift">Working set shift</option>
-        </select>
-
-        <label class="rail-label" for="mrcMetricSelect">Metric</label>
-        <select class="rail-select" id="mrcMetricSelect">
-          <option value="hit_ratio" selected>Hit ratio</option>
-          <option value="miss_ratio">Miss ratio</option>
-        </select>
-
-        <label class="rail-label" for="mrcFrameSlider">Frame marker: <span id="mrcFrameLabel">16</span></label>
-        <input type="range" class="scrubber-slider" id="mrcFrameSlider" min="1" max="64" value="16">
+      <div class="rail-group">
+        <label class="rail-label" for="implASelect">Implementation A</label>
+        <select class="rail-select" id="implASelect"></select>
       </div>
 
-      <div class="rail-group" id="railTradeoffFilters" style="display: none;">
-        <label class="rail-label" for="tradeoffCompSelect">Component</label>
-        <select class="rail-select" id="tradeoffCompSelect">
-          <option value="paging" selected>Paging</option>
-          <option value="scheduler">Scheduler</option>
-          <option value="allocator">Memory</option>
-          <option value="deadlock">Deadlock</option>
-        </select>
-
-        <label class="rail-label" for="tradeoffWorkloadSelect">Workload</label>
-        <select class="rail-select" id="tradeoffWorkloadSelect"></select>
-      </div>
-
-      <div class="rail-group" id="railWorkloadGroup">
-        <label class="rail-label" for="traceSelect">Workload trace</label>
-        <select class="rail-select" id="traceSelect">
-          <optgroup label="Paging Subsystem">
-            <option value="traces/paging_fifo_demo.json" selected>FIFO (13-access demo)</option>
-            <option value="traces/paging_lru_demo.json">LRU (13-access demo)</option>
-            <option value="traces/paging_clock_demo.json">Clock (13-access demo)</option>
-            <option value="traces/paging_optimal_demo.json">Optimal (13-access demo)</option>
-          </optgroup>
-          <optgroup label="Scheduler Subsystem">
-            <option value="traces/scheduler_heap_demo.json">Heap scheduler (4 jobs)</option>
-            <option value="traces/scheduler_sorted_list_demo.json">Sorted list scheduler</option>
-            <option value="traces/scheduler_avl_demo.json">AVL tree scheduler</option>
-          </optgroup>
-          <optgroup label="Memory Subsystem">
-            <option value="traces/allocator_firstfit_demo.json">Free-list first-fit</option>
-            <option value="traces/allocator_bestfit_demo.json">Free-list best-fit</option>
-            <option value="traces/allocator_buddy_demo.json">Buddy allocator</option>
-            <option value="traces/allocator_bitmap_demo.json">Bitmap allocator</option>
-          </optgroup>
-          <optgroup label="Deadlock Subsystem">
-            <option value="traces/deadlock_dining_philosophers_deadlocked.json">Dining philosophers (deadlocked)</option>
-            <option value="traces/deadlock_dining_philosophers_safe.json">Dining philosophers (safe)</option>
-          </optgroup>
-        </select>
-      </div>
-
-      <div class="rail-group" id="railCompareGroup">
-        <label class="checkbox-label" for="compareToggle">
-          <input type="checkbox" id="compareToggle">
-          Compare mode
-        </label>
-        <select class="rail-select" id="compareSelectB" style="display: none; margin-top: 0.5rem;">
-          <!-- Populated dynamically based on active subsystem -->
-        </select>
-      </div>
-
-      <div class="rail-group" id="railResultsFilters" style="display: none;">
-        <label class="rail-label" for="resComponentSelect">Component</label>
-        <select class="rail-select" id="resComponentSelect"></select>
-
-        <label class="rail-label" for="resWorkloadSelect">Workload</label>
-        <select class="rail-select" id="resWorkloadSelect"></select>
-
-        <label class="rail-label" for="resMetricSelect">Metric</label>
-        <select class="rail-select" id="resMetricSelect"></select>
-
-        <label class="rail-label" for="resChartTypeSelect">Chart type</label>
-        <select class="rail-select" id="resChartTypeSelect">
-          <option value="line">Line plot</option>
-          <option value="bar">Bar plot</option>
-        </select>
+      <div class="rail-group">
+        <label class="rail-label" for="implBSelect">Implementation B</label>
+        <select class="rail-select" id="implBSelect"></select>
       </div>
     </aside>
 
-    <!-- CENTRAL TIMING DIAGRAM STAGE -->
     <main class="stage">
-
-      <!-- TIMING STAGE HEADER -->
       <div class="timing-header">
         <div class="timing-title" id="stageTitle">Paging subsystem timing diagram</div>
         <div class="timing-status">
-          <span id="divergenceCallout" class="status-badge divergence" style="display: none;">First divergence at access 6</span>
+          <span id="divergenceCallout" class="status-badge divergence" style="display: none;">First divergence</span>
           <span id="stageRunningDiff" style="font-weight: 600;"></span>
         </div>
       </div>
 
-      <!-- SHARED HORIZONTAL TIMELINE AXIS (1-BASED ACCESSES) -->
-      <div class="step-axis-container" id="stepAxisContainer">
+      <div class="step-axis-container">
         <div class="step-axis-label" id="axisLabel">Access sequence (1 to 13)</div>
         <div class="axis-tape" id="axisTape"></div>
       </div>
 
-      <!-- IMPLEMENTATION LANES -->
-      <div class="lanes-stack" id="lanesStack">
-        <!-- Lane A -->
+      <div class="lanes-stack">
         <div class="lane" id="laneA">
           <div class="lane-header">
             <span class="lane-name" id="laneNameA">Implementation A</span>
             <span class="lane-metrics" id="laneMetricsA"></span>
           </div>
-          <div class="lane-content" id="laneContentA"></div>
+          <div id="laneContentA"></div>
         </div>
 
-        <!-- Lane B (Compare Mode) -->
-        <div class="lane" id="laneB" style="display: none;">
+        <div class="lane" id="laneB">
           <div class="lane-header">
             <span class="lane-name" id="laneNameB">Implementation B</span>
             <span class="lane-metrics" id="laneMetricsB"></span>
           </div>
-          <div class="lane-content" id="laneContentB"></div>
+          <div id="laneContentB"></div>
         </div>
       </div>
 
-      <!-- DEADLOCK GRAPH CANVAS (Active when tab == 'deadlock') -->
-      <div class="canvas-container" id="deadlockCanvasContainer" style="display: none;">
-        <canvas class="deadlock-canvas" id="dlCanvas" width="600" height="420"></canvas>
-      </div>
-
-      <!-- RESULTS ANALYTICS VIEW (Active when tab == 'results') -->
-      <div class="results-layout" id="resultsContainer" style="display: none;">
-        <div class="chart-box">
-          <canvas id="resultsChart"></canvas>
-        </div>
-        <table class="proc-table" id="resultsTable">
-          <thead>
-            <tr id="resultsTableHead"></tr>
-          </thead>
-          <tbody id="resultsTableBody"></tbody>
-        </table>
-      </div>
-
-      <!-- MISS-RATIO CURVE VIEW (Active when tab == 'mrc') -->
-      <div class="mrc-layout" id="mrcContainer" style="display: none;">
-        <div class="mrc-readout-strip" id="mrcReadoutStrip">
-          <div class="mrc-readout-item">
-            <span class="mrc-readout-label">Frame marker (F)</span>
-            <span class="mrc-readout-val" id="mrcValFrames">16</span>
-          </div>
-          <div class="mrc-readout-item">
-            <span class="mrc-readout-label">Mattson LRU</span>
-            <span class="mrc-readout-val" id="mrcValMattson">48.2%</span>
-          </div>
-          <div class="mrc-readout-item">
-            <span class="mrc-readout-label">Measured LRU</span>
-            <span class="mrc-readout-val" id="mrcValLru">48.2%</span>
-          </div>
-          <div class="mrc-readout-item">
-            <span class="mrc-readout-label">Measured Clock</span>
-            <span class="mrc-readout-val" id="mrcValClock">46.4%</span>
-          </div>
-          <div class="mrc-readout-item">
-            <span class="mrc-readout-label">Measured FIFO</span>
-            <span class="mrc-readout-val" id="mrcValFifo">44.4%</span>
-          </div>
-          <div class="mrc-readout-item">
-            <span class="mrc-readout-label">Theoretical Optimal</span>
-            <span class="mrc-readout-val" id="mrcValOptimal">74.3%</span>
-          </div>
-        </div>
-
-        <div class="mrc-chart-box">
-          <canvas id="mrcCanvas" width="900" height="400" style="width: 100%; height: 400px; display: block; cursor: ew-resize;"></canvas>
-        </div>
-
-        <table class="proc-table" id="mrcFeaturesTable">
-          <thead>
-            <tr>
-              <th>Workload</th>
-              <th>Total accesses</th>
-              <th>Distinct pages</th>
-              <th>Working set size</th>
-              <th>Reuse distance median</th>
-              <th>Distance &le; 8 fraction</th>
-              <th>Scan fraction</th>
-              <th>Cold miss fraction</th>
-            </tr>
-          </thead>
-          <tbody id="mrcFeaturesBody"></tbody>
-        </table>
-      </div>
-
-      <!-- TRADE-OFFS PARETO VIEW (Active when tab == 'tradeoffs') -->
-      <div class="tradeoffs-layout" id="tradeoffsContainer" style="display: none;">
-        <div class="tradeoffs-chart-box">
-          <canvas id="tradeoffsCanvas" width="900" height="400" style="width: 100%; height: 400px; display: block;"></canvas>
-        </div>
-
-        <table class="proc-table" id="tradeoffsTable">
-          <thead>
-            <tr>
-              <th>Implementation</th>
-              <th>Cost per operation</th>
-              <th>Quality metric</th>
-              <th>Bookkeeping memory</th>
-              <th>Pareto status</th>
-            </tr>
-          </thead>
-          <tbody id="tradeoffsTableBody"></tbody>
-        </table>
-      </div>
-
-      <!-- PLAIN-LANGUAGE STEP CAPTION -->
-      <div class="step-narrative" id="stepNarrativeContainer">
-        <div class="narrative-label">Step explanation</div>
+      <div class="step-narrative">
         <div class="narrative-text" id="stepNarrativeText">Loading step data...</div>
       </div>
-
     </main>
   </div>
 
-  <!-- PERSISTENT BOTTOM TRANSPORT BAR -->
   <footer class="transport">
     <div class="transport-buttons">
       <button class="btn" id="btnReset">Reset</button>
@@ -1099,7 +446,7 @@
     </div>
 
     <div class="scrubber-zone">
-      <div class="scrubber-axis-bar" id="scrubberAxisBar">
+      <div class="scrubber-axis-bar">
         <input type="range" class="scrubber-slider" id="scrubber" min="0" max="0" value="0">
         <div class="scrubber-tick-overlay" id="scrubberTickOverlay"></div>
       </div>
@@ -1118,527 +465,517 @@
   </footer>
 
   <script>
-    // --- EMBEDDED FALLBACK TRACES & BASE64 FONTS ---
-    const EMBEDDED_TRACES = {};
+    const CATALOG = {
+      paging: [
+        {
+          id: "demo_13",
+          label: "13-access demo (7,0,1,2,...)",
+          items: [
+            { label: "FIFO replacer", path: "traces/paging_fifo_demo.json" },
+            { label: "LRU replacer", path: "traces/paging_lru_demo.json" },
+            { label: "Clock replacer", path: "traces/paging_clock_demo.json" },
+            { label: "Optimal replacer", path: "traces/paging_optimal_demo.json" }
+          ]
+        },
+        {
+          id: "adversarial_paging",
+          label: "Adversarial string (20 accesses)",
+          items: [
+            { label: "FIFO replacer (3 frames)", path: "traces/paging_adversarial_fifo.json" },
+            { label: "LRU replacer (3 frames)", path: "traces/paging_adversarial_lru.json" }
+          ]
+        }
+      ],
+      scheduler: [
+        {
+          id: "demo_small",
+          label: "4-job demo (SRTF)",
+          items: [
+            { label: "Heap scheduler", path: "traces/scheduler_heap_demo.json" },
+            { label: "Sorted list scheduler", path: "traces/scheduler_sorted_list_demo.json" },
+            { label: "AVL tree scheduler", path: "traces/scheduler_avl_demo.json" }
+          ]
+        },
+        {
+          id: "adversarial_sched",
+          label: "Convoy workload (8 jobs)",
+          items: [
+            { label: "Heap scheduler (SRTF)", path: "traces/scheduler_adversarial_sjf.json" },
+            { label: "Round-robin scheduler", path: "traces/scheduler_adversarial_rr.json" }
+          ]
+        }
+      ],
+      memory: [
+        {
+          id: "demo_frag",
+          label: "Fragmentation demo (1024 B)",
+          items: [
+            { label: "Free-list first-fit", path: "traces/allocator_firstfit_demo.json" },
+            { label: "Free-list best-fit", path: "traces/allocator_bestfit_demo.json" },
+            { label: "Buddy allocator", path: "traces/allocator_buddy_demo.json" },
+            { label: "Bitmap allocator", path: "traces/allocator_bitmap_demo.json" }
+          ]
+        },
+        {
+          id: "adversarial_alloc",
+          label: "Adversarial churn (20 ops)",
+          items: [
+            { label: "Free-list first-fit", path: "traces/allocator_adversarial_firstfit.json" },
+            { label: "Free-list best-fit", path: "traces/allocator_adversarial_bestfit.json" }
+          ]
+        }
+      ],
+      deadlock: [
+        {
+          id: "dining_philosophers",
+          label: "Dining philosophers (5 processes)",
+          items: [
+            { label: "Deadlocked order (AdjList)", path: "traces/deadlock_dining_philosophers_deadlocked.json" },
+            { label: "Resource hierarchy safe (AdjList)", path: "traces/deadlock_dining_philosophers_safe.json" }
+          ]
+        }
+      ]
+    };
 
-    function initEmbeddedFonts() {
-      if (window.DEMO_BUNDLE && window.DEMO_BUNDLE.fonts) {
-        const f = window.DEMO_BUNDLE.fonts;
-        let css = "";
-        if (f["Atkinson-Hyperlegible-Regular-102a.woff2"]) {
-          css += `@font-face {
-            font-family: "Atkinson Hyperlegible";
-            src: url("data:font/woff2;base64,${f["Atkinson-Hyperlegible-Regular-102a.woff2"]}") format("woff2");
-            font-weight: 400;
-            font-style: normal;
-            font-display: swap;
-          }\n`;
-        }
-        if (f["Atkinson-Hyperlegible-Bold-102a.woff2"]) {
-          css += `@font-face {
-            font-family: "Atkinson Hyperlegible";
-            src: url("data:font/woff2;base64,${f["Atkinson-Hyperlegible-Bold-102a.woff2"]}") format("woff2");
-            font-weight: 700;
-            font-style: normal;
-            font-display: swap;
-          }\n`;
-        }
-        if (f["JetBrainsMono-Regular.ttf"]) {
-          css += `@font-face {
-            font-family: "JetBrains Mono";
-            src: url("data:font/truetype;base64,${f["JetBrainsMono-Regular.ttf"]}") format("truetype");
-            font-weight: 400;
-            font-style: normal;
-            font-display: swap;
-          }\n`;
-        }
-        if (f["JetBrainsMono-Bold.ttf"]) {
-          css += `@font-face {
-            font-family: "JetBrains Mono";
-            src: url("data:font/truetype;base64,${f["JetBrainsMono-Bold.ttf"]}") format("truetype");
-            font-weight: 700;
-            font-style: normal;
-            font-display: swap;
-          }\n`;
-        }
-        if (css) {
-          const styleEl = document.createElement("style");
-          styleEl.id = "bundle-fonts-style";
-          styleEl.textContent = css;
-          document.head.appendChild(styleEl);
-        }
-      }
-    }
-
-    // --- INLINE SVG SHAPES FOR HIT AND FAULT ---
-    function getHitSvg(size = 14) {
-      return `<svg class="shape-marker shape-hit" width="${size}" height="${size}" viewBox="0 0 14 14" aria-hidden="true" style="display:inline-block;vertical-align:middle;"><rect x="1" y="1" width="12" height="12" fill="#1F8A70" rx="1"/></svg>`;
-    }
-
-    function getFaultSvg(size = 14) {
-      return `<svg class="shape-marker shape-fault" width="${size}" height="${size}" viewBox="0 0 14 14" aria-hidden="true" style="display:inline-block;vertical-align:middle;"><rect x="1" y="1" width="12" height="12" fill="none" stroke="#D1495B" stroke-width="2" rx="1"/><line x1="2.5" y1="2.5" x2="11.5" y2="11.5" stroke="#D1495B" stroke-width="2"/><line x1="11.5" y1="2.5" x2="2.5" y2="11.5" stroke="#D1495B" stroke-width="2"/></svg>`;
-    }
-
-    // --- APPLICATION STATE ---
+    const CUSTOM_TRACES = {};
     let activeTab = "paging";
-    let isCompareMode = false;
-    let currentStep = 0; // 0-based index internally, displayed 1-based in UI
+    let traceA = null;
+    let traceB = null;
+    let currentStep = 0;
     let isPlaying = false;
     let playTimer = null;
 
-    const store = {
-      paging: { a: null, b: null },
-      scheduler: { a: null, b: null },
-      memory: { a: null, b: null },
-      deadlock: { a: null, b: null },
-      worst_case: { a: null, b: null }
-    };
-
-    let parsedCsvStore = {
-      paging: [],
-      scheduler: [],
-      allocator: [],
-      deadlock: []
-    };
-    let mrcStore = [];
-    let opcountsStore = [];
-    let mrcMarkerF = 16;
-    let isDraggingMrcMarker = false;
-    let resultsChartInstance = null;
-
-    // --- GUIDED TOUR ENGINE (Phase 11 & Phase 12) ---
-    let isTourActive = false;
-    let currentTourIndex = 0;
-
-    const TOUR_STEPS = [
-      {
-        title: "Paging: FIFO frame replacement",
-        tab: "paging",
-        compare: false,
-        traceA: "traces/paging_fifo_demo.json",
-        step: 5, // Access 6 (1-indexed)
-        caption: "At access 6, page 3 is requested. FIFO evicts page 0 because it was the oldest loaded frame, even though page 0 will be referenced next."
-      },
-      {
-        title: "Paging: FIFO vs LRU divergence",
-        tab: "paging",
-        compare: true,
-        traceA: "traces/paging_fifo_demo.json",
-        traceB: "traces/paging_lru_demo.json",
-        step: 5, // Access 6 (1-indexed)
-        caption: "Access 6 is the first access where frame contents differ: FIFO evicted page 0, while LRU evicted page 1. As a consequence, on access 7 FIFO faults on page 0 while LRU hits."
-      },
-      {
-        title: "Paging: Clock second-chance algorithm",
-        tab: "paging",
-        compare: false,
-        traceA: "traces/paging_clock_demo.json",
-        step: 6,
-        caption: "Clock replacer sweeps reference bits in a circular queue, providing a low-overhead approximation of LRU with simple 1-bit flags."
-      },
-      {
-        title: "Paging: Bélády's optimal MIN baseline",
-        tab: "paging",
-        compare: false,
-        traceA: "traces/paging_optimal_demo.json",
-        step: 12,
-        caption: "Optimal algorithm peeks into future accesses to replace the page not needed for the longest future duration, achieving the minimum 9 faults."
-      },
-      {
-        title: "Adversarial: FIFO vs LRU gap",
-        tab: "worst_case",
-        scenario: "paging_fifo_lru",
-        step: 19,
-        caption: "Adversarial search crafts a reference string where FIFO incurs 12 page faults due to unmitigated recency blindness, while LRU retains active pages achieving 7 faults (5 fewer faults)."
-      },
-      {
-        title: "Adversarial: Belady's anomaly",
-        tab: "worst_case",
-        scenario: "paging_belady",
-        step: 11,
-        caption: "Belady's anomaly on FIFO: allocating 4 frames incurs 10 page faults, whereas allocating only 3 frames incurs 9 faults (1 fewer fault with less physical memory!)."
-      },
-      {
-        title: "Miss-Ratio Curve: Stack distance",
-        tab: "mrc",
-        caption: "Mattson's stack algorithm calculates the exact LRU miss and hit ratio for all frame counts (1 to 64) in a single pass, overlaid with empirical policy measurements."
-      },
-      {
-        title: "Trade-offs: Pareto frontier",
-        tab: "tradeoffs",
-        caption: "Hardware-independent cost analysis plotting total algorithmic operations per call against quality, highlighting non-dominated implementations on the Pareto frontier."
-      },
-      {
-        title: "Scheduler: Min-Heap SRTF dispatch",
-        tab: "scheduler",
-        compare: false,
-        traceA: "traces/scheduler_heap_demo.json",
-        step: 7,
-        caption: "Preemptive SRTF selects process with the shortest remaining burst time in logarithmic time using a binary min-heap."
-      },
-      {
-        title: "Scheduler: Heap vs AVL tree compare",
-        tab: "scheduler",
-        compare: true,
-        traceA: "traces/scheduler_heap_demo.json",
-        traceB: "traces/scheduler_avl_demo.json",
-        step: 13,
-        caption: "Both schedulers make identical dispatch choices, but the AVL tree guarantees strict logarithmic bounds for random insertions and deletions."
-      },
-      {
-        title: "Memory: Free-list first-fit fragmentation",
-        tab: "memory",
-        compare: false,
-        traceA: "traces/allocator_firstfit_demo.json",
-        step: 3,
-        caption: "Freeing an intermediate memory block leaves an isolated free hole, demonstrating external fragmentation in continuous memory."
-      },
-      {
-        title: "Memory: First-fit vs buddy compare",
-        tab: "memory",
-        compare: true,
-        traceA: "traces/allocator_firstfit_demo.json",
-        traceB: "traces/allocator_buddy_demo.json",
-        step: 4,
-        caption: "Buddy allocator allocates power-of-two chunks, incurring internal waste to achieve instantaneous bitwise buddy coalescing."
-      },
-      {
-        title: "Deadlock: Dining philosophers cycle",
-        tab: "deadlock",
-        compare: false,
-        traceA: "traces/deadlock_dining_philosophers_deadlocked.json",
-        step: 9,
-        caption: "All philosophers hold left forks and request right forks, producing a circular wait cycle detected by depth-first search."
-      },
-      {
-        title: "Deadlock: Resource hierarchy safety",
-        tab: "deadlock",
-        compare: false,
-        traceA: "traces/deadlock_dining_philosophers_safe.json",
-        step: 9,
-        caption: "An asymmetric resource acquisition ordering breaks the circular wait condition, allowing philosophers to dine safely."
-      },
-      {
-        title: "Results: Empirical benchmark sweeps",
-        tab: "results",
-        compare: false,
-        caption: "Interactive empirical benchmark charts showing multi-trial mean values and variance across parameterized workload sweeps."
+    function initEmbeddedFonts() {
+      if (!window.DEMO_BUNDLE || !window.DEMO_BUNDLE.fonts) return;
+      const f = window.DEMO_BUNDLE.fonts;
+      let css = "";
+      if (f["Atkinson-Hyperlegible-Regular-102a.woff2"]) {
+        css += `@font-face { font-family: "Atkinson Hyperlegible"; src: url("data:font/woff2;base64,${f["Atkinson-Hyperlegible-Regular-102a.woff2"]}") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }\n`;
       }
-    ];
-
-    // --- INITIALIZATION ---
-    window.addEventListener("DOMContentLoaded", () => {
-      initEmbeddedFonts();
-
-      if (window.DEMO_BUNDLE) {
-        if (window.DEMO_BUNDLE.traces) {
-          for (const [k, v] of Object.entries(window.DEMO_BUNDLE.traces)) {
-            EMBEDDED_TRACES[k] = v;
-            if (!k.startsWith("traces/")) {
-              EMBEDDED_TRACES["traces/" + k] = v;
-            }
-          }
-        }
-        if (window.DEMO_BUNDLE.csvs) {
-          for (const [csvName, csvStr] of Object.entries(window.DEMO_BUNDLE.csvs)) {
-            parseAndMergeCsvText(csvStr, csvName);
-          }
-        }
+      if (f["Atkinson-Hyperlegible-Bold-102a.woff2"]) {
+        css += `@font-face { font-family: "Atkinson Hyperlegible"; src: url("data:font/woff2;base64,${f["Atkinson-Hyperlegible-Bold-102a.woff2"]}") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }\n`;
       }
-
-      setupTabs();
-      setupEventListeners();
-      seedInitialTraces();
-      loadActiveTrace();
-
-      if (parsedCsvStore.paging.length === 0) {
-        seedSampleCsvData();
+      if (f["JetBrainsMono-Regular.ttf"]) {
+        css += `@font-face { font-family: "JetBrains Mono"; src: url("data:font/truetype;base64,${f["JetBrainsMono-Regular.ttf"]}") format("truetype"); font-weight: 400; font-style: normal; font-display: swap; }\n`;
       }
-      initResultsTab();
-    });
-
-    function seedInitialTraces() {
-      store.paging.a = EMBEDDED_TRACES["traces/paging_fifo_demo.json"];
-      store.paging.b = EMBEDDED_TRACES["traces/paging_lru_demo.json"];
-      store.scheduler.a = EMBEDDED_TRACES["traces/scheduler_heap_demo.json"];
-      store.scheduler.b = EMBEDDED_TRACES["traces/scheduler_sorted_list_demo.json"];
-      store.memory.a = EMBEDDED_TRACES["traces/allocator_firstfit_demo.json"];
-      store.memory.b = EMBEDDED_TRACES["traces/allocator_buddy_demo.json"];
-      store.deadlock.a = EMBEDDED_TRACES["traces/deadlock_dining_philosophers_deadlocked.json"];
-      store.deadlock.b = EMBEDDED_TRACES["traces/deadlock_dining_philosophers_safe.json"];
-      loadWorstCaseScenario("paging_fifo_lru");
+      if (f["JetBrainsMono-Bold.ttf"]) {
+        css += `@font-face { font-family: "JetBrains Mono"; src: url("data:font/truetype;base64,${f["JetBrainsMono-Bold.ttf"]}") format("truetype"); font-weight: 700; font-style: normal; font-display: swap; }\n`;
+      }
+      if (!css) return;
+      const styleEl = document.createElement("style");
+      styleEl.id = "bundle-fonts-style";
+      styleEl.textContent = css;
+      document.head.appendChild(styleEl);
     }
 
-    // --- NAVIGATION TABS ---
-    function setupTabs() {
-      const tabBtns = document.querySelectorAll(".rail-tab-btn");
-      tabBtns.forEach(btn => {
-        btn.addEventListener("click", () => {
-          pause();
-          tabBtns.forEach(b => b.classList.remove("active"));
-          btn.classList.add("active");
-
-          activeTab = btn.dataset.tab;
-          currentStep = 0;
-          updateStageVisibility();
-          loadActiveTrace();
-        });
-      });
+    function getHitSvg(size) {
+      return `<svg width="${size}" height="${size}" viewBox="0 0 14 14" aria-hidden="true" style="display:inline-block;vertical-align:middle;"><rect x="1" y="1" width="12" height="12" fill="#1F8A70" rx="1"/></svg>`;
     }
 
-    function updateStageVisibility() {
-      const isResults = (activeTab === "results");
-      const isDeadlock = (activeTab === "deadlock");
-      const isWorstCase = (activeTab === "worst_case");
-      const isMrc = (activeTab === "mrc");
-      const isTradeoffs = (activeTab === "tradeoffs");
-      const isTimingDiagram = (!isResults && !isMrc && !isTradeoffs);
-
-      // Sidebar rail groups
-      document.getElementById("railWorkloadGroup").style.display = (!isResults && !isWorstCase && !isMrc && !isTradeoffs) ? "flex" : "none";
-      document.getElementById("railCompareGroup").style.display = (!isResults && !isDeadlock && !isWorstCase && !isMrc && !isTradeoffs) ? "flex" : "none";
-      document.getElementById("railWorstCaseGroup").style.display = isWorstCase ? "flex" : "none";
-      document.getElementById("railMrcFilters").style.display = isMrc ? "flex" : "none";
-      document.getElementById("railTradeoffFilters").style.display = isTradeoffs ? "flex" : "none";
-      document.getElementById("railResultsFilters").style.display = isResults ? "flex" : "none";
-
-      // Main stage panels
-      document.getElementById("stepAxisContainer").style.display = (isTimingDiagram && !isDeadlock) ? "block" : "none";
-      document.getElementById("lanesStack").style.display = (isTimingDiagram && !isDeadlock) ? "flex" : "none";
-      document.getElementById("deadlockCanvasContainer").style.display = isDeadlock ? "flex" : "none";
-      document.getElementById("mrcContainer").style.display = isMrc ? "flex" : "none";
-      document.getElementById("tradeoffsContainer").style.display = isTradeoffs ? "flex" : "none";
-      document.getElementById("resultsContainer").style.display = isResults ? "flex" : "none";
-      document.getElementById("stepNarrativeContainer").style.display = isTimingDiagram ? "flex" : "none";
-      document.querySelector("footer.transport").style.display = isTimingDiagram ? "flex" : "none";
-
-      if (isWorstCase) {
-        isCompareMode = true;
-        document.getElementById("laneB").style.display = "flex";
-        document.getElementById("compareSelectB").style.display = "none";
-        const scenario = document.getElementById("worstCaseSelect").value || "paging_fifo_lru";
-        loadWorstCaseScenario(scenario);
-      } else if (isMrc) {
-        initMrcTab();
-      } else if (isTradeoffs) {
-        initTradeoffsTab();
-      } else if (isResults) {
-        updateResultsDropdowns();
-        updateResultsChart();
-      }
-    }
-
-    // --- EVENT LISTENERS ---
-    function setupEventListeners() {
-      const traceSelect = document.getElementById("traceSelect");
-      traceSelect.addEventListener("change", (e) => {
-        loadTraceFromPath(e.target.value);
-      });
-
-      const compareToggle = document.getElementById("compareToggle");
-      compareToggle.addEventListener("change", (e) => {
-        setCompareMode(e.target.checked);
-      });
-
-      const compareSelectB = document.getElementById("compareSelectB");
-      compareSelectB.addEventListener("change", (e) => {
-        loadCompareTraceB(e.target.value);
-      });
-
-      // Transport controls
-      document.getElementById("btnPlayPause").addEventListener("click", togglePlayPause);
-      document.getElementById("btnStepForward").addEventListener("click", () => { pause(); stepForward(); });
-      document.getElementById("btnStepBack").addEventListener("click", () => { pause(); stepBack(); });
-      document.getElementById("btnReset").addEventListener("click", () => { pause(); goToStep(0); });
-
-      const scrubber = document.getElementById("scrubber");
-      scrubber.addEventListener("input", (e) => {
-        pause();
-        goToStep(parseInt(e.target.value, 10));
-      });
-
-      // Keyboard navigation
-      window.addEventListener("keydown", (e) => {
-        if (e.target.tagName === "INPUT" || e.target.tagName === "SELECT") return;
-        if (e.code === "Space") { e.preventDefault(); togglePlayPause(); }
-        else if (e.code === "ArrowRight") { pause(); stepForward(); }
-        else if (e.code === "ArrowLeft") { pause(); stepBack(); }
-        else if (e.key === "r" || e.key === "R") { pause(); goToStep(0); }
-        else if (e.key === "Escape" && isTourActive) { exitTour(); }
-      });
-
-      // File upload
-      document.getElementById("btnUpload").addEventListener("click", () => document.getElementById("filePicker").click());
-      document.getElementById("filePicker").addEventListener("change", handleFileUpload);
-
-      // Tour controls
-      document.getElementById("btnTour").addEventListener("click", startTour);
-      document.getElementById("tourPrevBtn").addEventListener("click", prevTourStep);
-      document.getElementById("tourNextBtn").addEventListener("click", nextTourStep);
-      document.getElementById("tourPlayBtn").addEventListener("click", toggleTourPlay);
-      document.getElementById("tourExitBtn").addEventListener("click", exitTour);
-
-      // Worst case dropdown
-      document.getElementById("worstCaseSelect").addEventListener("change", (e) => {
-        loadWorstCaseScenario(e.target.value);
-      });
-
-      // Miss-ratio curve controls
-      document.getElementById("mrcWorkloadSelect").addEventListener("change", renderMrcChart);
-      document.getElementById("mrcMetricSelect").addEventListener("change", renderMrcChart);
-      document.getElementById("mrcFrameSlider").addEventListener("input", (e) => {
-        mrcMarkerF = parseInt(e.target.value, 10);
-        document.getElementById("mrcFrameLabel").textContent = mrcMarkerF;
-        renderMrcChart();
-      });
-      setupMrcCanvasDragging();
-
-      // Trade-offs controls
-      document.getElementById("tradeoffCompSelect").addEventListener("change", () => {
-        updateTradeoffsDropdown();
-        renderTradeoffsChart();
-      });
-      document.getElementById("tradeoffWorkloadSelect").addEventListener("change", renderTradeoffsChart);
-
-      // Results dropdowns
-      document.getElementById("resComponentSelect").addEventListener("change", () => {
-        updateResultsDropdowns();
-        updateResultsChart();
-      });
-      document.getElementById("resWorkloadSelect").addEventListener("change", updateResultsChart);
-      document.getElementById("resMetricSelect").addEventListener("change", updateResultsChart);
-      document.getElementById("resChartTypeSelect").addEventListener("change", updateResultsChart);
-    }
-
-    // --- TRACE LOADING ---
-    async function loadTraceFromPath(path) {
-      pause();
-      try {
-        let data = resolveTrace(path);
-        if (!data && window.location.protocol !== "file:") {
-          const resp = await fetch(path);
-          if (resp.ok) data = await resp.json();
-        }
-        if (!data) throw new Error("Trace file not found. Run scripts/make_demo.sh and reload.");
-        handleLoadedData(data);
-      } catch (err) {
-        alert(err.message);
-      }
+    function getFaultSvg(size) {
+      return `<svg width="${size}" height="${size}" viewBox="0 0 14 14" aria-hidden="true" style="display:inline-block;vertical-align:middle;"><rect x="1" y="1" width="12" height="12" fill="none" stroke="#D1495B" stroke-width="2" rx="1"/><line x1="2.5" y1="2.5" x2="11.5" y2="11.5" stroke="#D1495B" stroke-width="2"/><line x1="11.5" y1="2.5" x2="2.5" y2="11.5" stroke="#D1495B" stroke-width="2"/></svg>`;
     }
 
     function resolveTrace(path) {
       if (!path) return null;
-      if (window.DEMO_BUNDLE && window.DEMO_BUNDLE.traces) {
-        if (window.DEMO_BUNDLE.traces[path]) return window.DEMO_BUNDLE.traces[path];
-        const base = path.replace(/^traces\//, "");
-        if (window.DEMO_BUNDLE.traces[base]) return window.DEMO_BUNDLE.traces[base];
-      }
-      return EMBEDDED_TRACES[path] || null;
+      if (CUSTOM_TRACES[path]) return CUSTOM_TRACES[path];
+      if (!window.DEMO_BUNDLE || !window.DEMO_BUNDLE.traces) return null;
+      if (window.DEMO_BUNDLE.traces[path]) return window.DEMO_BUNDLE.traces[path];
+      const base = path.replace(/^traces\//, "");
+      return window.DEMO_BUNDLE.traces[base] || null;
     }
 
-    function handleFileUpload(e) {
-      const file = e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = (event) => {
-        try {
-          const data = JSON.parse(event.target.result);
-          handleLoadedData(data);
-        } catch (err) {
-          alert("Could not parse trace JSON: " + err.message);
-        }
-      };
-      reader.readAsText(file);
-    }
-
-    function handleLoadedData(data) {
+    function selectTab(tab) {
       pause();
-      if (!data.component) {
-        alert("Invalid trace JSON: missing component header");
-        return;
-      }
-      const comp = data.component;
-      store[comp].a = data;
-
-      const tabBtn = document.querySelector(`.rail-tab-btn[data-tab="${comp}"]`);
-      if (tabBtn) tabBtn.click();
-      else {
-        activeTab = comp;
-        updateStageVisibility();
-        loadActiveTrace();
-      }
+      activeTab = tab;
+      currentStep = 0;
+      document.querySelectorAll(".rail-tab-btn").forEach(b => {
+        b.classList.toggle("active", b.dataset.tab === tab);
+      });
+      populateWorkloadSelect();
+      loadSelectedTraces();
     }
 
-    function loadCompareTraceB(path) {
-      const data = resolveTrace(path);
-      if (data) {
-        store[activeTab].b = data;
-        renderTimingView();
-      }
-    }
-
-    function setCompareMode(active) {
-      isCompareMode = active;
-      const laneB = document.getElementById("laneB");
-      const compareSelectB = document.getElementById("compareSelectB");
-
-      if (isCompareMode) {
-        laneB.style.display = "flex";
-        compareSelectB.style.display = "block";
-        populateCompareSelectB();
-      } else {
-        laneB.style.display = "none";
-        compareSelectB.style.display = "none";
-      }
-      renderTimingView();
-    }
-
-    function populateCompareSelectB() {
-      const sel = document.getElementById("compareSelectB");
+    function populateWorkloadSelect() {
+      const sel = document.getElementById("workloadSelect");
       sel.innerHTML = "";
-      if (activeTab === "paging") {
-        sel.add(new Option("LRU replacer", "traces/paging_lru_demo.json"));
-        sel.add(new Option("Clock replacer", "traces/paging_clock_demo.json"));
-        sel.add(new Option("Optimal replacer", "traces/paging_optimal_demo.json"));
-        sel.add(new Option("FIFO replacer", "traces/paging_fifo_demo.json"));
-        sel.value = "traces/paging_lru_demo.json";
-        store.paging.b = resolveTrace("traces/paging_lru_demo.json");
-      } else if (activeTab === "scheduler") {
-        sel.add(new Option("Sorted list scheduler", "traces/scheduler_sorted_list_demo.json"));
-        sel.add(new Option("AVL tree scheduler", "traces/scheduler_avl_demo.json"));
-        sel.add(new Option("Heap scheduler", "traces/scheduler_heap_demo.json"));
-        sel.value = "traces/scheduler_sorted_list_demo.json";
-        store.scheduler.b = resolveTrace("traces/scheduler_sorted_list_demo.json");
-      } else if (activeTab === "memory") {
-        sel.add(new Option("Buddy allocator", "traces/allocator_buddy_demo.json"));
-        sel.add(new Option("Best-fit allocator", "traces/allocator_bestfit_demo.json"));
-        sel.add(new Option("Bitmap allocator", "traces/allocator_bitmap_demo.json"));
-        sel.add(new Option("First-fit allocator", "traces/allocator_firstfit_demo.json"));
-        sel.value = "traces/allocator_buddy_demo.json";
-        store.memory.b = resolveTrace("traces/allocator_buddy_demo.json");
-      }
+      (CATALOG[activeTab] || []).forEach(w => sel.add(new Option(w.label, w.id)));
+      populateImplSelects();
     }
 
-    function loadActiveTrace() {
-      const dataA = store[activeTab] ? store[activeTab].a : null;
-      if (!dataA) return;
+    function getActiveWorkloadEntry() {
+      const wId = document.getElementById("workloadSelect").value;
+      const list = CATALOG[activeTab] || [];
+      return list.find(w => w.id === wId) || list[0];
+    }
 
+    function populateImplSelects() {
+      const wkl = getActiveWorkloadEntry();
+      const selA = document.getElementById("implASelect");
+      const selB = document.getElementById("implBSelect");
+      selA.innerHTML = "";
+      selB.innerHTML = "";
+      if (!wkl) return;
+
+      wkl.items.forEach(item => {
+        selA.add(new Option(item.label, item.path));
+        selB.add(new Option(item.label, item.path));
+      });
+      if (wkl.items.length > 1) selB.selectedIndex = 1;
+    }
+
+    function loadSelectedTraces() {
+      const pathA = document.getElementById("implASelect").value;
+      const pathB = document.getElementById("implBSelect").value;
+      traceA = resolveTrace(pathA);
+      traceB = resolveTrace(pathB);
       currentStep = 0;
       updateScrubberTicks();
-      renderTimingView();
+      renderView();
     }
 
-    function getActiveLength() {
-      const dataA = store[activeTab] ? store[activeTab].a : null;
-      if (!dataA) return 0;
-      if (dataA.steps) return dataA.steps.length;
-      if (dataA.ticks) return dataA.ticks.length;
+    function getTraceLength() {
+      if (!traceA) return 0;
+      if (traceA.steps) return traceA.steps.length;
+      if (traceA.ticks) return traceA.ticks.length;
       return 0;
     }
 
-    // --- TIMING DIAGRAM RENDERING DISPATCHER ---
-    function renderTimingView() {
-      const len = getActiveLength();
+    function computeFirstDivergence() {
+      if (!traceA || !traceB) return null;
+      if (activeTab === "paging" && traceA.steps && traceB.steps) {
+        const n = Math.min(traceA.steps.length, traceB.steps.length);
+        for (let i = 0; i < n; ++i) {
+          const a = [...(traceA.steps[i].frames || [])].sort();
+          const b = [...(traceB.steps[i].frames || [])].sort();
+          if (JSON.stringify(a) !== JSON.stringify(b)) return i + 1;
+        }
+      } else if (activeTab === "scheduler" && traceA.ticks && traceB.ticks) {
+        const n = Math.min(traceA.ticks.length, traceB.ticks.length);
+        for (let i = 0; i < n; ++i) {
+          if (traceA.ticks[i].running_pid !== traceB.ticks[i].running_pid) return i + 1;
+        }
+      } else if (activeTab === "memory" && traceA.steps && traceB.steps) {
+        const n = Math.min(traceA.steps.length, traceB.steps.length);
+        for (let i = 0; i < n; ++i) {
+          if (traceA.steps[i].offset !== traceB.steps[i].offset || traceA.steps[i].success !== traceB.steps[i].success) {
+            return i + 1;
+          }
+        }
+      } else if (activeTab === "deadlock" && traceA.steps && traceB.steps) {
+        const n = Math.min(traceA.steps.length, traceB.steps.length);
+        for (let i = 0; i < n; ++i) {
+          if (JSON.stringify(traceA.steps[i].edges) !== JSON.stringify(traceB.steps[i].edges) ||
+              JSON.stringify(traceA.steps[i].cycle) !== JSON.stringify(traceB.steps[i].cycle)) {
+            return i + 1;
+          }
+        }
+      }
+      return null;
+    }
+
+    function getStepNoun() {
+      if (activeTab === "scheduler") return "Tick";
+      if (activeTab === "memory") return "Step";
+      if (activeTab === "deadlock") return "Step";
+      return "Access";
+    }
+
+    function createAxisNode(index, divergenceStep) {
+      const node = document.createElement("div");
+      node.className = "axis-node" + (index === currentStep ? " active" : "");
+      if (divergenceStep === index + 1) node.classList.add("divergence-node");
+
+      const numSpan = document.createElement("span");
+      numSpan.className = "axis-node-num";
+      numSpan.textContent = index + 1;
+      node.appendChild(numSpan);
+
+      const valSpan = document.createElement("span");
+      valSpan.className = "axis-node-val";
+
+      if (activeTab === "paging" && traceA.steps[index]) {
+        valSpan.textContent = traceA.steps[index].page;
+        node.appendChild(valSpan);
+        const mSpan = document.createElement("span");
+        mSpan.className = "axis-node-marker";
+        mSpan.innerHTML = traceA.steps[index].hit ? getHitSvg(13) : getFaultSvg(13);
+        node.appendChild(mSpan);
+      } else if (activeTab === "scheduler" && traceA.ticks[index]) {
+        const pid = traceA.ticks[index].running_pid;
+        valSpan.textContent = pid !== null ? `P${pid}` : "—";
+        node.appendChild(valSpan);
+      } else if (activeTab === "memory" && traceA.steps[index]) {
+        valSpan.textContent = traceA.steps[index].op === "alloc" ? "A" : "F";
+        node.appendChild(valSpan);
+      } else if (activeTab === "deadlock" && traceA.steps[index]) {
+        const st = traceA.steps[index];
+        valSpan.textContent = (st.cycle && st.cycle.length > 0) ? "!" : `E${(st.edges || []).length}`;
+        node.appendChild(valSpan);
+      }
+
+      node.addEventListener("click", () => { pause(); goToStep(index); });
+      return node;
+    }
+
+    function renderStepAxis(totalSteps, divergenceStep) {
+      const axisTape = document.getElementById("axisTape");
+      axisTape.innerHTML = "";
+      const noun = getStepNoun();
+      document.getElementById("axisLabel").textContent = `${noun} sequence (1 to ${totalSteps})`;
+
+      const divBadge = document.getElementById("divergenceCallout");
+      if (divergenceStep !== null) {
+        divBadge.style.display = "inline-block";
+        divBadge.textContent = `First divergence at ${noun.toLowerCase()} ${divergenceStep}`;
+      } else {
+        divBadge.style.display = "none";
+      }
+
+      for (let i = 0; i < totalSteps; ++i) {
+        axisTape.appendChild(createAxisNode(i, divergenceStep));
+      }
+    }
+
+    function renderPagingLane(contentId, nameId, metricsId, data) {
+      const idx = Math.min(currentStep, data.steps.length - 1);
+      const step = data.steps[idx];
+      const cap = (data.summary && data.summary.capacity) ? data.summary.capacity : 3;
+      let faults = 0;
+      for (let i = 0; i <= idx; ++i) {
+        if (!data.steps[i].hit) faults++;
+      }
+      document.getElementById(nameId).textContent = data.implementation;
+      document.getElementById(metricsId).textContent = `Faults: ${faults} | Capacity: ${cap}`;
+
+      const container = document.getElementById(contentId);
+      container.innerHTML = "";
+      const row = document.createElement("div");
+      row.className = "frames-row";
+      const frames = step.frames || [];
+      const prevFrames = idx > 0 ? (data.steps[idx - 1].frames || []) : [];
+
+      for (let f = 0; f < cap; ++f) {
+        const box = document.createElement("div");
+        box.className = "frame-box";
+        box.innerHTML = `<div class="frame-idx">Frame ${f}</div>`;
+        const val = document.createElement("div");
+        val.className = "frame-page";
+        if (f < frames.length) {
+          box.classList.add("occupied");
+          val.textContent = frames[f];
+          if (frames[f] === step.page && prevFrames[f] !== frames[f]) box.classList.add("updated");
+        } else {
+          val.textContent = "—";
+        }
+        box.appendChild(val);
+        row.appendChild(box);
+      }
+
+      const badge = document.createElement("div");
+      badge.className = "eviction-indicator";
+      badge.style.background = step.hit ? "#E6F4EA" : "#FEE2E2";
+      badge.style.borderColor = step.hit ? "#1F8A70" : "#D1495B";
+      badge.style.color = step.hit ? "#134E4A" : "#7F1D1D";
+      badge.innerHTML = step.hit ? `${getHitSvg(14)} <span>Page ${step.page} hit</span>` : `${getFaultSvg(14)} <span>Page ${step.page} fault</span>`;
+      row.appendChild(badge);
+
+      if (step.evicted !== null && step.evicted !== undefined) {
+        const ev = document.createElement("div");
+        ev.className = "eviction-indicator";
+        ev.textContent = `Evicted page ${step.evicted}`;
+        row.appendChild(ev);
+      }
+      container.appendChild(row);
+      return faults;
+    }
+
+    function renderSchedulerLane(contentId, nameId, metricsId, data) {
+      const idx = Math.min(currentStep, data.ticks.length - 1);
+      document.getElementById(nameId).textContent = data.implementation;
+      document.getElementById(metricsId).textContent = `Context switches: ${data.summary.context_switches || 0}`;
+
+      const container = document.getElementById(contentId);
+      container.innerHTML = "";
+      const gantt = document.createElement("div");
+      gantt.className = "gantt-chart";
+
+      for (let i = 0; i <= idx; ++i) {
+        const t = data.ticks[i];
+        const block = document.createElement("div");
+        block.className = "gantt-block";
+        if (i === idx) block.classList.add("changed");
+        if (t.running_pid !== null) {
+          block.textContent = `P${t.running_pid}`;
+          block.classList.add(`p${((t.running_pid - 1) % 6) + 1}`);
+          if (t.running_pid > 6) block.classList.add("hatched");
+        } else {
+          block.classList.add("idle");
+          block.textContent = "—";
+        }
+        gantt.appendChild(block);
+      }
+      container.appendChild(gantt);
+
+      const qBar = document.createElement("div");
+      qBar.className = "ready-queue-bar";
+      qBar.innerHTML = "<span>Ready queue:</span>";
+      const rq = data.ticks[idx].ready_queue || [];
+      if (rq.length === 0) {
+        qBar.innerHTML += "<span>Empty</span>";
+      } else {
+        rq.forEach(pid => {
+          const pill = document.createElement("span");
+          pill.className = "queue-pill";
+          pill.textContent = `P${pid}`;
+          qBar.appendChild(pill);
+        });
+      }
+      container.appendChild(qBar);
+
+      if (data.processes && data.processes.length > 0) {
+        const table = document.createElement("table");
+        table.className = "proc-table";
+        table.innerHTML = `
+          <thead><tr><th>Process</th><th>Arrival</th><th>Burst</th><th>Start</th><th>Finish</th><th>Waiting</th><th>Turnaround</th></tr></thead>
+          <tbody>${data.processes.map(p => `<tr><td><strong>P${p.pid}</strong></td><td>${p.arrival}</td><td>${p.burst}</td><td>${p.start}</td><td>${p.finish}</td><td>${p.waiting}</td><td>${p.turnaround}</td></tr>`).join("")}</tbody>
+        `;
+        container.appendChild(table);
+      }
+    }
+
+    function renderMemoryLane(contentId, nameId, metricsId, data) {
+      const idx = Math.min(currentStep, data.steps.length - 1);
+      const step = data.steps[idx];
+      const total = (data.summary && data.summary.total) ? data.summary.total : 1024;
+      const blocks = step.blocks || [];
+
+      let used = 0, freeTotal = 0, maxFree = 0;
+      blocks.forEach(b => {
+        if (b.used) used += b.size;
+        else {
+          freeTotal += b.size;
+          if (b.size > maxFree) maxFree = b.size;
+        }
+      });
+      const frag = freeTotal > 0 ? (1.0 - maxFree / freeTotal) * 100 : 0;
+
+      document.getElementById(nameId).textContent = data.implementation;
+      document.getElementById(metricsId).textContent = `Ext frag: ${frag.toFixed(1)}%`;
+
+      const container = document.getElementById(contentId);
+      container.innerHTML = "";
+      const bar = document.createElement("div");
+      bar.className = "ram-bar-container";
+      blocks.forEach(b => {
+        const seg = document.createElement("div");
+        seg.className = "ram-segment " + (b.used ? "used" : "free");
+        seg.style.left = `${(b.offset / total) * 100}%`;
+        seg.style.width = `${Math.max((b.size / total) * 100, 0.4)}%`;
+        seg.title = `${b.used ? "Allocated" : "Free"}: [${b.offset}, ${b.offset + b.size}) (${b.size} B)`;
+        if (step.offset === b.offset) seg.classList.add("changed");
+        bar.appendChild(seg);
+      });
+      container.appendChild(bar);
+
+      const metrics = document.createElement("div");
+      metrics.className = "ram-metrics-row";
+      metrics.innerHTML = `
+        <div>In use: <span class="ram-metric-val">${used} B</span></div>
+        <div>Free total: <span class="ram-metric-val">${freeTotal} B</span></div>
+        <div>External fragmentation: <span class="ram-metric-val">${frag.toFixed(1)}%</span></div>
+      `;
+      container.appendChild(metrics);
+    }
+
+    function buildDeadlockSvg(step, prevStep) {
+      const nodes = step.nodes || [];
+      const edges = step.edges || [];
+      const prevEdgeCount = prevStep && prevStep.edges ? prevStep.edges.length : 0;
+      const cycle = step.cycle || [];
+      const cx = 190, cy = 150, rProc = 110, rRes = 56;
+      const procs = nodes.filter(n => n.type === "process");
+      const ress = nodes.filter(n => n.type === "resource");
+      const pos = {};
+
+      procs.forEach((n, i) => {
+        const a = (i / Math.max(procs.length, 1)) * 2 * Math.PI - Math.PI / 2;
+        pos[`p_${n.id}`] = { x: cx + rProc * Math.cos(a), y: cy + rProc * Math.sin(a) };
+      });
+      ress.forEach((n, i) => {
+        const a = (i / Math.max(ress.length, 1)) * 2 * Math.PI - Math.PI / 2 + Math.PI / Math.max(ress.length, 1);
+        pos[`r_${n.id}`] = { x: cx + rRes * Math.cos(a), y: cy + rRes * Math.sin(a) };
+      });
+
+      let svg = `<svg class="deadlock-svg" width="380" height="300" viewBox="0 0 380 300" aria-label="Resource allocation graph">`;
+      edges.forEach((e, idx) => {
+        const p1 = e.kind === "request" ? pos[`p_${e.from}`] : pos[`r_${e.from}`];
+        const p2 = e.kind === "request" ? pos[`r_${e.to}`] : pos[`p_${e.to}`];
+        if (!p1 || !p2) return;
+        const inCycle = cycle.length > 0 && ((e.kind === "request" && cycle.includes(e.from)) || (e.kind === "assignment" && cycle.includes(e.to)));
+        const col = inCycle ? "#D1495B" : (e.kind === "assignment" ? "#1F8A70" : "#1D4ED8");
+        const dash = (e.kind === "request" && !inCycle) ? 'stroke-dasharray="4 4"' : "";
+        const ang = Math.atan2(p2.y - p1.y, p2.x - p1.x);
+        const ax = p2.x - 16 * Math.cos(ang);
+        const ay = p2.y - 16 * Math.sin(ang);
+        const cls = idx >= prevEdgeCount ? 'class="dl-edge-changed"' : "";
+        svg += `<g ${cls}><line x1="${p1.x.toFixed(1)}" y1="${p1.y.toFixed(1)}" x2="${ax.toFixed(1)}" y2="${ay.toFixed(1)}" stroke="${col}" stroke-width="${inCycle ? 3 : 2}" ${dash}/>`;
+        svg += `<polygon points="${p2.x.toFixed(1)},${p2.y.toFixed(1)} ${(ax - 5 * Math.sin(ang)).toFixed(1)},${(ay + 5 * Math.cos(ang)).toFixed(1)} ${(ax + 5 * Math.sin(ang)).toFixed(1)},${(ay - 5 * Math.cos(ang)).toFixed(1)}" fill="${col}"/></g>`;
+      });
+
+      ress.forEach(n => {
+        const p = pos[`r_${n.id}`];
+        svg += `<rect x="${(p.x - 12).toFixed(1)}" y="${(p.y - 12).toFixed(1)}" width="24" height="24" fill="#E4E7EB" stroke="#3E4C59" stroke-width="2" rx="2"/>`;
+        svg += `<text x="${p.x.toFixed(1)}" y="${(p.y + 4).toFixed(1)}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#1F2933">R${n.id}</text>`;
+      });
+
+      procs.forEach(n => {
+        const p = pos[`p_${n.id}`];
+        const inC = cycle.includes(n.id);
+        svg += `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="15" fill="${inC ? "#FEE2E2" : "#FFFFFF"}" stroke="${inC ? "#D1495B" : "#1D4ED8"}" stroke-width="${inC ? 3 : 2}"/>`;
+        svg += `<text x="${p.x.toFixed(1)}" y="${(p.y + 4).toFixed(1)}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="${inC ? "#D1495B" : "#1F2933"}">P${n.id}</text>`;
+      });
+      return svg + `</svg>`;
+    }
+
+    function renderDeadlockLane(contentId, nameId, metricsId, data) {
+      const idx = Math.min(currentStep, data.steps.length - 1);
+      const step = data.steps[idx];
+      const prev = idx > 0 ? data.steps[idx - 1] : null;
+      const inCycle = step.cycle && step.cycle.length > 0;
+
+      document.getElementById(nameId).textContent = `${data.implementation} (${data.workload})`;
+      document.getElementById(metricsId).textContent = inCycle ? `Cycle: [${step.cycle.map(p => "P" + p).join(", ")}]` : "Acyclic (safe)";
+
+      const container = document.getElementById(contentId);
+      container.innerHTML = `<div class="deadlock-svg-wrap">${buildDeadlockSvg(step, prev)}</div>`;
+    }
+
+    function renderStepCaption(divergenceStep) {
+      let msg = "";
+      if (activeTab === "paging") {
+        const sA = traceA.steps[currentStep];
+        msg = (currentStep === 5 && traceB && traceA.implementation === "FIFO" && traceB.implementation === "LRU")
+          ? "Access 6: FIFO evicted page 0 even though it was just used, so it faults on page 0 next; LRU evicted page 1."
+          : (sA.reason || `Access ${currentStep + 1}: page ${sA.page} referenced (${sA.hit ? "hit" : "fault"}).`);
+      } else if (activeTab === "scheduler") {
+        const tA = traceA.ticks[currentStep];
+        msg = tA.reason || tA.event || `Tick ${currentStep + 1}: ${tA.running_pid !== null ? `P${tA.running_pid} running` : "CPU idle"}.`;
+      } else if (activeTab === "memory") {
+        const sA = traceA.steps[currentStep];
+        msg = sA.reason || `Step ${currentStep + 1}: ${sA.op} ${sA.requested_size} B at offset ${sA.offset}.`;
+      } else if (activeTab === "deadlock") {
+        const sA = traceA.steps[Math.min(currentStep, traceA.steps.length - 1)];
+        msg = sA.reason || sA.event || `Step ${currentStep + 1}: graph updated.`;
+      }
+      if (divergenceStep !== null && currentStep + 1 === divergenceStep && activeTab !== "paging") {
+        msg += ` (First divergence with ${traceB.implementation}.)`;
+      }
+      document.getElementById("stepNarrativeText").textContent = msg;
+    }
+
+    function renderView() {
+      const len = getTraceLength();
       if (len === 0) return;
       if (currentStep >= len) currentStep = len - 1;
       if (currentStep < 0) currentStep = 0;
@@ -1646,597 +983,73 @@
       const scrubber = document.getElementById("scrubber");
       scrubber.max = len - 1;
       scrubber.value = currentStep;
+      document.getElementById("transportMeta").textContent = `${getStepNoun()} ${currentStep + 1} of ${len}`;
 
-      // Update transport meta with 1-based numbering
-      const dataA = store[activeTab] ? store[activeTab].a : null;
-      const comp = (activeTab === "worst_case" && dataA) ? dataA.component : activeTab;
-      const labelType = (comp === "scheduler") ? "Tick" : ((comp === "allocator" || comp === "memory") ? "Step" : "Access");
-      document.getElementById("transportMeta").textContent = `${labelType} ${currentStep + 1} of ${len}`;
+      const titles = {
+        paging: "Paging subsystem timing diagram",
+        scheduler: "Scheduler subsystem timing diagram",
+        memory: "Memory allocator timing diagram",
+        deadlock: "Deadlock detection timing diagram"
+      };
+      document.getElementById("stageTitle").textContent = titles[activeTab];
 
-      // Update axis tape
-      renderStepAxis(len);
+      const divergenceStep = computeFirstDivergence();
+      renderStepAxis(len, divergenceStep);
 
-      // Render tab-specific view
-      if (activeTab === "worst_case") {
-        renderWorstCaseTiming();
-      } else if (activeTab === "paging") {
-        renderPagingTiming();
+      const hasB = Boolean(traceB);
+      document.getElementById("laneB").style.display = hasB ? "flex" : "none";
+      const diffEl = document.getElementById("stageRunningDiff");
+
+      if (activeTab === "paging") {
+        const fA = renderPagingLane("laneContentA", "laneNameA", "laneMetricsA", traceA);
+        if (hasB) {
+          const fB = renderPagingLane("laneContentB", "laneNameB", "laneMetricsB", traceB);
+          const diff = fA - fB;
+          diffEl.textContent = diff === 0 ? "Equal fault count" : (diff > 0 ? `${traceB.implementation}: ${diff} fewer fault${diff > 1 ? "s" : ""}` : `${traceA.implementation}: ${Math.abs(diff)} fewer fault${Math.abs(diff) > 1 ? "s" : ""}`);
+        } else diffEl.textContent = "";
       } else if (activeTab === "scheduler") {
-        renderSchedulerTiming();
+        renderSchedulerLane("laneContentA", "laneNameA", "laneMetricsA", traceA);
+        if (hasB) renderSchedulerLane("laneContentB", "laneNameB", "laneMetricsB", traceB);
+        diffEl.textContent = "";
       } else if (activeTab === "memory") {
-        renderMemoryTiming();
+        renderMemoryLane("laneContentA", "laneNameA", "laneMetricsA", traceA);
+        if (hasB) renderMemoryLane("laneContentB", "laneNameB", "laneMetricsB", traceB);
+        diffEl.textContent = "";
       } else if (activeTab === "deadlock") {
-        renderDeadlockView();
+        renderDeadlockLane("laneContentA", "laneNameA", "laneMetricsA", traceA);
+        if (hasB) renderDeadlockLane("laneContentB", "laneNameB", "laneMetricsB", traceB);
+        diffEl.textContent = "";
       }
+
+      renderStepCaption(divergenceStep);
     }
 
-    // --- SHARED HORIZONTAL STEP AXIS (1-BASED NUMBERING) ---
-    function renderStepAxis(totalSteps) {
-      const axisTape = document.getElementById("axisTape");
-      axisTape.innerHTML = "";
-
-      const dataA = store[activeTab] ? store[activeTab].a : null;
-      const dataB = (isCompareMode && store[activeTab]) ? store[activeTab].b : null;
-      if (!dataA) return;
-
-      const comp = (activeTab === "worst_case") ? dataA.component : activeTab;
-
-      // Compute first divergence access dynamically if in compare mode
-      let divergenceAccess = null;
-      if (dataB) {
-        if (comp === "paging" && dataA.steps && dataB.steps) {
-          for (let i = 0; i < Math.min(dataA.steps.length, dataB.steps.length); ++i) {
-            const setA = [...(dataA.steps[i].frames || [])].sort();
-            const setB = [...(dataB.steps[i].frames || [])].sort();
-            if (JSON.stringify(setA) !== JSON.stringify(setB)) {
-              divergenceAccess = i + 1; // 1-based
-              break;
-            }
-          }
-        } else if ((comp === "allocator" || comp === "memory") && dataA.steps && dataB.steps) {
-          for (let i = 0; i < Math.min(dataA.steps.length, dataB.steps.length); ++i) {
-            if (dataA.steps[i].offset !== dataB.steps[i].offset || dataA.steps[i].success !== dataB.steps[i].success) {
-              divergenceAccess = i + 1;
-              break;
-            }
-          }
-        } else if (comp === "scheduler" && dataA.ticks && dataB.ticks) {
-          for (let i = 0; i < Math.min(dataA.ticks.length, dataB.ticks.length); ++i) {
-            if (dataA.ticks[i].running_pid !== dataB.ticks[i].running_pid) {
-              divergenceAccess = i + 1;
-              break;
-            }
-          }
-        }
-      }
-
-      const divBadge = document.getElementById("divergenceCallout");
-      if (divergenceAccess !== null) {
-        divBadge.style.display = "inline-block";
-        const labelType = (comp === "scheduler") ? "tick" : "access";
-        divBadge.textContent = `First divergence at ${labelType} ${divergenceAccess}`;
-      } else {
-        divBadge.style.display = "none";
-      }
-
-      const labelType = (comp === "scheduler") ? "Tick" : ((comp === "allocator" || comp === "memory") ? "Step" : "Access");
-      document.getElementById("axisLabel").textContent = `${labelType} sequence (1 to ${totalSteps})`;
-
-      for (let i = 0; i < totalSteps; ++i) {
-        const node = document.createElement("div");
-        node.className = "axis-node" + (i === currentStep ? " active" : "");
-        if (divergenceAccess === (i + 1)) {
-          node.classList.add("divergence-node");
-          node.title = `${labelType} ${i + 1}: first divergence between implementations`;
-        }
-
-        // 1-based step coordinate
-        const numSpan = document.createElement("span");
-        numSpan.className = "axis-node-num";
-        numSpan.textContent = (i + 1);
-        node.appendChild(numSpan);
-
-        if (comp === "paging" && dataA.steps && dataA.steps[i]) {
-          const valSpan = document.createElement("span");
-          valSpan.className = "axis-node-val";
-          valSpan.textContent = dataA.steps[i].page;
-          node.appendChild(valSpan);
-
-          const mSpan = document.createElement("span");
-          mSpan.className = "axis-node-marker";
-          mSpan.innerHTML = dataA.steps[i].hit ? getHitSvg(13) : getFaultSvg(13);
-          mSpan.title = dataA.steps[i].hit ? "Hit" : "Fault";
-          node.appendChild(mSpan);
-        } else if (comp === "scheduler" && dataA.ticks && dataA.ticks[i]) {
-          const valSpan = document.createElement("span");
-          valSpan.className = "axis-node-val";
-          const pid = dataA.ticks[i].running_pid;
-          valSpan.textContent = pid !== null ? `P${pid}` : "—";
-          node.appendChild(valSpan);
-        } else if ((comp === "memory" || comp === "allocator") && dataA.steps && dataA.steps[i]) {
-          const valSpan = document.createElement("span");
-          valSpan.className = "axis-node-val";
-          valSpan.textContent = dataA.steps[i].op === "alloc" ? "A" : "F";
-          node.appendChild(valSpan);
-        }
-
-        node.addEventListener("click", () => {
-          pause();
-          goToStep(i);
-        });
-
-        axisTape.appendChild(node);
-      }
-    }
-
-    // --- PAGING VIEW ---
-    function renderPagingTiming() {
-      const dataA = (activeTab === "worst_case") ? store.worst_case.a : store.paging.a;
-      const dataB = (activeTab === "worst_case") ? store.worst_case.b : (isCompareMode ? store.paging.b : null);
-      if (!dataA || !dataA.steps) return;
-
-      const stepA = dataA.steps[currentStep];
-      const capA = (dataA.summary && dataA.summary.capacity) ? dataA.summary.capacity : 3;
-      const capB = (dataB && dataB.summary && dataB.summary.capacity) ? dataB.summary.capacity : capA;
-
-      document.getElementById("stageTitle").textContent = "Paging subsystem timing diagram";
-      document.getElementById("laneNameA").textContent = dataA.implementation;
-
-      // Count faults up to current step
-      let faultsA = 0;
-      for (let i = 0; i <= currentStep && i < dataA.steps.length; ++i) {
-        if (!dataA.steps[i].hit) faultsA++;
-      }
-      document.getElementById("laneMetricsA").textContent = `Faults: ${faultsA} | Capacity: ${capA}`;
-
-      renderPagingLaneContent("laneContentA", stepA, capA);
-
-      if (dataB && dataB.steps && dataB.steps[currentStep]) {
-        const stepB = dataB.steps[currentStep];
-        document.getElementById("laneNameB").textContent = dataB.implementation;
-
-        let faultsB = 0;
-        for (let i = 0; i <= currentStep && i < dataB.steps.length; ++i) {
-          if (!dataB.steps[i].hit) faultsB++;
-        }
-        document.getElementById("laneMetricsB").textContent = `Faults: ${faultsB} | Capacity: ${capB}`;
-        renderPagingLaneContent("laneContentB", stepB, capB);
-
-        // Running difference
-        const diff = faultsA - faultsB;
-        const diffBadge = document.getElementById("stageRunningDiff");
-        if (diff > 0) {
-          diffBadge.textContent = `${dataB.implementation}: ${diff} fewer fault${diff > 1 ? "s" : ""}`;
-        } else if (diff < 0) {
-          diffBadge.textContent = `${dataA.implementation}: ${Math.abs(diff)} fewer fault${Math.abs(diff) > 1 ? "s" : ""}`;
-        } else {
-          diffBadge.textContent = "Equal fault count";
-        }
-      } else {
-        document.getElementById("stageRunningDiff").textContent = "";
-      }
-
-      // Step Narrative
-      let narrative = stepA.reason || `Access ${currentStep + 1}: page ${stepA.page} referenced (${stepA.hit ? "hit" : "fault"}).`;
-      if (isCompareMode && currentStep === 5 && activeTab === "paging") {
-        // Access 6 divergence callout
-        narrative = "Access 6: FIFO evicted page 0 even though it was just used, so it faults on page 0 next. LRU evicted page 1 and retains page 0.";
-      }
-      document.getElementById("stepNarrativeText").textContent = narrative;
-    }
-
-    function renderPagingLaneContent(containerId, stepData, capacity) {
-      const container = document.getElementById(containerId);
-      container.innerHTML = "";
-
-      const row = document.createElement("div");
-      row.className = "frames-row";
-
-      const frames = stepData.frames || [];
-      for (let f = 0; f < capacity; ++f) {
-        const fBox = document.createElement("div");
-        fBox.className = "frame-box";
-
-        const fIdx = document.createElement("div");
-        fIdx.className = "frame-idx";
-        fIdx.textContent = `Frame ${f}`;
-        fBox.appendChild(fIdx);
-
-        const fVal = document.createElement("div");
-        fVal.className = "frame-page";
-
-        if (f < frames.length) {
-          fBox.classList.add("occupied");
-          fVal.textContent = frames[f];
-          if (frames[f] === stepData.page) {
-            fBox.classList.add("updated");
-          }
-        } else {
-          fVal.textContent = "—";
-        }
-        fBox.appendChild(fVal);
-        row.appendChild(fBox);
-      }
-
-      const resBadge = document.createElement("div");
-      resBadge.className = "eviction-indicator";
-      if (stepData.hit) {
-        resBadge.style.background = "#E6F4EA";
-        resBadge.style.borderColor = "#1F8A70";
-        resBadge.style.color = "#134E4A";
-        resBadge.innerHTML = `${getHitSvg(14)} <span>Page ${stepData.page} hit</span>`;
-      } else {
-        resBadge.style.background = "#FEE2E2";
-        resBadge.style.borderColor = "#D1495B";
-        resBadge.style.color = "#7F1D1D";
-        resBadge.innerHTML = `${getFaultSvg(14)} <span>Page ${stepData.page} fault</span>`;
-      }
-      row.appendChild(resBadge);
-
-      if (stepData.evicted !== null && stepData.evicted !== undefined) {
-        const evictBadge = document.createElement("div");
-        evictBadge.className = "eviction-indicator";
-        evictBadge.textContent = `Evicted page ${stepData.evicted}`;
-        row.appendChild(evictBadge);
-      }
-
-      container.appendChild(row);
-    }
-
-    // --- SCHEDULER VIEW ---
-    function renderSchedulerTiming() {
-      const dataA = (activeTab === "worst_case") ? store.worst_case.a : store.scheduler.a;
-      const dataB = (activeTab === "worst_case") ? store.worst_case.b : (isCompareMode ? store.scheduler.b : null);
-      if (!dataA || !dataA.ticks) return;
-
-      const tickA = dataA.ticks[currentStep];
-      document.getElementById("stageTitle").textContent = (activeTab === "worst_case") ?
-        "Adversarial scheduler: SJF convoy starvation vs RoundRobin" : "Scheduler subsystem timing diagram";
-      document.getElementById("laneNameA").textContent = (activeTab === "worst_case") ? "Non-preemptive SJF" : dataA.implementation;
-      document.getElementById("laneMetricsA").textContent = (activeTab === "worst_case") ?
-        `Avg wait: ${dataA.summary.avg_waiting_time || 12.75} ticks` : `Context switches: ${dataA.summary.context_switches || 0}`;
-
-      renderSchedulerLaneContent("laneContentA", dataA, currentStep);
-
-      if (dataB && dataB.ticks && dataB.ticks[currentStep]) {
-        document.getElementById("laneNameB").textContent = (activeTab === "worst_case") ? "RoundRobin" : dataB.implementation;
-        document.getElementById("laneMetricsB").textContent = (activeTab === "worst_case") ?
-          `Avg wait: ${dataB.summary.avg_waiting_time || 6.50} ticks` : `Context switches: ${dataB.summary.context_switches || 0}`;
-        renderSchedulerLaneContent("laneContentB", dataB, currentStep);
-      }
-
-      if (activeTab === "worst_case") {
-        document.getElementById("stageRunningDiff").textContent = "RoundRobin: 6.25 ticks lower avg waiting time";
-        document.getElementById("stepNarrativeText").textContent =
-          `Tick ${currentStep + 1}: Adversarial process arrivals force non-preemptive SJF into convoy starvation behind an initial burst. RoundRobin shares CPU slices to ensure fairness.`;
-      } else {
-        const reason = tickA.reason || tickA.event || `Tick ${currentStep + 1}: ${tickA.running_pid !== null ? `P${tickA.running_pid} executing` : "CPU idle"}.`;
-        document.getElementById("stepNarrativeText").textContent = reason;
-        document.getElementById("stageRunningDiff").textContent = "";
-      }
-    }
-
-    function renderSchedulerLaneContent(containerId, traceData, currentTickIdx) {
-      const container = document.getElementById(containerId);
-      container.innerHTML = "";
-
-      // Gantt chart up to currentTickIdx
-      const gantt = document.createElement("div");
-      gantt.className = "gantt-chart";
-
-      for (let i = 0; i <= currentTickIdx; ++i) {
-        const t = traceData.ticks[i];
-        const block = document.createElement("div");
-        block.className = "gantt-block";
-        if (t.running_pid !== null) {
-          const pid = t.running_pid;
-          block.textContent = `P${pid}`;
-          const colorIdx = ((pid - 1) % 6) + 1;
-          block.classList.add(`p${colorIdx}`);
-          if (pid > 6) {
-            block.classList.add("hatched");
-          }
-        } else {
-          block.className += " idle";
-          block.textContent = "—";
-        }
-        gantt.appendChild(block);
-      }
-      container.appendChild(gantt);
-
-      // Ready queue
-      const qBar = document.createElement("div");
-      qBar.className = "ready-queue-bar";
-      qBar.innerHTML = "<span>Ready queue:</span>";
-
-      const curTick = traceData.ticks[currentTickIdx];
-      const rq = curTick.ready_queue || [];
-      if (rq.length === 0) {
-        qBar.innerHTML += "<span>Empty</span>";
-      } else {
-        rq.forEach(pid => {
-          const p = document.createElement("span");
-          p.className = "queue-pill";
-          p.textContent = `P${pid}`;
-          qBar.appendChild(p);
-        });
-      }
-      container.appendChild(qBar);
-
-      // Process summary table if finished
-      if (traceData.processes && traceData.processes.length > 0) {
-        const table = document.createElement("table");
-        table.className = "proc-table";
-        table.innerHTML = `
-          <thead>
-            <tr>
-              <th>Process</th>
-              <th>Arrival</th>
-              <th>Burst</th>
-              <th>Start</th>
-              <th>Finish</th>
-              <th>Waiting</th>
-              <th>Turnaround</th>
-            </tr>
-          </thead>
-          <tbody>
-            ${traceData.processes.map(p => `
-              <tr>
-                <td><strong>P${p.pid}</strong></td>
-                <td>${p.arrival}</td>
-                <td>${p.burst}</td>
-                <td>${p.start}</td>
-                <td>${p.finish}</td>
-                <td>${p.waiting}</td>
-                <td>${p.turnaround}</td>
-              </tr>
-            `).join("")}
-          </tbody>
-        `;
-        container.appendChild(table);
-      }
-    }
-
-    // --- MEMORY ALLOCATOR VIEW ---
-    function renderMemoryTiming() {
-      const dataA = (activeTab === "worst_case") ? store.worst_case.a : store.memory.a;
-      const dataB = (activeTab === "worst_case") ? store.worst_case.b : (isCompareMode ? store.memory.b : null);
-      if (!dataA || !dataA.steps) return;
-
-      const stepA = dataA.steps[currentStep];
-      document.getElementById("stageTitle").textContent = (activeTab === "worst_case") ?
-        "Adversarial memory: FirstFit vs BestFit fragmentation" : "Memory allocator timing diagram";
-      document.getElementById("laneNameA").textContent = (activeTab === "worst_case") ? "FirstFit" : dataA.implementation;
-
-      const ramTotalA = dataA.summary.total || 1024;
-      renderMemoryLaneContent("laneContentA", stepA, ramTotalA);
-
-      if (dataB && dataB.steps && dataB.steps[currentStep]) {
-        const stepB = dataB.steps[currentStep];
-        document.getElementById("laneNameB").textContent = (activeTab === "worst_case") ? "BestFit" : dataB.implementation;
-        const ramTotalB = dataB.summary.total || 1024;
-        renderMemoryLaneContent("laneContentB", stepB, ramTotalB);
-      }
-
-      if (activeTab === "worst_case") {
-        document.getElementById("stageRunningDiff").textContent = "BestFit: 0% external fragmentation vs FirstFit 70.6%";
-        document.getElementById("stepNarrativeText").textContent =
-          `Step ${currentStep + 1}: Adversarial allocate/free sequence splits memory into small isolated holes under FirstFit (leading to 2 allocation failures). BestFit places requests tightly to preserve contiguous free memory.`;
-      } else {
-        const reason = stepA.reason || `Step ${currentStep + 1}: ${stepA.op} ${stepA.requested_size} B at offset ${stepA.offset}.`;
-        document.getElementById("stepNarrativeText").textContent = reason;
-        document.getElementById("stageRunningDiff").textContent = "";
-      }
-    }
-
-    function renderMemoryLaneContent(containerId, stepData, ramTotal) {
-      const container = document.getElementById(containerId);
-      container.innerHTML = "";
-
-      const ramBar = document.createElement("div");
-      ramBar.className = "ram-bar-container";
-
-      const blocks = stepData.blocks || [];
-      blocks.forEach(b => {
-        const seg = document.createElement("div");
-        seg.className = "ram-segment " + (b.used ? "used" : "free");
-        const leftPct = (b.offset / ramTotal) * 100;
-        const widthPct = (b.size / ramTotal) * 100;
-        seg.style.left = `${leftPct}%`;
-        seg.style.width = `${Math.max(widthPct, 0.4)}%`;
-        seg.title = `${b.used ? "Allocated" : "Free"} block: [${b.offset}, ${b.offset + b.size}) (${b.size} B)`;
-
-        if (stepData.offset === b.offset) {
-          seg.classList.add("changed");
-        }
-        ramBar.appendChild(seg);
-      });
-      container.appendChild(ramBar);
-
-      // Metrics row
-      const metricsRow = document.createElement("div");
-      metricsRow.className = "ram-metrics-row";
-      let usedBytes = 0;
-      let freeBytes = 0;
-      blocks.forEach(b => {
-        if (b.used) usedBytes += b.size;
-        else freeBytes += b.size;
-      });
-      const extFrag = freeBytes > 0 ? (1.0 - (Math.max(...blocks.filter(b => !b.used).map(b => b.size), 0) / freeBytes)) * 100 : 0;
-
-      metricsRow.innerHTML = `
-        <div>In use: <span class="ram-metric-val">${usedBytes} B</span></div>
-        <div>Free total: <span class="ram-metric-val">${freeBytes} B</span></div>
-        <div>External fragmentation: <span class="ram-metric-val">${extFrag.toFixed(1)}%</span></div>
-      `;
-      container.appendChild(metricsRow);
-    }
-
-    // --- DEADLOCK DETECTION VIEW ---
-    function renderDeadlockView() {
-      const data = store.deadlock.a;
-      if (!data || !data.steps) return;
-
-      const step = data.steps[currentStep];
-      document.getElementById("stageTitle").textContent = "Deadlock detection graph";
-
-      const canvas = document.getElementById("dlCanvas");
-      const ctx = canvas.getContext("2d");
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-      const nodes = step.nodes || [];
-      const edges = step.edges || [];
-      const cycle = step.cycle || [];
-
-      // Circular layout: processes outer ring, resources inner ring
-      const cx = canvas.width / 2;
-      const cy = canvas.height / 2;
-      const rProc = 140;
-      const rRes = 75;
-
-      const procNodes = nodes.filter(n => n.type === "process");
-      const resNodes = nodes.filter(n => n.type === "resource");
-      const nodePos = {};
-
-      procNodes.forEach((n, idx) => {
-        const angle = (idx / procNodes.length) * 2 * Math.PI - Math.PI / 2;
-        nodePos[`p_${n.id}`] = { x: cx + rProc * Math.cos(angle), y: cy + rProc * Math.sin(angle) };
-      });
-
-      resNodes.forEach((n, idx) => {
-        const angle = (idx / resNodes.length) * 2 * Math.PI - Math.PI / 2 + (Math.PI / resNodes.length);
-        nodePos[`r_${n.id}`] = { x: cx + rRes * Math.cos(angle), y: cy + rRes * Math.sin(angle) };
-      });
-
-      // Draw edges
-      edges.forEach(e => {
-        const fromPos = (e.kind === "request") ? nodePos[`p_${e.from}`] : nodePos[`r_${e.from}`];
-        const toPos = (e.kind === "request") ? nodePos[`r_${e.to}`] : nodePos[`p_${e.to}`];
-        if (!fromPos || !toPos) return;
-
-        const isCycleEdge = (cycle.length > 0) && (
-          (e.kind === "request" && cycle.includes(e.from)) ||
-          (e.kind === "assignment" && cycle.includes(e.to))
-        );
-
-        ctx.beginPath();
-        ctx.lineWidth = isCycleEdge ? 3.5 : 2;
-        ctx.strokeStyle = isCycleEdge ? "#D1495B" : (e.kind === "assignment" ? "#1F8A70" : "#1D4ED8");
-        if (e.kind === "request" && !isCycleEdge) {
-          ctx.setLineDash([4, 4]);
-        } else {
-          ctx.setLineDash([]);
-        }
-
-        ctx.moveTo(fromPos.x, fromPos.y);
-        ctx.lineTo(toPos.x, toPos.y);
-        ctx.stroke();
-        ctx.setLineDash([]);
-
-        // Draw arrowhead
-        const angle = Math.atan2(toPos.y - fromPos.y, toPos.x - fromPos.x);
-        const arrowDist = 18;
-        const arrowX = toPos.x - arrowDist * Math.cos(angle);
-        const arrowY = toPos.y - arrowDist * Math.sin(angle);
-        ctx.beginPath();
-        ctx.fillStyle = ctx.strokeStyle;
-        ctx.moveTo(toPos.x, toPos.y);
-        ctx.lineTo(arrowX - 6 * Math.sin(angle), arrowY + 6 * Math.cos(angle));
-        ctx.lineTo(arrowX + 6 * Math.sin(angle), arrowY - 6 * Math.cos(angle));
-        ctx.closePath();
-        ctx.fill();
-      });
-
-      // Draw resource nodes (squares)
-      resNodes.forEach(n => {
-        const pos = nodePos[`r_${n.id}`];
-        if (!pos) return;
-        ctx.fillStyle = "#E4E7EB";
-        ctx.strokeStyle = "#3E4C59";
-        ctx.lineWidth = 2;
-        ctx.fillRect(pos.x - 14, pos.y - 14, 28, 28);
-        ctx.strokeRect(pos.x - 14, pos.y - 14, 28, 28);
-
-        ctx.fillStyle = "#1F2933";
-        ctx.font = "bold 13px 'JetBrains Mono', monospace";
-        ctx.textAlign = "center";
-        ctx.textBaseline = "middle";
-        ctx.fillText(`R${n.id}`, pos.x, pos.y);
-      });
-
-      // Draw process nodes (circles)
-      procNodes.forEach(n => {
-        const pos = nodePos[`p_${n.id}`];
-        if (!pos) return;
-        const inCycle = cycle.includes(n.id);
-
-        ctx.beginPath();
-        ctx.arc(pos.x, pos.y, 18, 0, 2 * Math.PI);
-        ctx.fillStyle = inCycle ? "#FEE2E2" : "#FFFFFF";
-        ctx.fill();
-        ctx.strokeStyle = inCycle ? "#D1495B" : "#1D4ED8";
-        ctx.lineWidth = inCycle ? 3 : 2;
-        ctx.stroke();
-
-        ctx.fillStyle = inCycle ? "#D1495B" : "#1F2933";
-        ctx.font = "bold 14px 'JetBrains Mono', monospace";
-        ctx.textAlign = "center";
-        ctx.textBaseline = "middle";
-        ctx.fillText(`P${n.id}`, pos.x, pos.y);
-      });
-
-      const reason = step.reason || step.event || "Graph state updated.";
-      document.getElementById("stepNarrativeText").textContent = reason;
-    }
-
-    // --- TRANSPORT SCRUBBER & FAULT TICKS ---
     function updateScrubberTicks() {
       const overlay = document.getElementById("scrubberTickOverlay");
       overlay.innerHTML = "";
-
-      const dataA = store[activeTab] ? store[activeTab].a : null;
-      if (!dataA || !dataA.steps) return;
-      if (activeTab !== "paging" && !(activeTab === "worst_case" && dataA.component === "paging")) return;
-
-      const total = dataA.steps.length;
-      if (total <= 1) return;
-
-      dataA.steps.forEach((s, idx) => {
+      if (activeTab !== "paging" || !traceA || !traceA.steps || traceA.steps.length <= 1) return;
+      const total = traceA.steps.length;
+      traceA.steps.forEach((s, idx) => {
         if (!s.hit) {
           const tick = document.createElement("div");
           tick.className = "scrubber-fault-tick";
-          const pct = (idx / (total - 1)) * 100;
-          tick.style.left = `${pct}%`;
+          tick.style.left = `${(idx / (total - 1)) * 100}%`;
           overlay.appendChild(tick);
         }
       });
     }
 
-    // --- PLAYBACK CONTROLS ---
-    function togglePlayPause() {
-      if (isPlaying) pause();
-      else play();
-    }
-
     function play() {
-      const len = getActiveLength();
+      const len = getTraceLength();
       if (len === 0) return;
       if (currentStep >= len - 1) currentStep = 0;
-
       isPlaying = true;
       document.getElementById("btnPlayPause").textContent = "Pause";
-      document.getElementById("tourPlayBtn").textContent = "Pause";
-
       const interval = parseInt(document.getElementById("speedSelect").value, 10) || 600;
       clearInterval(playTimer);
       playTimer = setInterval(() => {
-        const total = getActiveLength();
-        if (currentStep < total - 1) {
-          currentStep++;
-          renderTimingView();
-        } else {
-          pause();
-        }
+        if (currentStep < getTraceLength() - 1) { currentStep++; renderView(); }
+        else pause();
       }, interval);
     }
 
@@ -2244,901 +1057,77 @@
       isPlaying = false;
       clearInterval(playTimer);
       document.getElementById("btnPlayPause").textContent = "Play";
-      document.getElementById("tourPlayBtn").textContent = "Play";
     }
 
-    function stepForward() {
-      const len = getActiveLength();
-      if (currentStep < len - 1) {
-        currentStep++;
-        renderTimingView();
-      }
-    }
+    function togglePlayPause() { if (isPlaying) pause(); else play(); }
+    function stepForward() { if (currentStep < getTraceLength() - 1) { currentStep++; renderView(); } }
+    function stepBack() { if (currentStep > 0) { currentStep--; renderView(); } }
+    function goToStep(stepIdx) { currentStep = stepIdx; renderView(); }
 
-    function stepBack() {
-      if (currentStep > 0) {
-        currentStep--;
-        renderTimingView();
-      }
-    }
-
-    function goToStep(stepIdx) {
-      currentStep = stepIdx;
-      renderTimingView();
-    }
-
-    // --- GUIDED TOUR ENGINE ---
-    function startTour() {
-      isTourActive = true;
-      document.getElementById("tourStrip").style.display = "flex";
-      applyTourStep(0);
-    }
-
-    function exitTour() {
-      isTourActive = false;
-      pause();
-      document.getElementById("tourStrip").style.display = "none";
-    }
-
-    function nextTourStep() {
-      if (currentTourIndex < TOUR_STEPS.length - 1) {
-        applyTourStep(currentTourIndex + 1);
-      } else {
-        exitTour();
-      }
-    }
-
-    function prevTourStep() {
-      if (currentTourIndex > 0) {
-        applyTourStep(currentTourIndex - 1);
-      }
-    }
-
-    function toggleTourPlay() {
-      if (isPlaying) pause();
-      else play();
-    }
-
-    function applyTourStep(index) {
-      if (index < 0) index = 0;
-      if (index >= TOUR_STEPS.length) index = TOUR_STEPS.length - 1;
-      currentTourIndex = index;
-      const t = TOUR_STEPS[index];
-
-      document.getElementById("tourStepBadge").textContent = `Step ${index + 1} of ${TOUR_STEPS.length}`;
-      document.getElementById("tourTitle").textContent = t.title;
-      document.getElementById("tourCaption").textContent = t.caption;
-      document.getElementById("tourPrevBtn").disabled = (index === 0);
-      document.getElementById("tourNextBtn").textContent = (index === TOUR_STEPS.length - 1) ? "Finish" : "Next step";
-
-      const tabBtn = document.querySelector(`.rail-tab-btn[data-tab="${t.tab}"]`);
-      if (tabBtn) tabBtn.click();
-
-      if (t.scenario) {
-        document.getElementById("worstCaseSelect").value = t.scenario;
-        loadWorstCaseScenario(t.scenario);
-      }
-
-      if (t.compare !== undefined) {
-        document.getElementById("compareToggle").checked = t.compare;
-        setCompareMode(t.compare);
-      }
-
-      if (t.traceA && store[t.tab]) {
-        document.getElementById("traceSelect").value = t.traceA;
-        store[t.tab].a = resolveTrace(t.traceA);
-      }
-      if (t.traceB && store[t.tab]) {
-        store[t.tab].b = resolveTrace(t.traceB);
-      }
-
-      loadActiveTrace();
-
-      if (t.step !== undefined) {
-        goToStep(t.step);
-      }
-    }
-
-    // --- WORST CASE VIEW (Phase 12d) ---
-    function loadWorstCaseScenario(scenarioKey) {
-      if (scenarioKey === "paging_fifo_lru") {
-        store.worst_case.a = resolveTrace("traces/paging_adversarial_fifo.json");
-        store.worst_case.b = resolveTrace("traces/paging_adversarial_lru.json");
-      } else if (scenarioKey === "paging_belady") {
-        store.worst_case.a = resolveTrace("traces/paging_belady_fifo_f4.json");
-        store.worst_case.b = resolveTrace("traces/paging_belady_fifo_f3.json");
-      } else if (scenarioKey === "allocator_first_best") {
-        store.worst_case.a = resolveTrace("traces/allocator_adversarial_firstfit.json");
-        store.worst_case.b = resolveTrace("traces/allocator_adversarial_bestfit.json");
-      } else if (scenarioKey === "scheduler_sjf_rr") {
-        store.worst_case.a = resolveTrace("traces/scheduler_adversarial_sjf.json");
-        store.worst_case.b = resolveTrace("traces/scheduler_adversarial_rr.json");
-      }
-      isCompareMode = true;
-      currentStep = 0;
-      updateScrubberTicks();
-      renderTimingView();
-    }
-
-    function renderWorstCaseTiming() {
-      const dataA = store.worst_case.a;
-      if (!dataA) return;
-
-      const comp = dataA.component;
-      if (comp === "paging") {
-        renderPagingTiming();
-      } else if (comp === "scheduler") {
-        renderSchedulerTiming();
-      } else if (comp === "allocator" || comp === "memory") {
-        renderMemoryTiming();
-      }
-    }
-
-    // --- MISS-RATIO CURVE VIEW (Phase 12d) ---
-    const PAGING_WORKLOAD_FEATURES = {
-      locality_heavy: {
-        accesses: 10000, distinct: 50, wss: 50, median: "9.0", le8: "48.99%", scan: "6.38%", cold: "0.50%"
-      },
-      uniform_random: {
-        accesses: 10000, distinct: 50, wss: 50, median: "25.0", le8: "15.85%", scan: "1.93%", cold: "0.50%"
-      },
-      sequential_loops: {
-        accesses: 10000, distinct: 50, wss: 50, median: "50.0", le8: "0.00%", scan: "98.01%", cold: "0.50%"
-      },
-      working_set_shift: {
-        accesses: 10000, distinct: 41, wss: 41, median: "10.0", le8: "40.05%", scan: "4.69%", cold: "0.41%"
-      }
-    };
-
-    function initMrcTab() {
-      populateMrcFeaturesTable();
-      renderMrcChart();
-    }
-
-    function populateMrcFeaturesTable() {
-      const activeWkl = document.getElementById("mrcWorkloadSelect").value;
-      const tbody = document.getElementById("mrcFeaturesBody");
-      tbody.innerHTML = "";
-
-      Object.entries(PAGING_WORKLOAD_FEATURES).forEach(([wkl, f]) => {
-        const tr = document.createElement("tr");
-        if (wkl === activeWkl) {
-          tr.style.backgroundColor = "rgba(30, 64, 175, 0.08)";
-        }
-        tr.innerHTML = `
-          <td><strong>${wkl}</strong></td>
-          <td>${f.accesses.toLocaleString()}</td>
-          <td>${f.distinct}</td>
-          <td>${f.wss}</td>
-          <td>${f.median}</td>
-          <td>${f.le8}</td>
-          <td>${f.scan}</td>
-          <td>${f.cold}</td>
-        `;
-        tbody.appendChild(tr);
-      });
-    }
-
-    function setupMrcCanvasDragging() {
-      const canvas = document.getElementById("mrcCanvas");
-      if (!canvas) return;
-
-      function getFrameFromMouseX(clientX) {
-        const rect = canvas.getBoundingClientRect();
-        const x = clientX - rect.left;
-        const padLeft = 60;
-        const padRight = 30;
-        const w = rect.width - padLeft - padRight;
-        const ratio = Math.max(0, Math.min(1, (x - padLeft) / w));
-        return Math.max(1, Math.min(64, Math.round(1 + ratio * 63)));
-      }
-
-      canvas.addEventListener("mousedown", (e) => {
-        isDraggingMrcMarker = true;
-        mrcMarkerF = getFrameFromMouseX(e.clientX);
-        document.getElementById("mrcFrameSlider").value = mrcMarkerF;
-        document.getElementById("mrcFrameLabel").textContent = mrcMarkerF;
-        renderMrcChart();
-      });
-
-      window.addEventListener("mousemove", (e) => {
-        if (!isDraggingMrcMarker) return;
-        mrcMarkerF = getFrameFromMouseX(e.clientX);
-        document.getElementById("mrcFrameSlider").value = mrcMarkerF;
-        document.getElementById("mrcFrameLabel").textContent = mrcMarkerF;
-        renderMrcChart();
-      });
-
-      window.addEventListener("mouseup", () => {
-        isDraggingMrcMarker = false;
-      });
-    }
-
-    function renderMrcChart() {
-      populateMrcFeaturesTable();
-
-      const canvas = document.getElementById("mrcCanvas");
-      if (!canvas) return;
-      const ctx = canvas.getContext("2d");
-      const rect = canvas.getBoundingClientRect();
-      const dpr = window.devicePixelRatio || 1;
-
-      canvas.width = (rect.width || 900) * dpr;
-      canvas.height = 400 * dpr;
-      ctx.resetTransform();
-      ctx.scale(dpr, dpr);
-
-      const w = rect.width || 900;
-      const h = 400;
-      const padLeft = 60;
-      const padRight = 30;
-      const padTop = 30;
-      const padBottom = 45;
-      const chartW = w - padLeft - padRight;
-      const chartH = h - padTop - padBottom;
-
-      const workload = document.getElementById("mrcWorkloadSelect").value;
-      const metric = document.getElementById("mrcMetricSelect").value;
-
-      // Background
-      ctx.fillStyle = "#FFFFFF";
-      ctx.fillRect(0, 0, w, h);
-
-      // Grid & Axes
-      ctx.strokeStyle = "#E4E7EB";
-      ctx.lineWidth = 1;
-      ctx.font = "12px 'JetBrains Mono', monospace";
-      ctx.fillStyle = "#3E4C59";
-
-      // Y-axis gridlines (0% to 100%)
-      for (let p = 0; p <= 5; ++p) {
-        const val = p / 5.0;
-        const y = padTop + chartH - val * chartH;
-        ctx.beginPath();
-        ctx.moveTo(padLeft, y);
-        ctx.lineTo(padLeft + chartW, y);
-        ctx.stroke();
-
-        ctx.textAlign = "right";
-        ctx.textBaseline = "middle";
-        ctx.fillText(`${(val * 100).toFixed(0)}%`, padLeft - 10, y);
-      }
-
-      // X-axis ticks (1 to 64)
-      const xTicks = [1, 8, 16, 24, 32, 40, 48, 56, 64];
-      xTicks.forEach(f => {
-        const x = padLeft + ((f - 1) / 63) * chartW;
-        ctx.beginPath();
-        ctx.moveTo(x, padTop);
-        ctx.lineTo(x, padTop + chartH);
-        ctx.stroke();
-
-        ctx.textAlign = "center";
-        ctx.textBaseline = "top";
-        ctx.fillText(f, x, padTop + chartH + 8);
-      });
-
-      // Axis labels
-      ctx.font = "bold 13px 'Atkinson Hyperlegible', sans-serif";
-      ctx.fillStyle = "#1F2933";
-      ctx.textAlign = "center";
-      ctx.fillText("Allocated Frames (F)", padLeft + chartW / 2, h - 10);
-
-      ctx.save();
-      ctx.translate(16, padTop + chartH / 2);
-      ctx.rotate(-Math.PI / 2);
-      ctx.fillText(metric === "hit_ratio" ? "Hit Ratio" : "Miss Ratio", 0, 0);
-      ctx.restore();
-
-      // Extract Mattson MRC series
-      const mrcRows = mrcStore.filter(r => r.workload === workload);
-      const mattsonByFrame = {};
-      mrcRows.forEach(r => {
-        let f = null;
-        if (r.param && r.param.includes("frames=")) {
-          f = parseInt(r.param.split("frames=")[1], 10);
-        } else if (!isNaN(parseInt(r.param, 10))) {
-          f = parseInt(r.param, 10);
-        }
-        if (f !== null) {
-          if (r.metric === metric) {
-            mattsonByFrame[f] = r.value;
-          } else if (r.metric === "hit_ratio" && metric === "miss_ratio") {
-            mattsonByFrame[f] = 1.0 - r.value;
-          } else if (r.metric === "miss_ratio" && metric === "hit_ratio") {
-            mattsonByFrame[f] = 1.0 - r.value;
+    function handleFileUpload(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        try {
+          const data = JSON.parse(ev.target.result);
+          if (!data.component) throw new Error("Missing component field");
+          const tab = data.component === "allocator" ? "memory" : data.component;
+          const key = `custom:${file.name}`;
+          CUSTOM_TRACES[key] = data;
+          const wList = CATALOG[tab] || [];
+          let customGroup = wList.find(w => w.id === "custom_uploaded");
+          if (!customGroup) {
+            customGroup = { id: "custom_uploaded", label: `Uploaded (${file.name})`, items: [] };
+            wList.push(customGroup);
           }
+          customGroup.items.push({ label: `${data.implementation} (${file.name})`, path: key });
+          selectTab(tab);
+          document.getElementById("workloadSelect").value = "custom_uploaded";
+          populateImplSelects();
+          document.getElementById("implASelect").value = key;
+          loadSelectedTraces();
+        } catch (err) {
+          alert("Could not parse trace JSON: " + err.message);
         }
-      });
-
-      // Draw continuous Mattson curve
-      const framesList = Object.keys(mattsonByFrame).map(Number).sort((a,b) => a - b);
-      if (framesList.length > 0) {
-        ctx.beginPath();
-        ctx.strokeStyle = "#1E40AF";
-        ctx.lineWidth = 2.5;
-        framesList.forEach((f, idx) => {
-          const x = padLeft + ((f - 1) / 63) * chartW;
-          const yVal = Math.max(0, Math.min(1, mattsonByFrame[f]));
-          const y = padTop + chartH - yVal * chartH;
-          if (idx === 0) ctx.moveTo(x, y);
-          else ctx.lineTo(x, y);
-        });
-        ctx.stroke();
-      }
-
-      // Draw measured policies (Optimal, LRU, Clock, FIFO)
-      const pagingRows = (parsedCsvStore.paging || []).filter(r => r.workload === workload);
-      const policyColors = {
-        Optimal: "#1F8A70",
-        LRU: "#6D28D9",
-        Clock: "#60A5FA",
-        FIFO: "#D1495B"
       };
+      reader.readAsText(file);
+    }
 
-      const measuredByImpl = {};
-      ["Optimal", "LRU", "Clock", "FIFO"].forEach(impl => {
-        measuredByImpl[impl] = {};
-        const implRows = pagingRows.filter(r => r.implementation === impl);
-        implRows.forEach(r => {
-          let f = null;
-          if (r.param && r.param.includes("frames=")) {
-            f = parseInt(r.param.split("frames=")[1], 10);
-          } else if (!isNaN(parseInt(r.param, 10))) {
-            f = parseInt(r.param, 10);
-          }
-          if (f !== null && f <= 64) {
-            if (r.metric === "hit_ratio") {
-              measuredByImpl[impl][f] = (metric === "hit_ratio") ? r.value : (1.0 - r.value);
-            }
-          }
-        });
-
-        const pFrames = Object.keys(measuredByImpl[impl]).map(Number).sort((a,b) => a - b);
-        if (pFrames.length > 0) {
-          ctx.beginPath();
-          ctx.strokeStyle = policyColors[impl];
-          ctx.lineWidth = 1.5;
-          ctx.setLineDash([4, 4]);
-          pFrames.forEach((f, idx) => {
-            const x = padLeft + ((f - 1) / 63) * chartW;
-            const y = padTop + chartH - measuredByImpl[impl][f] * chartH;
-            if (idx === 0) ctx.moveTo(x, y);
-            else ctx.lineTo(x, y);
-          });
-          ctx.stroke();
-          ctx.setLineDash([]);
-
-          pFrames.forEach(f => {
-            const x = padLeft + ((f - 1) / 63) * chartW;
-            const y = padTop + chartH - measuredByImpl[impl][f] * chartH;
-            ctx.fillStyle = policyColors[impl];
-            ctx.strokeStyle = "#FFFFFF";
-            ctx.lineWidth = 1.5;
-
-            ctx.beginPath();
-            if (impl === "Optimal") {
-              ctx.moveTo(x, y - 5);
-              ctx.lineTo(x + 5, y);
-              ctx.lineTo(x, y + 5);
-              ctx.lineTo(x - 5, y);
-              ctx.closePath();
-            } else if (impl === "FIFO") {
-              ctx.rect(x - 4, y - 4, 8, 8);
-            } else if (impl === "Clock") {
-              ctx.moveTo(x, y - 5);
-              ctx.lineTo(x + 5, y + 4);
-              ctx.lineTo(x - 5, y + 4);
-              ctx.closePath();
-            } else {
-              ctx.arc(x, y, 4.5, 0, 2 * Math.PI);
-            }
-            ctx.fill();
-            ctx.stroke();
-          });
-        }
+    function setupEventListeners() {
+      document.querySelectorAll(".rail-tab-btn").forEach(btn => {
+        btn.addEventListener("click", () => selectTab(btn.dataset.tab));
       });
+      document.getElementById("workloadSelect").addEventListener("change", () => {
+        populateImplSelects();
+        loadSelectedTraces();
+      });
+      document.getElementById("implASelect").addEventListener("change", loadSelectedTraces);
+      document.getElementById("implBSelect").addEventListener("change", loadSelectedTraces);
 
-      // Draggable marker at mrcMarkerF
-      const markerF = Math.max(1, Math.min(64, mrcMarkerF));
-      const markerX = padLeft + ((markerF - 1) / 63) * chartW;
+      document.getElementById("btnPlayPause").addEventListener("click", togglePlayPause);
+      document.getElementById("btnStepForward").addEventListener("click", () => { pause(); stepForward(); });
+      document.getElementById("btnStepBack").addEventListener("click", () => { pause(); stepBack(); });
+      document.getElementById("btnReset").addEventListener("click", () => { pause(); goToStep(0); });
+      document.getElementById("scrubber").addEventListener("input", (e) => { pause(); goToStep(parseInt(e.target.value, 10)); });
 
-      ctx.beginPath();
-      ctx.strokeStyle = "#1F2933";
-      ctx.lineWidth = 2;
-      ctx.setLineDash([3, 3]);
-      ctx.moveTo(markerX, padTop);
-      ctx.lineTo(markerX, padTop + chartH);
-      ctx.stroke();
-      ctx.setLineDash([]);
+      document.getElementById("btnUpload").addEventListener("click", () => document.getElementById("filePicker").click());
+      document.getElementById("filePicker").addEventListener("change", handleFileUpload);
 
-      ctx.fillStyle = "#1F2933";
-      ctx.fillRect(markerX - 22, padTop - 20, 44, 18);
-      ctx.fillStyle = "#FFFFFF";
-      ctx.font = "bold 11px 'JetBrains Mono', monospace";
-      ctx.textAlign = "center";
-      ctx.textBaseline = "middle";
-      ctx.fillText(`F=${markerF}`, markerX, padTop - 11);
-
-      // Readouts for markerF
-      let mattsonVal = mattsonByFrame[markerF];
-      if (mattsonVal === undefined) {
-        const keys = Object.keys(mattsonByFrame).map(Number).sort((a,b) => a - b);
-        if (keys.length > 0) {
-          const nearest = keys.reduce((prev, curr) => Math.abs(curr - markerF) < Math.abs(prev - markerF) ? curr : prev);
-          mattsonVal = mattsonByFrame[nearest];
-        }
-      }
-
-      function getNearestPolicyVal(implMap, f) {
-        if (implMap[f] !== undefined) return implMap[f];
-        const keys = Object.keys(implMap).map(Number);
-        if (keys.length === 0) return null;
-        const nearest = keys.reduce((prev, curr) => Math.abs(curr - f) < Math.abs(prev - f) ? curr : prev);
-        return implMap[nearest];
-      }
-
-      const lruVal = getNearestPolicyVal(measuredByImpl.LRU, markerF);
-      const clockVal = getNearestPolicyVal(measuredByImpl.Clock, markerF);
-      const fifoVal = getNearestPolicyVal(measuredByImpl.FIFO, markerF);
-      const optVal = getNearestPolicyVal(measuredByImpl.Optimal, markerF);
-
-      document.getElementById("mrcValFrames").textContent = markerF;
-      document.getElementById("mrcValMattson").textContent = (mattsonVal !== undefined) ? `${(mattsonVal * 100).toFixed(1)}%` : "—";
-      document.getElementById("mrcValLru").textContent = (lruVal !== null) ? `${(lruVal * 100).toFixed(1)}%` : "—";
-      document.getElementById("mrcValClock").textContent = (clockVal !== null) ? `${(clockVal * 100).toFixed(1)}%` : "—";
-      document.getElementById("mrcValFifo").textContent = (fifoVal !== null) ? `${(fifoVal * 100).toFixed(1)}%` : "—";
-      document.getElementById("mrcValOptimal").textContent = (optVal !== null) ? `${(optVal * 100).toFixed(1)}%` : "—";
-
-      // Legend in top right of chart
-      const legendX = padLeft + chartW - 240;
-      const legendY = padTop + 14;
-      ctx.fillStyle = "rgba(255, 255, 255, 0.92)";
-      ctx.fillRect(legendX - 8, legendY - 8, 240, 110);
-      ctx.strokeStyle = "#CBD2D9";
-      ctx.lineWidth = 1;
-      ctx.strokeRect(legendX - 8, legendY - 8, 240, 110);
-
-      const legendItems = [
-        { label: "Mattson LRU (Curve)", color: "#1E40AF", dash: false },
-        { label: "Measured Optimal", color: "#1F8A70", dash: true },
-        { label: "Measured LRU", color: "#6D28D9", dash: true },
-        { label: "Measured Clock", color: "#60A5FA", dash: true },
-        { label: "Measured FIFO", color: "#D1495B", dash: true }
-      ];
-
-      legendItems.forEach((it, idx) => {
-        const itemY = legendY + idx * 20;
-        ctx.beginPath();
-        ctx.strokeStyle = it.color;
-        ctx.lineWidth = 2;
-        if (it.dash) ctx.setLineDash([4, 3]);
-        else ctx.setLineDash([]);
-        ctx.moveTo(legendX, itemY);
-        ctx.lineTo(legendX + 22, itemY);
-        ctx.stroke();
-        ctx.setLineDash([]);
-
-        ctx.fillStyle = "#1F2933";
-        ctx.font = "12px 'Atkinson Hyperlegible', sans-serif";
-        ctx.textAlign = "left";
-        ctx.textBaseline = "middle";
-        ctx.fillText(it.label, legendX + 28, itemY);
+      window.addEventListener("keydown", (e) => {
+        if (e.target.tagName === "INPUT" || e.target.tagName === "SELECT") return;
+        if (e.code === "Space") { e.preventDefault(); togglePlayPause(); }
+        else if (e.code === "ArrowRight") { pause(); stepForward(); }
+        else if (e.code === "ArrowLeft") { pause(); stepBack(); }
+        else if (e.key === "r" || e.key === "R") { pause(); goToStep(0); }
       });
     }
 
-    // --- TRADE-OFFS PARETO VIEW (Phase 12d) ---
-    function initTradeoffsTab() {
-      updateTradeoffsDropdown();
-      renderTradeoffsChart();
-    }
-
-    function updateTradeoffsDropdown() {
-      const comp = document.getElementById("tradeoffCompSelect").value;
-      const wklSelect = document.getElementById("tradeoffWorkloadSelect");
-
-      const compRows = opcountsStore.filter(r => r.component === comp);
-      let workloads = [...new Set(compRows.map(r => r.workload))];
-      if (workloads.length === 0) {
-        if (comp === "paging") workloads = ["uniform_random", "locality_heavy", "sequential_loops", "working_set_shift"];
-        else if (comp === "scheduler") workloads = ["many_short", "few_long", "burst_arrivals", "mixed"];
-        else if (comp === "allocator") workloads = ["random_alloc_free", "steady_state_churn", "worst_case_alternating", "many_small_then_large"];
-        else if (comp === "deadlock") workloads = ["random_graph"];
-      }
-
-      wklSelect.innerHTML = "";
-      workloads.forEach(w => wklSelect.add(new Option(w, w)));
-    }
-
-    function computeParetoFrontier(points) {
-      const sorted = [...points].sort((a,b) => a.cost - b.cost || a.quality - b.quality);
-      const frontier = [];
-      let minY = Infinity;
-      sorted.forEach(p => {
-        if (p.quality < minY) {
-          frontier.push(p);
-          minY = p.quality;
-        }
-      });
-      return frontier;
-    }
-
-    function renderTradeoffsChart() {
-      const comp = document.getElementById("tradeoffCompSelect").value;
-      const workload = document.getElementById("tradeoffWorkloadSelect").value;
-
-      const rows = opcountsStore.filter(r => r.component === comp && r.workload === workload);
-      const implGroups = {};
-
-      rows.forEach(r => {
-        if (!implGroups[r.implementation]) {
-          implGroups[r.implementation] = { cmps: [], ptrs: [], rots: [], mems: [], quals: [] };
-        }
-        const g = implGroups[r.implementation];
-        if (r.metric === "cmp_per_op") g.cmps.push(r.value);
-        else if (r.metric === "ptr_visits_per_op") g.ptrs.push(r.value);
-        else if (r.metric === "rotations_per_op") g.rots.push(r.value);
-        else if (r.metric === "bookkeeping_bytes") g.mems.push(r.value);
-        else if (
-          (comp === "scheduler" && r.metric === "avg_waiting") ||
-          (comp === "paging" && r.metric === "page_faults") ||
-          (comp === "allocator" && r.metric === "external_fragmentation") ||
-          (comp === "deadlock" && r.metric === "ptr_visits_per_op")
-        ) {
-          g.quals.push(r.value);
-        }
-      });
-
-      const points = [];
-      Object.entries(implGroups).forEach(([impl, g]) => {
-        const avgCmp = g.cmps.length > 0 ? g.cmps.reduce((a,b) => a+b, 0) / g.cmps.length : 0;
-        const avgPtr = g.ptrs.length > 0 ? g.ptrs.reduce((a,b) => a+b, 0) / g.ptrs.length : 0;
-        const avgRot = g.rots.length > 0 ? g.rots.reduce((a,b) => a+b, 0) / g.rots.length : 0;
-        const avgMem = g.mems.length > 0 ? g.mems.reduce((a,b) => a+b, 0) / g.mems.length : 0;
-        const avgQual = g.quals.length > 0 ? g.quals.reduce((a,b) => a+b, 0) / g.quals.length : 0;
-
-        const totalCost = avgCmp + avgPtr + avgRot;
-        points.push({
-          cost: totalCost,
-          quality: avgQual,
-          impl: impl,
-          mem: avgMem
-        });
-      });
-
-      if (points.length === 0) {
-        if (comp === "paging") {
-          points.push({ cost: 1.84, quality: 9177, impl: "FIFO", mem: 80 });
-          points.push({ cost: 7.00, quality: 9176, impl: "LRU", mem: 224 });
-          points.push({ cost: 4.76, quality: 9171, impl: "Clock", mem: 160 });
-          points.push({ cost: 8.54, quality: 7304, impl: "Optimal", mem: 64 });
-        }
-      }
-
-      const frontier = computeParetoFrontier(points);
-      const frontierImpls = new Set(frontier.map(p => p.impl));
-
-      const canvas = document.getElementById("tradeoffsCanvas");
-      if (!canvas) return;
-      const ctx = canvas.getContext("2d");
-      const rect = canvas.getBoundingClientRect();
-      const dpr = window.devicePixelRatio || 1;
-
-      canvas.width = (rect.width || 900) * dpr;
-      canvas.height = 400 * dpr;
-      ctx.resetTransform();
-      ctx.scale(dpr, dpr);
-
-      const w = rect.width || 900;
-      const h = 400;
-      const padLeft = 80;
-      const padRight = 40;
-      const padTop = 30;
-      const padBottom = 50;
-      const chartW = w - padLeft - padRight;
-      const chartH = h - padTop - padBottom;
-
-      ctx.fillStyle = "#FFFFFF";
-      ctx.fillRect(0, 0, w, h);
-
-      const maxCost = Math.max(...points.map(p => p.cost), 10) * 1.25;
-      const minQual = 0;
-      const maxQual = Math.max(...points.map(p => p.quality), 1) * 1.2;
-
-      ctx.strokeStyle = "#E4E7EB";
-      ctx.lineWidth = 1;
-      ctx.font = "12px 'JetBrains Mono', monospace";
-      ctx.fillStyle = "#3E4C59";
-
-      for (let i = 0; i <= 5; ++i) {
-        const qVal = minQual + (i / 5.0) * (maxQual - minQual);
-        const y = padTop + chartH - (i / 5.0) * chartH;
-        ctx.beginPath();
-        ctx.moveTo(padLeft, y);
-        ctx.lineTo(padLeft + chartW, y);
-        ctx.stroke();
-
-        ctx.textAlign = "right";
-        ctx.textBaseline = "middle";
-        ctx.fillText((qVal > 100) ? Math.round(qVal).toLocaleString() : qVal.toFixed(2), padLeft - 10, y);
-      }
-
-      for (let i = 0; i <= 5; ++i) {
-        const cVal = (i / 5.0) * maxCost;
-        const x = padLeft + (i / 5.0) * chartW;
-        ctx.beginPath();
-        ctx.moveTo(x, padTop);
-        ctx.lineTo(x, padTop + chartH);
-        ctx.stroke();
-
-        ctx.textAlign = "center";
-        ctx.textBaseline = "top";
-        ctx.fillText(cVal.toFixed(1), x, padTop + chartH + 8);
-      }
-
-      let qualName = "Quality (Lower is Better)";
-      if (comp === "scheduler") qualName = "Avg Waiting Time (Ticks)";
-      else if (comp === "paging") qualName = "Page Faults";
-      else if (comp === "allocator") qualName = "External Fragmentation";
-      else if (comp === "deadlock") qualName = "Pointer Visits per Query";
-
-      ctx.font = "bold 13px 'Atkinson Hyperlegible', sans-serif";
-      ctx.fillStyle = "#1F2933";
-      ctx.textAlign = "center";
-      ctx.fillText("Cost per operation (Comparisons + Pointer visits + Swaps)", padLeft + chartW / 2, h - 12);
-
-      ctx.save();
-      ctx.translate(18, padTop + chartH / 2);
-      ctx.rotate(-Math.PI / 2);
-      ctx.fillText(qualName, 0, 0);
-      ctx.restore();
-
-      if (frontier.length > 1) {
-        ctx.beginPath();
-        ctx.strokeStyle = "#D1495B";
-        ctx.lineWidth = 2.5;
-        ctx.setLineDash([6, 4]);
-        frontier.forEach((p, idx) => {
-          const x = padLeft + (p.cost / maxCost) * chartW;
-          const y = padTop + chartH - (p.quality / maxQual) * chartH;
-          if (idx === 0) ctx.moveTo(x, y);
-          else ctx.lineTo(x, y);
-        });
-        ctx.stroke();
-        ctx.setLineDash([]);
-      }
-
-      const colors = ["#1E40AF", "#60A5FA", "#6D28D9", "#475569", "#C084FC", "#312E81"];
-      points.forEach((p, idx) => {
-        const x = padLeft + (p.cost / maxCost) * chartW;
-        const y = padTop + chartH - (p.quality / maxQual) * chartH;
-        const r = Math.max(6, Math.min(22, 6 + Math.sqrt(p.mem) * 0.6));
-        const col = colors[idx % colors.length];
-
-        ctx.beginPath();
-        ctx.arc(x, y, r, 0, 2 * Math.PI);
-        ctx.fillStyle = col;
-        ctx.fill();
-        ctx.lineWidth = 1.5;
-        ctx.strokeStyle = "#1F2933";
-        ctx.stroke();
-
-        ctx.fillStyle = "#1F2933";
-        ctx.font = "bold 11px 'JetBrains Mono', monospace";
-        ctx.textAlign = "center";
-        ctx.textBaseline = "bottom";
-        ctx.fillText(`${p.impl} (${Math.round(p.mem)}B)`, x, y - r - 4);
-      });
-
-      const legX = padLeft + chartW - 220;
-      const legY = padTop + 14;
-      ctx.fillStyle = "rgba(255, 255, 255, 0.94)";
-      ctx.fillRect(legX - 8, legY - 8, 220, 54);
-      ctx.strokeStyle = "#CBD2D9";
-      ctx.strokeRect(legX - 8, legY - 8, 220, 54);
-
-      ctx.beginPath();
-      ctx.strokeStyle = "#D1495B";
-      ctx.lineWidth = 2.5;
-      ctx.setLineDash([5, 3]);
-      ctx.moveTo(legX, legY + 8);
-      ctx.lineTo(legX + 24, legY + 8);
-      ctx.stroke();
-      ctx.setLineDash([]);
-
-      ctx.fillStyle = "#1F2933";
-      ctx.font = "12px 'Atkinson Hyperlegible', sans-serif";
-      ctx.textAlign = "left";
-      ctx.textBaseline = "middle";
-      ctx.fillText("Pareto frontier (optimal)", legX + 30, legY + 8);
-
-      ctx.beginPath();
-      ctx.arc(legX + 12, legY + 30, 6, 0, 2 * Math.PI);
-      ctx.fillStyle = "#60A5FA";
-      ctx.fill();
-      ctx.strokeStyle = "#1F2933";
-      ctx.stroke();
-      ctx.fillText("Point radius ~ Memory", legX + 30, legY + 30);
-
-      const tbody = document.getElementById("tradeoffsTableBody");
-      tbody.innerHTML = "";
-      const sortedPoints = [...points].sort((a,b) => a.cost - b.cost);
-      sortedPoints.forEach(p => {
-        const isPareto = frontierImpls.has(p.impl);
-        const tr = document.createElement("tr");
-        tr.innerHTML = `
-          <td><strong>${p.impl}</strong></td>
-          <td>${p.cost.toFixed(2)} ops/call</td>
-          <td>${(p.quality > 100) ? Math.round(p.quality).toLocaleString() : p.quality.toFixed(3)}</td>
-          <td>${Math.round(p.mem).toLocaleString()} B</td>
-          <td>
-            <span class="status-badge ${isPareto ? "pareto" : ""}">
-              ${isPareto ? "Pareto optimal" : "Dominated"}
-            </span>
-          </td>
-        `;
-        tbody.appendChild(tr);
-      });
-    }
-
-    // --- RESULTS TAB & CSV PARSING ---
-    function parseAndMergeCsvText(text, csvName = "") {
-      const lines = text.trim().split(/\r?\n/);
-      if (lines.length < 2) return;
-
-      lines.slice(1).forEach(line => {
-        if (!line.trim()) return;
-        const p = line.split(",").map(s => s.trim());
-        if (p.length >= 8) {
-          const row = {
-            component: p[0],
-            implementation: p[1],
-            workload: p[2],
-            seed: p[3],
-            trial: parseInt(p[4], 10),
-            param: p[5],
-            metric: p[6],
-            value: parseFloat(p[7])
-          };
-          if (row.implementation === "MattsonLRU" || csvName === "mrc.csv") {
-            mrcStore.push(row);
-          } else if (csvName === "opcounts.csv" || row.metric.endsWith("_per_op") || row.metric === "bookkeeping_bytes") {
-            opcountsStore.push(row);
-          }
-          if (parsedCsvStore[row.component]) {
-            parsedCsvStore[row.component].push(row);
-          }
-        }
-      });
-    }
-
-    function initResultsTab() {
-      updateResultsDropdowns();
-      updateResultsChart();
-    }
-
-    function updateResultsDropdowns() {
-      const compSelect = document.getElementById("resComponentSelect");
-      const wklSelect = document.getElementById("resWorkloadSelect");
-      const metSelect = document.getElementById("resMetricSelect");
-
-      if (compSelect.options.length === 0) {
-        ["paging", "scheduler", "allocator", "deadlock"].forEach(c => {
-          compSelect.add(new Option(c, c));
-        });
-      }
-
-      const activeComp = compSelect.value || "paging";
-      const rows = parsedCsvStore[activeComp] || [];
-
-      const workloads = [...new Set(rows.map(r => r.workload))];
-      const metrics = [...new Set(rows.map(r => r.metric))];
-
-      wklSelect.innerHTML = "";
-      workloads.forEach(w => wklSelect.add(new Option(w, w)));
-
-      metSelect.innerHTML = "";
-      metrics.forEach(m => metSelect.add(new Option(m, m)));
-    }
-
-    function updateResultsChart() {
-      const comp = document.getElementById("resComponentSelect").value || "paging";
-      const workload = document.getElementById("resWorkloadSelect").value;
-      const metric = document.getElementById("resMetricSelect").value;
-      const chartType = document.getElementById("resChartTypeSelect").value || "line";
-
-      const rows = (parsedCsvStore[comp] || []).filter(r => r.workload === workload && r.metric === metric);
-      if (rows.length === 0) return;
-
-      const params = [...new Set(rows.map(r => r.param))].sort((a,b) => parseFloat(a) - parseFloat(b));
-      const impls = [...new Set(rows.map(r => r.implementation))];
-
-      const palette = ["#1E40AF", "#60A5FA", "#6D28D9", "#475569", "#C084FC", "#312E81"];
-      const datasets = impls.map((impl, idx) => {
-        const color = palette[idx % palette.length];
-        const data = params.map(param => {
-          const matchRows = rows.filter(r => r.implementation === impl && r.param === param);
-          if (matchRows.length === 0) return null;
-          const sum = matchRows.reduce((acc, r) => acc + r.value, 0);
-          return sum / matchRows.length;
-        });
-
-        return {
-          label: impl,
-          data: data,
-          borderColor: color,
-          backgroundColor: chartType === "bar" ? color : "transparent",
-          borderWidth: 2,
-          pointRadius: 4,
-          pointBackgroundColor: color
-        };
-      });
-
-      if (resultsChartInstance) resultsChartInstance.destroy();
-
-      const ctx = document.getElementById("resultsChart").getContext("2d");
-      resultsChartInstance = new Chart(ctx, {
-        type: chartType,
-        data: {
-          labels: params,
-          datasets: datasets
-        },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          plugins: {
-            legend: { position: "top", labels: { color: "#1F2933", font: { family: "Atkinson Hyperlegible", size: 14 } } },
-            tooltip: { mode: "index", intersect: false }
-          },
-          scales: {
-            x: {
-              grid: { color: "#CBD2D9" },
-              ticks: { color: "#3E4C59", font: { family: "JetBrains Mono" } }
-            },
-            y: {
-              grid: { color: "#CBD2D9" },
-              ticks: { color: "#3E4C59", font: { family: "JetBrains Mono" } }
-            }
-          }
-        }
-      });
-
-      // Populate summary data table
-      const head = document.getElementById("resultsTableHead");
-      head.innerHTML = `<th>Parameter</th>` + impls.map(i => `<th>${i}</th>`).join("");
-
-      const body = document.getElementById("resultsTableBody");
-      body.innerHTML = "";
-      params.forEach(param => {
-        const tr = document.createElement("tr");
-        let html = `<td><strong>${param}</strong></td>`;
-        impls.forEach(impl => {
-          const matchRows = rows.filter(r => r.implementation === impl && r.param === param);
-          if (matchRows.length > 0) {
-            const sum = matchRows.reduce((acc, r) => acc + r.value, 0);
-            html += `<td>${(sum / matchRows.length).toFixed(3)}</td>`;
-          } else {
-            html += `<td>—</td>`;
-          }
-        });
-        tr.innerHTML = html;
-        body.appendChild(tr);
-      });
-    }
-
-    function seedSampleCsvData() {
-      // Fallback sample data if no CSV bundle exists
-      const sample = `component,implementation,workload,seed,trial,param,metric,value
-paging,FIFO,locality_heavy,1337,1,4,fault_rate,0.686
-paging,LRU,locality_heavy,1337,1,4,fault_rate,0.592
-paging,Clock,locality_heavy,1337,1,4,fault_rate,0.615
-paging,Optimal,locality_heavy,1337,1,4,fault_rate,0.485
-paging,FIFO,locality_heavy,1337,1,8,fault_rate,0.512
-paging,LRU,locality_heavy,1337,1,8,fault_rate,0.395
-paging,Clock,locality_heavy,1337,1,8,fault_rate,0.420
-paging,Optimal,locality_heavy,1337,1,8,fault_rate,0.310`;
-      parseAndMergeCsvText(sample);
-    }
+    window.addEventListener("DOMContentLoaded", () => {
+      initEmbeddedFonts();
+      setupEventListeners();
+      selectTab("paging");
+    });
   </script>
 </body>
 </html>
