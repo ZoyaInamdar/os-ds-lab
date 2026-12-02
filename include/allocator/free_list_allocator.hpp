@@ -1,16 +1,13 @@
 #pragma once
 
-#include "allocator/iallocator.hpp"
 #include <cstddef>
 #include <string>
 #include <unordered_map>
 #include <vector>
 
-enum class FreeListStrategy {
-    FirstFit,
-    BestFit,
-    WorstFit
-};
+#include "allocator/iallocator.hpp"
+
+enum class FreeListStrategy { FirstFit, BestFit, WorstFit };
 
 /**
  * FreeListAllocator manages simulated RAM using a hand-written doubly linked list
@@ -21,11 +18,9 @@ enum class FreeListStrategy {
  * - Maintains real-time AllocStats and invariant validation.
  */
 class FreeListAllocator : public IAllocator {
-public:
-    explicit FreeListAllocator(
-        size_t total_size = 1024 * 1024,
-        FreeListStrategy strategy = FreeListStrategy::FirstFit
-    );
+   public:
+    explicit FreeListAllocator(size_t total_size = 1024 * 1024,
+                               FreeListStrategy strategy = FreeListStrategy::FirstFit);
     ~FreeListAllocator() override;
 
     // Non-copyable
@@ -41,7 +36,7 @@ public:
     FreeListStrategy strategy() const { return strategy_; }
     bool check_invariants(std::string* error_msg = nullptr) const;
 
-private:
+   private:
     struct FreeBlock {
         size_t offset{0};
         size_t size{0};

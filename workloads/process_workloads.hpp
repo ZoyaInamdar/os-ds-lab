@@ -1,9 +1,10 @@
 #pragma once
 
-#include "common/types.hpp"
 #include <cstddef>
 #include <cstdint>
 #include <vector>
+
+#include "common/types.hpp"
 
 namespace workloads {
 
@@ -19,4 +20,4 @@ std::vector<Process> generate_mixed_jobs(size_t n, uint64_t seed = 42ULL);
 // Burst arrivals: clusters of processes arriving simultaneously at identical timestamps
 std::vector<Process> generate_burst_arrivals(size_t n, uint64_t seed = 42ULL);
 
-} // namespace workloads
+}  // namespace workloads

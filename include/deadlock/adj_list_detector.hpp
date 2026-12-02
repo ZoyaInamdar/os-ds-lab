@@ -1,11 +1,12 @@
 #pragma once
 
-#include "deadlock/ideadlock_detector.hpp"
+#include <cstddef>
 #include <map>
 #include <set>
 #include <string>
 #include <vector>
-#include <cstddef>
+
+#include "deadlock/ideadlock_detector.hpp"
 
 /**
  * AdjListDetector implements IDeadlockDetector using an adjacency list.
@@ -16,7 +17,7 @@
  * - Returns the list of Pids involved in the cycle.
  */
 class AdjListDetector : public IDeadlockDetector {
-public:
+   public:
     AdjListDetector() = default;
 
     void add_process(Pid p) override;
@@ -32,14 +33,14 @@ public:
     std::vector<GraphEdge> get_edges() const override;
     size_t memory_bytes() const;
 
-private:
+   private:
     struct NodeKey {
-        bool is_process{true}; // true = process, false = resource
+        bool is_process{true};  // true = process, false = resource
         int id{0};
 
         bool operator<(const NodeKey& other) const {
             if (is_process != other.is_process) {
-                return is_process > other.is_process; // Processes first, then resources
+                return is_process > other.is_process;  // Processes first, then resources
             }
             return id < other.id;
         }
@@ -49,12 +50,8 @@ private:
         }
     };
 
-    bool dfs(
-        const NodeKey& curr,
-        std::map<NodeKey, int>& color,
-        std::vector<NodeKey>& path,
-        std::vector<Pid>& cycle_pids
-    );
+    bool dfs(const NodeKey& curr, std::map<NodeKey, int>& color, std::vector<NodeKey>& path,
+             std::vector<Pid>& cycle_pids);
 
     std::map<NodeKey, std::set<NodeKey>> adj_;
 };

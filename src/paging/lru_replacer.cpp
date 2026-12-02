@@ -1,9 +1,11 @@
 #include "paging/lru_replacer.hpp"
-#include "common/opcount.hpp"
-#include <stdexcept>
+
 #include <cstddef>
+#include <stdexcept>
 #include <string>
 #include <vector>
+
+#include "common/opcount.hpp"
 
 LruReplacer::LruReplacer(size_t capacity) : capacity_(capacity) {
     if (capacity == 0) {
@@ -87,14 +89,8 @@ std::vector<int> LruReplacer::get_frames() const {
     return frames;
 }
 
-size_t LruReplacer::frames_used() const {
-    return node_map_.size();
-}
+size_t LruReplacer::frames_used() const { return node_map_.size(); }
 
-size_t LruReplacer::capacity() const {
-    return capacity_;
-}
+size_t LruReplacer::capacity() const { return capacity_; }
 
-std::string LruReplacer::name() const {
-    return "LRU";
-}
+std::string LruReplacer::name() const { return "LRU"; }

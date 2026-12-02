@@ -1,17 +1,18 @@
 #pragma once
 
-#include "common/json.hpp"
-#include "common/types.hpp"
 #include <cstddef>
 #include <cstdint>
 #include <string>
 #include <vector>
 
+#include "common/json.hpp"
+#include "common/types.hpp"
+
 namespace adversary {
 
 enum class SchedulerObjective {
-    AvgWaitGap, // avg_waiting_time(A) - avg_waiting_time(B)
-    Starvation  // max_waiting_time(A) - max_waiting_time(B) (or max_waiting_time(A))
+    AvgWaitGap,  // avg_waiting_time(A) - avg_waiting_time(B)
+    Starvation   // max_waiting_time(A) - max_waiting_time(B) (or max_waiting_time(A))
 };
 
 struct SchedulerAdversaryConfig {
@@ -45,4 +46,4 @@ struct SchedulerAdversaryResult {
  */
 SchedulerAdversaryResult find_adversarial_scheduler(const SchedulerAdversaryConfig& config);
 
-} // namespace adversary
+}  // namespace adversary

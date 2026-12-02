@@ -1,17 +1,17 @@
 #include "allocator/buddy_allocator.hpp"
-#include "common/opcount.hpp"
+
 #include <algorithm>
 #include <cmath>
+#include <cstddef>
 #include <sstream>
 #include <stdexcept>
-#include <cstddef>
 #include <string>
 #include <utility>
 #include <vector>
 
-static bool is_power_of_two(size_t x) {
-    return x > 0 && (x & (x - 1)) == 0;
-}
+#include "common/opcount.hpp"
+
+static bool is_power_of_two(size_t x) { return x > 0 && (x & (x - 1)) == 0; }
 
 BuddyAllocator::BuddyAllocator(size_t total_size, size_t min_block_size)
     : total_size_(total_size), min_block_size_(min_block_size) {
@@ -19,7 +19,8 @@ BuddyAllocator::BuddyAllocator(size_t total_size, size_t min_block_size)
         throw std::invalid_argument("BuddyAllocator total_size must be a power of two");
     }
     if (!is_power_of_two(min_block_size) || min_block_size > total_size) {
-        throw std::invalid_argument("BuddyAllocator min_block_size must be a power of two <= total_size");
+        throw std::invalid_argument(
+            "BuddyAllocator min_block_size must be a power of two <= total_size");
     }
 
     num_orders_ = 0;
@@ -73,7 +74,7 @@ long BuddyAllocator::allocate(size_t size) {
 
     // Split block downwards until reaching target_order
     while (found_order > target_order) {
-        OS_COUNT_ROT_SWAP(1); // Buddy split
+        OS_COUNT_ROT_SWAP(1);  // Buddy split
         OS_COUNT_PTR(2);
         found_order--;
         size_t half_size = min_block_size_ << found_order;
@@ -102,7 +103,7 @@ bool BuddyAllocator::free(long offset) {
     OS_COUNT_HASH(1);
     auto it = allocated_.find(offset);
     if (it == allocated_.end()) {
-        return false; // Double free or invalid offset
+        return false;  // Double free or invalid offset
     }
 
     AllocInfo info = it->second;
@@ -118,7 +119,7 @@ bool BuddyAllocator::free(long offset) {
     // Merge with buddy using address XOR trick
     while (curr_order < num_orders_ - 1) {
         size_t block_sz = min_block_size_ << curr_order;
-        size_t buddy_offset = curr_offset ^ block_sz; // XOR trick
+        size_t buddy_offset = curr_offset ^ block_sz;  // XOR trick
 
         auto& list = free_lists_[curr_order];
         OS_COUNT_PTR(list.size());
@@ -127,7 +128,7 @@ bool BuddyAllocator::free(long offset) {
 
         if (buddy_it != list.end()) {
             // Buddy is free! Remove it from free list and merge
-            OS_COUNT_ROT_SWAP(1); // Buddy merge
+            OS_COUNT_ROT_SWAP(1);  // Buddy merge
             list.erase(buddy_it);
             curr_offset = std::min(curr_offset, buddy_offset);
             curr_order++;
@@ -170,15 +171,14 @@ AllocStats BuddyAllocator::stats() const {
     if (st.free_total == 0) {
         st.external_fragmentation = 0.0;
     } else {
-        st.external_fragmentation = 1.0 - (static_cast<double>(largest) / static_cast<double>(st.free_total));
+        st.external_fragmentation =
+            1.0 - (static_cast<double>(largest) / static_cast<double>(st.free_total));
     }
 
     return st;
 }
 
-std::string BuddyAllocator::name() const {
-    return "BuddyAllocator";
-}
+std::string BuddyAllocator::name() const { return "BuddyAllocator"; }
 
 std::vector<MemoryBlock> BuddyAllocator::get_blocks() const {
     std::vector<MemoryBlock> blocks;
@@ -191,9 +191,8 @@ std::vector<MemoryBlock> BuddyAllocator::get_blocks() const {
             blocks.push_back({off, sz, false});
         }
     }
-    std::sort(blocks.begin(), blocks.end(), [](const MemoryBlock& a, const MemoryBlock& b) {
-        return a.offset < b.offset;
-    });
+    std::sort(blocks.begin(), blocks.end(),
+              [](const MemoryBlock& a, const MemoryBlock& b) { return a.offset < b.offset; });
     return blocks;
 }
 
@@ -220,7 +219,8 @@ bool BuddyAllocator::check_invariants(std::string* error_msg) const {
     if (used_bytes_ + free_sum != total_size_) {
         if (error_msg) {
             std::ostringstream oss;
-            oss << "used (" << used_bytes_ << ") + free (" << free_sum << ") != total (" << total_size_ << ")";
+            oss << "used (" << used_bytes_ << ") + free (" << free_sum << ") != total ("
+                << total_size_ << ")";
             *error_msg = oss.str();
         }
         return false;

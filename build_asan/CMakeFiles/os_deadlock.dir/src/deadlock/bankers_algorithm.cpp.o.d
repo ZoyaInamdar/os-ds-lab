@@ -400,6 +400,7 @@ CMakeFiles/os_deadlock.dir/src/deadlock/bankers_algorithm.cpp.o: \
   /Library/Developer/CommandLineTools/SDKs/MacOSX15.2.sdk/usr/include/string.h \
   /Library/Developer/CommandLineTools/SDKs/MacOSX15.2.sdk/usr/include/_string.h \
   /Library/Developer/CommandLineTools/SDKs/MacOSX15.2.sdk/usr/include/_strings.h \
+  /Users/zoya/DS-CP/include/common/opcount.hpp \
   /opt/homebrew/Cellar/llvm/23.1.6/bin/../include/c++/v1/algorithm \
   /opt/homebrew/Cellar/llvm/23.1.6/bin/../include/c++/v1/__algorithm/adjacent_find.h \
   /opt/homebrew/Cellar/llvm/23.1.6/bin/../include/c++/v1/__algorithm/all_of.h \

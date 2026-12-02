@@ -653,6 +653,13 @@ CMakeFiles/os_cli.dir/cli/main.cpp.o: \
   /opt/homebrew/Cellar/llvm/23.1.6/bin/../include/c++/v1/__memory/unique_temporary_buffer.h \
   /opt/homebrew/Cellar/llvm/23.1.6/bin/../include/c++/v1/__new/global_new_delete.h \
   /opt/homebrew/Cellar/llvm/23.1.6/bin/../include/c++/v1/__new/nothrow_t.h \
+  /Users/zoya/DS-CP/include/adversary/adversary.hpp \
+  /Users/zoya/DS-CP/include/adversary/paging_adversary.hpp \
+  /Users/zoya/DS-CP/include/adversary/allocator_adversary.hpp \
+  /Users/zoya/DS-CP/include/adversary/scheduler_adversary.hpp \
+  /Users/zoya/DS-CP/include/analysis/mattson.hpp \
+  /Users/zoya/DS-CP/include/analysis/features.hpp \
+  /Users/zoya/DS-CP/include/analysis/recommender.hpp \
   /opt/homebrew/Cellar/llvm/23.1.6/bin/../include/c++/v1/algorithm \
   /opt/homebrew/Cellar/llvm/23.1.6/bin/../include/c++/v1/__algorithm/adjacent_find.h \
   /opt/homebrew/Cellar/llvm/23.1.6/bin/../include/c++/v1/__algorithm/all_of.h \

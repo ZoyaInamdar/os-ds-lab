@@ -1,11 +1,11 @@
-#include "common/test_util.hpp"
-#include "common/opcount.hpp"
-#include "scheduler/sorted_list_scheduler.hpp"
-#include "scheduler/heap_scheduler.hpp"
-#include "scheduler/avl_scheduler.hpp"
-#include "workloads/process_workloads.hpp"
-
 #include <vector>
+
+#include "common/opcount.hpp"
+#include "common/test_util.hpp"
+#include "scheduler/avl_scheduler.hpp"
+#include "scheduler/heap_scheduler.hpp"
+#include "scheduler/sorted_list_scheduler.hpp"
+#include "workloads/process_workloads.hpp"
 
 TEST_CASE("OpCount_HandComputed_SortedListTinyCase") {
     // Test (b): hand-computed count for a tiny case.
@@ -16,9 +16,18 @@ TEST_CASE("OpCount_HandComputed_SortedListTinyCase") {
     // Total exact comparisons: 0 + 1 + 2 = 3.
     SortedListScheduler list(SchedKeyType::BurstTime);
 
-    Process p1; p1.pid = 1; p1.burst = 10; p1.remaining = 10;
-    Process p2; p2.pid = 2; p2.burst = 5;  p2.remaining = 5;
-    Process p3; p3.pid = 3; p3.burst = 8;  p3.remaining = 8;
+    Process p1;
+    p1.pid = 1;
+    p1.burst = 10;
+    p1.remaining = 10;
+    Process p2;
+    p2.pid = 2;
+    p2.burst = 5;
+    p2.remaining = 5;
+    Process p3;
+    p3.pid = 3;
+    p3.burst = 8;
+    p3.remaining = 8;
 
     OS_OPCOUNTS_RESET();
     list.add(&p1);

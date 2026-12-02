@@ -1,5 +1,5 @@
 #include "analysis/features.hpp"
-#include "analysis/mattson.hpp"
+
 #include <algorithm>
 #include <cmath>
 #include <iomanip>
@@ -8,48 +8,41 @@
 #include <sstream>
 #include <unordered_set>
 
+#include "analysis/mattson.hpp"
+
 namespace analysis {
 
 std::string PagingFeatures::to_string() const {
     std::ostringstream oss;
-    oss << "PagingFeatures[total=" << total_accesses
-        << ", distinct=" << distinct_pages
-        << ", ws=" << working_set_size
-        << ", reuse_median=" << std::fixed << std::setprecision(2) << reuse_distance_median
-        << ", frac_le_8=" << fraction_distance_le_8
-        << ", scan_frac=" << scan_fraction
-        << ", cold_frac=" << cold_miss_fraction << "]";
+    oss << "PagingFeatures[total=" << total_accesses << ", distinct=" << distinct_pages
+        << ", ws=" << working_set_size << ", reuse_median=" << std::fixed << std::setprecision(2)
+        << reuse_distance_median << ", frac_le_8=" << fraction_distance_le_8
+        << ", scan_frac=" << scan_fraction << ", cold_frac=" << cold_miss_fraction << "]";
     return oss.str();
 }
 
 std::string AllocatorFeatures::to_string() const {
     std::ostringstream oss;
-    oss << "AllocatorFeatures[ops=" << total_operations
-        << ", allocs=" << total_allocations
-        << ", frees=" << total_deallocations
-        << ", mean_sz=" << std::fixed << std::setprecision(1) << mean_alloc_size
-        << ", spread=" << std::setprecision(3) << request_size_spread
+    oss << "AllocatorFeatures[ops=" << total_operations << ", allocs=" << total_allocations
+        << ", frees=" << total_deallocations << ", mean_sz=" << std::fixed << std::setprecision(1)
+        << mean_alloc_size << ", spread=" << std::setprecision(3) << request_size_spread
         << ", pow2_frac=" << power_of_two_fraction << "]";
     return oss.str();
 }
 
 std::string SchedulerFeatures::to_string() const {
     std::ostringstream oss;
-    oss << "SchedulerFeatures[procs=" << total_processes
-        << ", mean_burst=" << std::fixed << std::setprecision(2) << mean_burst
-        << ", burst_var=" << burst_variance
-        << ", burst_spread=" << burst_spread
-        << ", arr_gap=" << mean_arrival_gap << "]";
+    oss << "SchedulerFeatures[procs=" << total_processes << ", mean_burst=" << std::fixed
+        << std::setprecision(2) << mean_burst << ", burst_var=" << burst_variance
+        << ", burst_spread=" << burst_spread << ", arr_gap=" << mean_arrival_gap << "]";
     return oss.str();
 }
 
 std::string DeadlockFeatures::to_string() const {
     std::ostringstream oss;
-    oss << "DeadlockFeatures[procs=" << process_count
-        << ", res=" << resource_count
-        << ", edges=" << edge_count
-        << ", density=" << std::fixed << std::setprecision(4) << edge_density
-        << ", max_deg=" << max_degree << "]";
+    oss << "DeadlockFeatures[procs=" << process_count << ", res=" << resource_count
+        << ", edges=" << edge_count << ", density=" << std::fixed << std::setprecision(4)
+        << edge_density << ", max_deg=" << max_degree << "]";
     return oss.str();
 }
 
@@ -69,11 +62,15 @@ PagingFeatures extract_paging_features(const std::vector<int>& ref_string) {
             scan_runs++;
         }
     }
-    feat.scan_fraction = (ref_string.size() > 1) ? (static_cast<double>(scan_runs) / static_cast<double>(ref_string.size() - 1)) : 0.0;
+    feat.scan_fraction =
+        (ref_string.size() > 1)
+            ? (static_cast<double>(scan_runs) / static_cast<double>(ref_string.size() - 1))
+            : 0.0;
 
     // Stack distances via fast Mattson
     auto mrc = compute_mrc_fast(ref_string);
-    feat.cold_miss_fraction = static_cast<double>(mrc.cold_misses) / static_cast<double>(feat.total_accesses);
+    feat.cold_miss_fraction =
+        static_cast<double>(mrc.cold_misses) / static_cast<double>(feat.total_accesses);
 
     std::vector<size_t> finite_dists;
     finite_dists.reserve(ref_string.size());
@@ -88,7 +85,8 @@ PagingFeatures extract_paging_features(const std::vector<int>& ref_string) {
         }
     }
 
-    feat.fraction_distance_le_8 = static_cast<double>(count_le_8) / static_cast<double>(feat.total_accesses);
+    feat.fraction_distance_le_8 =
+        static_cast<double>(count_le_8) / static_cast<double>(feat.total_accesses);
 
     if (!finite_dists.empty()) {
         std::sort(finite_dists.begin(), finite_dists.end());
@@ -96,7 +94,8 @@ PagingFeatures extract_paging_features(const std::vector<int>& ref_string) {
         if (finite_dists.size() % 2 == 1) {
             feat.reuse_distance_median = static_cast<double>(finite_dists[mid]);
         } else {
-            feat.reuse_distance_median = static_cast<double>(finite_dists[mid - 1] + finite_dists[mid]) / 2.0;
+            feat.reuse_distance_median =
+                static_cast<double>(finite_dists[mid - 1] + finite_dists[mid]) / 2.0;
         }
     }
 
@@ -135,8 +134,10 @@ AllocatorFeatures extract_allocator_features(const std::vector<workloads::AllocS
             var_sum += diff * diff;
         }
         feat.stddev_alloc_size = std::sqrt(var_sum / static_cast<double>(sizes.size()));
-        feat.request_size_spread = (feat.mean_alloc_size > 0.0) ? (feat.stddev_alloc_size / feat.mean_alloc_size) : 0.0;
-        feat.power_of_two_fraction = static_cast<double>(pow2_count) / static_cast<double>(sizes.size());
+        feat.request_size_spread =
+            (feat.mean_alloc_size > 0.0) ? (feat.stddev_alloc_size / feat.mean_alloc_size) : 0.0;
+        feat.power_of_two_fraction =
+            static_cast<double>(pow2_count) / static_cast<double>(sizes.size());
     }
 
     return feat;
@@ -173,9 +174,9 @@ SchedulerFeatures extract_scheduler_features(const std::vector<Process>& procs) 
     return feat;
 }
 
-DeadlockFeatures extract_deadlock_features(size_t num_procs, size_t num_resources,
-                                          const std::vector<std::pair<int, int>>& request_edges,
-                                          const std::vector<std::pair<int, int>>& assignment_edges) {
+DeadlockFeatures extract_deadlock_features(
+    size_t num_procs, size_t num_resources, const std::vector<std::pair<int, int>>& request_edges,
+    const std::vector<std::pair<int, int>>& assignment_edges) {
     DeadlockFeatures feat;
     feat.process_count = num_procs;
     feat.resource_count = num_resources;
@@ -183,7 +184,8 @@ DeadlockFeatures extract_deadlock_features(size_t num_procs, size_t num_resource
 
     size_t total_bipartite_possible = num_procs * num_resources;
     if (total_bipartite_possible > 0) {
-        feat.edge_density = static_cast<double>(feat.edge_count) / static_cast<double>(total_bipartite_possible);
+        feat.edge_density =
+            static_cast<double>(feat.edge_count) / static_cast<double>(total_bipartite_possible);
     }
 
     std::map<int, size_t> p_deg;
@@ -205,4 +207,4 @@ DeadlockFeatures extract_deadlock_features(size_t num_procs, size_t num_resource
     return feat;
 }
 
-} // namespace analysis
+}  // namespace analysis

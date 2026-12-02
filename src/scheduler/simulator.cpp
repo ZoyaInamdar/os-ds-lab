@@ -1,14 +1,12 @@
 #include "scheduler/simulator.hpp"
-#include <algorithm>
-#include <vector>
-#include <cstddef>
 
-SchedulerMetrics run_scheduler_simulation(
-    IScheduler& scheduler,
-    const std::vector<Process>& workload,
-    SimulationMode mode,
-    int rr_quantum
-) {
+#include <algorithm>
+#include <cstddef>
+#include <vector>
+
+SchedulerMetrics run_scheduler_simulation(IScheduler& scheduler,
+                                          const std::vector<Process>& workload, SimulationMode mode,
+                                          int rr_quantum) {
     SchedulerMetrics metrics;
     if (workload.empty()) {
         return metrics;
@@ -74,7 +72,7 @@ SchedulerMetrics run_scheduler_simulation(
                     last_running_pid = running->pid;
                 }
             }
-        } else { // NonPreemptive
+        } else {  // NonPreemptive
             if (running == nullptr) {
                 running = scheduler.pick_next();
                 if (running != nullptr) {

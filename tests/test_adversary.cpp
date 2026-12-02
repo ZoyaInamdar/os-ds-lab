@@ -1,15 +1,15 @@
-#include "common/test_util.hpp"
+#include <cmath>
+#include <string>
+#include <vector>
+
 #include "adversary/adversary.hpp"
+#include "allocator/free_list_allocator.hpp"
+#include "common/test_util.hpp"
 #include "paging/fifo_replacer.hpp"
 #include "paging/lru_replacer.hpp"
-#include "allocator/free_list_allocator.hpp"
 #include "scheduler/heap_scheduler.hpp"
 #include "scheduler/round_robin_scheduler.hpp"
 #include "scheduler/simulator.hpp"
-
-#include <vector>
-#include <string>
-#include <cmath>
 
 TEST_CASE("Adversary_Paging_ExhaustiveTiny_HillClimbingReachesTrueMaximum") {
     // Test (a): exhaustive check for tiny sizes (N=7, K=3) that hill-climbing reaches
@@ -37,6 +37,9 @@ TEST_CASE("Adversary_Paging_BeladyAnomaly_ReachesPositiveGap") {
     // Test (b): with N=12, K=5 and F=3 vs 4 over FIFO, the finder reaches a Belady gap
     // of at least 1 for some seed within a fixed iteration budget.
     // The textbook string 1,2,3,4,1,2,5,1,2,3,4,5 gives 9 faults with 3 frames and 10 with 4.
+    // NOTE: This unit test uses a pre-found seed (seed 32ULL).
+    // Measured success rate (over 50 random seeds with N=12, K=5, F=3, 500 iterations, 10
+    // restarts): 4% with cyclic starts (2/50) vs 0% without cyclic starts (0/50).
     adversary::PagingAdversaryConfig cfg;
     cfg.impl_a = "fifo";
     cfg.impl_b = "belady";
@@ -50,7 +53,7 @@ TEST_CASE("Adversary_Paging_BeladyAnomaly_ReachesPositiveGap") {
 
     auto res = adversary::find_adversarial_paging(cfg);
     CHECK(res.objective_value >= 1);
-    CHECK(res.score_a > res.score_b); // faults(4) > faults(3)
+    CHECK(res.score_a > res.score_b);  // faults(4) > faults(3)
 }
 
 TEST_CASE("Adversary_Paging_DeterministicOutput_SameSeed") {

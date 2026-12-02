@@ -1,10 +1,11 @@
 #pragma once
 
-#include "allocator/iallocator.hpp"
 #include <cstddef>
 #include <string>
 #include <unordered_map>
 #include <vector>
+
+#include "allocator/iallocator.hpp"
 
 /**
  * BuddyAllocator implements memory allocation using binary buddy system:
@@ -15,11 +16,8 @@
  * - Tracks internal waste resulting from power-of-two ceiling rounding.
  */
 class BuddyAllocator : public IAllocator {
-public:
-    explicit BuddyAllocator(
-        size_t total_size = 1024 * 1024,
-        size_t min_block_size = 16
-    );
+   public:
+    explicit BuddyAllocator(size_t total_size = 1024 * 1024, size_t min_block_size = 16);
 
     long allocate(size_t size) override;
     bool free(long offset) override;
@@ -29,7 +27,7 @@ public:
 
     bool check_invariants(std::string* error_msg = nullptr) const;
 
-private:
+   private:
     struct AllocInfo {
         size_t reserved_size{0};
         size_t requested_size{0};
@@ -40,7 +38,8 @@ private:
     size_t min_block_size_;
     size_t num_orders_;
 
-    // free_lists_[order] contains offsets of available free blocks of size (min_block_size_ << order)
+    // free_lists_[order] contains offsets of available free blocks of size (min_block_size_ <<
+    // order)
     std::vector<std::vector<size_t>> free_lists_;
 
     // Map offset -> AllocInfo

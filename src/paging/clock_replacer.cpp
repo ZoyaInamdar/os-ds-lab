@@ -1,12 +1,13 @@
 #include "paging/clock_replacer.hpp"
-#include "common/opcount.hpp"
-#include <stdexcept>
+
 #include <cstddef>
+#include <stdexcept>
 #include <string>
 #include <vector>
 
-ClockReplacer::ClockReplacer(size_t capacity)
-    : capacity_(capacity), frames_(capacity) {
+#include "common/opcount.hpp"
+
+ClockReplacer::ClockReplacer(size_t capacity) : capacity_(capacity), frames_(capacity) {
     if (capacity == 0) {
         throw std::invalid_argument("Capacity must be at least 1");
     }
@@ -63,7 +64,7 @@ bool ClockReplacer::access(int page) {
             break;
         } else {
             // Second chance granted: clear ref_bit and advance hand
-            OS_COUNT_ROT_SWAP(1); // Second-chance sweep
+            OS_COUNT_ROT_SWAP(1);  // Second-chance sweep
             frames_[hand_].ref_bit = false;
             hand_ = (hand_ + 1) % capacity_;
         }
@@ -83,14 +84,8 @@ std::vector<int> ClockReplacer::get_frames() const {
     return frames;
 }
 
-size_t ClockReplacer::frames_used() const {
-    return count_;
-}
+size_t ClockReplacer::frames_used() const { return count_; }
 
-size_t ClockReplacer::capacity() const {
-    return capacity_;
-}
+size_t ClockReplacer::capacity() const { return capacity_; }
 
-std::string ClockReplacer::name() const {
-    return "Clock";
-}
+std::string ClockReplacer::name() const { return "Clock"; }

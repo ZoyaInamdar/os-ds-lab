@@ -1,9 +1,11 @@
 #include "workloads/process_workloads.hpp"
-#include "common/rng.hpp"
+
 #include <algorithm>
 #include <cstddef>
 #include <cstdint>
 #include <vector>
+
+#include "common/rng.hpp"
 
 namespace workloads {
 
@@ -52,7 +54,8 @@ std::vector<Process> generate_few_long_jobs(size_t n, uint64_t seed) {
     for (size_t i = 0; i < n; ++i) {
         Pid pid = static_cast<Pid>(i + 1);
         int arrival = rng.uniform_int<int>(0, max_arrival);
-        int burst = rng.bernoulli(0.8) ? rng.uniform_int<int>(25, 60) : rng.uniform_int<int>(10, 20);
+        int burst =
+            rng.bernoulli(0.8) ? rng.uniform_int<int>(25, 60) : rng.uniform_int<int>(10, 20);
         int priority = rng.uniform_int<int>(1, 5);
         procs.push_back(make_process(pid, arrival, burst, priority));
     }
@@ -107,4 +110,4 @@ std::vector<Process> generate_burst_arrivals(size_t n, uint64_t seed) {
     return procs;
 }
 
-} // namespace workloads
+}  // namespace workloads

@@ -1,19 +1,17 @@
 #include "integration/integrated_simulation.hpp"
-#include "common/rng.hpp"
+
 #include <algorithm>
-#include <sstream>
-#include <unordered_map>
 #include <cstddef>
+#include <sstream>
 #include <string>
+#include <unordered_map>
 #include <vector>
 
-IntegratedMetrics run_integrated_simulation(
-    IScheduler& scheduler,
-    IAllocator& allocator,
-    IPageReplacer& replacer,
-    IDeadlockDetector& detector,
-    const IntegratedConfig& config
-) {
+#include "common/rng.hpp"
+
+IntegratedMetrics run_integrated_simulation(IScheduler& scheduler, IAllocator& allocator,
+                                            IPageReplacer& replacer, IDeadlockDetector& detector,
+                                            const IntegratedConfig& config) {
     IntegratedMetrics metrics;
     RNG rng(config.seed);
 
@@ -55,7 +53,7 @@ IntegratedMetrics run_integrated_simulation(
     // Per-process runtime tracking
     std::unordered_map<Pid, std::vector<long>> proc_allocations;
     std::unordered_map<Pid, std::vector<int>> proc_held_resources;
-    std::unordered_map<Pid, int> proc_waiting_for_res; // -1 if not waiting
+    std::unordered_map<Pid, int> proc_waiting_for_res;  // -1 if not waiting
     for (const auto& p : processes) {
         proc_waiting_for_res[p.pid] = -1;
     }
@@ -71,7 +69,8 @@ IntegratedMetrics run_integrated_simulation(
     auto kill_process = [&](Pid victim_pid, const std::string& reason) {
         // Find index of process
         for (size_t idx = 0; idx < n; ++idx) {
-            if (processes[idx].pid == victim_pid && !killed[idx] && processes[idx].state != ProcState::Terminated) {
+            if (processes[idx].pid == victim_pid && !killed[idx] &&
+                processes[idx].state != ProcState::Terminated) {
                 killed[idx] = true;
                 processes[idx].state = ProcState::Terminated;
                 processes[idx].finish_time = clock;
@@ -102,7 +101,8 @@ IntegratedMetrics run_integrated_simulation(
                 scheduler.remove(victim_pid);
 
                 std::ostringstream oss;
-                oss << "[Tick " << clock << "] Process P" << victim_pid << " TERMINATED (" << reason << ")";
+                oss << "[Tick " << clock << "] Process P" << victim_pid << " TERMINATED (" << reason
+                    << ")";
                 metrics.timeline.push_back(oss.str());
                 break;
             }
@@ -223,8 +223,8 @@ IntegratedMetrics run_integrated_simulation(
 
                             std::ostringstream oss;
                             oss << "[Tick " << clock << "] P" << running->pid
-                                << " blocked requesting Resource R" << req_res
-                                << " (held by P" << res_holder[req_res] << ")";
+                                << " blocked requesting Resource R" << req_res << " (held by P"
+                                << res_holder[req_res] << ")";
                             metrics.timeline.push_back(oss.str());
 
                             // Check for deadlock cycle
@@ -250,7 +250,8 @@ IntegratedMetrics run_integrated_simulation(
                                 metrics.deadlock_events.push_back({clock, cycle, victim});
                                 kill_process(victim, "Deadlock Resolution Victim");
 
-                                // If the running process was the killed victim, don't execute or re-queue it
+                                // If the running process was the killed victim, don't execute or
+                                // re-queue it
                                 if (victim == running->pid) {
                                     running = nullptr;
                                 }
@@ -286,7 +287,8 @@ IntegratedMetrics run_integrated_simulation(
                     proc_allocations[running->pid].clear();
 
                     std::ostringstream oss;
-                    oss << "[Tick " << clock << "] Process P" << running->pid << " COMPLETED successfully";
+                    oss << "[Tick " << clock << "] Process P" << running->pid
+                        << " COMPLETED successfully";
                     metrics.timeline.push_back(oss.str());
                 } else {
                     scheduler.add(running);
@@ -322,14 +324,16 @@ IntegratedMetrics run_integrated_simulation(
 
     if (count_eval > 0) {
         metrics.sched_metrics.avg_waiting_time = total_waiting / static_cast<double>(count_eval);
-        metrics.sched_metrics.avg_turnaround_time = total_turnaround / static_cast<double>(count_eval);
+        metrics.sched_metrics.avg_turnaround_time =
+            total_turnaround / static_cast<double>(count_eval);
         metrics.sched_metrics.avg_response_time = total_response / static_cast<double>(count_eval);
     }
 
     metrics.final_alloc_stats = allocator.stats();
     size_t total_page_accesses = metrics.paging_metrics.hits + metrics.paging_metrics.faults;
     if (total_page_accesses > 0) {
-        metrics.paging_metrics.hit_ratio = static_cast<double>(metrics.paging_metrics.hits) / static_cast<double>(total_page_accesses);
+        metrics.paging_metrics.hit_ratio = static_cast<double>(metrics.paging_metrics.hits) /
+                                           static_cast<double>(total_page_accesses);
     }
 
     return metrics;

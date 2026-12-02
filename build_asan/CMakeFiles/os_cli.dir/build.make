@@ -95,6 +95,8 @@ os_cli_EXTERNAL_OBJECTS =
 
 os_cli: CMakeFiles/os_cli.dir/cli/main.cpp.o
 os_cli: CMakeFiles/os_cli.dir/build.make
+os_cli: libos_analysis.a
+os_cli: libos_adversary.a
 os_cli: libos_trace.a
 os_cli: libos_integration.a
 os_cli: libos_sched.a

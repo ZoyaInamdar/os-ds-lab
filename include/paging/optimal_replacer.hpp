@@ -1,11 +1,12 @@
 #pragma once
 
-#include "paging/ipage_replacer.hpp"
 #include <cstddef>
 #include <string>
 #include <unordered_map>
 #include <unordered_set>
 #include <vector>
+
+#include "paging/ipage_replacer.hpp"
 
 /**
  * OptimalReplacer (Bélády's Optimal / MIN algorithm):
@@ -15,7 +16,7 @@
  *   for the longest period of time in the future.
  */
 class OptimalReplacer : public IPageReplacer {
-public:
+   public:
     OptimalReplacer(size_t capacity, const std::vector<int>& ref_string);
 
     bool access(int page) override;
@@ -25,7 +26,7 @@ public:
     std::vector<int> get_frames() const override;
     int last_evicted() const override { return last_evicted_; }
 
-private:
+   private:
     size_t capacity_;
     int last_evicted_{-1};
     std::vector<int> ref_string_;

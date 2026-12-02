@@ -7,13 +7,13 @@
 #include <sstream>
 #include <string>
 #include <type_traits>
-#include <vector>
 #include <utility>
+#include <vector>
 
 namespace test {
 
 class TestRunner {
-public:
+   public:
     using TestFn = std::function<void()>;
 
     struct TestCase {
@@ -49,7 +49,8 @@ public:
             try {
                 test.fn();
             } catch (const std::exception& e) {
-                record_failure(__FILE__, __LINE__, std::string("Unexpected exception: ") + e.what());
+                record_failure(__FILE__, __LINE__,
+                               std::string("Unexpected exception: ") + e.what());
             } catch (...) {
                 record_failure(__FILE__, __LINE__, "Unknown exception thrown");
             }
@@ -64,14 +65,14 @@ public:
         }
 
         std::cout << "====================================================\n";
-        std::cout << "Summary: " << passed << " passed, " << failed << " failed (Total: "
-                  << tests_.size() << ")\n";
+        std::cout << "Summary: " << passed << " passed, " << failed
+                  << " failed (Total: " << tests_.size() << ")\n";
         std::cout << "====================================================\n";
 
         return failed == 0 ? 0 : 1;
     }
 
-private:
+   private:
     TestRunner() = default;
     std::vector<TestCase> tests_;
     bool current_test_failed_{false};
@@ -87,7 +88,8 @@ template <typename T, typename = void>
 struct is_streamable : std::false_type {};
 
 template <typename T>
-struct is_streamable<T, std::void_t<decltype(std::declval<std::ostream&>() << std::declval<T>())>> : std::true_type {};
+struct is_streamable<T, std::void_t<decltype(std::declval<std::ostream&>() << std::declval<T>())>>
+    : std::true_type {};
 
 template <typename T>
 std::string to_string_repr(const T& val) {
@@ -115,7 +117,8 @@ inline void check_impl(bool cond, const char* expr, const char* file, int line) 
 #endif
 
 template <typename T1, typename T2>
-void check_eq_impl(const T1& a, const T2& b, const char* a_str, const char* b_str, const char* file, int line) {
+void check_eq_impl(const T1& a, const T2& b, const char* a_str, const char* b_str, const char* file,
+                   int line) {
     if (!(a == b)) {
         std::ostringstream oss;
         oss << "Equality check failed: (" << a_str << " == " << b_str << ") -> ["
@@ -125,7 +128,8 @@ void check_eq_impl(const T1& a, const T2& b, const char* a_str, const char* b_st
 }
 
 template <typename T1, typename T2>
-void check_ne_impl(const T1& a, const T2& b, const char* a_str, const char* b_str, const char* file, int line) {
+void check_ne_impl(const T1& a, const T2& b, const char* a_str, const char* b_str, const char* file,
+                   int line) {
     if (a == b) {
         std::ostringstream oss;
         oss << "Inequality check failed: (" << a_str << " != " << b_str << ") -> both are ["
@@ -140,7 +144,8 @@ void check_ne_impl(const T1& a, const T2& b, const char* a_str, const char* b_st
 #pragma GCC diagnostic pop
 #endif
 
-inline void check_double_close_impl(double a, double b, double eps, const char* a_str, const char* b_str, const char* file, int line) {
+inline void check_double_close_impl(double a, double b, double eps, const char* a_str,
+                                    const char* b_str, const char* file, int line) {
     if (std::abs(a - b) > eps) {
         std::ostringstream oss;
         oss << "Close check failed: |" << a_str << " - " << b_str << "| = " << std::abs(a - b)
@@ -149,7 +154,7 @@ inline void check_double_close_impl(double a, double b, double eps, const char* 
     }
 }
 
-} // namespace test
+}  // namespace test
 
 #define CHECK(expr) ::test::check_impl(static_cast<bool>(expr), #expr, __FILE__, __LINE__)
 
@@ -157,12 +162,14 @@ inline void check_double_close_impl(double a, double b, double eps, const char* 
 
 #define CHECK_NE(a, b) ::test::check_ne_impl((a), (b), #a, #b, __FILE__, __LINE__)
 
-#define CHECK_DOUBLE_CLOSE(a, b, eps) ::test::check_double_close_impl((a), (b), (eps), #a, #b, __FILE__, __LINE__)
+#define CHECK_DOUBLE_CLOSE(a, b, eps) \
+    ::test::check_double_close_impl((a), (b), (eps), #a, #b, __FILE__, __LINE__)
 
 #define TEST_CASE_CONCAT_INNER(a, b) a##b
 #define TEST_CASE_CONCAT(a, b) TEST_CASE_CONCAT_INNER(a, b)
 
-#define TEST_CASE(name) \
-    static void TEST_CASE_CONCAT(test_func_, __LINE__)(); \
-    static ::test::TestRegistrar TEST_CASE_CONCAT(registrar_, __LINE__)(name, TEST_CASE_CONCAT(test_func_, __LINE__)); \
+#define TEST_CASE(name)                                                  \
+    static void TEST_CASE_CONCAT(test_func_, __LINE__)();                \
+    static ::test::TestRegistrar TEST_CASE_CONCAT(registrar_, __LINE__)( \
+        name, TEST_CASE_CONCAT(test_func_, __LINE__));                   \
     static void TEST_CASE_CONCAT(test_func_, __LINE__)()

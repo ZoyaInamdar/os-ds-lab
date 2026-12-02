@@ -1,14 +1,11 @@
 #pragma once
 
-#include "scheduler/ischeduler.hpp"
 #include <cstddef>
 #include <vector>
 
-enum class SimulationMode {
-    NonPreemptive,
-    PreemptiveSRTF,
-    RoundRobin
-};
+#include "scheduler/ischeduler.hpp"
+
+enum class SimulationMode { NonPreemptive, PreemptiveSRTF, RoundRobin };
 
 struct SchedulerMetrics {
     double avg_waiting_time{0.0};
@@ -19,9 +16,7 @@ struct SchedulerMetrics {
     std::vector<Process> completed_processes;
 };
 
-SchedulerMetrics run_scheduler_simulation(
-    IScheduler& scheduler,
-    const std::vector<Process>& workload,
-    SimulationMode mode = SimulationMode::NonPreemptive,
-    int rr_quantum = 2
-);
+SchedulerMetrics run_scheduler_simulation(IScheduler& scheduler,
+                                          const std::vector<Process>& workload,
+                                          SimulationMode mode = SimulationMode::NonPreemptive,
+                                          int rr_quantum = 2);

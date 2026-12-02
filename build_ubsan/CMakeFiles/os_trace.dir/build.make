@@ -76,15 +76,15 @@ CMakeFiles/os_trace.dir/src/trace/trace_runner.cpp.o: CMakeFiles/os_trace.dir/fl
 CMakeFiles/os_trace.dir/src/trace/trace_runner.cpp.o: /Users/zoya/DS-CP/src/trace/trace_runner.cpp
 CMakeFiles/os_trace.dir/src/trace/trace_runner.cpp.o: CMakeFiles/os_trace.dir/compiler_depend.ts
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/zoya/DS-CP/build_ubsan/CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "Building CXX object CMakeFiles/os_trace.dir/src/trace/trace_runner.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/os_trace.dir/src/trace/trace_runner.cpp.o -MF CMakeFiles/os_trace.dir/src/trace/trace_runner.cpp.o.d -o CMakeFiles/os_trace.dir/src/trace/trace_runner.cpp.o -c /Users/zoya/DS-CP/src/trace/trace_runner.cpp
+	/opt/homebrew/opt/llvm/bin/clang++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/os_trace.dir/src/trace/trace_runner.cpp.o -MF CMakeFiles/os_trace.dir/src/trace/trace_runner.cpp.o.d -o CMakeFiles/os_trace.dir/src/trace/trace_runner.cpp.o -c /Users/zoya/DS-CP/src/trace/trace_runner.cpp
 
 CMakeFiles/os_trace.dir/src/trace/trace_runner.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/os_trace.dir/src/trace/trace_runner.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/zoya/DS-CP/src/trace/trace_runner.cpp > CMakeFiles/os_trace.dir/src/trace/trace_runner.cpp.i
+	/opt/homebrew/opt/llvm/bin/clang++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/zoya/DS-CP/src/trace/trace_runner.cpp > CMakeFiles/os_trace.dir/src/trace/trace_runner.cpp.i
 
 CMakeFiles/os_trace.dir/src/trace/trace_runner.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/os_trace.dir/src/trace/trace_runner.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/zoya/DS-CP/src/trace/trace_runner.cpp -o CMakeFiles/os_trace.dir/src/trace/trace_runner.cpp.s
+	/opt/homebrew/opt/llvm/bin/clang++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/zoya/DS-CP/src/trace/trace_runner.cpp -o CMakeFiles/os_trace.dir/src/trace/trace_runner.cpp.s
 
 # Object files for target os_trace
 os_trace_OBJECTS = \

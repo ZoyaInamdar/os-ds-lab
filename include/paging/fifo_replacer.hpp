@@ -1,10 +1,11 @@
 #pragma once
 
-#include "paging/ipage_replacer.hpp"
 #include <cstddef>
 #include <string>
 #include <unordered_set>
 #include <vector>
+
+#include "paging/ipage_replacer.hpp"
 
 /**
  * FifoReplacer maintains a First-In-First-Out queue of resident pages.
@@ -13,7 +14,7 @@
  * - Eviction removes the oldest page at the front of the queue in O(1).
  */
 class FifoReplacer : public IPageReplacer {
-public:
+   public:
     explicit FifoReplacer(size_t capacity);
 
     bool access(int page) override;
@@ -23,7 +24,7 @@ public:
     std::vector<int> get_frames() const override;
     int last_evicted() const override { return last_evicted_; }
 
-private:
+   private:
     size_t capacity_;
     std::vector<int> queue_;
     size_t head_{0};

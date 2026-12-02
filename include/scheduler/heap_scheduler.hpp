@@ -1,11 +1,12 @@
 #pragma once
 
-#include "scheduler/ischeduler.hpp"
-#include "scheduler/sched_common.hpp"
 #include <cstddef>
 #include <string>
 #include <unordered_map>
 #include <vector>
+
+#include "scheduler/ischeduler.hpp"
+#include "scheduler/sched_common.hpp"
 
 /**
  * HeapScheduler implements IScheduler using a binary min-heap.
@@ -15,7 +16,7 @@
  *   runs in O(log n) time rather than O(n).
  */
 class HeapScheduler : public IScheduler {
-public:
+   public:
     explicit HeapScheduler(SchedKeyType key_type = SchedKeyType::RemainingTime);
 
     void add(Process* p) override;
@@ -26,7 +27,7 @@ public:
     std::string name() const override;
     std::vector<Pid> get_ready_pids() const override;
 
-private:
+   private:
     void swap_nodes(size_t i, size_t j);
     void sift_up(size_t i);
     void sift_down(size_t i);

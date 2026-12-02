@@ -6,7 +6,7 @@ CXX_DEFINES =
 
 CXX_INCLUDES = -I/Users/zoya/DS-CP/include -I/Users/zoya/DS-CP
 
-CXX_FLAGSarm64 = -g -std=c++17 -arch arm64 -fsanitize=address,undefined -fno-omit-frame-pointer -g -Wall -Wextra -Wpedantic
+CXX_FLAGSarm64 = -fsanitize=address -g -Wall -Wextra -Wpedantic -g -std=c++17 -arch arm64 -fsanitize=address,undefined -fno-omit-frame-pointer -g -Wall -Wextra -Wpedantic
 
-CXX_FLAGS = -g -std=c++17 -arch arm64 -fsanitize=address,undefined -fno-omit-frame-pointer -g -Wall -Wextra -Wpedantic
+CXX_FLAGS = -fsanitize=address -g -Wall -Wextra -Wpedantic -g -std=c++17 -arch arm64 -fsanitize=address,undefined -fno-omit-frame-pointer -g -Wall -Wextra -Wpedantic
 

@@ -1,15 +1,15 @@
-#include "common/test_util.hpp"
-#include "common/json.hpp"
-#include "trace/trace_runner.hpp"
-#include "paging/fifo_replacer.hpp"
-#include "paging/lru_replacer.hpp"
-
 #include <algorithm>
+#include <cstddef>
 #include <filesystem>
 #include <fstream>
 #include <string>
 #include <vector>
-#include <cstddef>
+
+#include "common/json.hpp"
+#include "common/test_util.hpp"
+#include "paging/fifo_replacer.hpp"
+#include "paging/lru_replacer.hpp"
+#include "trace/trace_runner.hpp"
 
 using os_json::JsonValue;
 
@@ -116,7 +116,7 @@ TEST_CASE("Trace_PagingFaultCount_MatchesReplacerOwnCount") {
         std::sort(l_frames.begin(), l_frames.end());
 
         if (f_frames != l_frames) {
-            first_divergence_access = i + 1; // 1-based access number
+            first_divergence_access = i + 1;  // 1-based access number
             break;
         }
     }
@@ -131,7 +131,8 @@ TEST_CASE("Trace_PagingFaultCount_MatchesReplacerOwnCount") {
 
 TEST_CASE("Trace_Deadlock_DiningDeadlockedVsSafe") {
     // Deadlocked variant must detect cycle
-    trace::TraceConfig dead_cfg{"deadlock", "adj_list", "dining_philosophers_deadlocked", 42ULL, 200};
+    trace::TraceConfig dead_cfg{"deadlock", "adj_list", "dining_philosophers_deadlocked", 42ULL,
+                                200};
     JsonValue dead_json = trace::generate_trace(dead_cfg);
     CHECK(dead_json.get("summary").get("deadlock_detected").as_bool());
     CHECK_EQ(dead_json.get("summary").get("cycle_length").as_int(), 5);
@@ -151,7 +152,8 @@ TEST_CASE("Trace_GenerateAllDemoTraces_WritesAllFiles") {
     for (const auto& f : files) {
         CHECK(std::filesystem::exists(f));
         std::ifstream ifs(f);
-        std::string content((std::istreambuf_iterator<char>(ifs)), std::istreambuf_iterator<char>());
+        std::string content((std::istreambuf_iterator<char>(ifs)),
+                            std::istreambuf_iterator<char>());
         CHECK(!content.empty());
         JsonValue parsed = JsonValue::parse(content);
         CHECK(parsed.is_object());

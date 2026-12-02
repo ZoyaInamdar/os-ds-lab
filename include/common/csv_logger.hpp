@@ -21,10 +21,8 @@ struct MetricRow {
 };
 
 class CSVLogger {
-public:
-    explicit CSVLogger(const std::string& filepath) : filepath_(filepath) {
-        open_and_init();
-    }
+   public:
+    explicit CSVLogger(const std::string& filepath) : filepath_(filepath) { open_and_init(); }
 
     ~CSVLogger() {
         if (file_.is_open()) {
@@ -61,40 +59,30 @@ public:
         if (!file_.is_open()) {
             throw std::runtime_error("CSV file is not open: " + filepath_);
         }
-        file_ << row.component << ","
-              << row.implementation << ","
-              << row.workload << ","
-              << row.seed << ","
-              << row.trial << ","
-              << escape_csv(row.param) << ","
-              << escape_csv(row.metric) << ","
-              << std::setprecision(10) << row.value << "\n";
+        file_ << row.component << "," << row.implementation << "," << row.workload << ","
+              << row.seed << "," << row.trial << "," << escape_csv(row.param) << ","
+              << escape_csv(row.metric) << "," << std::setprecision(10) << row.value << "\n";
         file_.flush();
     }
 
-    void log(const std::string& component,
-             const std::string& implementation,
-             const std::string& workload,
-             uint64_t seed,
-             int trial,
-             const std::string& param,
-             const std::string& metric,
-             double value) {
+    void log(const std::string& component, const std::string& implementation,
+             const std::string& workload, uint64_t seed, int trial, const std::string& param,
+             const std::string& metric, double value) {
         log(MetricRow{component, implementation, workload, seed, trial, param, metric, value});
     }
 
-    const std::string& filepath() const {
-        return filepath_;
-    }
+    const std::string& filepath() const { return filepath_; }
 
-private:
+   private:
     static std::string escape_csv(const std::string& str) {
         if (str.find(',') != std::string::npos || str.find('"') != std::string::npos ||
             str.find('\n') != std::string::npos) {
             std::string out = "\"";
             for (char c : str) {
-                if (c == '"') out += "\"\"";
-                else out += c;
+                if (c == '"')
+                    out += "\"\"";
+                else
+                    out += c;
             }
             out += "\"";
             return out;

@@ -1,36 +1,33 @@
 #include "trace/trace_runner.hpp"
 
-#include "paging/fifo_replacer.hpp"
-#include "paging/lru_replacer.hpp"
-#include "paging/clock_replacer.hpp"
-#include "paging/optimal_replacer.hpp"
-#include "workloads/paging_workloads.hpp"
-
-#include "scheduler/heap_scheduler.hpp"
-#include "scheduler/sorted_list_scheduler.hpp"
-#include "scheduler/avl_scheduler.hpp"
-#include "scheduler/round_robin_scheduler.hpp"
-#include "workloads/process_workloads.hpp"
-
-#include "allocator/free_list_allocator.hpp"
-#include "allocator/buddy_allocator.hpp"
-#include "allocator/bitmap_allocator.hpp"
-#include "workloads/alloc_workloads.hpp"
-
-#include "deadlock/adj_list_detector.hpp"
-#include "deadlock/adj_matrix_detector.hpp"
-#include "workloads/deadlock_workloads.hpp"
-#include "common/rng.hpp"
-
 #include <algorithm>
+#include <cstddef>
 #include <filesystem>
 #include <fstream>
 #include <memory>
 #include <sstream>
 #include <stdexcept>
-#include <cstddef>
 #include <string>
 #include <vector>
+
+#include "allocator/bitmap_allocator.hpp"
+#include "allocator/buddy_allocator.hpp"
+#include "allocator/free_list_allocator.hpp"
+#include "common/rng.hpp"
+#include "deadlock/adj_list_detector.hpp"
+#include "deadlock/adj_matrix_detector.hpp"
+#include "paging/clock_replacer.hpp"
+#include "paging/fifo_replacer.hpp"
+#include "paging/lru_replacer.hpp"
+#include "paging/optimal_replacer.hpp"
+#include "scheduler/avl_scheduler.hpp"
+#include "scheduler/heap_scheduler.hpp"
+#include "scheduler/round_robin_scheduler.hpp"
+#include "scheduler/sorted_list_scheduler.hpp"
+#include "workloads/alloc_workloads.hpp"
+#include "workloads/deadlock_workloads.hpp"
+#include "workloads/paging_workloads.hpp"
+#include "workloads/process_workloads.hpp"
 
 namespace trace {
 
@@ -48,7 +45,8 @@ static JsonValue generate_paging_trace(const TraceConfig& config) {
     } else if (config.workload == "uniform_random") {
         ref_string = workloads::generate_uniform_random(config.max_steps, 50, config.seed);
     } else if (config.workload == "working_set_shift") {
-        ref_string = workloads::generate_working_set_shift(config.max_steps, 100, 20, 50, config.seed);
+        ref_string =
+            workloads::generate_working_set_shift(config.max_steps, 100, 20, 50, config.seed);
     } else if (config.workload == "sequential_loops") {
         ref_string = workloads::generate_sequential_loops(config.max_steps, 20, config.seed);
     } else {
@@ -77,8 +75,10 @@ static JsonValue generate_paging_trace(const TraceConfig& config) {
     for (size_t i = 0; i < total_accesses; ++i) {
         int page = ref_string[i];
         bool hit = replacer->access(page);
-        if (hit) hits++;
-        else faults++;
+        if (hit)
+            hits++;
+        else
+            faults++;
 
         int evicted = replacer->last_evicted();
         auto frames = replacer->get_frames();
@@ -101,14 +101,19 @@ static JsonValue generate_paging_trace(const TraceConfig& config) {
                 step_obj.set("last_used_step", static_cast<long long>(prev_step + 1));
                 size_t ago = i - prev_step;
                 if (config.implementation == "fifo" || config.implementation == "FIFO") {
-                    step_obj.set("reason", "FIFO evicts oldest resident page " + std::to_string(evicted) + ".");
+                    step_obj.set("reason", "FIFO evicts oldest resident page " +
+                                               std::to_string(evicted) + ".");
                 } else if (config.implementation == "lru" || config.implementation == "LRU") {
-                    step_obj.set("reason", "LRU evicts least recently used page " + std::to_string(evicted) +
-                                 " (last accessed " + std::to_string(ago) + " access" + (ago == 1 ? "" : "es") + " ago).");
+                    step_obj.set("reason", "LRU evicts least recently used page " +
+                                               std::to_string(evicted) + " (last accessed " +
+                                               std::to_string(ago) + " access" +
+                                               (ago == 1 ? "" : "es") + " ago).");
                 } else if (config.implementation == "clock" || config.implementation == "Clock") {
-                    step_obj.set("reason", "Clock swept reference bits and evicted page " + std::to_string(evicted) + ".");
+                    step_obj.set("reason", "Clock swept reference bits and evicted page " +
+                                               std::to_string(evicted) + ".");
                 } else {
-                    step_obj.set("reason", "Optimal evicts page " + std::to_string(evicted) + " (longest future reference distance).");
+                    step_obj.set("reason", "Optimal evicts page " + std::to_string(evicted) +
+                                               " (longest future reference distance).");
                 }
             } else {
                 step_obj.set("reason", "Evicted page " + std::to_string(evicted) + ".");
@@ -116,9 +121,11 @@ static JsonValue generate_paging_trace(const TraceConfig& config) {
         } else {
             step_obj.set("evicted", nullptr);
             if (hit) {
-                step_obj.set("reason", "Page " + std::to_string(page) + " is resident in frame buffer (hit).");
+                step_obj.set("reason", "Page " + std::to_string(page) +
+                                           " is resident in frame buffer (hit).");
             } else {
-                step_obj.set("reason", "Page " + std::to_string(page) + " loaded into unoccupied frame.");
+                step_obj.set("reason",
+                             "Page " + std::to_string(page) + " loaded into unoccupied frame.");
             }
         }
 
@@ -161,27 +168,23 @@ static JsonValue generate_scheduler_trace(const TraceConfig& config) {
     std::vector<Process> procs;
 
     if (config.workload == "demo_small" || config.workload == "demo") {
-        procs = {
-            make_proc(1, 0, 6, 1),
-            make_proc(2, 1, 4, 1),
-            make_proc(3, 2, 8, 1),
-            make_proc(4, 3, 3, 1)
-        };
+        procs = {make_proc(1, 0, 6, 1), make_proc(2, 1, 4, 1), make_proc(3, 2, 8, 1),
+                 make_proc(4, 3, 3, 1)};
     } else if (config.workload == "many_short") {
-        procs = workloads::generate_many_short_jobs(std::min<size_t>(config.max_steps / 2, 25), config.seed);
+        procs = workloads::generate_many_short_jobs(std::min<size_t>(config.max_steps / 2, 25),
+                                                    config.seed);
     } else if (config.workload == "few_long") {
-        procs = workloads::generate_few_long_jobs(std::min<size_t>(config.max_steps / 4, 10), config.seed);
+        procs = workloads::generate_few_long_jobs(std::min<size_t>(config.max_steps / 4, 10),
+                                                  config.seed);
     } else if (config.workload == "mixed") {
-        procs = workloads::generate_mixed_jobs(std::min<size_t>(config.max_steps / 3, 15), config.seed);
+        procs =
+            workloads::generate_mixed_jobs(std::min<size_t>(config.max_steps / 3, 15), config.seed);
     } else if (config.workload == "burst") {
-        procs = workloads::generate_burst_arrivals(std::min<size_t>(config.max_steps / 3, 15), config.seed);
+        procs = workloads::generate_burst_arrivals(std::min<size_t>(config.max_steps / 3, 15),
+                                                   config.seed);
     } else {
-        procs = {
-            make_proc(1, 0, 6, 1),
-            make_proc(2, 1, 4, 1),
-            make_proc(3, 2, 8, 1),
-            make_proc(4, 3, 3, 1)
-        };
+        procs = {make_proc(1, 0, 6, 1), make_proc(2, 1, 4, 1), make_proc(3, 2, 8, 1),
+                 make_proc(4, 3, 3, 1)};
     }
 
     std::unique_ptr<IScheduler> scheduler;
@@ -236,7 +239,8 @@ static JsonValue generate_scheduler_trace(const TraceConfig& config) {
                 if (last_running_pid != -1 && last_running_pid != running->pid) {
                     context_switches++;
                     if (!event.empty()) event += "; ";
-                    event += "Context switch P" + std::to_string(last_running_pid) + " -> P" + std::to_string(running->pid);
+                    event += "Context switch P" + std::to_string(last_running_pid) + " -> P" +
+                             std::to_string(running->pid);
                 } else {
                     if (!event.empty()) event += "; ";
                     event += "Dispatch P" + std::to_string(running->pid);
@@ -334,8 +338,10 @@ static JsonValue generate_scheduler_trace(const TraceConfig& config) {
 
     JsonValue summary = JsonValue::object();
     summary.set("avg_waiting_time", evaluated_count > 0 ? (total_waiting / evaluated_count) : 0.0);
-    summary.set("avg_turnaround_time", evaluated_count > 0 ? (total_turnaround / evaluated_count) : 0.0);
-    summary.set("avg_response_time", evaluated_count > 0 ? (total_response / evaluated_count) : 0.0);
+    summary.set("avg_turnaround_time",
+                evaluated_count > 0 ? (total_turnaround / evaluated_count) : 0.0);
+    summary.set("avg_response_time",
+                evaluated_count > 0 ? (total_response / evaluated_count) : 0.0);
     summary.set("context_switches", static_cast<long long>(context_switches));
     summary.set("total_simulated_time", clock);
 
@@ -358,34 +364,34 @@ static JsonValue generate_allocator_trace(const TraceConfig& config) {
 
     if (config.workload == "demo_frag" || config.workload == "demo") {
         total_size = 1024;
-        workload_steps = {
-            {workloads::AllocAction::Allocate, 100, 0},
-            {workloads::AllocAction::Allocate, 200, 0},
-            {workloads::AllocAction::Allocate, 60, 0},
-            {workloads::AllocAction::Free, 0, 1}, // Free second block (200 B)
-            {workloads::AllocAction::Allocate, 150, 0}
-        };
+        workload_steps = {{workloads::AllocAction::Allocate, 100, 0},
+                          {workloads::AllocAction::Allocate, 200, 0},
+                          {workloads::AllocAction::Allocate, 60, 0},
+                          {workloads::AllocAction::Free, 0, 1},  // Free second block (200 B)
+                          {workloads::AllocAction::Allocate, 150, 0}};
     } else if (config.workload == "many_small_then_large") {
         total_size = 65536;
-        workload_steps = workloads::generate_many_small_then_large(config.max_steps / 2, 64, 512, config.seed);
+        workload_steps =
+            workloads::generate_many_small_then_large(config.max_steps / 2, 64, 512, config.seed);
     } else if (config.workload == "random_alloc_free") {
         total_size = 65536;
-        workload_steps = workloads::generate_random_alloc_free(config.max_steps, 32, 512, config.seed);
+        workload_steps =
+            workloads::generate_random_alloc_free(config.max_steps, 32, 512, config.seed);
     } else if (config.workload == "steady_state_churn") {
         total_size = 65536;
-        workload_steps = workloads::generate_steady_state_churn(config.max_steps, 15, 32, 256, config.seed);
+        workload_steps =
+            workloads::generate_steady_state_churn(config.max_steps, 15, 32, 256, config.seed);
     } else if (config.workload == "worst_case_alternating") {
         total_size = 65536;
-        workload_steps = workloads::generate_worst_case_alternating(config.max_steps / 2, 64, 128, config.seed);
+        workload_steps =
+            workloads::generate_worst_case_alternating(config.max_steps / 2, 64, 128, config.seed);
     } else {
         total_size = 1024;
-        workload_steps = {
-            {workloads::AllocAction::Allocate, 100, 0},
-            {workloads::AllocAction::Allocate, 200, 0},
-            {workloads::AllocAction::Allocate, 60, 0},
-            {workloads::AllocAction::Free, 0, 1},
-            {workloads::AllocAction::Allocate, 150, 0}
-        };
+        workload_steps = {{workloads::AllocAction::Allocate, 100, 0},
+                          {workloads::AllocAction::Allocate, 200, 0},
+                          {workloads::AllocAction::Allocate, 60, 0},
+                          {workloads::AllocAction::Free, 0, 1},
+                          {workloads::AllocAction::Allocate, 150, 0}};
     }
 
     std::unique_ptr<IAllocator> allocator;
@@ -437,13 +443,16 @@ static JsonValue generate_allocator_trace(const TraceConfig& config) {
         std::string alloc_reason;
         if (op == "alloc") {
             if (success) {
-                alloc_reason = "Allocated " + std::to_string(requested_size) + " bytes at offset " + std::to_string(offset) + ".";
+                alloc_reason = "Allocated " + std::to_string(requested_size) + " bytes at offset " +
+                               std::to_string(offset) + ".";
             } else {
-                alloc_reason = "Failed to allocate " + std::to_string(requested_size) + " bytes (insufficient contiguous memory).";
+                alloc_reason = "Failed to allocate " + std::to_string(requested_size) +
+                               " bytes (insufficient contiguous memory).";
             }
         } else {
             if (success) {
-                alloc_reason = "Freed block at offset " + std::to_string(offset) + " (coalesced with adjacent free memory).";
+                alloc_reason = "Freed block at offset " + std::to_string(offset) +
+                               " (coalesced with adjacent free memory).";
             } else {
                 alloc_reason = "Failed to free block at offset " + std::to_string(offset) + ".";
             }
@@ -497,8 +506,7 @@ static JsonValue generate_deadlock_trace(const TraceConfig& config) {
 
     JsonValue steps = JsonValue::array();
     bool is_safe_variant = (config.workload == "dining_philosophers_safe" ||
-                            config.workload == "dining_safe" ||
-                            config.workload == "demo_safe");
+                            config.workload == "dining_safe" || config.workload == "demo_safe");
 
     if (config.workload == "random_graph" || config.workload == "random") {
         // Random graph stepped trace
@@ -516,10 +524,12 @@ static JsonValue generate_deadlock_trace(const TraceConfig& config) {
 
             if (is_request) {
                 detector->add_request_edge(p, r);
-                event = "Process P" + std::to_string(p) + " requests Resource R" + std::to_string(r);
+                event =
+                    "Process P" + std::to_string(p) + " requests Resource R" + std::to_string(r);
             } else {
                 detector->add_assignment_edge(r, p);
-                event = "Resource R" + std::to_string(r) + " assigned to Process P" + std::to_string(p);
+                event =
+                    "Resource R" + std::to_string(r) + " assigned to Process P" + std::to_string(p);
             }
 
             auto cycle = detector->detect();
@@ -551,10 +561,11 @@ static JsonValue generate_deadlock_trace(const TraceConfig& config) {
                 cycle_arr.push_back(cpid);
             }
             step_obj.set("cycle", cycle_arr);
-            step_obj.set("reason", cycle.empty() ? (event + "; acyclic graph.") : (event + "; deadlock cycle formed!"));
+            step_obj.set("reason", cycle.empty() ? (event + "; acyclic graph.")
+                                                 : (event + "; deadlock cycle formed!"));
 
             steps.push_back(step_obj);
-            if (!cycle.empty()) break; // Cycle encountered!
+            if (!cycle.empty()) break;  // Cycle encountered!
         }
     } else {
         // Dining philosophers stepped trace
@@ -574,10 +585,9 @@ static JsonValue generate_deadlock_trace(const TraceConfig& config) {
 
         // Phase 1: Philosophers pick up left forks
         for (int i = 1; i <= n; ++i) {
-            action_steps.push_back({
-                "Philosopher P" + std::to_string(i) + " acquires left fork R" + std::to_string(i),
-                false, i, i
-            });
+            action_steps.push_back(
+                {"Philosopher P" + std::to_string(i) + " acquires left fork R" + std::to_string(i),
+                 false, i, i});
         }
 
         // Phase 2: Philosophers request right forks
@@ -585,15 +595,14 @@ static JsonValue generate_deadlock_trace(const TraceConfig& config) {
             int right_fork = (i % n) + 1;
             if (is_safe_variant && i == n) {
                 // In safe variant, P5 requests R1 before holding R5 or does not request R1
-                action_steps.push_back({
-                    "Philosopher P" + std::to_string(i) + " skips right fork R" + std::to_string(right_fork) + " (breaks circular wait)",
-                    true, 0, 0
-                });
+                action_steps.push_back({"Philosopher P" + std::to_string(i) +
+                                            " skips right fork R" + std::to_string(right_fork) +
+                                            " (breaks circular wait)",
+                                        true, 0, 0});
             } else {
-                action_steps.push_back({
-                    "Philosopher P" + std::to_string(i) + " requests right fork R" + std::to_string(right_fork),
-                    true, i, right_fork
-                });
+                action_steps.push_back({"Philosopher P" + std::to_string(i) +
+                                            " requests right fork R" + std::to_string(right_fork),
+                                        true, i, right_fork});
             }
         }
 
@@ -638,7 +647,8 @@ static JsonValue generate_deadlock_trace(const TraceConfig& config) {
                 cycle_arr.push_back(cpid);
             }
             step_obj.set("cycle", cycle_arr);
-            step_obj.set("reason", cycle.empty() ? (as.event + "; no deadlock cycle.") : (as.event + "; circular wait cycle formed!"));
+            step_obj.set("reason", cycle.empty() ? (as.event + "; no deadlock cycle.")
+                                                 : (as.event + "; circular wait cycle formed!"));
 
             steps.push_back(step_obj);
         }
@@ -711,20 +721,26 @@ std::vector<std::string> generate_all_demo_traces(const std::string& out_dir, si
 
     // 2. Scheduler: small workload with Heap, SortedList, AVL
     write_file({"scheduler", "heap", "demo_small", 42ULL, max_steps}, "scheduler_heap_demo.json");
-    write_file({"scheduler", "sorted_list", "demo_small", 42ULL, max_steps}, "scheduler_sorted_list_demo.json");
+    write_file({"scheduler", "sorted_list", "demo_small", 42ULL, max_steps},
+               "scheduler_sorted_list_demo.json");
     write_file({"scheduler", "avl", "demo_small", 42ULL, max_steps}, "scheduler_avl_demo.json");
 
     // 3. Allocator: fragmentation workload with FirstFit, BestFit, Buddy, Bitmap
-    write_file({"allocator", "freelist_firstfit", "demo_frag", 42ULL, max_steps}, "allocator_firstfit_demo.json");
-    write_file({"allocator", "freelist_bestfit", "demo_frag", 42ULL, max_steps}, "allocator_bestfit_demo.json");
+    write_file({"allocator", "freelist_firstfit", "demo_frag", 42ULL, max_steps},
+               "allocator_firstfit_demo.json");
+    write_file({"allocator", "freelist_bestfit", "demo_frag", 42ULL, max_steps},
+               "allocator_bestfit_demo.json");
     write_file({"allocator", "buddy", "demo_frag", 42ULL, max_steps}, "allocator_buddy_demo.json");
-    write_file({"allocator", "bitmap", "demo_frag", 42ULL, max_steps}, "allocator_bitmap_demo.json");
+    write_file({"allocator", "bitmap", "demo_frag", 42ULL, max_steps},
+               "allocator_bitmap_demo.json");
 
     // 4. Deadlock: Dining Philosophers deadlocked and safe
-    write_file({"deadlock", "adj_list", "dining_philosophers_deadlocked", 42ULL, max_steps}, "deadlock_dining_philosophers_deadlocked.json");
-    write_file({"deadlock", "adj_list", "dining_philosophers_safe", 42ULL, max_steps}, "deadlock_dining_philosophers_safe.json");
+    write_file({"deadlock", "adj_list", "dining_philosophers_deadlocked", 42ULL, max_steps},
+               "deadlock_dining_philosophers_deadlocked.json");
+    write_file({"deadlock", "adj_list", "dining_philosophers_safe", 42ULL, max_steps},
+               "deadlock_dining_philosophers_safe.json");
 
     return files;
 }
 
-} // namespace trace
+}  // namespace trace

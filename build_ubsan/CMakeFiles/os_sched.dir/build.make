@@ -76,99 +76,99 @@ CMakeFiles/os_sched.dir/src/scheduler/scheduler.cpp.o: CMakeFiles/os_sched.dir/f
 CMakeFiles/os_sched.dir/src/scheduler/scheduler.cpp.o: /Users/zoya/DS-CP/src/scheduler/scheduler.cpp
 CMakeFiles/os_sched.dir/src/scheduler/scheduler.cpp.o: CMakeFiles/os_sched.dir/compiler_depend.ts
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/zoya/DS-CP/build_ubsan/CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "Building CXX object CMakeFiles/os_sched.dir/src/scheduler/scheduler.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/os_sched.dir/src/scheduler/scheduler.cpp.o -MF CMakeFiles/os_sched.dir/src/scheduler/scheduler.cpp.o.d -o CMakeFiles/os_sched.dir/src/scheduler/scheduler.cpp.o -c /Users/zoya/DS-CP/src/scheduler/scheduler.cpp
+	/opt/homebrew/opt/llvm/bin/clang++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/os_sched.dir/src/scheduler/scheduler.cpp.o -MF CMakeFiles/os_sched.dir/src/scheduler/scheduler.cpp.o.d -o CMakeFiles/os_sched.dir/src/scheduler/scheduler.cpp.o -c /Users/zoya/DS-CP/src/scheduler/scheduler.cpp
 
 CMakeFiles/os_sched.dir/src/scheduler/scheduler.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/os_sched.dir/src/scheduler/scheduler.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/zoya/DS-CP/src/scheduler/scheduler.cpp > CMakeFiles/os_sched.dir/src/scheduler/scheduler.cpp.i
+	/opt/homebrew/opt/llvm/bin/clang++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/zoya/DS-CP/src/scheduler/scheduler.cpp > CMakeFiles/os_sched.dir/src/scheduler/scheduler.cpp.i
 
 CMakeFiles/os_sched.dir/src/scheduler/scheduler.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/os_sched.dir/src/scheduler/scheduler.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/zoya/DS-CP/src/scheduler/scheduler.cpp -o CMakeFiles/os_sched.dir/src/scheduler/scheduler.cpp.s
+	/opt/homebrew/opt/llvm/bin/clang++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/zoya/DS-CP/src/scheduler/scheduler.cpp -o CMakeFiles/os_sched.dir/src/scheduler/scheduler.cpp.s
 
 CMakeFiles/os_sched.dir/src/scheduler/heap_scheduler.cpp.o: CMakeFiles/os_sched.dir/flags.make
 CMakeFiles/os_sched.dir/src/scheduler/heap_scheduler.cpp.o: /Users/zoya/DS-CP/src/scheduler/heap_scheduler.cpp
 CMakeFiles/os_sched.dir/src/scheduler/heap_scheduler.cpp.o: CMakeFiles/os_sched.dir/compiler_depend.ts
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/zoya/DS-CP/build_ubsan/CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Building CXX object CMakeFiles/os_sched.dir/src/scheduler/heap_scheduler.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/os_sched.dir/src/scheduler/heap_scheduler.cpp.o -MF CMakeFiles/os_sched.dir/src/scheduler/heap_scheduler.cpp.o.d -o CMakeFiles/os_sched.dir/src/scheduler/heap_scheduler.cpp.o -c /Users/zoya/DS-CP/src/scheduler/heap_scheduler.cpp
+	/opt/homebrew/opt/llvm/bin/clang++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/os_sched.dir/src/scheduler/heap_scheduler.cpp.o -MF CMakeFiles/os_sched.dir/src/scheduler/heap_scheduler.cpp.o.d -o CMakeFiles/os_sched.dir/src/scheduler/heap_scheduler.cpp.o -c /Users/zoya/DS-CP/src/scheduler/heap_scheduler.cpp
 
 CMakeFiles/os_sched.dir/src/scheduler/heap_scheduler.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/os_sched.dir/src/scheduler/heap_scheduler.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/zoya/DS-CP/src/scheduler/heap_scheduler.cpp > CMakeFiles/os_sched.dir/src/scheduler/heap_scheduler.cpp.i
+	/opt/homebrew/opt/llvm/bin/clang++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/zoya/DS-CP/src/scheduler/heap_scheduler.cpp > CMakeFiles/os_sched.dir/src/scheduler/heap_scheduler.cpp.i
 
 CMakeFiles/os_sched.dir/src/scheduler/heap_scheduler.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/os_sched.dir/src/scheduler/heap_scheduler.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/zoya/DS-CP/src/scheduler/heap_scheduler.cpp -o CMakeFiles/os_sched.dir/src/scheduler/heap_scheduler.cpp.s
+	/opt/homebrew/opt/llvm/bin/clang++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/zoya/DS-CP/src/scheduler/heap_scheduler.cpp -o CMakeFiles/os_sched.dir/src/scheduler/heap_scheduler.cpp.s
 
 CMakeFiles/os_sched.dir/src/scheduler/sorted_list_scheduler.cpp.o: CMakeFiles/os_sched.dir/flags.make
 CMakeFiles/os_sched.dir/src/scheduler/sorted_list_scheduler.cpp.o: /Users/zoya/DS-CP/src/scheduler/sorted_list_scheduler.cpp
 CMakeFiles/os_sched.dir/src/scheduler/sorted_list_scheduler.cpp.o: CMakeFiles/os_sched.dir/compiler_depend.ts
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/zoya/DS-CP/build_ubsan/CMakeFiles --progress-num=$(CMAKE_PROGRESS_3) "Building CXX object CMakeFiles/os_sched.dir/src/scheduler/sorted_list_scheduler.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/os_sched.dir/src/scheduler/sorted_list_scheduler.cpp.o -MF CMakeFiles/os_sched.dir/src/scheduler/sorted_list_scheduler.cpp.o.d -o CMakeFiles/os_sched.dir/src/scheduler/sorted_list_scheduler.cpp.o -c /Users/zoya/DS-CP/src/scheduler/sorted_list_scheduler.cpp
+	/opt/homebrew/opt/llvm/bin/clang++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/os_sched.dir/src/scheduler/sorted_list_scheduler.cpp.o -MF CMakeFiles/os_sched.dir/src/scheduler/sorted_list_scheduler.cpp.o.d -o CMakeFiles/os_sched.dir/src/scheduler/sorted_list_scheduler.cpp.o -c /Users/zoya/DS-CP/src/scheduler/sorted_list_scheduler.cpp
 
 CMakeFiles/os_sched.dir/src/scheduler/sorted_list_scheduler.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/os_sched.dir/src/scheduler/sorted_list_scheduler.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/zoya/DS-CP/src/scheduler/sorted_list_scheduler.cpp > CMakeFiles/os_sched.dir/src/scheduler/sorted_list_scheduler.cpp.i
+	/opt/homebrew/opt/llvm/bin/clang++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/zoya/DS-CP/src/scheduler/sorted_list_scheduler.cpp > CMakeFiles/os_sched.dir/src/scheduler/sorted_list_scheduler.cpp.i
 
 CMakeFiles/os_sched.dir/src/scheduler/sorted_list_scheduler.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/os_sched.dir/src/scheduler/sorted_list_scheduler.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/zoya/DS-CP/src/scheduler/sorted_list_scheduler.cpp -o CMakeFiles/os_sched.dir/src/scheduler/sorted_list_scheduler.cpp.s
+	/opt/homebrew/opt/llvm/bin/clang++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/zoya/DS-CP/src/scheduler/sorted_list_scheduler.cpp -o CMakeFiles/os_sched.dir/src/scheduler/sorted_list_scheduler.cpp.s
 
 CMakeFiles/os_sched.dir/src/scheduler/avl_scheduler.cpp.o: CMakeFiles/os_sched.dir/flags.make
 CMakeFiles/os_sched.dir/src/scheduler/avl_scheduler.cpp.o: /Users/zoya/DS-CP/src/scheduler/avl_scheduler.cpp
 CMakeFiles/os_sched.dir/src/scheduler/avl_scheduler.cpp.o: CMakeFiles/os_sched.dir/compiler_depend.ts
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/zoya/DS-CP/build_ubsan/CMakeFiles --progress-num=$(CMAKE_PROGRESS_4) "Building CXX object CMakeFiles/os_sched.dir/src/scheduler/avl_scheduler.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/os_sched.dir/src/scheduler/avl_scheduler.cpp.o -MF CMakeFiles/os_sched.dir/src/scheduler/avl_scheduler.cpp.o.d -o CMakeFiles/os_sched.dir/src/scheduler/avl_scheduler.cpp.o -c /Users/zoya/DS-CP/src/scheduler/avl_scheduler.cpp
+	/opt/homebrew/opt/llvm/bin/clang++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/os_sched.dir/src/scheduler/avl_scheduler.cpp.o -MF CMakeFiles/os_sched.dir/src/scheduler/avl_scheduler.cpp.o.d -o CMakeFiles/os_sched.dir/src/scheduler/avl_scheduler.cpp.o -c /Users/zoya/DS-CP/src/scheduler/avl_scheduler.cpp
 
 CMakeFiles/os_sched.dir/src/scheduler/avl_scheduler.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/os_sched.dir/src/scheduler/avl_scheduler.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/zoya/DS-CP/src/scheduler/avl_scheduler.cpp > CMakeFiles/os_sched.dir/src/scheduler/avl_scheduler.cpp.i
+	/opt/homebrew/opt/llvm/bin/clang++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/zoya/DS-CP/src/scheduler/avl_scheduler.cpp > CMakeFiles/os_sched.dir/src/scheduler/avl_scheduler.cpp.i
 
 CMakeFiles/os_sched.dir/src/scheduler/avl_scheduler.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/os_sched.dir/src/scheduler/avl_scheduler.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/zoya/DS-CP/src/scheduler/avl_scheduler.cpp -o CMakeFiles/os_sched.dir/src/scheduler/avl_scheduler.cpp.s
+	/opt/homebrew/opt/llvm/bin/clang++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/zoya/DS-CP/src/scheduler/avl_scheduler.cpp -o CMakeFiles/os_sched.dir/src/scheduler/avl_scheduler.cpp.s
 
 CMakeFiles/os_sched.dir/src/scheduler/round_robin_scheduler.cpp.o: CMakeFiles/os_sched.dir/flags.make
 CMakeFiles/os_sched.dir/src/scheduler/round_robin_scheduler.cpp.o: /Users/zoya/DS-CP/src/scheduler/round_robin_scheduler.cpp
 CMakeFiles/os_sched.dir/src/scheduler/round_robin_scheduler.cpp.o: CMakeFiles/os_sched.dir/compiler_depend.ts
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/zoya/DS-CP/build_ubsan/CMakeFiles --progress-num=$(CMAKE_PROGRESS_5) "Building CXX object CMakeFiles/os_sched.dir/src/scheduler/round_robin_scheduler.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/os_sched.dir/src/scheduler/round_robin_scheduler.cpp.o -MF CMakeFiles/os_sched.dir/src/scheduler/round_robin_scheduler.cpp.o.d -o CMakeFiles/os_sched.dir/src/scheduler/round_robin_scheduler.cpp.o -c /Users/zoya/DS-CP/src/scheduler/round_robin_scheduler.cpp
+	/opt/homebrew/opt/llvm/bin/clang++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/os_sched.dir/src/scheduler/round_robin_scheduler.cpp.o -MF CMakeFiles/os_sched.dir/src/scheduler/round_robin_scheduler.cpp.o.d -o CMakeFiles/os_sched.dir/src/scheduler/round_robin_scheduler.cpp.o -c /Users/zoya/DS-CP/src/scheduler/round_robin_scheduler.cpp
 
 CMakeFiles/os_sched.dir/src/scheduler/round_robin_scheduler.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/os_sched.dir/src/scheduler/round_robin_scheduler.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/zoya/DS-CP/src/scheduler/round_robin_scheduler.cpp > CMakeFiles/os_sched.dir/src/scheduler/round_robin_scheduler.cpp.i
+	/opt/homebrew/opt/llvm/bin/clang++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/zoya/DS-CP/src/scheduler/round_robin_scheduler.cpp > CMakeFiles/os_sched.dir/src/scheduler/round_robin_scheduler.cpp.i
 
 CMakeFiles/os_sched.dir/src/scheduler/round_robin_scheduler.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/os_sched.dir/src/scheduler/round_robin_scheduler.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/zoya/DS-CP/src/scheduler/round_robin_scheduler.cpp -o CMakeFiles/os_sched.dir/src/scheduler/round_robin_scheduler.cpp.s
+	/opt/homebrew/opt/llvm/bin/clang++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/zoya/DS-CP/src/scheduler/round_robin_scheduler.cpp -o CMakeFiles/os_sched.dir/src/scheduler/round_robin_scheduler.cpp.s
 
 CMakeFiles/os_sched.dir/src/scheduler/simulator.cpp.o: CMakeFiles/os_sched.dir/flags.make
 CMakeFiles/os_sched.dir/src/scheduler/simulator.cpp.o: /Users/zoya/DS-CP/src/scheduler/simulator.cpp
 CMakeFiles/os_sched.dir/src/scheduler/simulator.cpp.o: CMakeFiles/os_sched.dir/compiler_depend.ts
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/zoya/DS-CP/build_ubsan/CMakeFiles --progress-num=$(CMAKE_PROGRESS_6) "Building CXX object CMakeFiles/os_sched.dir/src/scheduler/simulator.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/os_sched.dir/src/scheduler/simulator.cpp.o -MF CMakeFiles/os_sched.dir/src/scheduler/simulator.cpp.o.d -o CMakeFiles/os_sched.dir/src/scheduler/simulator.cpp.o -c /Users/zoya/DS-CP/src/scheduler/simulator.cpp
+	/opt/homebrew/opt/llvm/bin/clang++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/os_sched.dir/src/scheduler/simulator.cpp.o -MF CMakeFiles/os_sched.dir/src/scheduler/simulator.cpp.o.d -o CMakeFiles/os_sched.dir/src/scheduler/simulator.cpp.o -c /Users/zoya/DS-CP/src/scheduler/simulator.cpp
 
 CMakeFiles/os_sched.dir/src/scheduler/simulator.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/os_sched.dir/src/scheduler/simulator.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/zoya/DS-CP/src/scheduler/simulator.cpp > CMakeFiles/os_sched.dir/src/scheduler/simulator.cpp.i
+	/opt/homebrew/opt/llvm/bin/clang++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/zoya/DS-CP/src/scheduler/simulator.cpp > CMakeFiles/os_sched.dir/src/scheduler/simulator.cpp.i
 
 CMakeFiles/os_sched.dir/src/scheduler/simulator.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/os_sched.dir/src/scheduler/simulator.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/zoya/DS-CP/src/scheduler/simulator.cpp -o CMakeFiles/os_sched.dir/src/scheduler/simulator.cpp.s
+	/opt/homebrew/opt/llvm/bin/clang++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/zoya/DS-CP/src/scheduler/simulator.cpp -o CMakeFiles/os_sched.dir/src/scheduler/simulator.cpp.s
 
 CMakeFiles/os_sched.dir/workloads/process_workloads.cpp.o: CMakeFiles/os_sched.dir/flags.make
 CMakeFiles/os_sched.dir/workloads/process_workloads.cpp.o: /Users/zoya/DS-CP/workloads/process_workloads.cpp
 CMakeFiles/os_sched.dir/workloads/process_workloads.cpp.o: CMakeFiles/os_sched.dir/compiler_depend.ts
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/zoya/DS-CP/build_ubsan/CMakeFiles --progress-num=$(CMAKE_PROGRESS_7) "Building CXX object CMakeFiles/os_sched.dir/workloads/process_workloads.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/os_sched.dir/workloads/process_workloads.cpp.o -MF CMakeFiles/os_sched.dir/workloads/process_workloads.cpp.o.d -o CMakeFiles/os_sched.dir/workloads/process_workloads.cpp.o -c /Users/zoya/DS-CP/workloads/process_workloads.cpp
+	/opt/homebrew/opt/llvm/bin/clang++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/os_sched.dir/workloads/process_workloads.cpp.o -MF CMakeFiles/os_sched.dir/workloads/process_workloads.cpp.o.d -o CMakeFiles/os_sched.dir/workloads/process_workloads.cpp.o -c /Users/zoya/DS-CP/workloads/process_workloads.cpp
 
 CMakeFiles/os_sched.dir/workloads/process_workloads.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/os_sched.dir/workloads/process_workloads.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/zoya/DS-CP/workloads/process_workloads.cpp > CMakeFiles/os_sched.dir/workloads/process_workloads.cpp.i
+	/opt/homebrew/opt/llvm/bin/clang++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/zoya/DS-CP/workloads/process_workloads.cpp > CMakeFiles/os_sched.dir/workloads/process_workloads.cpp.i
 
 CMakeFiles/os_sched.dir/workloads/process_workloads.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/os_sched.dir/workloads/process_workloads.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/zoya/DS-CP/workloads/process_workloads.cpp -o CMakeFiles/os_sched.dir/workloads/process_workloads.cpp.s
+	/opt/homebrew/opt/llvm/bin/clang++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/zoya/DS-CP/workloads/process_workloads.cpp -o CMakeFiles/os_sched.dir/workloads/process_workloads.cpp.s
 
 # Object files for target os_sched
 os_sched_OBJECTS = \

@@ -1,17 +1,15 @@
 #include "workloads/alloc_workloads.hpp"
-#include "common/rng.hpp"
+
 #include <cstddef>
 #include <cstdint>
 #include <vector>
 
+#include "common/rng.hpp"
+
 namespace workloads {
 
-std::vector<AllocStep> generate_random_alloc_free(
-    size_t num_ops,
-    size_t min_sz,
-    size_t max_sz,
-    uint64_t seed
-) {
+std::vector<AllocStep> generate_random_alloc_free(size_t num_ops, size_t min_sz, size_t max_sz,
+                                                  uint64_t seed) {
     if (num_ops == 0) return {};
     RNG rng(seed);
     std::vector<AllocStep> steps;
@@ -36,12 +34,8 @@ std::vector<AllocStep> generate_random_alloc_free(
     return steps;
 }
 
-std::vector<AllocStep> generate_many_small_then_large(
-    size_t num_small,
-    size_t small_sz,
-    size_t large_sz,
-    uint64_t seed
-) {
+std::vector<AllocStep> generate_many_small_then_large(size_t num_small, size_t small_sz,
+                                                      size_t large_sz, uint64_t seed) {
     (void)seed;
     std::vector<AllocStep> steps;
     steps.reserve(num_small * 2 + 10);
@@ -52,7 +46,8 @@ std::vector<AllocStep> generate_many_small_then_large(
     }
 
     // 2. Free every other block (checkerboard pattern)
-    // When popping from an active list, freeing from index 0 repeatedly frees every other if handled sequentially
+    // When popping from an active list, freeing from index 0 repeatedly frees every other if
+    // handled sequentially
     for (size_t i = 0; i < num_small / 2; ++i) {
         steps.push_back({AllocAction::Free, 0, i});
     }
@@ -65,13 +60,8 @@ std::vector<AllocStep> generate_many_small_then_large(
     return steps;
 }
 
-std::vector<AllocStep> generate_steady_state_churn(
-    size_t num_ops,
-    size_t target_active,
-    size_t min_sz,
-    size_t max_sz,
-    uint64_t seed
-) {
+std::vector<AllocStep> generate_steady_state_churn(size_t num_ops, size_t target_active,
+                                                   size_t min_sz, size_t max_sz, uint64_t seed) {
     if (num_ops == 0) return {};
     RNG rng(seed);
     std::vector<AllocStep> steps;
@@ -99,12 +89,8 @@ std::vector<AllocStep> generate_steady_state_churn(
     return steps;
 }
 
-std::vector<AllocStep> generate_worst_case_alternating(
-    size_t num_pairs,
-    size_t sz1,
-    size_t sz2,
-    uint64_t seed
-) {
+std::vector<AllocStep> generate_worst_case_alternating(size_t num_pairs, size_t sz1, size_t sz2,
+                                                       uint64_t seed) {
     (void)seed;
     std::vector<AllocStep> steps;
     steps.reserve(num_pairs * 3);
@@ -123,4 +109,4 @@ std::vector<AllocStep> generate_worst_case_alternating(
     return steps;
 }
 
-} // namespace workloads
+}  // namespace workloads

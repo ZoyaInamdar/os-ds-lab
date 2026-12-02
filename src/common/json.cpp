@@ -1,10 +1,11 @@
 #include "common/json.hpp"
+
 #include <cctype>
 #include <cmath>
+#include <cstddef>
 #include <iomanip>
 #include <sstream>
 #include <stdexcept>
-#include <cstddef>
 #include <string>
 #include <utility>
 
@@ -14,16 +15,31 @@ static void escape_string(const std::string& str, std::ostringstream& oss) {
     oss << '"';
     for (char c : str) {
         switch (c) {
-            case '"':  oss << "\\\""; break;
-            case '\\': oss << "\\\\"; break;
-            case '\b': oss << "\\b"; break;
-            case '\f': oss << "\\f"; break;
-            case '\n': oss << "\\n"; break;
-            case '\r': oss << "\\r"; break;
-            case '\t': oss << "\\t"; break;
+            case '"':
+                oss << "\\\"";
+                break;
+            case '\\':
+                oss << "\\\\";
+                break;
+            case '\b':
+                oss << "\\b";
+                break;
+            case '\f':
+                oss << "\\f";
+                break;
+            case '\n':
+                oss << "\\n";
+                break;
+            case '\r':
+                oss << "\\r";
+                break;
+            case '\t':
+                oss << "\\t";
+                break;
             default:
                 if (static_cast<unsigned char>(c) < 0x20) {
-                    oss << "\\u" << std::hex << std::setw(4) << std::setfill('0') << static_cast<int>(c);
+                    oss << "\\u" << std::hex << std::setw(4) << std::setfill('0')
+                        << static_cast<int>(c);
                 } else {
                     oss << c;
                 }
@@ -51,7 +67,8 @@ void JsonValue::dump_internal(std::ostringstream& oss, int current_indent, int i
                 std::ostringstream num_ss;
                 num_ss << std::setprecision(6) << double_val_;
                 std::string s = num_ss.str();
-                if (s.find('.') == std::string::npos && s.find('e') == std::string::npos && s.find('E') == std::string::npos) {
+                if (s.find('.') == std::string::npos && s.find('e') == std::string::npos &&
+                    s.find('E') == std::string::npos) {
                     s += ".0";
                 }
                 oss << s;
@@ -108,7 +125,7 @@ std::string JsonValue::dump(int indent) const {
 
 // Simple Recursive-Descent Parser
 class JsonParser {
-public:
+   public:
     explicit JsonParser(const std::string& input) : src_(input), pos_(0) {}
 
     JsonValue parse() {
@@ -121,7 +138,7 @@ public:
         return val;
     }
 
-private:
+   private:
     void skip_whitespace() {
         while (pos_ < src_.size() && (src_[pos_] == ' ' || src_[pos_] == '\t' ||
                                       src_[pos_] == '\n' || src_[pos_] == '\r')) {
@@ -189,14 +206,30 @@ private:
             if (c == '\\') {
                 char esc = get();
                 switch (esc) {
-                    case '"': s += '"'; break;
-                    case '\\': s += '\\'; break;
-                    case '/': s += '/'; break;
-                    case 'b': s += '\b'; break;
-                    case 'f': s += '\f'; break;
-                    case 'n': s += '\n'; break;
-                    case 'r': s += '\r'; break;
-                    case 't': s += '\t'; break;
+                    case '"':
+                        s += '"';
+                        break;
+                    case '\\':
+                        s += '\\';
+                        break;
+                    case '/':
+                        s += '/';
+                        break;
+                    case 'b':
+                        s += '\b';
+                        break;
+                    case 'f':
+                        s += '\f';
+                        break;
+                    case 'n':
+                        s += '\n';
+                        break;
+                    case 'r':
+                        s += '\r';
+                        break;
+                    case 't':
+                        s += '\t';
+                        break;
                     case 'u': {
                         // Skip 4 hex digits for simplicity or parse
                         if (pos_ + 4 <= src_.size()) {
@@ -205,7 +238,9 @@ private:
                         s += '?';
                         break;
                     }
-                    default: s += esc; break;
+                    default:
+                        s += esc;
+                        break;
                 }
             } else {
                 s += c;
@@ -266,7 +301,8 @@ private:
             } else if (c == ',') {
                 get();
             } else {
-                throw std::runtime_error(std::string("Expected ',' or ']' in array, got '") + c + "'");
+                throw std::runtime_error(std::string("Expected ',' or ']' in array, got '") + c +
+                                         "'");
             }
         }
         return arr;
@@ -300,7 +336,8 @@ private:
             } else if (c == ',') {
                 get();
             } else {
-                throw std::runtime_error(std::string("Expected ',' or '}' in object, got '") + c + "'");
+                throw std::runtime_error(std::string("Expected ',' or '}' in object, got '") + c +
+                                         "'");
             }
         }
         return obj;
@@ -315,4 +352,4 @@ JsonValue JsonValue::parse(const std::string& str) {
     return parser.parse();
 }
 
-} // namespace os_json
+}  // namespace os_json

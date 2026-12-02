@@ -1,9 +1,11 @@
 #include "scheduler/heap_scheduler.hpp"
-#include "common/opcount.hpp"
-#include <utility>
+
 #include <cstddef>
 #include <string>
+#include <utility>
 #include <vector>
+
+#include "common/opcount.hpp"
 
 HeapScheduler::HeapScheduler(SchedKeyType key_type) : key_type_(key_type) {}
 
@@ -139,17 +141,11 @@ bool HeapScheduler::remove(Pid pid) {
     return true;
 }
 
-bool HeapScheduler::empty() const {
-    return heap_.empty();
-}
+bool HeapScheduler::empty() const { return heap_.empty(); }
 
-size_t HeapScheduler::size() const {
-    return heap_.size();
-}
+size_t HeapScheduler::size() const { return heap_.size(); }
 
-std::string HeapScheduler::name() const {
-    return "HeapScheduler";
-}
+std::string HeapScheduler::name() const { return "HeapScheduler"; }
 
 std::vector<Pid> HeapScheduler::get_ready_pids() const {
     std::vector<Pid> pids;

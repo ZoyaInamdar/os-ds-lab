@@ -1,12 +1,12 @@
-#include "common/test_util.hpp"
-#include "allocator/free_list_allocator.hpp"
-#include "allocator/buddy_allocator.hpp"
-#include "allocator/bitmap_allocator.hpp"
-#include "workloads/alloc_workloads.hpp"
-
+#include <cstddef>
 #include <string>
 #include <vector>
-#include <cstddef>
+
+#include "allocator/bitmap_allocator.hpp"
+#include "allocator/buddy_allocator.hpp"
+#include "allocator/free_list_allocator.hpp"
+#include "common/test_util.hpp"
+#include "workloads/alloc_workloads.hpp"
 
 TEST_CASE("Allocator_ExactFit") {
     // 1 MiB total size
@@ -147,13 +147,13 @@ TEST_CASE("Allocator_Buddy_SplittingAndMergingRoundTrip") {
     long b1 = buddy.allocate(16);
     CHECK_EQ(b1, 0);
 
-    long b2 = buddy.allocate(16); // buddy of b1 at offset 16
+    long b2 = buddy.allocate(16);  // buddy of b1 at offset 16
     CHECK_EQ(b2, 16);
 
-    long b3 = buddy.allocate(32); // at offset 32
+    long b3 = buddy.allocate(32);  // at offset 32
     CHECK_EQ(b3, 32);
 
-    long b4 = buddy.allocate(64); // at offset 64
+    long b4 = buddy.allocate(64);  // at offset 64
     CHECK_EQ(b4, 64);
 
     std::string err;
@@ -171,7 +171,8 @@ TEST_CASE("Allocator_Buddy_SplittingAndMergingRoundTrip") {
     CHECK(buddy.free(b3));
     CHECK(buddy.check_invariants(&err));
 
-    // Free b4 (merges with [0, 64) into block of 128 at offset 0, and bubbles all the way up to 1024)
+    // Free b4 (merges with [0, 64) into block of 128 at offset 0, and bubbles all the way up to
+    // 1024)
     CHECK(buddy.free(b4));
     CHECK(buddy.check_invariants(&err));
 
@@ -186,13 +187,13 @@ TEST_CASE("Allocator_Bitmap_BoundaryRuns") {
     // 512 bytes with 64-byte units = 8 units total
     BitmapAllocator bm(512, 64);
 
-    long off1 = bm.allocate(192); // 3 units (0..2)
+    long off1 = bm.allocate(192);  // 3 units (0..2)
     CHECK_EQ(off1, 0);
 
-    long off2 = bm.allocate(128); // 2 units (3..4)
+    long off2 = bm.allocate(128);  // 2 units (3..4)
     CHECK_EQ(off2, 192);
 
-    long off3 = bm.allocate(192); // 3 units (5..7) -> touches right boundary!
+    long off3 = bm.allocate(192);  // 3 units (5..7) -> touches right boundary!
     CHECK_EQ(off3, 320);
 
     // Memory completely full
@@ -217,7 +218,7 @@ TEST_CASE("Allocator_Bitmap_BoundaryRuns") {
 }
 
 TEST_CASE("Allocator_StressTest_WithInvariantCheckerAfterEveryOp") {
-    const size_t total_ram = 64 * 1024; // 64 KiB
+    const size_t total_ram = 64 * 1024;  // 64 KiB
     auto steps = workloads::generate_random_alloc_free(500, 16, 512, 12345ULL);
 
     auto test_allocator = [&](IAllocator& alloc, auto check_inv_fn) {

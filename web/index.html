@@ -3012,27 +3012,6 @@
       });
     }
 
-      lines.slice(1).forEach(line => {
-        if (!line.trim()) return;
-        const p = line.split(",").map(s => s.trim());
-        if (p.length >= 8) {
-          const row = {
-            component: p[0],
-            implementation: p[1],
-            workload: p[2],
-            seed: p[3],
-            trial: parseInt(p[4], 10),
-            param: p[5],
-            metric: p[6],
-            value: parseFloat(p[7])
-          };
-          if (parsedCsvStore[row.component]) {
-            parsedCsvStore[row.component].push(row);
-          }
-        }
-      });
-    }
-
     function initResultsTab() {
       updateResultsDropdowns();
       updateResultsChart();

@@ -1,12 +1,13 @@
 #include "paging/fifo_replacer.hpp"
-#include "common/opcount.hpp"
-#include <stdexcept>
+
 #include <cstddef>
+#include <stdexcept>
 #include <string>
 #include <vector>
 
-FifoReplacer::FifoReplacer(size_t capacity)
-    : capacity_(capacity), queue_(capacity, -1) {
+#include "common/opcount.hpp"
+
+FifoReplacer::FifoReplacer(size_t capacity) : capacity_(capacity), queue_(capacity, -1) {
     if (capacity == 0) {
         throw std::invalid_argument("Capacity must be at least 1");
     }
@@ -17,7 +18,7 @@ bool FifoReplacer::access(int page) {
     // O(1) membership check using hash set
     OS_COUNT_HASH(1);
     if (resident_set_.find(page) != resident_set_.end()) {
-        return true; // Cache hit: FIFO ordering remains unchanged
+        return true;  // Cache hit: FIFO ordering remains unchanged
     }
 
     // Cache fault: check if frames are full
@@ -53,14 +54,8 @@ std::vector<int> FifoReplacer::get_frames() const {
     return frames;
 }
 
-size_t FifoReplacer::frames_used() const {
-    return count_;
-}
+size_t FifoReplacer::frames_used() const { return count_; }
 
-size_t FifoReplacer::capacity() const {
-    return capacity_;
-}
+size_t FifoReplacer::capacity() const { return capacity_; }
 
-std::string FifoReplacer::name() const {
-    return "FIFO";
-}
+std::string FifoReplacer::name() const { return "FIFO"; }

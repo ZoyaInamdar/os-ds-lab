@@ -1,4 +1,5 @@
 #include "analysis/mattson.hpp"
+
 #include <algorithm>
 #include <cstddef>
 #include <unordered_map>
@@ -10,7 +11,7 @@ namespace {
 
 // Standard Binary Indexed Tree (Fenwick Tree) with 1-based indexing
 class FenwickTree {
-public:
+   public:
     explicit FenwickTree(size_t n) : tree_(n + 2, 0), size_(n + 1) {}
 
     void add(size_t idx, int delta) {
@@ -33,7 +34,7 @@ public:
         return query(right) - (left > 1 ? query(left - 1) : 0);
     }
 
-private:
+   private:
     std::vector<int> tree_;
     size_t size_;
 };
@@ -82,7 +83,7 @@ void populate_mrc_metrics(MrcResult& res, size_t max_frames) {
     }
 }
 
-} // anonymous namespace
+}  // anonymous namespace
 
 double MrcResult::miss_ratio(size_t frames) const {
     if (frames == 0) return 1.0;
@@ -104,6 +105,20 @@ double MrcResult::hit_ratio(size_t frames) const {
         return hit_ratios.back();
     }
     return 0.0;
+}
+
+size_t MrcResult::hit_count(size_t frames) const {
+    if (frames == 0) return 0;
+    size_t hits = 0;
+    for (size_t d = 1; d <= frames && d < distance_histogram.size(); ++d) {
+        hits += distance_histogram[d];
+    }
+    return hits;
+}
+
+size_t MrcResult::miss_count(size_t frames) const {
+    size_t hits = hit_count(frames);
+    return (total_accesses >= hits) ? (total_accesses - hits) : 0;
 }
 
 MrcResult compute_mrc_simple(const std::vector<int>& ref_string, size_t max_frames) {
@@ -172,4 +187,4 @@ MrcResult compute_mrc_fast(const std::vector<int>& ref_string, size_t max_frames
     return res;
 }
 
-} // namespace analysis
+}  // namespace analysis

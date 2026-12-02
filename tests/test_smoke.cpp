@@ -1,15 +1,15 @@
-#include "common/test_util.hpp"
-#include "common/types.hpp"
-#include "common/timer.hpp"
-#include "common/rng.hpp"
-#include "common/csv_logger.hpp"
-
+#include <cstdint>
 #include <cstdio>
 #include <fstream>
 #include <string>
 #include <thread>
 #include <vector>
-#include <cstdint>
+
+#include "common/csv_logger.hpp"
+#include "common/rng.hpp"
+#include "common/test_util.hpp"
+#include "common/timer.hpp"
+#include "common/types.hpp"
 
 TEST_CASE("SmokeTest_BasicAssertions") {
     int a = 42;

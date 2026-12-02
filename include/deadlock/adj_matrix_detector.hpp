@@ -1,11 +1,12 @@
 #pragma once
 
-#include "deadlock/ideadlock_detector.hpp"
+#include <cstddef>
 #include <set>
 #include <string>
 #include <utility>
 #include <vector>
-#include <cstddef>
+
+#include "deadlock/ideadlock_detector.hpp"
 
 /**
  * AdjMatrixDetector implements IDeadlockDetector using an adjacency matrix.
@@ -15,7 +16,7 @@
  *   to AdjListDetector on all inputs.
  */
 class AdjMatrixDetector : public IDeadlockDetector {
-public:
+   public:
     AdjMatrixDetector() = default;
 
     void add_process(Pid p) override;
@@ -31,14 +32,14 @@ public:
     std::vector<GraphEdge> get_edges() const override;
     size_t memory_bytes() const;
 
-private:
+   private:
     struct NodeKey {
         bool is_process{true};
         int id{0};
 
         bool operator<(const NodeKey& other) const {
             if (is_process != other.is_process) {
-                return is_process > other.is_process; // Processes first, then resources
+                return is_process > other.is_process;  // Processes first, then resources
             }
             return id < other.id;
         }
@@ -48,14 +49,9 @@ private:
         }
     };
 
-    bool dfs(
-        size_t u,
-        const std::vector<std::vector<bool>>& matrix,
-        const std::vector<NodeKey>& nodes,
-        std::vector<int>& color,
-        std::vector<size_t>& path,
-        std::vector<Pid>& cycle_pids
-    );
+    bool dfs(size_t u, const std::vector<std::vector<bool>>& matrix,
+             const std::vector<NodeKey>& nodes, std::vector<int>& color, std::vector<size_t>& path,
+             std::vector<Pid>& cycle_pids);
 
     std::set<NodeKey> node_set_;
     std::set<std::pair<NodeKey, NodeKey>> edge_set_;

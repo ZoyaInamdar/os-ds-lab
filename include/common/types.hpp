@@ -4,13 +4,7 @@
 
 using Pid = int;
 
-enum class ProcState {
-    New,
-    Ready,
-    Running,
-    Waiting,
-    Terminated
-};
+enum class ProcState { New, Ready, Running, Waiting, Terminated };
 
 struct Process {
     Pid pid{0};

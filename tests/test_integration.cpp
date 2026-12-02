@@ -1,24 +1,24 @@
-#include "common/test_util.hpp"
-#include "integration/integrated_simulation.hpp"
-
-#include "scheduler/heap_scheduler.hpp"
-#include "scheduler/sorted_list_scheduler.hpp"
-#include "scheduler/avl_scheduler.hpp"
-#include "scheduler/round_robin_scheduler.hpp"
-
-#include "allocator/free_list_allocator.hpp"
-#include "allocator/buddy_allocator.hpp"
-#include "allocator/bitmap_allocator.hpp"
-
-#include "paging/fifo_replacer.hpp"
-#include "paging/lru_replacer.hpp"
-#include "paging/clock_replacer.hpp"
-
-#include "deadlock/adj_list_detector.hpp"
-#include "deadlock/adj_matrix_detector.hpp"
-
+#include <cstdlib>
 #include <memory>
 #include <vector>
+
+#include "allocator/bitmap_allocator.hpp"
+#include "allocator/buddy_allocator.hpp"
+#include "allocator/free_list_allocator.hpp"
+#include "common/test_util.hpp"
+#include "deadlock/adj_list_detector.hpp"
+#include "deadlock/adj_matrix_detector.hpp"
+#include "integration/integrated_simulation.hpp"
+#include "paging/clock_replacer.hpp"
+#include "paging/fifo_replacer.hpp"
+#include "paging/lru_replacer.hpp"
+#include "scheduler/avl_scheduler.hpp"
+#include "scheduler/heap_scheduler.hpp"
+#include "scheduler/round_robin_scheduler.hpp"
+#include "scheduler/sorted_list_scheduler.hpp"
+#ifndef _WIN32
+#include <sys/wait.h>
+#endif
 #include <cstddef>
 #include <cstdint>
 
@@ -56,8 +56,10 @@ TEST_CASE("Integration_DeterministicSimulation_RepeatableOutput") {
         CHECK_EQ(res1.timeline[i], res2.timeline[i]);
     }
 
-    CHECK_DOUBLE_CLOSE(res1.sched_metrics.avg_waiting_time, res2.sched_metrics.avg_waiting_time, 1e-6);
-    CHECK_DOUBLE_CLOSE(res1.sched_metrics.avg_turnaround_time, res2.sched_metrics.avg_turnaround_time, 1e-6);
+    CHECK_DOUBLE_CLOSE(res1.sched_metrics.avg_waiting_time, res2.sched_metrics.avg_waiting_time,
+                       1e-6);
+    CHECK_DOUBLE_CLOSE(res1.sched_metrics.avg_turnaround_time,
+                       res2.sched_metrics.avg_turnaround_time, 1e-6);
     CHECK_EQ(res1.sched_metrics.context_switches, res2.sched_metrics.context_switches);
 
     CHECK_EQ(res1.final_alloc_stats.used, res2.final_alloc_stats.used);
@@ -78,28 +80,40 @@ TEST_CASE("Integration_AllCombinations_RunWithoutCrashing") {
 
     auto create_scheduler = [](int idx) -> std::unique_ptr<IScheduler> {
         switch (idx) {
-            case 0: return std::make_unique<HeapScheduler>();
-            case 1: return std::make_unique<SortedListScheduler>();
-            case 2: return std::make_unique<AvlScheduler>();
-            default: return std::make_unique<RoundRobinScheduler>(2);
+            case 0:
+                return std::make_unique<HeapScheduler>();
+            case 1:
+                return std::make_unique<SortedListScheduler>();
+            case 2:
+                return std::make_unique<AvlScheduler>();
+            default:
+                return std::make_unique<RoundRobinScheduler>(2);
         }
     };
 
     auto create_allocator = [](int idx) -> std::unique_ptr<IAllocator> {
         switch (idx) {
-            case 0: return std::make_unique<FreeListAllocator>(256 * 1024, FreeListStrategy::FirstFit);
-            case 1: return std::make_unique<FreeListAllocator>(256 * 1024, FreeListStrategy::BestFit);
-            case 2: return std::make_unique<FreeListAllocator>(256 * 1024, FreeListStrategy::WorstFit);
-            case 3: return std::make_unique<BuddyAllocator>(256 * 1024, 16);
-            default: return std::make_unique<BitmapAllocator>(256 * 1024, 64);
+            case 0:
+                return std::make_unique<FreeListAllocator>(256 * 1024, FreeListStrategy::FirstFit);
+            case 1:
+                return std::make_unique<FreeListAllocator>(256 * 1024, FreeListStrategy::BestFit);
+            case 2:
+                return std::make_unique<FreeListAllocator>(256 * 1024, FreeListStrategy::WorstFit);
+            case 3:
+                return std::make_unique<BuddyAllocator>(256 * 1024, 16);
+            default:
+                return std::make_unique<BitmapAllocator>(256 * 1024, 64);
         }
     };
 
     auto create_replacer = [](int idx) -> std::unique_ptr<IPageReplacer> {
         switch (idx) {
-            case 0: return std::make_unique<FifoReplacer>(4);
-            case 1: return std::make_unique<LruReplacer>(4);
-            default: return std::make_unique<ClockReplacer>(4);
+            case 0:
+                return std::make_unique<FifoReplacer>(4);
+            case 1:
+                return std::make_unique<LruReplacer>(4);
+            default:
+                return std::make_unique<ClockReplacer>(4);
         }
     };
 
@@ -127,4 +141,60 @@ TEST_CASE("Integration_AllCombinations_RunWithoutCrashing") {
     }
 
     CHECK_EQ(successful_combos, 120);
+}
+
+TEST_CASE("Integration_CLI_BadArguments_ExitCode2") {
+    // Bad command option
+    int rc1 = std::system("./build/os_cli --unknown-cmd > /dev/null 2>&1");
+#ifndef _WIN32
+    int exit_code1 = WEXITSTATUS(rc1);
+#else
+    int exit_code1 = rc1;
+#endif
+    CHECK_EQ(exit_code1, 2);
+
+    // Bad argument to mrc
+    int rc2 = std::system("./build/os_cli mrc --bad-param > /dev/null 2>&1");
+#ifndef _WIN32
+    int exit_code2 = WEXITSTATUS(rc2);
+#else
+    int exit_code2 = rc2;
+#endif
+    CHECK_EQ(exit_code2, 2);
+
+    // Bad argument to --mrc (must behave identically to mrc)
+    int rc3 = std::system("./build/os_cli --mrc --bad-param > /dev/null 2>&1");
+#ifndef _WIN32
+    int exit_code3 = WEXITSTATUS(rc3);
+#else
+    int exit_code3 = rc3;
+#endif
+    CHECK_EQ(exit_code3, 2);
+
+    // Invalid workload name to mrc
+    int rc4 = std::system("./build/os_cli mrc nonexistent_workload > /dev/null 2>&1");
+#ifndef _WIN32
+    int exit_code4 = WEXITSTATUS(rc4);
+#else
+    int exit_code4 = rc4;
+#endif
+    CHECK_EQ(exit_code4, 2);
+
+    // Valid mrc command should succeed (exit code 0)
+    int rc5 = std::system("./build/os_cli mrc locality_heavy 42 50 100 16 > /dev/null 2>&1");
+#ifndef _WIN32
+    int exit_code5 = WEXITSTATUS(rc5);
+#else
+    int exit_code5 = rc5;
+#endif
+    CHECK_EQ(exit_code5, 0);
+
+    // Valid --mrc command should succeed identically (exit code 0)
+    int rc6 = std::system("./build/os_cli --mrc locality_heavy 42 50 100 16 > /dev/null 2>&1");
+#ifndef _WIN32
+    int exit_code6 = WEXITSTATUS(rc6);
+#else
+    int exit_code6 = rc6;
+#endif
+    CHECK_EQ(exit_code6, 0);
 }

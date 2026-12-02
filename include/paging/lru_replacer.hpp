@@ -1,10 +1,11 @@
 #pragma once
 
-#include "paging/ipage_replacer.hpp"
 #include <cstddef>
 #include <string>
 #include <unordered_map>
 #include <vector>
+
+#include "paging/ipage_replacer.hpp"
 
 /**
  * LruReplacer implements Least-Recently-Used page replacement using:
@@ -23,7 +24,7 @@
  * position and splice it directly behind the head sentinel in O(1) pointer updates.
  */
 class LruReplacer : public IPageReplacer {
-public:
+   public:
     explicit LruReplacer(size_t capacity);
     ~LruReplacer() override;
 
@@ -38,7 +39,7 @@ public:
     std::vector<int> get_frames() const override;
     int last_evicted() const override { return last_evicted_; }
 
-private:
+   private:
     struct Node {
         int page{0};
         Node* prev{nullptr};

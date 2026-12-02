@@ -646,6 +646,81 @@ CMakeFiles/os_tests.dir/tests/test_trace.cpp.o: \
   /Users/zoya/DS-CP/include/paging/ipage_replacer.hpp \
   /opt/homebrew/Cellar/llvm/23.1.6/bin/../include/c++/v1/unordered_set \
   /Users/zoya/DS-CP/include/paging/lru_replacer.hpp \
+  /opt/homebrew/Cellar/llvm/23.1.6/bin/../include/c++/v1/algorithm \
+  /opt/homebrew/Cellar/llvm/23.1.6/bin/../include/c++/v1/__algorithm/adjacent_find.h \
+  /opt/homebrew/Cellar/llvm/23.1.6/bin/../include/c++/v1/__algorithm/all_of.h \
+  /opt/homebrew/Cellar/llvm/23.1.6/bin/../include/c++/v1/__algorithm/any_of.h \
+  /opt/homebrew/Cellar/llvm/23.1.6/bin/../include/c++/v1/__algorithm/binary_search.h \
+  /opt/homebrew/Cellar/llvm/23.1.6/bin/../include/c++/v1/__algorithm/lower_bound.h \
+  /opt/homebrew/Cellar/llvm/23.1.6/bin/../include/c++/v1/__algorithm/half_positive.h \
+  /opt/homebrew/Cellar/llvm/23.1.6/bin/../include/c++/v1/__algorithm/copy_if.h \
+  /opt/homebrew/Cellar/llvm/23.1.6/bin/../include/c++/v1/__algorithm/count_if.h \
+  /opt/homebrew/Cellar/llvm/23.1.6/bin/../include/c++/v1/__algorithm/equal_range.h \
+  /opt/homebrew/Cellar/llvm/23.1.6/bin/../include/c++/v1/__algorithm/upper_bound.h \
+  /opt/homebrew/Cellar/llvm/23.1.6/bin/../include/c++/v1/__algorithm/find_if_not.h \
+  /opt/homebrew/Cellar/llvm/23.1.6/bin/../include/c++/v1/__algorithm/for_each.h \
+  /opt/homebrew/Cellar/llvm/23.1.6/bin/../include/c++/v1/__algorithm/generate.h \
+  /opt/homebrew/Cellar/llvm/23.1.6/bin/../include/c++/v1/__algorithm/generate_n.h \
+  /opt/homebrew/Cellar/llvm/23.1.6/bin/../include/c++/v1/__algorithm/for_each_n.h \
+  /opt/homebrew/Cellar/llvm/23.1.6/bin/../include/c++/v1/__algorithm/includes.h \
+  /opt/homebrew/Cellar/llvm/23.1.6/bin/../include/c++/v1/__algorithm/inplace_merge.h \
+  /opt/homebrew/Cellar/llvm/23.1.6/bin/../include/c++/v1/__memory/destruct_n.h \
+  /opt/homebrew/Cellar/llvm/23.1.6/bin/../include/c++/v1/__algorithm/is_heap.h \
+  /opt/homebrew/Cellar/llvm/23.1.6/bin/../include/c++/v1/__algorithm/is_heap_until.h \
+  /opt/homebrew/Cellar/llvm/23.1.6/bin/../include/c++/v1/__algorithm/is_partitioned.h \
+  /opt/homebrew/Cellar/llvm/23.1.6/bin/../include/c++/v1/__algorithm/is_sorted.h \
+  /opt/homebrew/Cellar/llvm/23.1.6/bin/../include/c++/v1/__algorithm/is_sorted_until.h \
+  /opt/homebrew/Cellar/llvm/23.1.6/bin/../include/c++/v1/__algorithm/make_heap.h \
+  /opt/homebrew/Cellar/llvm/23.1.6/bin/../include/c++/v1/__algorithm/push_heap.h \
+  /opt/homebrew/Cellar/llvm/23.1.6/bin/../include/c++/v1/__algorithm/sift_down.h \
+  /opt/homebrew/Cellar/llvm/23.1.6/bin/../include/c++/v1/__algorithm/merge.h \
+  /opt/homebrew/Cellar/llvm/23.1.6/bin/../include/c++/v1/__algorithm/minmax.h \
+  /opt/homebrew/Cellar/llvm/23.1.6/bin/../include/c++/v1/__algorithm/minmax_element.h \
+  /opt/homebrew/Cellar/llvm/23.1.6/bin/../include/c++/v1/__algorithm/next_permutation.h \
+  /opt/homebrew/Cellar/llvm/23.1.6/bin/../include/c++/v1/__algorithm/none_of.h \
+  /opt/homebrew/Cellar/llvm/23.1.6/bin/../include/c++/v1/__algorithm/nth_element.h \
+  /opt/homebrew/Cellar/llvm/23.1.6/bin/../include/c++/v1/__algorithm/sort.h \
+  /opt/homebrew/Cellar/llvm/23.1.6/bin/../include/c++/v1/__algorithm/partial_sort.h \
+  /opt/homebrew/Cellar/llvm/23.1.6/bin/../include/c++/v1/__algorithm/sort_heap.h \
+  /opt/homebrew/Cellar/llvm/23.1.6/bin/../include/c++/v1/__algorithm/pop_heap.h \
+  /opt/homebrew/Cellar/llvm/23.1.6/bin/../include/c++/v1/__debug_utils/strict_weak_ordering_check.h \
+  /opt/homebrew/Cellar/llvm/23.1.6/bin/../include/c++/v1/__debug_utils/randomize_range.h \
+  /opt/homebrew/Cellar/llvm/23.1.6/bin/../include/c++/v1/__bit/bit_log2.h \
+  /opt/homebrew/Cellar/llvm/23.1.6/bin/../include/c++/v1/__bit/blsr.h \
+  /opt/homebrew/Cellar/llvm/23.1.6/bin/../include/c++/v1/__functional/ranges_operations.h \
+  /opt/homebrew/Cellar/llvm/23.1.6/bin/../include/c++/v1/__algorithm/partial_sort_copy.h \
+  /opt/homebrew/Cellar/llvm/23.1.6/bin/../include/c++/v1/__algorithm/make_projected.h \
+  /opt/homebrew/Cellar/llvm/23.1.6/bin/../include/c++/v1/__algorithm/partition.h \
+  /opt/homebrew/Cellar/llvm/23.1.6/bin/../include/c++/v1/__algorithm/partition_copy.h \
+  /opt/homebrew/Cellar/llvm/23.1.6/bin/../include/c++/v1/__algorithm/partition_point.h \
+  /opt/homebrew/Cellar/llvm/23.1.6/bin/../include/c++/v1/__algorithm/prev_permutation.h \
+  /opt/homebrew/Cellar/llvm/23.1.6/bin/../include/c++/v1/__algorithm/remove_copy.h \
+  /opt/homebrew/Cellar/llvm/23.1.6/bin/../include/c++/v1/__algorithm/remove_copy_if.h \
+  /opt/homebrew/Cellar/llvm/23.1.6/bin/../include/c++/v1/__algorithm/replace.h \
+  /opt/homebrew/Cellar/llvm/23.1.6/bin/../include/c++/v1/__algorithm/replace_copy.h \
+  /opt/homebrew/Cellar/llvm/23.1.6/bin/../include/c++/v1/__algorithm/replace_copy_if.h \
+  /opt/homebrew/Cellar/llvm/23.1.6/bin/../include/c++/v1/__algorithm/replace_if.h \
+  /opt/homebrew/Cellar/llvm/23.1.6/bin/../include/c++/v1/__algorithm/reverse_copy.h \
+  /opt/homebrew/Cellar/llvm/23.1.6/bin/../include/c++/v1/__algorithm/rotate_copy.h \
+  /opt/homebrew/Cellar/llvm/23.1.6/bin/../include/c++/v1/__algorithm/search_n.h \
+  /opt/homebrew/Cellar/llvm/23.1.6/bin/../include/c++/v1/__algorithm/set_difference.h \
+  /opt/homebrew/Cellar/llvm/23.1.6/bin/../include/c++/v1/__algorithm/set_intersection.h \
+  /opt/homebrew/Cellar/llvm/23.1.6/bin/../include/c++/v1/__algorithm/set_symmetric_difference.h \
+  /opt/homebrew/Cellar/llvm/23.1.6/bin/../include/c++/v1/__algorithm/set_union.h \
+  /opt/homebrew/Cellar/llvm/23.1.6/bin/../include/c++/v1/__algorithm/shuffle.h \
+  /opt/homebrew/Cellar/llvm/23.1.6/bin/../include/c++/v1/__random/uniform_int_distribution.h \
+  /opt/homebrew/Cellar/llvm/23.1.6/bin/../include/c++/v1/__random/is_valid.h \
+  /opt/homebrew/Cellar/llvm/23.1.6/bin/../include/c++/v1/__random/log2.h \
+  /opt/homebrew/Cellar/llvm/23.1.6/bin/../include/c++/v1/__algorithm/stable_partition.h \
+  /opt/homebrew/Cellar/llvm/23.1.6/bin/../include/c++/v1/__algorithm/stable_sort.h \
+  /opt/homebrew/Cellar/llvm/23.1.6/bin/../include/c++/v1/__algorithm/radix_sort.h \
+  /opt/homebrew/Cellar/llvm/23.1.6/bin/../include/c++/v1/__numeric/partial_sum.h \
+  /opt/homebrew/Cellar/llvm/23.1.6/bin/../include/c++/v1/__algorithm/transform.h \
+  /opt/homebrew/Cellar/llvm/23.1.6/bin/../include/c++/v1/__algorithm/unique.h \
+  /opt/homebrew/Cellar/llvm/23.1.6/bin/../include/c++/v1/__algorithm/unique_copy.h \
+  /opt/homebrew/Cellar/llvm/23.1.6/bin/../include/c++/v1/__algorithm/clamp.h \
+  /opt/homebrew/Cellar/llvm/23.1.6/bin/../include/c++/v1/__algorithm/pstl.h \
+  /opt/homebrew/Cellar/llvm/23.1.6/bin/../include/c++/v1/__algorithm/sample.h \
   /opt/homebrew/Cellar/llvm/23.1.6/bin/../include/c++/v1/filesystem \
   /opt/homebrew/Cellar/llvm/23.1.6/bin/../include/c++/v1/__filesystem/copy_options.h \
   /opt/homebrew/Cellar/llvm/23.1.6/bin/../include/c++/v1/__filesystem/directory_entry.h \
@@ -661,8 +736,6 @@ CMakeFiles/os_tests.dir/tests/test_trace.cpp.o: \
   /opt/homebrew/Cellar/llvm/23.1.6/bin/../include/c++/v1/ctime \
   /opt/homebrew/Cellar/llvm/23.1.6/bin/../include/c++/v1/__filesystem/filesystem_error.h \
   /opt/homebrew/Cellar/llvm/23.1.6/bin/../include/c++/v1/__filesystem/path.h \
-  /opt/homebrew/Cellar/llvm/23.1.6/bin/../include/c++/v1/__algorithm/replace.h \
-  /opt/homebrew/Cellar/llvm/23.1.6/bin/../include/c++/v1/__algorithm/replace_copy.h \
   /opt/homebrew/Cellar/llvm/23.1.6/bin/../include/c++/v1/__iterator/back_insert_iterator.h \
   /opt/homebrew/Cellar/llvm/23.1.6/bin/../include/c++/v1/iomanip \
   /opt/homebrew/Cellar/llvm/23.1.6/bin/../include/c++/v1/__locale_dir/money.h \

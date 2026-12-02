@@ -427,4 +427,5 @@ CMakeFiles/os_sched.dir/src/scheduler/sorted_list_scheduler.cpp.o: \
   /opt/homebrew/Cellar/llvm/23.1.6/bin/../include/c++/v1/__vector/vector_bool.h \
   /opt/homebrew/Cellar/llvm/23.1.6/bin/../include/c++/v1/__bit_reference \
   /opt/homebrew/Cellar/llvm/23.1.6/bin/../include/c++/v1/__vector/pmr.h \
-  /Users/zoya/DS-CP/include/scheduler/sched_common.hpp
+  /Users/zoya/DS-CP/include/scheduler/sched_common.hpp \
+  /Users/zoya/DS-CP/include/common/opcount.hpp

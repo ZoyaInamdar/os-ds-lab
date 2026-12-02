@@ -95,6 +95,7 @@ os_bench_EXTERNAL_OBJECTS =
 
 os_bench: CMakeFiles/os_bench.dir/harness/main.cpp.o
 os_bench: CMakeFiles/os_bench.dir/build.make
+os_bench: libos_analysis.a
 os_bench: libos_integration.a
 os_bench: libos_sched.a
 os_bench: libos_alloc.a

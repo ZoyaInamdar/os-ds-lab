@@ -20,9 +20,12 @@ events:
     names:
       - "uname"
     candidate_directories:
-      - "/Users/zoya/.local/state/fnm_multishells/362_1795115501268/bin/"
+      - "/Users/zoya/.gemini/antigravity/bin/"
+      - "/Users/zoya/Library/Application Support/Antigravity/bin/"
+      - "/Users/zoya/.local/state/fnm_multishells/89610_1795882819688/bin/"
       - "/Users/zoya/.antigravity/antigravity/bin/"
       - "/opt/homebrew/bin/"
+      - "/Users/zoya/vega/bin/"
       - "/Library/Frameworks/Python.framework/Versions/3.14/bin/"
       - "/opt/homebrew/sbin/"
       - "/Library/Frameworks/Python.framework/Versions/3.13/bin/"
@@ -36,15 +39,15 @@ events:
       - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin/"
       - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin/"
       - "/pkg/env/global/bin/"
-      - "/Users/zoya/Library/Application Support/Antigravity/bin/"
-      - "/Users/zoya/.local/state/fnm_multishells/2952_1793429488580/bin/"
-      - "/Users/zoya/vega/bin/"
       - "/Users/zoya/flutter/bin/"
       - "/Users/zoya/.pub-cache/bin/"
     searched_directories:
-      - "/Users/zoya/.local/state/fnm_multishells/362_1795115501268/bin/uname"
+      - "/Users/zoya/.gemini/antigravity/bin/uname"
+      - "/Users/zoya/Library/Application Support/Antigravity/bin/uname"
+      - "/Users/zoya/.local/state/fnm_multishells/89610_1795882819688/bin/uname"
       - "/Users/zoya/.antigravity/antigravity/bin/uname"
       - "/opt/homebrew/bin/uname"
+      - "/Users/zoya/vega/bin/uname"
       - "/Library/Frameworks/Python.framework/Versions/3.14/bin/uname"
       - "/opt/homebrew/sbin/uname"
       - "/Library/Frameworks/Python.framework/Versions/3.13/bin/uname"
@@ -53,11 +56,14 @@ events:
     found: "/usr/bin/uname"
     search_context:
       ENV{PATH}:
-        - "/Users/zoya/.local/state/fnm_multishells/362_1795115501268/bin"
+        - "/Users/zoya/.gemini/antigravity/bin"
+        - "/Users/zoya/Library/Application Support/Antigravity/bin"
+        - "/Users/zoya/.local/state/fnm_multishells/89610_1795882819688/bin"
         - "/Users/zoya/.antigravity/antigravity/bin"
         - "/opt/homebrew/bin"
         - "/Users/zoya/.antigravity/antigravity/bin"
         - "/Users/zoya/.antigravity/antigravity/bin"
+        - "/Users/zoya/vega/bin"
         - "/Library/Frameworks/Python.framework/Versions/3.14/bin"
         - "/opt/homebrew/bin"
         - "/opt/homebrew/sbin"
@@ -73,15 +79,6 @@ events:
         - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin"
         - "/pkg/env/global/bin"
         - "/opt/homebrew/bin"
-        - "/Users/zoya/Library/Application Support/Antigravity/bin"
-        - "/Users/zoya/.local/state/fnm_multishells/2952_1793429488580/bin"
-        - "/Users/zoya/.antigravity/antigravity/bin"
-        - "/Users/zoya/vega/bin"
-        - "/Library/Frameworks/Python.framework/Versions/3.14/bin"
-        - "/opt/homebrew/sbin"
-        - "/Library/Frameworks/Python.framework/Versions/3.13/bin"
-        - "/Users/zoya/flutter/bin"
-        - "/Users/zoya/.pub-cache/bin"
         - "/Users/zoya/flutter/bin"
         - "/Users/zoya/.pub-cache/bin"
   -
@@ -112,9 +109,12 @@ events:
       - "make"
       - "smake"
     candidate_directories:
-      - "/Users/zoya/.local/state/fnm_multishells/362_1795115501268/bin/"
+      - "/Users/zoya/.gemini/antigravity/bin/"
+      - "/Users/zoya/Library/Application Support/Antigravity/bin/"
+      - "/Users/zoya/.local/state/fnm_multishells/89610_1795882819688/bin/"
       - "/Users/zoya/.antigravity/antigravity/bin/"
       - "/opt/homebrew/bin/"
+      - "/Users/zoya/vega/bin/"
       - "/Library/Frameworks/Python.framework/Versions/3.14/bin/"
       - "/opt/homebrew/sbin/"
       - "/Library/Frameworks/Python.framework/Versions/3.13/bin/"
@@ -128,15 +128,15 @@ events:
       - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin/"
       - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin/"
       - "/pkg/env/global/bin/"
-      - "/Users/zoya/Library/Application Support/Antigravity/bin/"
-      - "/Users/zoya/.local/state/fnm_multishells/2952_1793429488580/bin/"
-      - "/Users/zoya/vega/bin/"
       - "/Users/zoya/flutter/bin/"
       - "/Users/zoya/.pub-cache/bin/"
     searched_directories:
-      - "/Users/zoya/.local/state/fnm_multishells/362_1795115501268/bin/gmake"
+      - "/Users/zoya/.gemini/antigravity/bin/gmake"
+      - "/Users/zoya/Library/Application Support/Antigravity/bin/gmake"
+      - "/Users/zoya/.local/state/fnm_multishells/89610_1795882819688/bin/gmake"
       - "/Users/zoya/.antigravity/antigravity/bin/gmake"
       - "/opt/homebrew/bin/gmake"
+      - "/Users/zoya/vega/bin/gmake"
       - "/Library/Frameworks/Python.framework/Versions/3.14/bin/gmake"
       - "/opt/homebrew/sbin/gmake"
       - "/Library/Frameworks/Python.framework/Versions/3.13/bin/gmake"
@@ -150,14 +150,14 @@ events:
       - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin/gmake"
       - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin/gmake"
       - "/pkg/env/global/bin/gmake"
-      - "/Users/zoya/Library/Application Support/Antigravity/bin/gmake"
-      - "/Users/zoya/.local/state/fnm_multishells/2952_1793429488580/bin/gmake"
-      - "/Users/zoya/vega/bin/gmake"
       - "/Users/zoya/flutter/bin/gmake"
       - "/Users/zoya/.pub-cache/bin/gmake"
-      - "/Users/zoya/.local/state/fnm_multishells/362_1795115501268/bin/make"
+      - "/Users/zoya/.gemini/antigravity/bin/make"
+      - "/Users/zoya/Library/Application Support/Antigravity/bin/make"
+      - "/Users/zoya/.local/state/fnm_multishells/89610_1795882819688/bin/make"
       - "/Users/zoya/.antigravity/antigravity/bin/make"
       - "/opt/homebrew/bin/make"
+      - "/Users/zoya/vega/bin/make"
       - "/Library/Frameworks/Python.framework/Versions/3.14/bin/make"
       - "/opt/homebrew/sbin/make"
       - "/Library/Frameworks/Python.framework/Versions/3.13/bin/make"
@@ -166,11 +166,14 @@ events:
     found: "/usr/bin/make"
     search_context:
       ENV{PATH}:
-        - "/Users/zoya/.local/state/fnm_multishells/362_1795115501268/bin"
+        - "/Users/zoya/.gemini/antigravity/bin"
+        - "/Users/zoya/Library/Application Support/Antigravity/bin"
+        - "/Users/zoya/.local/state/fnm_multishells/89610_1795882819688/bin"
         - "/Users/zoya/.antigravity/antigravity/bin"
         - "/opt/homebrew/bin"
         - "/Users/zoya/.antigravity/antigravity/bin"
         - "/Users/zoya/.antigravity/antigravity/bin"
+        - "/Users/zoya/vega/bin"
         - "/Library/Frameworks/Python.framework/Versions/3.14/bin"
         - "/opt/homebrew/bin"
         - "/opt/homebrew/sbin"
@@ -186,105 +189,6 @@ events:
         - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin"
         - "/pkg/env/global/bin"
         - "/opt/homebrew/bin"
-        - "/Users/zoya/Library/Application Support/Antigravity/bin"
-        - "/Users/zoya/.local/state/fnm_multishells/2952_1793429488580/bin"
-        - "/Users/zoya/.antigravity/antigravity/bin"
-        - "/Users/zoya/vega/bin"
-        - "/Library/Frameworks/Python.framework/Versions/3.14/bin"
-        - "/opt/homebrew/sbin"
-        - "/Library/Frameworks/Python.framework/Versions/3.13/bin"
-        - "/Users/zoya/flutter/bin"
-        - "/Users/zoya/.pub-cache/bin"
-        - "/Users/zoya/flutter/bin"
-        - "/Users/zoya/.pub-cache/bin"
-  -
-    kind: "find-v1"
-    backtrace:
-      - "/opt/homebrew/share/cmake/Modules/CMakeDetermineCompiler.cmake:73 (find_program)"
-      - "/opt/homebrew/share/cmake/Modules/CMakeDetermineCXXCompiler.cmake:69 (_cmake_find_compiler)"
-      - "CMakeLists.txt:2 (project)"
-    mode: "program"
-    variable: "CMAKE_CXX_COMPILER"
-    description: "CXX compiler"
-    settings:
-      SearchFramework: "FIRST"
-      SearchAppBundle: "FIRST"
-      CMAKE_FIND_USE_CMAKE_PATH: true
-      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
-      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
-      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
-      CMAKE_FIND_USE_INSTALL_PREFIX: true
-    names:
-      - "c++"
-      - "g++"
-      - "cl"
-      - "bcc"
-      - "icpx"
-      - "icx"
-      - "clang++"
-    candidate_directories:
-      - "/Users/zoya/.local/state/fnm_multishells/362_1795115501268/bin/"
-      - "/Users/zoya/.antigravity/antigravity/bin/"
-      - "/opt/homebrew/bin/"
-      - "/Library/Frameworks/Python.framework/Versions/3.14/bin/"
-      - "/opt/homebrew/sbin/"
-      - "/Library/Frameworks/Python.framework/Versions/3.13/bin/"
-      - "/usr/local/bin/"
-      - "/System/Cryptexes/App/usr/bin/"
-      - "/usr/bin/"
-      - "/bin/"
-      - "/usr/sbin/"
-      - "/sbin/"
-      - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin/"
-      - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin/"
-      - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin/"
-      - "/pkg/env/global/bin/"
-      - "/Users/zoya/Library/Application Support/Antigravity/bin/"
-      - "/Users/zoya/.local/state/fnm_multishells/2952_1793429488580/bin/"
-      - "/Users/zoya/vega/bin/"
-      - "/Users/zoya/flutter/bin/"
-      - "/Users/zoya/.pub-cache/bin/"
-    searched_directories:
-      - "/Users/zoya/.local/state/fnm_multishells/362_1795115501268/bin/c++"
-      - "/Users/zoya/.antigravity/antigravity/bin/c++"
-      - "/opt/homebrew/bin/c++"
-      - "/Library/Frameworks/Python.framework/Versions/3.14/bin/c++"
-      - "/opt/homebrew/sbin/c++"
-      - "/Library/Frameworks/Python.framework/Versions/3.13/bin/c++"
-      - "/usr/local/bin/c++"
-      - "/System/Cryptexes/App/usr/bin/c++"
-    found: "/usr/bin/c++"
-    search_context:
-      ENV{PATH}:
-        - "/Users/zoya/.local/state/fnm_multishells/362_1795115501268/bin"
-        - "/Users/zoya/.antigravity/antigravity/bin"
-        - "/opt/homebrew/bin"
-        - "/Users/zoya/.antigravity/antigravity/bin"
-        - "/Users/zoya/.antigravity/antigravity/bin"
-        - "/Library/Frameworks/Python.framework/Versions/3.14/bin"
-        - "/opt/homebrew/bin"
-        - "/opt/homebrew/sbin"
-        - "/Library/Frameworks/Python.framework/Versions/3.13/bin"
-        - "/usr/local/bin"
-        - "/System/Cryptexes/App/usr/bin"
-        - "/usr/bin"
-        - "/bin"
-        - "/usr/sbin"
-        - "/sbin"
-        - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin"
-        - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin"
-        - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin"
-        - "/pkg/env/global/bin"
-        - "/opt/homebrew/bin"
-        - "/Users/zoya/Library/Application Support/Antigravity/bin"
-        - "/Users/zoya/.local/state/fnm_multishells/2952_1793429488580/bin"
-        - "/Users/zoya/.antigravity/antigravity/bin"
-        - "/Users/zoya/vega/bin"
-        - "/Library/Frameworks/Python.framework/Versions/3.14/bin"
-        - "/opt/homebrew/sbin"
-        - "/Library/Frameworks/Python.framework/Versions/3.13/bin"
-        - "/Users/zoya/flutter/bin"
-        - "/Users/zoya/.pub-cache/bin"
         - "/Users/zoya/flutter/bin"
         - "/Users/zoya/.pub-cache/bin"
   -
@@ -314,11 +218,14 @@ events:
     found: "/opt/homebrew/share/cmake/Modules/CMakeCXXCompilerId.cpp.in"
     search_context:
       ENV{PATH}:
-        - "/Users/zoya/.local/state/fnm_multishells/362_1795115501268/bin"
+        - "/Users/zoya/.gemini/antigravity/bin"
+        - "/Users/zoya/Library/Application Support/Antigravity/bin"
+        - "/Users/zoya/.local/state/fnm_multishells/89610_1795882819688/bin"
         - "/Users/zoya/.antigravity/antigravity/bin"
         - "/opt/homebrew/bin"
         - "/Users/zoya/.antigravity/antigravity/bin"
         - "/Users/zoya/.antigravity/antigravity/bin"
+        - "/Users/zoya/vega/bin"
         - "/Library/Frameworks/Python.framework/Versions/3.14/bin"
         - "/opt/homebrew/bin"
         - "/opt/homebrew/sbin"
@@ -334,15 +241,6 @@ events:
         - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin"
         - "/pkg/env/global/bin"
         - "/opt/homebrew/bin"
-        - "/Users/zoya/Library/Application Support/Antigravity/bin"
-        - "/Users/zoya/.local/state/fnm_multishells/2952_1793429488580/bin"
-        - "/Users/zoya/.antigravity/antigravity/bin"
-        - "/Users/zoya/vega/bin"
-        - "/Library/Frameworks/Python.framework/Versions/3.14/bin"
-        - "/opt/homebrew/sbin"
-        - "/Library/Frameworks/Python.framework/Versions/3.13/bin"
-        - "/Users/zoya/flutter/bin"
-        - "/Users/zoya/.pub-cache/bin"
         - "/Users/zoya/flutter/bin"
         - "/Users/zoya/.pub-cache/bin"
   -
@@ -354,7 +252,7 @@ events:
       - "CMakeLists.txt:2 (project)"
     message: |
       Compiling the CXX compiler identification source file "CMakeCXXCompilerId.cpp" succeeded.
-      Compiler: /usr/bin/c++ 
+      Compiler: /opt/homebrew/opt/llvm/bin/clang++ 
       Build flags: 
       Id flags:  
       
@@ -364,7 +262,7 @@ events:
       
       Compilation of the CXX compiler identification source "CMakeCXXCompilerId.cpp" produced "a.out"
       
-      The CXX compiler identification is AppleClang, found in:
+      The CXX compiler identification is Clang, found in:
         /Users/zoya/DS-CP/build_ubsan/CMakeFiles/4.4.0/CompilerIdCXX/a.out
       
   -
@@ -374,40 +272,32 @@ events:
       - "/opt/homebrew/share/cmake/Modules/CMakeDetermineCXXCompiler.cmake:125 (CMAKE_DETERMINE_COMPILER_ID)"
       - "CMakeLists.txt:2 (project)"
     message: |
-      Detecting CXX compiler apple sysroot: "/usr/bin/c++" "-E" "apple-sdk.cpp"
+      Detecting CXX compiler apple sysroot: "/opt/homebrew/opt/llvm/bin/clang++" "-E" "apple-sdk.cpp"
         # 1 "apple-sdk.cpp"
         # 1 "<built-in>" 1
         # 1 "<built-in>" 3
-        # 514 "<built-in>" 3
+        # 546 "<built-in>" 3
         # 1 "<command line>" 1
         # 1 "<built-in>" 2
         # 1 "apple-sdk.cpp" 2
-        # 1 "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/AvailabilityMacros.h" 1 3 4
-        # 89 "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/AvailabilityMacros.h" 3 4
-        # 1 "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/AvailabilityVersions.h" 1 3 4
-        # 90 "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/AvailabilityMacros.h" 2 3 4
-        # 1 "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/TargetConditionals.h" 1 3 4
-        # 91 "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/AvailabilityMacros.h" 2 3 4
-        # 207 "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/AvailabilityMacros.h" 3 4
-        # 1 "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/Availability.h" 1 3 4
-        # 196 "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/Availability.h" 3 4
-        # 1 "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/AvailabilityVersions.h" 1 3 4
-        # 197 "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/Availability.h" 2 3 4
-        # 1 "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/AvailabilityInternal.h" 1 3 4
-        # 33 "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/AvailabilityInternal.h" 3 4
-        # 1 "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/AvailabilityVersions.h" 1 3 4
-        # 34 "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/AvailabilityInternal.h" 2 3 4
-        # 198 "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/Availability.h" 2 3 4
-        # 1 "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/AvailabilityInternalLegacy.h" 1 3 4
-        # 34 "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/AvailabilityInternalLegacy.h" 3 4
-        # 1 "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/AvailabilityInternal.h" 1 3 4
-        # 35 "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/AvailabilityInternalLegacy.h" 2 3 4
-        # 199 "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/Availability.h" 2 3 4
-        # 208 "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/AvailabilityMacros.h" 2 3 4
+        # 1 "/Library/Developer/CommandLineTools/SDKs/MacOSX15.2.sdk/usr/include/AvailabilityMacros.h" 1 3 4
+        # 89 "/Library/Developer/CommandLineTools/SDKs/MacOSX15.2.sdk/usr/include/AvailabilityMacros.h" 3 4
+        # 1 "/Library/Developer/CommandLineTools/SDKs/MacOSX15.2.sdk/usr/include/AvailabilityVersions.h" 1 3 4
+        # 90 "/Library/Developer/CommandLineTools/SDKs/MacOSX15.2.sdk/usr/include/AvailabilityMacros.h" 2 3 4
+        # 1 "/Library/Developer/CommandLineTools/SDKs/MacOSX15.2.sdk/usr/include/TargetConditionals.h" 1 3 4
+        # 91 "/Library/Developer/CommandLineTools/SDKs/MacOSX15.2.sdk/usr/include/AvailabilityMacros.h" 2 3 4
+        # 207 "/Library/Developer/CommandLineTools/SDKs/MacOSX15.2.sdk/usr/include/AvailabilityMacros.h" 3 4
+        # 1 "/Library/Developer/CommandLineTools/SDKs/MacOSX15.2.sdk/usr/include/Availability.h" 1 3 4
+        # 177 "/Library/Developer/CommandLineTools/SDKs/MacOSX15.2.sdk/usr/include/Availability.h" 3 4
+        # 1 "/Library/Developer/CommandLineTools/SDKs/MacOSX15.2.sdk/usr/include/AvailabilityInternal.h" 1 3 4
+        # 178 "/Library/Developer/CommandLineTools/SDKs/MacOSX15.2.sdk/usr/include/Availability.h" 2 3 4
+        # 1 "/Library/Developer/CommandLineTools/SDKs/MacOSX15.2.sdk/usr/include/AvailabilityInternalLegacy.h" 1 3 4
+        # 179 "/Library/Developer/CommandLineTools/SDKs/MacOSX15.2.sdk/usr/include/Availability.h" 2 3 4
+        # 208 "/Library/Developer/CommandLineTools/SDKs/MacOSX15.2.sdk/usr/include/AvailabilityMacros.h" 2 3 4
         # 2 "apple-sdk.cpp" 2
         
         
-      Found apple sysroot: /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk
+      Found apple sysroot: /Library/Developer/CommandLineTools/SDKs/MacOSX15.2.sdk
   -
     kind: "find-v1"
     backtrace:
@@ -428,15 +318,19 @@ events:
     names:
       - "ar"
     candidate_directories:
-      - "/usr/bin/"
-      - "/Users/zoya/.local/state/fnm_multishells/362_1795115501268/bin/"
+      - "/opt/homebrew/opt/llvm/bin/"
+      - "/Users/zoya/.gemini/antigravity/bin/"
+      - "/Users/zoya/Library/Application Support/Antigravity/bin/"
+      - "/Users/zoya/.local/state/fnm_multishells/89610_1795882819688/bin/"
       - "/Users/zoya/.antigravity/antigravity/bin/"
       - "/opt/homebrew/bin/"
+      - "/Users/zoya/vega/bin/"
       - "/Library/Frameworks/Python.framework/Versions/3.14/bin/"
       - "/opt/homebrew/sbin/"
       - "/Library/Frameworks/Python.framework/Versions/3.13/bin/"
       - "/usr/local/bin/"
       - "/System/Cryptexes/App/usr/bin/"
+      - "/usr/bin/"
       - "/bin/"
       - "/usr/sbin/"
       - "/sbin/"
@@ -444,19 +338,32 @@ events:
       - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin/"
       - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin/"
       - "/pkg/env/global/bin/"
-      - "/Users/zoya/Library/Application Support/Antigravity/bin/"
-      - "/Users/zoya/.local/state/fnm_multishells/2952_1793429488580/bin/"
-      - "/Users/zoya/vega/bin/"
       - "/Users/zoya/flutter/bin/"
       - "/Users/zoya/.pub-cache/bin/"
+    searched_directories:
+      - "/opt/homebrew/opt/llvm/bin/ar"
+      - "/Users/zoya/.gemini/antigravity/bin/ar"
+      - "/Users/zoya/Library/Application Support/Antigravity/bin/ar"
+      - "/Users/zoya/.local/state/fnm_multishells/89610_1795882819688/bin/ar"
+      - "/Users/zoya/.antigravity/antigravity/bin/ar"
+      - "/opt/homebrew/bin/ar"
+      - "/Users/zoya/vega/bin/ar"
+      - "/Library/Frameworks/Python.framework/Versions/3.14/bin/ar"
+      - "/opt/homebrew/sbin/ar"
+      - "/Library/Frameworks/Python.framework/Versions/3.13/bin/ar"
+      - "/usr/local/bin/ar"
+      - "/System/Cryptexes/App/usr/bin/ar"
     found: "/usr/bin/ar"
     search_context:
       ENV{PATH}:
-        - "/Users/zoya/.local/state/fnm_multishells/362_1795115501268/bin"
+        - "/Users/zoya/.gemini/antigravity/bin"
+        - "/Users/zoya/Library/Application Support/Antigravity/bin"
+        - "/Users/zoya/.local/state/fnm_multishells/89610_1795882819688/bin"
         - "/Users/zoya/.antigravity/antigravity/bin"
         - "/opt/homebrew/bin"
         - "/Users/zoya/.antigravity/antigravity/bin"
         - "/Users/zoya/.antigravity/antigravity/bin"
+        - "/Users/zoya/vega/bin"
         - "/Library/Frameworks/Python.framework/Versions/3.14/bin"
         - "/opt/homebrew/bin"
         - "/opt/homebrew/sbin"
@@ -472,15 +379,6 @@ events:
         - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin"
         - "/pkg/env/global/bin"
         - "/opt/homebrew/bin"
-        - "/Users/zoya/Library/Application Support/Antigravity/bin"
-        - "/Users/zoya/.local/state/fnm_multishells/2952_1793429488580/bin"
-        - "/Users/zoya/.antigravity/antigravity/bin"
-        - "/Users/zoya/vega/bin"
-        - "/Library/Frameworks/Python.framework/Versions/3.14/bin"
-        - "/opt/homebrew/sbin"
-        - "/Library/Frameworks/Python.framework/Versions/3.13/bin"
-        - "/Users/zoya/flutter/bin"
-        - "/Users/zoya/.pub-cache/bin"
         - "/Users/zoya/flutter/bin"
         - "/Users/zoya/.pub-cache/bin"
   -
@@ -501,17 +399,22 @@ events:
       CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
       CMAKE_FIND_USE_INSTALL_PREFIX: true
     names:
+      - "llvm-ranlib"
       - "ranlib"
     candidate_directories:
-      - "/usr/bin/"
-      - "/Users/zoya/.local/state/fnm_multishells/362_1795115501268/bin/"
+      - "/opt/homebrew/opt/llvm/bin/"
+      - "/Users/zoya/.gemini/antigravity/bin/"
+      - "/Users/zoya/Library/Application Support/Antigravity/bin/"
+      - "/Users/zoya/.local/state/fnm_multishells/89610_1795882819688/bin/"
       - "/Users/zoya/.antigravity/antigravity/bin/"
       - "/opt/homebrew/bin/"
+      - "/Users/zoya/vega/bin/"
       - "/Library/Frameworks/Python.framework/Versions/3.14/bin/"
       - "/opt/homebrew/sbin/"
       - "/Library/Frameworks/Python.framework/Versions/3.13/bin/"
       - "/usr/local/bin/"
       - "/System/Cryptexes/App/usr/bin/"
+      - "/usr/bin/"
       - "/bin/"
       - "/usr/sbin/"
       - "/sbin/"
@@ -519,19 +422,19 @@ events:
       - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin/"
       - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin/"
       - "/pkg/env/global/bin/"
-      - "/Users/zoya/Library/Application Support/Antigravity/bin/"
-      - "/Users/zoya/.local/state/fnm_multishells/2952_1793429488580/bin/"
-      - "/Users/zoya/vega/bin/"
       - "/Users/zoya/flutter/bin/"
       - "/Users/zoya/.pub-cache/bin/"
-    found: "/usr/bin/ranlib"
+    found: "/opt/homebrew/opt/llvm/bin/llvm-ranlib"
     search_context:
       ENV{PATH}:
-        - "/Users/zoya/.local/state/fnm_multishells/362_1795115501268/bin"
+        - "/Users/zoya/.gemini/antigravity/bin"
+        - "/Users/zoya/Library/Application Support/Antigravity/bin"
+        - "/Users/zoya/.local/state/fnm_multishells/89610_1795882819688/bin"
         - "/Users/zoya/.antigravity/antigravity/bin"
         - "/opt/homebrew/bin"
         - "/Users/zoya/.antigravity/antigravity/bin"
         - "/Users/zoya/.antigravity/antigravity/bin"
+        - "/Users/zoya/vega/bin"
         - "/Library/Frameworks/Python.framework/Versions/3.14/bin"
         - "/opt/homebrew/bin"
         - "/opt/homebrew/sbin"
@@ -547,15 +450,6 @@ events:
         - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin"
         - "/pkg/env/global/bin"
         - "/opt/homebrew/bin"
-        - "/Users/zoya/Library/Application Support/Antigravity/bin"
-        - "/Users/zoya/.local/state/fnm_multishells/2952_1793429488580/bin"
-        - "/Users/zoya/.antigravity/antigravity/bin"
-        - "/Users/zoya/vega/bin"
-        - "/Library/Frameworks/Python.framework/Versions/3.14/bin"
-        - "/opt/homebrew/sbin"
-        - "/Library/Frameworks/Python.framework/Versions/3.13/bin"
-        - "/Users/zoya/flutter/bin"
-        - "/Users/zoya/.pub-cache/bin"
         - "/Users/zoya/flutter/bin"
         - "/Users/zoya/.pub-cache/bin"
   -
@@ -578,15 +472,19 @@ events:
     names:
       - "strip"
     candidate_directories:
-      - "/usr/bin/"
-      - "/Users/zoya/.local/state/fnm_multishells/362_1795115501268/bin/"
+      - "/opt/homebrew/opt/llvm/bin/"
+      - "/Users/zoya/.gemini/antigravity/bin/"
+      - "/Users/zoya/Library/Application Support/Antigravity/bin/"
+      - "/Users/zoya/.local/state/fnm_multishells/89610_1795882819688/bin/"
       - "/Users/zoya/.antigravity/antigravity/bin/"
       - "/opt/homebrew/bin/"
+      - "/Users/zoya/vega/bin/"
       - "/Library/Frameworks/Python.framework/Versions/3.14/bin/"
       - "/opt/homebrew/sbin/"
       - "/Library/Frameworks/Python.framework/Versions/3.13/bin/"
       - "/usr/local/bin/"
       - "/System/Cryptexes/App/usr/bin/"
+      - "/usr/bin/"
       - "/bin/"
       - "/usr/sbin/"
       - "/sbin/"
@@ -594,19 +492,32 @@ events:
       - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin/"
       - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin/"
       - "/pkg/env/global/bin/"
-      - "/Users/zoya/Library/Application Support/Antigravity/bin/"
-      - "/Users/zoya/.local/state/fnm_multishells/2952_1793429488580/bin/"
-      - "/Users/zoya/vega/bin/"
       - "/Users/zoya/flutter/bin/"
       - "/Users/zoya/.pub-cache/bin/"
+    searched_directories:
+      - "/opt/homebrew/opt/llvm/bin/strip"
+      - "/Users/zoya/.gemini/antigravity/bin/strip"
+      - "/Users/zoya/Library/Application Support/Antigravity/bin/strip"
+      - "/Users/zoya/.local/state/fnm_multishells/89610_1795882819688/bin/strip"
+      - "/Users/zoya/.antigravity/antigravity/bin/strip"
+      - "/opt/homebrew/bin/strip"
+      - "/Users/zoya/vega/bin/strip"
+      - "/Library/Frameworks/Python.framework/Versions/3.14/bin/strip"
+      - "/opt/homebrew/sbin/strip"
+      - "/Library/Frameworks/Python.framework/Versions/3.13/bin/strip"
+      - "/usr/local/bin/strip"
+      - "/System/Cryptexes/App/usr/bin/strip"
     found: "/usr/bin/strip"
     search_context:
       ENV{PATH}:
-        - "/Users/zoya/.local/state/fnm_multishells/362_1795115501268/bin"
+        - "/Users/zoya/.gemini/antigravity/bin"
+        - "/Users/zoya/Library/Application Support/Antigravity/bin"
+        - "/Users/zoya/.local/state/fnm_multishells/89610_1795882819688/bin"
         - "/Users/zoya/.antigravity/antigravity/bin"
         - "/opt/homebrew/bin"
         - "/Users/zoya/.antigravity/antigravity/bin"
         - "/Users/zoya/.antigravity/antigravity/bin"
+        - "/Users/zoya/vega/bin"
         - "/Library/Frameworks/Python.framework/Versions/3.14/bin"
         - "/opt/homebrew/bin"
         - "/opt/homebrew/sbin"
@@ -622,15 +533,6 @@ events:
         - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin"
         - "/pkg/env/global/bin"
         - "/opt/homebrew/bin"
-        - "/Users/zoya/Library/Application Support/Antigravity/bin"
-        - "/Users/zoya/.local/state/fnm_multishells/2952_1793429488580/bin"
-        - "/Users/zoya/.antigravity/antigravity/bin"
-        - "/Users/zoya/vega/bin"
-        - "/Library/Frameworks/Python.framework/Versions/3.14/bin"
-        - "/opt/homebrew/sbin"
-        - "/Library/Frameworks/Python.framework/Versions/3.13/bin"
-        - "/Users/zoya/flutter/bin"
-        - "/Users/zoya/.pub-cache/bin"
         - "/Users/zoya/flutter/bin"
         - "/Users/zoya/.pub-cache/bin"
   -
@@ -653,15 +555,19 @@ events:
     names:
       - "ld"
     candidate_directories:
-      - "/usr/bin/"
-      - "/Users/zoya/.local/state/fnm_multishells/362_1795115501268/bin/"
+      - "/opt/homebrew/opt/llvm/bin/"
+      - "/Users/zoya/.gemini/antigravity/bin/"
+      - "/Users/zoya/Library/Application Support/Antigravity/bin/"
+      - "/Users/zoya/.local/state/fnm_multishells/89610_1795882819688/bin/"
       - "/Users/zoya/.antigravity/antigravity/bin/"
       - "/opt/homebrew/bin/"
+      - "/Users/zoya/vega/bin/"
       - "/Library/Frameworks/Python.framework/Versions/3.14/bin/"
       - "/opt/homebrew/sbin/"
       - "/Library/Frameworks/Python.framework/Versions/3.13/bin/"
       - "/usr/local/bin/"
       - "/System/Cryptexes/App/usr/bin/"
+      - "/usr/bin/"
       - "/bin/"
       - "/usr/sbin/"
       - "/sbin/"
@@ -669,19 +575,32 @@ events:
       - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin/"
       - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin/"
       - "/pkg/env/global/bin/"
-      - "/Users/zoya/Library/Application Support/Antigravity/bin/"
-      - "/Users/zoya/.local/state/fnm_multishells/2952_1793429488580/bin/"
-      - "/Users/zoya/vega/bin/"
       - "/Users/zoya/flutter/bin/"
       - "/Users/zoya/.pub-cache/bin/"
+    searched_directories:
+      - "/opt/homebrew/opt/llvm/bin/ld"
+      - "/Users/zoya/.gemini/antigravity/bin/ld"
+      - "/Users/zoya/Library/Application Support/Antigravity/bin/ld"
+      - "/Users/zoya/.local/state/fnm_multishells/89610_1795882819688/bin/ld"
+      - "/Users/zoya/.antigravity/antigravity/bin/ld"
+      - "/opt/homebrew/bin/ld"
+      - "/Users/zoya/vega/bin/ld"
+      - "/Library/Frameworks/Python.framework/Versions/3.14/bin/ld"
+      - "/opt/homebrew/sbin/ld"
+      - "/Library/Frameworks/Python.framework/Versions/3.13/bin/ld"
+      - "/usr/local/bin/ld"
+      - "/System/Cryptexes/App/usr/bin/ld"
     found: "/usr/bin/ld"
     search_context:
       ENV{PATH}:
-        - "/Users/zoya/.local/state/fnm_multishells/362_1795115501268/bin"
+        - "/Users/zoya/.gemini/antigravity/bin"
+        - "/Users/zoya/Library/Application Support/Antigravity/bin"
+        - "/Users/zoya/.local/state/fnm_multishells/89610_1795882819688/bin"
         - "/Users/zoya/.antigravity/antigravity/bin"
         - "/opt/homebrew/bin"
         - "/Users/zoya/.antigravity/antigravity/bin"
         - "/Users/zoya/.antigravity/antigravity/bin"
+        - "/Users/zoya/vega/bin"
         - "/Library/Frameworks/Python.framework/Versions/3.14/bin"
         - "/opt/homebrew/bin"
         - "/opt/homebrew/sbin"
@@ -697,15 +616,6 @@ events:
         - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin"
         - "/pkg/env/global/bin"
         - "/opt/homebrew/bin"
-        - "/Users/zoya/Library/Application Support/Antigravity/bin"
-        - "/Users/zoya/.local/state/fnm_multishells/2952_1793429488580/bin"
-        - "/Users/zoya/.antigravity/antigravity/bin"
-        - "/Users/zoya/vega/bin"
-        - "/Library/Frameworks/Python.framework/Versions/3.14/bin"
-        - "/opt/homebrew/sbin"
-        - "/Library/Frameworks/Python.framework/Versions/3.13/bin"
-        - "/Users/zoya/flutter/bin"
-        - "/Users/zoya/.pub-cache/bin"
         - "/Users/zoya/flutter/bin"
         - "/Users/zoya/.pub-cache/bin"
   -
@@ -726,17 +636,22 @@ events:
       CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
       CMAKE_FIND_USE_INSTALL_PREFIX: true
     names:
+      - "llvm-nm"
       - "nm"
     candidate_directories:
-      - "/usr/bin/"
-      - "/Users/zoya/.local/state/fnm_multishells/362_1795115501268/bin/"
+      - "/opt/homebrew/opt/llvm/bin/"
+      - "/Users/zoya/.gemini/antigravity/bin/"
+      - "/Users/zoya/Library/Application Support/Antigravity/bin/"
+      - "/Users/zoya/.local/state/fnm_multishells/89610_1795882819688/bin/"
       - "/Users/zoya/.antigravity/antigravity/bin/"
       - "/opt/homebrew/bin/"
+      - "/Users/zoya/vega/bin/"
       - "/Library/Frameworks/Python.framework/Versions/3.14/bin/"
       - "/opt/homebrew/sbin/"
       - "/Library/Frameworks/Python.framework/Versions/3.13/bin/"
       - "/usr/local/bin/"
       - "/System/Cryptexes/App/usr/bin/"
+      - "/usr/bin/"
       - "/bin/"
       - "/usr/sbin/"
       - "/sbin/"
@@ -744,19 +659,19 @@ events:
       - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin/"
       - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin/"
       - "/pkg/env/global/bin/"
-      - "/Users/zoya/Library/Application Support/Antigravity/bin/"
-      - "/Users/zoya/.local/state/fnm_multishells/2952_1793429488580/bin/"
-      - "/Users/zoya/vega/bin/"
       - "/Users/zoya/flutter/bin/"
       - "/Users/zoya/.pub-cache/bin/"
-    found: "/usr/bin/nm"
+    found: "/opt/homebrew/opt/llvm/bin/llvm-nm"
     search_context:
       ENV{PATH}:
-        - "/Users/zoya/.local/state/fnm_multishells/362_1795115501268/bin"
+        - "/Users/zoya/.gemini/antigravity/bin"
+        - "/Users/zoya/Library/Application Support/Antigravity/bin"
+        - "/Users/zoya/.local/state/fnm_multishells/89610_1795882819688/bin"
         - "/Users/zoya/.antigravity/antigravity/bin"
         - "/opt/homebrew/bin"
         - "/Users/zoya/.antigravity/antigravity/bin"
         - "/Users/zoya/.antigravity/antigravity/bin"
+        - "/Users/zoya/vega/bin"
         - "/Library/Frameworks/Python.framework/Versions/3.14/bin"
         - "/opt/homebrew/bin"
         - "/opt/homebrew/sbin"
@@ -772,15 +687,6 @@ events:
         - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin"
         - "/pkg/env/global/bin"
         - "/opt/homebrew/bin"
-        - "/Users/zoya/Library/Application Support/Antigravity/bin"
-        - "/Users/zoya/.local/state/fnm_multishells/2952_1793429488580/bin"
-        - "/Users/zoya/.antigravity/antigravity/bin"
-        - "/Users/zoya/vega/bin"
-        - "/Library/Frameworks/Python.framework/Versions/3.14/bin"
-        - "/opt/homebrew/sbin"
-        - "/Library/Frameworks/Python.framework/Versions/3.13/bin"
-        - "/Users/zoya/flutter/bin"
-        - "/Users/zoya/.pub-cache/bin"
         - "/Users/zoya/flutter/bin"
         - "/Users/zoya/.pub-cache/bin"
   -
@@ -801,17 +707,22 @@ events:
       CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
       CMAKE_FIND_USE_INSTALL_PREFIX: true
     names:
+      - "llvm-objdump"
       - "objdump"
     candidate_directories:
-      - "/usr/bin/"
-      - "/Users/zoya/.local/state/fnm_multishells/362_1795115501268/bin/"
+      - "/opt/homebrew/opt/llvm/bin/"
+      - "/Users/zoya/.gemini/antigravity/bin/"
+      - "/Users/zoya/Library/Application Support/Antigravity/bin/"
+      - "/Users/zoya/.local/state/fnm_multishells/89610_1795882819688/bin/"
       - "/Users/zoya/.antigravity/antigravity/bin/"
       - "/opt/homebrew/bin/"
+      - "/Users/zoya/vega/bin/"
       - "/Library/Frameworks/Python.framework/Versions/3.14/bin/"
       - "/opt/homebrew/sbin/"
       - "/Library/Frameworks/Python.framework/Versions/3.13/bin/"
       - "/usr/local/bin/"
       - "/System/Cryptexes/App/usr/bin/"
+      - "/usr/bin/"
       - "/bin/"
       - "/usr/sbin/"
       - "/sbin/"
@@ -819,19 +730,19 @@ events:
       - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin/"
       - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin/"
       - "/pkg/env/global/bin/"
-      - "/Users/zoya/Library/Application Support/Antigravity/bin/"
-      - "/Users/zoya/.local/state/fnm_multishells/2952_1793429488580/bin/"
-      - "/Users/zoya/vega/bin/"
       - "/Users/zoya/flutter/bin/"
       - "/Users/zoya/.pub-cache/bin/"
-    found: "/usr/bin/objdump"
+    found: "/opt/homebrew/opt/llvm/bin/llvm-objdump"
     search_context:
       ENV{PATH}:
-        - "/Users/zoya/.local/state/fnm_multishells/362_1795115501268/bin"
+        - "/Users/zoya/.gemini/antigravity/bin"
+        - "/Users/zoya/Library/Application Support/Antigravity/bin"
+        - "/Users/zoya/.local/state/fnm_multishells/89610_1795882819688/bin"
         - "/Users/zoya/.antigravity/antigravity/bin"
         - "/opt/homebrew/bin"
         - "/Users/zoya/.antigravity/antigravity/bin"
         - "/Users/zoya/.antigravity/antigravity/bin"
+        - "/Users/zoya/vega/bin"
         - "/Library/Frameworks/Python.framework/Versions/3.14/bin"
         - "/opt/homebrew/bin"
         - "/opt/homebrew/sbin"
@@ -847,15 +758,6 @@ events:
         - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin"
         - "/pkg/env/global/bin"
         - "/opt/homebrew/bin"
-        - "/Users/zoya/Library/Application Support/Antigravity/bin"
-        - "/Users/zoya/.local/state/fnm_multishells/2952_1793429488580/bin"
-        - "/Users/zoya/.antigravity/antigravity/bin"
-        - "/Users/zoya/vega/bin"
-        - "/Library/Frameworks/Python.framework/Versions/3.14/bin"
-        - "/opt/homebrew/sbin"
-        - "/Library/Frameworks/Python.framework/Versions/3.13/bin"
-        - "/Users/zoya/flutter/bin"
-        - "/Users/zoya/.pub-cache/bin"
         - "/Users/zoya/flutter/bin"
         - "/Users/zoya/.pub-cache/bin"
   -
@@ -876,17 +778,22 @@ events:
       CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
       CMAKE_FIND_USE_INSTALL_PREFIX: true
     names:
+      - "llvm-objcopy"
       - "objcopy"
     candidate_directories:
-      - "/usr/bin/"
-      - "/Users/zoya/.local/state/fnm_multishells/362_1795115501268/bin/"
+      - "/opt/homebrew/opt/llvm/bin/"
+      - "/Users/zoya/.gemini/antigravity/bin/"
+      - "/Users/zoya/Library/Application Support/Antigravity/bin/"
+      - "/Users/zoya/.local/state/fnm_multishells/89610_1795882819688/bin/"
       - "/Users/zoya/.antigravity/antigravity/bin/"
       - "/opt/homebrew/bin/"
+      - "/Users/zoya/vega/bin/"
       - "/Library/Frameworks/Python.framework/Versions/3.14/bin/"
       - "/opt/homebrew/sbin/"
       - "/Library/Frameworks/Python.framework/Versions/3.13/bin/"
       - "/usr/local/bin/"
       - "/System/Cryptexes/App/usr/bin/"
+      - "/usr/bin/"
       - "/bin/"
       - "/usr/sbin/"
       - "/sbin/"
@@ -894,41 +801,19 @@ events:
       - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin/"
       - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin/"
       - "/pkg/env/global/bin/"
-      - "/Users/zoya/Library/Application Support/Antigravity/bin/"
-      - "/Users/zoya/.local/state/fnm_multishells/2952_1793429488580/bin/"
-      - "/Users/zoya/vega/bin/"
       - "/Users/zoya/flutter/bin/"
       - "/Users/zoya/.pub-cache/bin/"
-    searched_directories:
-      - "/usr/bin/objcopy"
-      - "/Users/zoya/.local/state/fnm_multishells/362_1795115501268/bin/objcopy"
-      - "/Users/zoya/.antigravity/antigravity/bin/objcopy"
-      - "/opt/homebrew/bin/objcopy"
-      - "/Library/Frameworks/Python.framework/Versions/3.14/bin/objcopy"
-      - "/opt/homebrew/sbin/objcopy"
-      - "/Library/Frameworks/Python.framework/Versions/3.13/bin/objcopy"
-      - "/usr/local/bin/objcopy"
-      - "/System/Cryptexes/App/usr/bin/objcopy"
-      - "/bin/objcopy"
-      - "/usr/sbin/objcopy"
-      - "/sbin/objcopy"
-      - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin/objcopy"
-      - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin/objcopy"
-      - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin/objcopy"
-      - "/pkg/env/global/bin/objcopy"
-      - "/Users/zoya/Library/Application Support/Antigravity/bin/objcopy"
-      - "/Users/zoya/.local/state/fnm_multishells/2952_1793429488580/bin/objcopy"
-      - "/Users/zoya/vega/bin/objcopy"
-      - "/Users/zoya/flutter/bin/objcopy"
-      - "/Users/zoya/.pub-cache/bin/objcopy"
-    found: false
+    found: "/opt/homebrew/opt/llvm/bin/llvm-objcopy"
     search_context:
       ENV{PATH}:
-        - "/Users/zoya/.local/state/fnm_multishells/362_1795115501268/bin"
+        - "/Users/zoya/.gemini/antigravity/bin"
+        - "/Users/zoya/Library/Application Support/Antigravity/bin"
+        - "/Users/zoya/.local/state/fnm_multishells/89610_1795882819688/bin"
         - "/Users/zoya/.antigravity/antigravity/bin"
         - "/opt/homebrew/bin"
         - "/Users/zoya/.antigravity/antigravity/bin"
         - "/Users/zoya/.antigravity/antigravity/bin"
+        - "/Users/zoya/vega/bin"
         - "/Library/Frameworks/Python.framework/Versions/3.14/bin"
         - "/opt/homebrew/bin"
         - "/opt/homebrew/sbin"
@@ -944,15 +829,6 @@ events:
         - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin"
         - "/pkg/env/global/bin"
         - "/opt/homebrew/bin"
-        - "/Users/zoya/Library/Application Support/Antigravity/bin"
-        - "/Users/zoya/.local/state/fnm_multishells/2952_1793429488580/bin"
-        - "/Users/zoya/.antigravity/antigravity/bin"
-        - "/Users/zoya/vega/bin"
-        - "/Library/Frameworks/Python.framework/Versions/3.14/bin"
-        - "/opt/homebrew/sbin"
-        - "/Library/Frameworks/Python.framework/Versions/3.13/bin"
-        - "/Users/zoya/flutter/bin"
-        - "/Users/zoya/.pub-cache/bin"
         - "/Users/zoya/flutter/bin"
         - "/Users/zoya/.pub-cache/bin"
   -
@@ -973,17 +849,22 @@ events:
       CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
       CMAKE_FIND_USE_INSTALL_PREFIX: true
     names:
+      - "llvm-readelf"
       - "readelf"
     candidate_directories:
-      - "/usr/bin/"
-      - "/Users/zoya/.local/state/fnm_multishells/362_1795115501268/bin/"
+      - "/opt/homebrew/opt/llvm/bin/"
+      - "/Users/zoya/.gemini/antigravity/bin/"
+      - "/Users/zoya/Library/Application Support/Antigravity/bin/"
+      - "/Users/zoya/.local/state/fnm_multishells/89610_1795882819688/bin/"
       - "/Users/zoya/.antigravity/antigravity/bin/"
       - "/opt/homebrew/bin/"
+      - "/Users/zoya/vega/bin/"
       - "/Library/Frameworks/Python.framework/Versions/3.14/bin/"
       - "/opt/homebrew/sbin/"
       - "/Library/Frameworks/Python.framework/Versions/3.13/bin/"
       - "/usr/local/bin/"
       - "/System/Cryptexes/App/usr/bin/"
+      - "/usr/bin/"
       - "/bin/"
       - "/usr/sbin/"
       - "/sbin/"
@@ -991,41 +872,19 @@ events:
       - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin/"
       - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin/"
       - "/pkg/env/global/bin/"
-      - "/Users/zoya/Library/Application Support/Antigravity/bin/"
-      - "/Users/zoya/.local/state/fnm_multishells/2952_1793429488580/bin/"
-      - "/Users/zoya/vega/bin/"
       - "/Users/zoya/flutter/bin/"
       - "/Users/zoya/.pub-cache/bin/"
-    searched_directories:
-      - "/usr/bin/readelf"
-      - "/Users/zoya/.local/state/fnm_multishells/362_1795115501268/bin/readelf"
-      - "/Users/zoya/.antigravity/antigravity/bin/readelf"
-      - "/opt/homebrew/bin/readelf"
-      - "/Library/Frameworks/Python.framework/Versions/3.14/bin/readelf"
-      - "/opt/homebrew/sbin/readelf"
-      - "/Library/Frameworks/Python.framework/Versions/3.13/bin/readelf"
-      - "/usr/local/bin/readelf"
-      - "/System/Cryptexes/App/usr/bin/readelf"
-      - "/bin/readelf"
-      - "/usr/sbin/readelf"
-      - "/sbin/readelf"
-      - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin/readelf"
-      - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin/readelf"
-      - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin/readelf"
-      - "/pkg/env/global/bin/readelf"
-      - "/Users/zoya/Library/Application Support/Antigravity/bin/readelf"
-      - "/Users/zoya/.local/state/fnm_multishells/2952_1793429488580/bin/readelf"
-      - "/Users/zoya/vega/bin/readelf"
-      - "/Users/zoya/flutter/bin/readelf"
-      - "/Users/zoya/.pub-cache/bin/readelf"
-    found: false
+    found: "/opt/homebrew/opt/llvm/bin/llvm-readelf"
     search_context:
       ENV{PATH}:
-        - "/Users/zoya/.local/state/fnm_multishells/362_1795115501268/bin"
+        - "/Users/zoya/.gemini/antigravity/bin"
+        - "/Users/zoya/Library/Application Support/Antigravity/bin"
+        - "/Users/zoya/.local/state/fnm_multishells/89610_1795882819688/bin"
         - "/Users/zoya/.antigravity/antigravity/bin"
         - "/opt/homebrew/bin"
         - "/Users/zoya/.antigravity/antigravity/bin"
         - "/Users/zoya/.antigravity/antigravity/bin"
+        - "/Users/zoya/vega/bin"
         - "/Library/Frameworks/Python.framework/Versions/3.14/bin"
         - "/opt/homebrew/bin"
         - "/opt/homebrew/sbin"
@@ -1041,15 +900,6 @@ events:
         - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin"
         - "/pkg/env/global/bin"
         - "/opt/homebrew/bin"
-        - "/Users/zoya/Library/Application Support/Antigravity/bin"
-        - "/Users/zoya/.local/state/fnm_multishells/2952_1793429488580/bin"
-        - "/Users/zoya/.antigravity/antigravity/bin"
-        - "/Users/zoya/vega/bin"
-        - "/Library/Frameworks/Python.framework/Versions/3.14/bin"
-        - "/opt/homebrew/sbin"
-        - "/Library/Frameworks/Python.framework/Versions/3.13/bin"
-        - "/Users/zoya/flutter/bin"
-        - "/Users/zoya/.pub-cache/bin"
         - "/Users/zoya/flutter/bin"
         - "/Users/zoya/.pub-cache/bin"
   -
@@ -1070,17 +920,22 @@ events:
       CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
       CMAKE_FIND_USE_INSTALL_PREFIX: true
     names:
+      - "llvm-dlltool"
       - "dlltool"
     candidate_directories:
-      - "/usr/bin/"
-      - "/Users/zoya/.local/state/fnm_multishells/362_1795115501268/bin/"
+      - "/opt/homebrew/opt/llvm/bin/"
+      - "/Users/zoya/.gemini/antigravity/bin/"
+      - "/Users/zoya/Library/Application Support/Antigravity/bin/"
+      - "/Users/zoya/.local/state/fnm_multishells/89610_1795882819688/bin/"
       - "/Users/zoya/.antigravity/antigravity/bin/"
       - "/opt/homebrew/bin/"
+      - "/Users/zoya/vega/bin/"
       - "/Library/Frameworks/Python.framework/Versions/3.14/bin/"
       - "/opt/homebrew/sbin/"
       - "/Library/Frameworks/Python.framework/Versions/3.13/bin/"
       - "/usr/local/bin/"
       - "/System/Cryptexes/App/usr/bin/"
+      - "/usr/bin/"
       - "/bin/"
       - "/usr/sbin/"
       - "/sbin/"
@@ -1088,41 +943,19 @@ events:
       - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin/"
       - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin/"
       - "/pkg/env/global/bin/"
-      - "/Users/zoya/Library/Application Support/Antigravity/bin/"
-      - "/Users/zoya/.local/state/fnm_multishells/2952_1793429488580/bin/"
-      - "/Users/zoya/vega/bin/"
       - "/Users/zoya/flutter/bin/"
       - "/Users/zoya/.pub-cache/bin/"
-    searched_directories:
-      - "/usr/bin/dlltool"
-      - "/Users/zoya/.local/state/fnm_multishells/362_1795115501268/bin/dlltool"
-      - "/Users/zoya/.antigravity/antigravity/bin/dlltool"
-      - "/opt/homebrew/bin/dlltool"
-      - "/Library/Frameworks/Python.framework/Versions/3.14/bin/dlltool"
-      - "/opt/homebrew/sbin/dlltool"
-      - "/Library/Frameworks/Python.framework/Versions/3.13/bin/dlltool"
-      - "/usr/local/bin/dlltool"
-      - "/System/Cryptexes/App/usr/bin/dlltool"
-      - "/bin/dlltool"
-      - "/usr/sbin/dlltool"
-      - "/sbin/dlltool"
-      - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin/dlltool"
-      - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin/dlltool"
-      - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin/dlltool"
-      - "/pkg/env/global/bin/dlltool"
-      - "/Users/zoya/Library/Application Support/Antigravity/bin/dlltool"
-      - "/Users/zoya/.local/state/fnm_multishells/2952_1793429488580/bin/dlltool"
-      - "/Users/zoya/vega/bin/dlltool"
-      - "/Users/zoya/flutter/bin/dlltool"
-      - "/Users/zoya/.pub-cache/bin/dlltool"
-    found: false
+    found: "/opt/homebrew/opt/llvm/bin/llvm-dlltool"
     search_context:
       ENV{PATH}:
-        - "/Users/zoya/.local/state/fnm_multishells/362_1795115501268/bin"
+        - "/Users/zoya/.gemini/antigravity/bin"
+        - "/Users/zoya/Library/Application Support/Antigravity/bin"
+        - "/Users/zoya/.local/state/fnm_multishells/89610_1795882819688/bin"
         - "/Users/zoya/.antigravity/antigravity/bin"
         - "/opt/homebrew/bin"
         - "/Users/zoya/.antigravity/antigravity/bin"
         - "/Users/zoya/.antigravity/antigravity/bin"
+        - "/Users/zoya/vega/bin"
         - "/Library/Frameworks/Python.framework/Versions/3.14/bin"
         - "/opt/homebrew/bin"
         - "/opt/homebrew/sbin"
@@ -1138,15 +971,6 @@ events:
         - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin"
         - "/pkg/env/global/bin"
         - "/opt/homebrew/bin"
-        - "/Users/zoya/Library/Application Support/Antigravity/bin"
-        - "/Users/zoya/.local/state/fnm_multishells/2952_1793429488580/bin"
-        - "/Users/zoya/.antigravity/antigravity/bin"
-        - "/Users/zoya/vega/bin"
-        - "/Library/Frameworks/Python.framework/Versions/3.14/bin"
-        - "/opt/homebrew/sbin"
-        - "/Library/Frameworks/Python.framework/Versions/3.13/bin"
-        - "/Users/zoya/flutter/bin"
-        - "/Users/zoya/.pub-cache/bin"
         - "/Users/zoya/flutter/bin"
         - "/Users/zoya/.pub-cache/bin"
   -
@@ -1167,17 +991,22 @@ events:
       CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
       CMAKE_FIND_USE_INSTALL_PREFIX: true
     names:
+      - "llvm-addr2line"
       - "addr2line"
     candidate_directories:
-      - "/usr/bin/"
-      - "/Users/zoya/.local/state/fnm_multishells/362_1795115501268/bin/"
+      - "/opt/homebrew/opt/llvm/bin/"
+      - "/Users/zoya/.gemini/antigravity/bin/"
+      - "/Users/zoya/Library/Application Support/Antigravity/bin/"
+      - "/Users/zoya/.local/state/fnm_multishells/89610_1795882819688/bin/"
       - "/Users/zoya/.antigravity/antigravity/bin/"
       - "/opt/homebrew/bin/"
+      - "/Users/zoya/vega/bin/"
       - "/Library/Frameworks/Python.framework/Versions/3.14/bin/"
       - "/opt/homebrew/sbin/"
       - "/Library/Frameworks/Python.framework/Versions/3.13/bin/"
       - "/usr/local/bin/"
       - "/System/Cryptexes/App/usr/bin/"
+      - "/usr/bin/"
       - "/bin/"
       - "/usr/sbin/"
       - "/sbin/"
@@ -1185,41 +1014,19 @@ events:
       - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin/"
       - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin/"
       - "/pkg/env/global/bin/"
-      - "/Users/zoya/Library/Application Support/Antigravity/bin/"
-      - "/Users/zoya/.local/state/fnm_multishells/2952_1793429488580/bin/"
-      - "/Users/zoya/vega/bin/"
       - "/Users/zoya/flutter/bin/"
       - "/Users/zoya/.pub-cache/bin/"
-    searched_directories:
-      - "/usr/bin/addr2line"
-      - "/Users/zoya/.local/state/fnm_multishells/362_1795115501268/bin/addr2line"
-      - "/Users/zoya/.antigravity/antigravity/bin/addr2line"
-      - "/opt/homebrew/bin/addr2line"
-      - "/Library/Frameworks/Python.framework/Versions/3.14/bin/addr2line"
-      - "/opt/homebrew/sbin/addr2line"
-      - "/Library/Frameworks/Python.framework/Versions/3.13/bin/addr2line"
-      - "/usr/local/bin/addr2line"
-      - "/System/Cryptexes/App/usr/bin/addr2line"
-      - "/bin/addr2line"
-      - "/usr/sbin/addr2line"
-      - "/sbin/addr2line"
-      - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin/addr2line"
-      - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin/addr2line"
-      - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin/addr2line"
-      - "/pkg/env/global/bin/addr2line"
-      - "/Users/zoya/Library/Application Support/Antigravity/bin/addr2line"
-      - "/Users/zoya/.local/state/fnm_multishells/2952_1793429488580/bin/addr2line"
-      - "/Users/zoya/vega/bin/addr2line"
-      - "/Users/zoya/flutter/bin/addr2line"
-      - "/Users/zoya/.pub-cache/bin/addr2line"
-    found: false
+    found: "/opt/homebrew/opt/llvm/bin/llvm-addr2line"
     search_context:
       ENV{PATH}:
-        - "/Users/zoya/.local/state/fnm_multishells/362_1795115501268/bin"
+        - "/Users/zoya/.gemini/antigravity/bin"
+        - "/Users/zoya/Library/Application Support/Antigravity/bin"
+        - "/Users/zoya/.local/state/fnm_multishells/89610_1795882819688/bin"
         - "/Users/zoya/.antigravity/antigravity/bin"
         - "/opt/homebrew/bin"
         - "/Users/zoya/.antigravity/antigravity/bin"
         - "/Users/zoya/.antigravity/antigravity/bin"
+        - "/Users/zoya/vega/bin"
         - "/Library/Frameworks/Python.framework/Versions/3.14/bin"
         - "/opt/homebrew/bin"
         - "/opt/homebrew/sbin"
@@ -1235,15 +1042,6 @@ events:
         - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin"
         - "/pkg/env/global/bin"
         - "/opt/homebrew/bin"
-        - "/Users/zoya/Library/Application Support/Antigravity/bin"
-        - "/Users/zoya/.local/state/fnm_multishells/2952_1793429488580/bin"
-        - "/Users/zoya/.antigravity/antigravity/bin"
-        - "/Users/zoya/vega/bin"
-        - "/Library/Frameworks/Python.framework/Versions/3.14/bin"
-        - "/opt/homebrew/sbin"
-        - "/Library/Frameworks/Python.framework/Versions/3.13/bin"
-        - "/Users/zoya/flutter/bin"
-        - "/Users/zoya/.pub-cache/bin"
         - "/Users/zoya/flutter/bin"
         - "/Users/zoya/.pub-cache/bin"
   -
@@ -1266,15 +1064,19 @@ events:
     names:
       - "tapi"
     candidate_directories:
-      - "/usr/bin/"
-      - "/Users/zoya/.local/state/fnm_multishells/362_1795115501268/bin/"
+      - "/opt/homebrew/opt/llvm/bin/"
+      - "/Users/zoya/.gemini/antigravity/bin/"
+      - "/Users/zoya/Library/Application Support/Antigravity/bin/"
+      - "/Users/zoya/.local/state/fnm_multishells/89610_1795882819688/bin/"
       - "/Users/zoya/.antigravity/antigravity/bin/"
       - "/opt/homebrew/bin/"
+      - "/Users/zoya/vega/bin/"
       - "/Library/Frameworks/Python.framework/Versions/3.14/bin/"
       - "/opt/homebrew/sbin/"
       - "/Library/Frameworks/Python.framework/Versions/3.13/bin/"
       - "/usr/local/bin/"
       - "/System/Cryptexes/App/usr/bin/"
+      - "/usr/bin/"
       - "/bin/"
       - "/usr/sbin/"
       - "/sbin/"
@@ -1282,21 +1084,22 @@ events:
       - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin/"
       - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin/"
       - "/pkg/env/global/bin/"
-      - "/Users/zoya/Library/Application Support/Antigravity/bin/"
-      - "/Users/zoya/.local/state/fnm_multishells/2952_1793429488580/bin/"
-      - "/Users/zoya/vega/bin/"
       - "/Users/zoya/flutter/bin/"
       - "/Users/zoya/.pub-cache/bin/"
     searched_directories:
-      - "/usr/bin/tapi"
-      - "/Users/zoya/.local/state/fnm_multishells/362_1795115501268/bin/tapi"
+      - "/opt/homebrew/opt/llvm/bin/tapi"
+      - "/Users/zoya/.gemini/antigravity/bin/tapi"
+      - "/Users/zoya/Library/Application Support/Antigravity/bin/tapi"
+      - "/Users/zoya/.local/state/fnm_multishells/89610_1795882819688/bin/tapi"
       - "/Users/zoya/.antigravity/antigravity/bin/tapi"
       - "/opt/homebrew/bin/tapi"
+      - "/Users/zoya/vega/bin/tapi"
       - "/Library/Frameworks/Python.framework/Versions/3.14/bin/tapi"
       - "/opt/homebrew/sbin/tapi"
       - "/Library/Frameworks/Python.framework/Versions/3.13/bin/tapi"
       - "/usr/local/bin/tapi"
       - "/System/Cryptexes/App/usr/bin/tapi"
+      - "/usr/bin/tapi"
       - "/bin/tapi"
       - "/usr/sbin/tapi"
       - "/sbin/tapi"
@@ -1304,19 +1107,19 @@ events:
       - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin/tapi"
       - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin/tapi"
       - "/pkg/env/global/bin/tapi"
-      - "/Users/zoya/Library/Application Support/Antigravity/bin/tapi"
-      - "/Users/zoya/.local/state/fnm_multishells/2952_1793429488580/bin/tapi"
-      - "/Users/zoya/vega/bin/tapi"
       - "/Users/zoya/flutter/bin/tapi"
       - "/Users/zoya/.pub-cache/bin/tapi"
     found: false
     search_context:
       ENV{PATH}:
-        - "/Users/zoya/.local/state/fnm_multishells/362_1795115501268/bin"
+        - "/Users/zoya/.gemini/antigravity/bin"
+        - "/Users/zoya/Library/Application Support/Antigravity/bin"
+        - "/Users/zoya/.local/state/fnm_multishells/89610_1795882819688/bin"
         - "/Users/zoya/.antigravity/antigravity/bin"
         - "/opt/homebrew/bin"
         - "/Users/zoya/.antigravity/antigravity/bin"
         - "/Users/zoya/.antigravity/antigravity/bin"
+        - "/Users/zoya/vega/bin"
         - "/Library/Frameworks/Python.framework/Versions/3.14/bin"
         - "/opt/homebrew/bin"
         - "/opt/homebrew/sbin"
@@ -1332,15 +1135,442 @@ events:
         - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin"
         - "/pkg/env/global/bin"
         - "/opt/homebrew/bin"
+        - "/Users/zoya/flutter/bin"
+        - "/Users/zoya/.pub-cache/bin"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/opt/homebrew/share/cmake/Modules/Compiler/Clang-FindBinUtils.cmake:26 (find_program)"
+      - "/opt/homebrew/share/cmake/Modules/CMakeDetermineCXXCompiler.cmake:207 (include)"
+      - "CMakeLists.txt:2 (project)"
+    mode: "program"
+    variable: "CMAKE_CXX_COMPILER_AR"
+    description: "LLVM archiver"
+    settings:
+      SearchFramework: "FIRST"
+      SearchAppBundle: "FIRST"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "llvm-ar-23.1"
+      - "llvm-ar-23"
+      - "llvm-ar23"
+      - "llvm-ar"
+    candidate_directories:
+      - "/opt/homebrew/Cellar/llvm/23.1.6/bin/"
+      - "/opt/homebrew/opt/llvm/bin/"
+      - "/Users/zoya/.gemini/antigravity/bin/"
+      - "/Users/zoya/Library/Application Support/Antigravity/bin/"
+      - "/Users/zoya/.local/state/fnm_multishells/89610_1795882819688/bin/"
+      - "/Users/zoya/.antigravity/antigravity/bin/"
+      - "/opt/homebrew/bin/"
+      - "/Users/zoya/vega/bin/"
+      - "/Library/Frameworks/Python.framework/Versions/3.14/bin/"
+      - "/opt/homebrew/sbin/"
+      - "/Library/Frameworks/Python.framework/Versions/3.13/bin/"
+      - "/usr/local/bin/"
+      - "/System/Cryptexes/App/usr/bin/"
+      - "/usr/bin/"
+      - "/bin/"
+      - "/usr/sbin/"
+      - "/sbin/"
+      - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin/"
+      - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin/"
+      - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin/"
+      - "/pkg/env/global/bin/"
+      - "/Users/zoya/flutter/bin/"
+      - "/Users/zoya/.pub-cache/bin/"
+    searched_directories:
+      - "/opt/homebrew/Cellar/llvm/23.1.6/bin/llvm-ar-23.1"
+      - "/opt/homebrew/opt/llvm/bin/llvm-ar-23.1"
+      - "/Users/zoya/.gemini/antigravity/bin/llvm-ar-23.1"
+      - "/Users/zoya/Library/Application Support/Antigravity/bin/llvm-ar-23.1"
+      - "/Users/zoya/.local/state/fnm_multishells/89610_1795882819688/bin/llvm-ar-23.1"
+      - "/Users/zoya/.antigravity/antigravity/bin/llvm-ar-23.1"
+      - "/opt/homebrew/bin/llvm-ar-23.1"
+      - "/Users/zoya/vega/bin/llvm-ar-23.1"
+      - "/Library/Frameworks/Python.framework/Versions/3.14/bin/llvm-ar-23.1"
+      - "/opt/homebrew/sbin/llvm-ar-23.1"
+      - "/Library/Frameworks/Python.framework/Versions/3.13/bin/llvm-ar-23.1"
+      - "/usr/local/bin/llvm-ar-23.1"
+      - "/System/Cryptexes/App/usr/bin/llvm-ar-23.1"
+      - "/usr/bin/llvm-ar-23.1"
+      - "/bin/llvm-ar-23.1"
+      - "/usr/sbin/llvm-ar-23.1"
+      - "/sbin/llvm-ar-23.1"
+      - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin/llvm-ar-23.1"
+      - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin/llvm-ar-23.1"
+      - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin/llvm-ar-23.1"
+      - "/pkg/env/global/bin/llvm-ar-23.1"
+      - "/Users/zoya/flutter/bin/llvm-ar-23.1"
+      - "/Users/zoya/.pub-cache/bin/llvm-ar-23.1"
+      - "/opt/homebrew/Cellar/llvm/23.1.6/bin/llvm-ar-23"
+      - "/opt/homebrew/opt/llvm/bin/llvm-ar-23"
+      - "/Users/zoya/.gemini/antigravity/bin/llvm-ar-23"
+      - "/Users/zoya/Library/Application Support/Antigravity/bin/llvm-ar-23"
+      - "/Users/zoya/.local/state/fnm_multishells/89610_1795882819688/bin/llvm-ar-23"
+      - "/Users/zoya/.antigravity/antigravity/bin/llvm-ar-23"
+      - "/opt/homebrew/bin/llvm-ar-23"
+      - "/Users/zoya/vega/bin/llvm-ar-23"
+      - "/Library/Frameworks/Python.framework/Versions/3.14/bin/llvm-ar-23"
+      - "/opt/homebrew/sbin/llvm-ar-23"
+      - "/Library/Frameworks/Python.framework/Versions/3.13/bin/llvm-ar-23"
+      - "/usr/local/bin/llvm-ar-23"
+      - "/System/Cryptexes/App/usr/bin/llvm-ar-23"
+      - "/usr/bin/llvm-ar-23"
+      - "/bin/llvm-ar-23"
+      - "/usr/sbin/llvm-ar-23"
+      - "/sbin/llvm-ar-23"
+      - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin/llvm-ar-23"
+      - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin/llvm-ar-23"
+      - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin/llvm-ar-23"
+      - "/pkg/env/global/bin/llvm-ar-23"
+      - "/Users/zoya/flutter/bin/llvm-ar-23"
+      - "/Users/zoya/.pub-cache/bin/llvm-ar-23"
+      - "/opt/homebrew/Cellar/llvm/23.1.6/bin/llvm-ar23"
+      - "/opt/homebrew/opt/llvm/bin/llvm-ar23"
+      - "/Users/zoya/.gemini/antigravity/bin/llvm-ar23"
+      - "/Users/zoya/Library/Application Support/Antigravity/bin/llvm-ar23"
+      - "/Users/zoya/.local/state/fnm_multishells/89610_1795882819688/bin/llvm-ar23"
+      - "/Users/zoya/.antigravity/antigravity/bin/llvm-ar23"
+      - "/opt/homebrew/bin/llvm-ar23"
+      - "/Users/zoya/vega/bin/llvm-ar23"
+      - "/Library/Frameworks/Python.framework/Versions/3.14/bin/llvm-ar23"
+      - "/opt/homebrew/sbin/llvm-ar23"
+      - "/Library/Frameworks/Python.framework/Versions/3.13/bin/llvm-ar23"
+      - "/usr/local/bin/llvm-ar23"
+      - "/System/Cryptexes/App/usr/bin/llvm-ar23"
+      - "/usr/bin/llvm-ar23"
+      - "/bin/llvm-ar23"
+      - "/usr/sbin/llvm-ar23"
+      - "/sbin/llvm-ar23"
+      - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin/llvm-ar23"
+      - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin/llvm-ar23"
+      - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin/llvm-ar23"
+      - "/pkg/env/global/bin/llvm-ar23"
+      - "/Users/zoya/flutter/bin/llvm-ar23"
+      - "/Users/zoya/.pub-cache/bin/llvm-ar23"
+    found: "/opt/homebrew/Cellar/llvm/23.1.6/bin/llvm-ar"
+    search_context:
+      ENV{PATH}:
+        - "/Users/zoya/.gemini/antigravity/bin"
         - "/Users/zoya/Library/Application Support/Antigravity/bin"
-        - "/Users/zoya/.local/state/fnm_multishells/2952_1793429488580/bin"
+        - "/Users/zoya/.local/state/fnm_multishells/89610_1795882819688/bin"
+        - "/Users/zoya/.antigravity/antigravity/bin"
+        - "/opt/homebrew/bin"
+        - "/Users/zoya/.antigravity/antigravity/bin"
         - "/Users/zoya/.antigravity/antigravity/bin"
         - "/Users/zoya/vega/bin"
         - "/Library/Frameworks/Python.framework/Versions/3.14/bin"
+        - "/opt/homebrew/bin"
         - "/opt/homebrew/sbin"
         - "/Library/Frameworks/Python.framework/Versions/3.13/bin"
+        - "/usr/local/bin"
+        - "/System/Cryptexes/App/usr/bin"
+        - "/usr/bin"
+        - "/bin"
+        - "/usr/sbin"
+        - "/sbin"
+        - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin"
+        - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin"
+        - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin"
+        - "/pkg/env/global/bin"
+        - "/opt/homebrew/bin"
         - "/Users/zoya/flutter/bin"
         - "/Users/zoya/.pub-cache/bin"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/opt/homebrew/share/cmake/Modules/Compiler/Clang-FindBinUtils.cmake:38 (find_program)"
+      - "/opt/homebrew/share/cmake/Modules/CMakeDetermineCXXCompiler.cmake:207 (include)"
+      - "CMakeLists.txt:2 (project)"
+    mode: "program"
+    variable: "CMAKE_CXX_COMPILER_RANLIB"
+    description: "Generate index for LLVM archive"
+    settings:
+      SearchFramework: "FIRST"
+      SearchAppBundle: "FIRST"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "llvm-ranlib-23.1"
+      - "llvm-ranlib-23"
+      - "llvm-ranlib23"
+      - "llvm-ranlib"
+    candidate_directories:
+      - "/opt/homebrew/Cellar/llvm/23.1.6/bin/"
+      - "/opt/homebrew/opt/llvm/bin/"
+      - "/Users/zoya/.gemini/antigravity/bin/"
+      - "/Users/zoya/Library/Application Support/Antigravity/bin/"
+      - "/Users/zoya/.local/state/fnm_multishells/89610_1795882819688/bin/"
+      - "/Users/zoya/.antigravity/antigravity/bin/"
+      - "/opt/homebrew/bin/"
+      - "/Users/zoya/vega/bin/"
+      - "/Library/Frameworks/Python.framework/Versions/3.14/bin/"
+      - "/opt/homebrew/sbin/"
+      - "/Library/Frameworks/Python.framework/Versions/3.13/bin/"
+      - "/usr/local/bin/"
+      - "/System/Cryptexes/App/usr/bin/"
+      - "/usr/bin/"
+      - "/bin/"
+      - "/usr/sbin/"
+      - "/sbin/"
+      - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin/"
+      - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin/"
+      - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin/"
+      - "/pkg/env/global/bin/"
+      - "/Users/zoya/flutter/bin/"
+      - "/Users/zoya/.pub-cache/bin/"
+    searched_directories:
+      - "/opt/homebrew/Cellar/llvm/23.1.6/bin/llvm-ranlib-23.1"
+      - "/opt/homebrew/opt/llvm/bin/llvm-ranlib-23.1"
+      - "/Users/zoya/.gemini/antigravity/bin/llvm-ranlib-23.1"
+      - "/Users/zoya/Library/Application Support/Antigravity/bin/llvm-ranlib-23.1"
+      - "/Users/zoya/.local/state/fnm_multishells/89610_1795882819688/bin/llvm-ranlib-23.1"
+      - "/Users/zoya/.antigravity/antigravity/bin/llvm-ranlib-23.1"
+      - "/opt/homebrew/bin/llvm-ranlib-23.1"
+      - "/Users/zoya/vega/bin/llvm-ranlib-23.1"
+      - "/Library/Frameworks/Python.framework/Versions/3.14/bin/llvm-ranlib-23.1"
+      - "/opt/homebrew/sbin/llvm-ranlib-23.1"
+      - "/Library/Frameworks/Python.framework/Versions/3.13/bin/llvm-ranlib-23.1"
+      - "/usr/local/bin/llvm-ranlib-23.1"
+      - "/System/Cryptexes/App/usr/bin/llvm-ranlib-23.1"
+      - "/usr/bin/llvm-ranlib-23.1"
+      - "/bin/llvm-ranlib-23.1"
+      - "/usr/sbin/llvm-ranlib-23.1"
+      - "/sbin/llvm-ranlib-23.1"
+      - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin/llvm-ranlib-23.1"
+      - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin/llvm-ranlib-23.1"
+      - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin/llvm-ranlib-23.1"
+      - "/pkg/env/global/bin/llvm-ranlib-23.1"
+      - "/Users/zoya/flutter/bin/llvm-ranlib-23.1"
+      - "/Users/zoya/.pub-cache/bin/llvm-ranlib-23.1"
+      - "/opt/homebrew/Cellar/llvm/23.1.6/bin/llvm-ranlib-23"
+      - "/opt/homebrew/opt/llvm/bin/llvm-ranlib-23"
+      - "/Users/zoya/.gemini/antigravity/bin/llvm-ranlib-23"
+      - "/Users/zoya/Library/Application Support/Antigravity/bin/llvm-ranlib-23"
+      - "/Users/zoya/.local/state/fnm_multishells/89610_1795882819688/bin/llvm-ranlib-23"
+      - "/Users/zoya/.antigravity/antigravity/bin/llvm-ranlib-23"
+      - "/opt/homebrew/bin/llvm-ranlib-23"
+      - "/Users/zoya/vega/bin/llvm-ranlib-23"
+      - "/Library/Frameworks/Python.framework/Versions/3.14/bin/llvm-ranlib-23"
+      - "/opt/homebrew/sbin/llvm-ranlib-23"
+      - "/Library/Frameworks/Python.framework/Versions/3.13/bin/llvm-ranlib-23"
+      - "/usr/local/bin/llvm-ranlib-23"
+      - "/System/Cryptexes/App/usr/bin/llvm-ranlib-23"
+      - "/usr/bin/llvm-ranlib-23"
+      - "/bin/llvm-ranlib-23"
+      - "/usr/sbin/llvm-ranlib-23"
+      - "/sbin/llvm-ranlib-23"
+      - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin/llvm-ranlib-23"
+      - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin/llvm-ranlib-23"
+      - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin/llvm-ranlib-23"
+      - "/pkg/env/global/bin/llvm-ranlib-23"
+      - "/Users/zoya/flutter/bin/llvm-ranlib-23"
+      - "/Users/zoya/.pub-cache/bin/llvm-ranlib-23"
+      - "/opt/homebrew/Cellar/llvm/23.1.6/bin/llvm-ranlib23"
+      - "/opt/homebrew/opt/llvm/bin/llvm-ranlib23"
+      - "/Users/zoya/.gemini/antigravity/bin/llvm-ranlib23"
+      - "/Users/zoya/Library/Application Support/Antigravity/bin/llvm-ranlib23"
+      - "/Users/zoya/.local/state/fnm_multishells/89610_1795882819688/bin/llvm-ranlib23"
+      - "/Users/zoya/.antigravity/antigravity/bin/llvm-ranlib23"
+      - "/opt/homebrew/bin/llvm-ranlib23"
+      - "/Users/zoya/vega/bin/llvm-ranlib23"
+      - "/Library/Frameworks/Python.framework/Versions/3.14/bin/llvm-ranlib23"
+      - "/opt/homebrew/sbin/llvm-ranlib23"
+      - "/Library/Frameworks/Python.framework/Versions/3.13/bin/llvm-ranlib23"
+      - "/usr/local/bin/llvm-ranlib23"
+      - "/System/Cryptexes/App/usr/bin/llvm-ranlib23"
+      - "/usr/bin/llvm-ranlib23"
+      - "/bin/llvm-ranlib23"
+      - "/usr/sbin/llvm-ranlib23"
+      - "/sbin/llvm-ranlib23"
+      - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin/llvm-ranlib23"
+      - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin/llvm-ranlib23"
+      - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin/llvm-ranlib23"
+      - "/pkg/env/global/bin/llvm-ranlib23"
+      - "/Users/zoya/flutter/bin/llvm-ranlib23"
+      - "/Users/zoya/.pub-cache/bin/llvm-ranlib23"
+    found: "/opt/homebrew/Cellar/llvm/23.1.6/bin/llvm-ranlib"
+    search_context:
+      ENV{PATH}:
+        - "/Users/zoya/.gemini/antigravity/bin"
+        - "/Users/zoya/Library/Application Support/Antigravity/bin"
+        - "/Users/zoya/.local/state/fnm_multishells/89610_1795882819688/bin"
+        - "/Users/zoya/.antigravity/antigravity/bin"
+        - "/opt/homebrew/bin"
+        - "/Users/zoya/.antigravity/antigravity/bin"
+        - "/Users/zoya/.antigravity/antigravity/bin"
+        - "/Users/zoya/vega/bin"
+        - "/Library/Frameworks/Python.framework/Versions/3.14/bin"
+        - "/opt/homebrew/bin"
+        - "/opt/homebrew/sbin"
+        - "/Library/Frameworks/Python.framework/Versions/3.13/bin"
+        - "/usr/local/bin"
+        - "/System/Cryptexes/App/usr/bin"
+        - "/usr/bin"
+        - "/bin"
+        - "/usr/sbin"
+        - "/sbin"
+        - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin"
+        - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin"
+        - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin"
+        - "/pkg/env/global/bin"
+        - "/opt/homebrew/bin"
+        - "/Users/zoya/flutter/bin"
+        - "/Users/zoya/.pub-cache/bin"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/opt/homebrew/share/cmake/Modules/Compiler/Clang-FindBinUtils.cmake:50 (find_program)"
+      - "/opt/homebrew/share/cmake/Modules/CMakeDetermineCXXCompiler.cmake:207 (include)"
+      - "CMakeLists.txt:2 (project)"
+    mode: "program"
+    variable: "CMAKE_CXX_COMPILER_CLANG_SCAN_DEPS"
+    description: "`clang-scan-deps` dependency scanner"
+    settings:
+      SearchFramework: "FIRST"
+      SearchAppBundle: "FIRST"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "clang-scan-deps-23.1"
+      - "clang-scan-deps-23"
+      - "clang-scan-deps23"
+      - "clang-scan-deps"
+      - "clang-scan-deps-23.1"
+      - "clang-scan-deps-23"
+      - "clang-scan-deps23"
+      - "clang-scan-deps"
+    candidate_directories:
+      - "/opt/homebrew/Cellar/llvm/23.1.6/bin/"
+      - "/opt/homebrew/opt/llvm/bin/"
+      - "/Users/zoya/.gemini/antigravity/bin/"
+      - "/Users/zoya/Library/Application Support/Antigravity/bin/"
+      - "/Users/zoya/.local/state/fnm_multishells/89610_1795882819688/bin/"
+      - "/Users/zoya/.antigravity/antigravity/bin/"
+      - "/opt/homebrew/bin/"
+      - "/Users/zoya/vega/bin/"
+      - "/Library/Frameworks/Python.framework/Versions/3.14/bin/"
+      - "/opt/homebrew/sbin/"
+      - "/Library/Frameworks/Python.framework/Versions/3.13/bin/"
+      - "/usr/local/bin/"
+      - "/System/Cryptexes/App/usr/bin/"
+      - "/usr/bin/"
+      - "/bin/"
+      - "/usr/sbin/"
+      - "/sbin/"
+      - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin/"
+      - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin/"
+      - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin/"
+      - "/pkg/env/global/bin/"
+      - "/Users/zoya/flutter/bin/"
+      - "/Users/zoya/.pub-cache/bin/"
+    searched_directories:
+      - "/opt/homebrew/Cellar/llvm/23.1.6/bin/clang-scan-deps-23.1"
+      - "/opt/homebrew/opt/llvm/bin/clang-scan-deps-23.1"
+      - "/Users/zoya/.gemini/antigravity/bin/clang-scan-deps-23.1"
+      - "/Users/zoya/Library/Application Support/Antigravity/bin/clang-scan-deps-23.1"
+      - "/Users/zoya/.local/state/fnm_multishells/89610_1795882819688/bin/clang-scan-deps-23.1"
+      - "/Users/zoya/.antigravity/antigravity/bin/clang-scan-deps-23.1"
+      - "/opt/homebrew/bin/clang-scan-deps-23.1"
+      - "/Users/zoya/vega/bin/clang-scan-deps-23.1"
+      - "/Library/Frameworks/Python.framework/Versions/3.14/bin/clang-scan-deps-23.1"
+      - "/opt/homebrew/sbin/clang-scan-deps-23.1"
+      - "/Library/Frameworks/Python.framework/Versions/3.13/bin/clang-scan-deps-23.1"
+      - "/usr/local/bin/clang-scan-deps-23.1"
+      - "/System/Cryptexes/App/usr/bin/clang-scan-deps-23.1"
+      - "/usr/bin/clang-scan-deps-23.1"
+      - "/bin/clang-scan-deps-23.1"
+      - "/usr/sbin/clang-scan-deps-23.1"
+      - "/sbin/clang-scan-deps-23.1"
+      - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin/clang-scan-deps-23.1"
+      - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin/clang-scan-deps-23.1"
+      - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin/clang-scan-deps-23.1"
+      - "/pkg/env/global/bin/clang-scan-deps-23.1"
+      - "/Users/zoya/flutter/bin/clang-scan-deps-23.1"
+      - "/Users/zoya/.pub-cache/bin/clang-scan-deps-23.1"
+      - "/opt/homebrew/Cellar/llvm/23.1.6/bin/clang-scan-deps-23"
+      - "/opt/homebrew/opt/llvm/bin/clang-scan-deps-23"
+      - "/Users/zoya/.gemini/antigravity/bin/clang-scan-deps-23"
+      - "/Users/zoya/Library/Application Support/Antigravity/bin/clang-scan-deps-23"
+      - "/Users/zoya/.local/state/fnm_multishells/89610_1795882819688/bin/clang-scan-deps-23"
+      - "/Users/zoya/.antigravity/antigravity/bin/clang-scan-deps-23"
+      - "/opt/homebrew/bin/clang-scan-deps-23"
+      - "/Users/zoya/vega/bin/clang-scan-deps-23"
+      - "/Library/Frameworks/Python.framework/Versions/3.14/bin/clang-scan-deps-23"
+      - "/opt/homebrew/sbin/clang-scan-deps-23"
+      - "/Library/Frameworks/Python.framework/Versions/3.13/bin/clang-scan-deps-23"
+      - "/usr/local/bin/clang-scan-deps-23"
+      - "/System/Cryptexes/App/usr/bin/clang-scan-deps-23"
+      - "/usr/bin/clang-scan-deps-23"
+      - "/bin/clang-scan-deps-23"
+      - "/usr/sbin/clang-scan-deps-23"
+      - "/sbin/clang-scan-deps-23"
+      - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin/clang-scan-deps-23"
+      - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin/clang-scan-deps-23"
+      - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin/clang-scan-deps-23"
+      - "/pkg/env/global/bin/clang-scan-deps-23"
+      - "/Users/zoya/flutter/bin/clang-scan-deps-23"
+      - "/Users/zoya/.pub-cache/bin/clang-scan-deps-23"
+      - "/opt/homebrew/Cellar/llvm/23.1.6/bin/clang-scan-deps23"
+      - "/opt/homebrew/opt/llvm/bin/clang-scan-deps23"
+      - "/Users/zoya/.gemini/antigravity/bin/clang-scan-deps23"
+      - "/Users/zoya/Library/Application Support/Antigravity/bin/clang-scan-deps23"
+      - "/Users/zoya/.local/state/fnm_multishells/89610_1795882819688/bin/clang-scan-deps23"
+      - "/Users/zoya/.antigravity/antigravity/bin/clang-scan-deps23"
+      - "/opt/homebrew/bin/clang-scan-deps23"
+      - "/Users/zoya/vega/bin/clang-scan-deps23"
+      - "/Library/Frameworks/Python.framework/Versions/3.14/bin/clang-scan-deps23"
+      - "/opt/homebrew/sbin/clang-scan-deps23"
+      - "/Library/Frameworks/Python.framework/Versions/3.13/bin/clang-scan-deps23"
+      - "/usr/local/bin/clang-scan-deps23"
+      - "/System/Cryptexes/App/usr/bin/clang-scan-deps23"
+      - "/usr/bin/clang-scan-deps23"
+      - "/bin/clang-scan-deps23"
+      - "/usr/sbin/clang-scan-deps23"
+      - "/sbin/clang-scan-deps23"
+      - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin/clang-scan-deps23"
+      - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin/clang-scan-deps23"
+      - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin/clang-scan-deps23"
+      - "/pkg/env/global/bin/clang-scan-deps23"
+      - "/Users/zoya/flutter/bin/clang-scan-deps23"
+      - "/Users/zoya/.pub-cache/bin/clang-scan-deps23"
+    found: "/opt/homebrew/Cellar/llvm/23.1.6/bin/clang-scan-deps"
+    search_context:
+      ENV{PATH}:
+        - "/Users/zoya/.gemini/antigravity/bin"
+        - "/Users/zoya/Library/Application Support/Antigravity/bin"
+        - "/Users/zoya/.local/state/fnm_multishells/89610_1795882819688/bin"
+        - "/Users/zoya/.antigravity/antigravity/bin"
+        - "/opt/homebrew/bin"
+        - "/Users/zoya/.antigravity/antigravity/bin"
+        - "/Users/zoya/.antigravity/antigravity/bin"
+        - "/Users/zoya/vega/bin"
+        - "/Library/Frameworks/Python.framework/Versions/3.14/bin"
+        - "/opt/homebrew/bin"
+        - "/opt/homebrew/sbin"
+        - "/Library/Frameworks/Python.framework/Versions/3.13/bin"
+        - "/usr/local/bin"
+        - "/System/Cryptexes/App/usr/bin"
+        - "/usr/bin"
+        - "/bin"
+        - "/usr/sbin"
+        - "/sbin"
+        - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin"
+        - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin"
+        - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin"
+        - "/pkg/env/global/bin"
+        - "/opt/homebrew/bin"
         - "/Users/zoya/flutter/bin"
         - "/Users/zoya/.pub-cache/bin"
   -
@@ -1363,9 +1593,12 @@ events:
     names:
       - "install_name_tool"
     candidate_directories:
-      - "/Users/zoya/.local/state/fnm_multishells/362_1795115501268/bin/"
+      - "/Users/zoya/.gemini/antigravity/bin/"
+      - "/Users/zoya/Library/Application Support/Antigravity/bin/"
+      - "/Users/zoya/.local/state/fnm_multishells/89610_1795882819688/bin/"
       - "/Users/zoya/.antigravity/antigravity/bin/"
       - "/opt/homebrew/bin/"
+      - "/Users/zoya/vega/bin/"
       - "/Library/Frameworks/Python.framework/Versions/3.14/bin/"
       - "/opt/homebrew/sbin/"
       - "/Library/Frameworks/Python.framework/Versions/3.13/bin/"
@@ -1379,15 +1612,15 @@ events:
       - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin/"
       - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin/"
       - "/pkg/env/global/bin/"
-      - "/Users/zoya/Library/Application Support/Antigravity/bin/"
-      - "/Users/zoya/.local/state/fnm_multishells/2952_1793429488580/bin/"
-      - "/Users/zoya/vega/bin/"
       - "/Users/zoya/flutter/bin/"
       - "/Users/zoya/.pub-cache/bin/"
     searched_directories:
-      - "/Users/zoya/.local/state/fnm_multishells/362_1795115501268/bin/install_name_tool"
+      - "/Users/zoya/.gemini/antigravity/bin/install_name_tool"
+      - "/Users/zoya/Library/Application Support/Antigravity/bin/install_name_tool"
+      - "/Users/zoya/.local/state/fnm_multishells/89610_1795882819688/bin/install_name_tool"
       - "/Users/zoya/.antigravity/antigravity/bin/install_name_tool"
       - "/opt/homebrew/bin/install_name_tool"
+      - "/Users/zoya/vega/bin/install_name_tool"
       - "/Library/Frameworks/Python.framework/Versions/3.14/bin/install_name_tool"
       - "/opt/homebrew/sbin/install_name_tool"
       - "/Library/Frameworks/Python.framework/Versions/3.13/bin/install_name_tool"
@@ -1396,11 +1629,14 @@ events:
     found: "/usr/bin/install_name_tool"
     search_context:
       ENV{PATH}:
-        - "/Users/zoya/.local/state/fnm_multishells/362_1795115501268/bin"
+        - "/Users/zoya/.gemini/antigravity/bin"
+        - "/Users/zoya/Library/Application Support/Antigravity/bin"
+        - "/Users/zoya/.local/state/fnm_multishells/89610_1795882819688/bin"
         - "/Users/zoya/.antigravity/antigravity/bin"
         - "/opt/homebrew/bin"
         - "/Users/zoya/.antigravity/antigravity/bin"
         - "/Users/zoya/.antigravity/antigravity/bin"
+        - "/Users/zoya/vega/bin"
         - "/Library/Frameworks/Python.framework/Versions/3.14/bin"
         - "/opt/homebrew/bin"
         - "/opt/homebrew/sbin"
@@ -1416,15 +1652,6 @@ events:
         - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin"
         - "/pkg/env/global/bin"
         - "/opt/homebrew/bin"
-        - "/Users/zoya/Library/Application Support/Antigravity/bin"
-        - "/Users/zoya/.local/state/fnm_multishells/2952_1793429488580/bin"
-        - "/Users/zoya/.antigravity/antigravity/bin"
-        - "/Users/zoya/vega/bin"
-        - "/Library/Frameworks/Python.framework/Versions/3.14/bin"
-        - "/opt/homebrew/sbin"
-        - "/Library/Frameworks/Python.framework/Versions/3.13/bin"
-        - "/Users/zoya/flutter/bin"
-        - "/Users/zoya/.pub-cache/bin"
         - "/Users/zoya/flutter/bin"
         - "/Users/zoya/.pub-cache/bin"
       CMAKE_INSTALL_PREFIX: "/usr/local"
@@ -1437,9 +1664,10 @@ events:
     checks:
       - "Detecting CXX compiler ABI info"
     directories:
-      source: "/Users/zoya/DS-CP/build_ubsan/CMakeFiles/CMakeScratch/TryCompile-0UboX5"
-      binary: "/Users/zoya/DS-CP/build_ubsan/CMakeFiles/CMakeScratch/TryCompile-0UboX5"
+      source: "/Users/zoya/DS-CP/build_ubsan/CMakeFiles/CMakeScratch/TryCompile-ZTkeZd"
+      binary: "/Users/zoya/DS-CP/build_ubsan/CMakeFiles/CMakeScratch/TryCompile-ZTkeZd"
     cmakeVariables:
+      CMAKE_CXX_COMPILER_CLANG_SCAN_DEPS: "/opt/homebrew/Cellar/llvm/23.1.6/bin/clang-scan-deps"
       CMAKE_CXX_FLAGS: ""
       CMAKE_CXX_FLAGS_DEBUG: "-g"
       CMAKE_CXX_SCAN_FOR_MODULES: "OFF"
@@ -1452,51 +1680,53 @@ events:
       variable: "CMAKE_CXX_ABI_COMPILED"
       cached: false
       stdout: |
-        Change Dir: '/Users/zoya/DS-CP/build_ubsan/CMakeFiles/CMakeScratch/TryCompile-0UboX5'
+        Change Dir: '/Users/zoya/DS-CP/build_ubsan/CMakeFiles/CMakeScratch/TryCompile-ZTkeZd'
         
-        Run Build Command(s): /opt/homebrew/bin/cmake -E env VERBOSE=1 /usr/bin/make -f Makefile cmTC_8e656/fast
-        /Library/Developer/CommandLineTools/usr/bin/make  -f CMakeFiles/cmTC_8e656.dir/build.make CMakeFiles/cmTC_8e656.dir/build
-        Building CXX object CMakeFiles/cmTC_8e656.dir/CMakeCXXCompilerABI.cpp.o
-        /usr/bin/c++   -arch arm64   -v -Wl,-v -MD -MT CMakeFiles/cmTC_8e656.dir/CMakeCXXCompilerABI.cpp.o -MF CMakeFiles/cmTC_8e656.dir/CMakeCXXCompilerABI.cpp.o.d -o CMakeFiles/cmTC_8e656.dir/CMakeCXXCompilerABI.cpp.o -c /opt/homebrew/share/cmake/Modules/CMakeCXXCompilerABI.cpp
-        Apple clang version 17.0.0 (clang-1700.3.19.1)
+        Run Build Command(s): /opt/homebrew/bin/cmake -E env VERBOSE=1 /usr/bin/make -f Makefile cmTC_9d422/fast
+        /Library/Developer/CommandLineTools/usr/bin/make  -f CMakeFiles/cmTC_9d422.dir/build.make CMakeFiles/cmTC_9d422.dir/build
+        Building CXX object CMakeFiles/cmTC_9d422.dir/CMakeCXXCompilerABI.cpp.o
+        /opt/homebrew/opt/llvm/bin/clang++   -arch arm64   -v -Wl,-v -MD -MT CMakeFiles/cmTC_9d422.dir/CMakeCXXCompilerABI.cpp.o -MF CMakeFiles/cmTC_9d422.dir/CMakeCXXCompilerABI.cpp.o.d -o CMakeFiles/cmTC_9d422.dir/CMakeCXXCompilerABI.cpp.o -c /opt/homebrew/share/cmake/Modules/CMakeCXXCompilerABI.cpp
+        Homebrew clang version 23.1.6
         Target: arm64-apple-darwin25.6.0
         Thread model: posix
-        InstalledDir: /Library/Developer/CommandLineTools/usr/bin
+        InstalledDir: /opt/homebrew/Cellar/llvm/23.1.6/bin
+        System configuration file directory: /opt/homebrew/Cellar/llvm/23.1.6/etc/clang
+        User configuration file directory: /Users/zoya/.config/clang
         clang++: warning: -Wl,-v: 'linker' input unused [-Wunused-command-line-argument]
-        ignoring nonexistent directory "/Library/Developer/CommandLineTools/usr/bin/../include/c++/v1"
-         "/Library/Developer/CommandLineTools/usr/bin/clang" -cc1 -triple arm64-apple-macosx26.0.0 -Wundef-prefix=TARGET_OS_ -Wdeprecated-objc-isa-usage -Werror=deprecated-objc-isa-usage -Werror=implicit-function-declaration -emit-obj -disable-free -clear-ast-before-backend -disable-llvm-verifier -discard-value-names -main-file-name CMakeCXXCompilerABI.cpp -mrelocation-model pic -pic-level 2 -mframe-pointer=non-leaf -fno-strict-return -ffp-contract=on -fno-rounding-math -funwind-tables=1 -fobjc-msgsend-selector-stubs -target-sdk-version=26.0 -fvisibility-inlines-hidden-static-local-var -fdefine-target-os-macros -fno-assume-unique-vtables -fno-modulemap-allow-subdirectory-search -target-cpu apple-m1 -target-feature +zcm -target-feature +zcz -target-feature +v8.5a -target-feature +aes -target-feature +altnzcv -target-feature +ccdp -target-feature +complxnum -target-feature +crc -target-feature +dotprod -target-feature +fp-armv8 -target-feature +fp16fml -target-feature +fptoint -target-feature +fullfp16 -target-feature +jsconv -target-feature +lse -target-feature +neon -target-feature +pauth -target-feature +perfmon -target-feature +predres -target-feature +ras -target-feature +rcpc -target-feature +rdm -target-feature +sb -target-feature +sha2 -target-feature +sha3 -target-feature +specrestrict -target-feature +ssbs -target-abi darwinpcs -debugger-tuning=lldb -fdebug-compilation-dir=/Users/zoya/DS-CP/build_ubsan/CMakeFiles/CMakeScratch/TryCompile-0UboX5 -target-linker-version 1221.4 -v -fcoverage-compilation-dir=/Users/zoya/DS-CP/build_ubsan/CMakeFiles/CMakeScratch/TryCompile-0UboX5 -resource-dir /Library/Developer/CommandLineTools/usr/lib/clang/17 -dependency-file CMakeFiles/cmTC_8e656.dir/CMakeCXXCompilerABI.cpp.o.d -skip-unused-modulemap-deps -MT CMakeFiles/cmTC_8e656.dir/CMakeCXXCompilerABI.cpp.o -sys-header-deps -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk -I/usr/local/include -internal-isystem /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1 -internal-isystem /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/local/include -internal-isystem /Library/Developer/CommandLineTools/usr/lib/clang/17/include -internal-externc-isystem /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include -internal-externc-isystem /Library/Developer/CommandLineTools/usr/include -internal-iframework /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks -internal-iframework /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/SubFrameworks -internal-iframework /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/Library/Frameworks -Wno-reorder-init-list -Wno-implicit-int-float-conversion -Wno-c99-designator -Wno-final-dtor-non-final-class -Wno-extra-semi-stmt -Wno-misleading-indentation -Wno-quoted-include-in-framework-header -Wno-implicit-fallthrough -Wno-enum-enum-conversion -Wno-enum-float-conversion -Wno-elaborated-enum-base -fdeprecated-macro -ferror-limit 19 -stack-protector 1 -fstack-check -mdarwin-stkchk-strong-link -fblocks -fencode-extended-block-signature -fregister-global-dtors-with-atexit -fgnuc-version=4.2.1 -fno-cxx-modules -fskip-odr-check-in-gmf -fcxx-exceptions -fexceptions -fmax-type-align=16 -fcommon -clang-vendor-feature=+disableNonDependentMemberExprInCurrentInstantiation -fno-odr-hash-protocols -clang-vendor-feature=+enableAggressiveVLAFolding -clang-vendor-feature=+revert09abecef7bbf -clang-vendor-feature=+thisNoAlignAttr -clang-vendor-feature=+thisNoNullAttr -clang-vendor-feature=+disableAtImportPrivateFrameworkInImplementationError -D__GCC_HAVE_DWARF2_CFI_ASM=1 -o CMakeFiles/cmTC_8e656.dir/CMakeCXXCompilerABI.cpp.o -x c++ /opt/homebrew/share/cmake/Modules/CMakeCXXCompilerABI.cpp
-        clang -cc1 version 17.0.0 (clang-1700.3.19.1) default target arm64-apple-darwin25.6.0
-        ignoring nonexistent directory "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/local/include"
-        ignoring nonexistent directory "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/Library/Frameworks"
+         (in-process)
+         "/opt/homebrew/Cellar/llvm/23.1.6/bin/clang-23" -cc1 -triple arm64-apple-macosx26.0.0 -Wundef-prefix=TARGET_OS_ -Werror=undef-prefix -Wdeprecated-objc-isa-usage -Werror=deprecated-objc-isa-usage -emit-obj -disable-free -clear-ast-before-backend -disable-llvm-verifier -discard-value-names -main-file-name CMakeCXXCompilerABI.cpp -mrelocation-model pic -pic-level 2 -mframe-pointer=non-leaf-no-reserve -ffp-contract=on -fno-rounding-math -funwind-tables=1 -fobjc-msgsend-selector-stubs -fobjc-msgsend-class-selector-stubs -target-sdk-version=15.2 -fdepfile-entry=/Library/Developer/CommandLineTools/SDKs/MacOSX15.2.sdk/SDKSettings.json -fcompatibility-qualified-id-block-type-checking -fvisibility-inlines-hidden-static-local-var -fdefine-target-os-macros -fno-modulemap-allow-subdirectory-search -enable-tlsdesc -target-cpu apple-m1 -target-feature +v8.4a -target-feature +aes -target-feature +altnzcv -target-feature +ccdp -target-feature +ccpp -target-feature +complxnum -target-feature +crc -target-feature +dotprod -target-feature +flagm -target-feature +fp-armv8 -target-feature +fp16fml -target-feature +fptoint -target-feature +fullfp16 -target-feature +jsconv -target-feature +lse -target-feature +neon -target-feature +pauth -target-feature +perfmon -target-feature +predres -target-feature +ras -target-feature +rcpc -target-feature +rdm -target-feature +sb -target-feature +sha2 -target-feature +sha3 -target-feature +specrestrict -target-feature +ssbs -target-abi darwinpcs -tune-cpu apple-m5 -debugger-tuning=lldb -gsimple-template-names=simple -debug-forward-template-params -fdebug-compilation-dir=/Users/zoya/DS-CP/build_ubsan/CMakeFiles/CMakeScratch/TryCompile-ZTkeZd -target-linker-version 27106.1 -v -fcoverage-compilation-dir=/Users/zoya/DS-CP/build_ubsan/CMakeFiles/CMakeScratch/TryCompile-ZTkeZd -resource-dir /opt/homebrew/Cellar/llvm/23.1.6/lib/clang/23 -dependency-file CMakeFiles/cmTC_9d422.dir/CMakeCXXCompilerABI.cpp.o.d -MT CMakeFiles/cmTC_9d422.dir/CMakeCXXCompilerABI.cpp.o -sys-header-deps -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX15.2.sdk -internal-isystem /opt/homebrew/Cellar/llvm/23.1.6/bin/../include/c++/v1 -internal-isystem /Library/Developer/CommandLineTools/SDKs/MacOSX15.2.sdk/usr/local/include -internal-isystem /opt/homebrew/Cellar/llvm/23.1.6/lib/clang/23/include -internal-externc-isystem /Library/Developer/CommandLineTools/SDKs/MacOSX15.2.sdk/usr/include -internal-iframework /Library/Developer/CommandLineTools/SDKs/MacOSX15.2.sdk/System/Library/Frameworks -internal-iframework /Library/Developer/CommandLineTools/SDKs/MacOSX15.2.sdk/System/Library/SubFrameworks -internal-iframework /Library/Developer/CommandLineTools/SDKs/MacOSX15.2.sdk/Library/Frameworks -fdeprecated-macro -ferror-limit 19 -stack-protector 1 -fblocks -fencode-extended-block-signature -fregister-global-dtors-with-atexit -fgnuc-version=4.2.1 -fskip-odr-check-in-gmf -fcxx-exceptions -fexceptions -fmax-type-align=16 -fdwarf2-cfi-asm -o CMakeFiles/cmTC_9d422.dir/CMakeCXXCompilerABI.cpp.o -x c++ /opt/homebrew/share/cmake/Modules/CMakeCXXCompilerABI.cpp
+        clang -cc1 version 23.1.6 based upon LLVM 23.1.6 default target arm64-apple-darwin25.6.0
+        ignoring nonexistent directory "/Library/Developer/CommandLineTools/SDKs/MacOSX15.2.sdk/usr/local/include"
+        ignoring nonexistent directory "/Library/Developer/CommandLineTools/SDKs/MacOSX15.2.sdk/System/Library/SubFrameworks"
+        ignoring nonexistent directory "/Library/Developer/CommandLineTools/SDKs/MacOSX15.2.sdk/Library/Frameworks"
         #include "..." search starts here:
         #include <...> search starts here:
-         /usr/local/include
-         /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1
-         /Library/Developer/CommandLineTools/usr/lib/clang/17/include
-         /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include
-         /Library/Developer/CommandLineTools/usr/include
-         /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks (framework directory)
-         /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/SubFrameworks (framework directory)
+         /opt/homebrew/Cellar/llvm/23.1.6/bin/../include/c++/v1
+         /opt/homebrew/Cellar/llvm/23.1.6/lib/clang/23/include
+         /Library/Developer/CommandLineTools/SDKs/MacOSX15.2.sdk/usr/include
+         /Library/Developer/CommandLineTools/SDKs/MacOSX15.2.sdk/System/Library/Frameworks (framework directory)
         End of search list.
-        Linking CXX executable cmTC_8e656
-        /opt/homebrew/bin/cmake -E cmake_link_script CMakeFiles/cmTC_8e656.dir/link.txt --verbose=1
-        Apple clang version 17.0.0 (clang-1700.3.19.1)
+        Linking CXX executable cmTC_9d422
+        /opt/homebrew/bin/cmake -E cmake_link_script CMakeFiles/cmTC_9d422.dir/link.txt --verbose=1
+        Homebrew clang version 23.1.6
         Target: arm64-apple-darwin25.6.0
         Thread model: posix
-        InstalledDir: /Library/Developer/CommandLineTools/usr/bin
-         "/Library/Developer/CommandLineTools/usr/bin/ld" -demangle -lto_library /Library/Developer/CommandLineTools/usr/lib/libLTO.dylib -dynamic -arch arm64 -platform_version macos 26.0.0 26.0 -syslibroot /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk -mllvm -enable-linkonceodr-outlining -o cmTC_8e656 -L/usr/local/lib -v CMakeFiles/cmTC_8e656.dir/CMakeCXXCompilerABI.cpp.o -lc++ -lSystem /Library/Developer/CommandLineTools/usr/lib/clang/17/lib/darwin/libclang_rt.osx.a
+        InstalledDir: /opt/homebrew/Cellar/llvm/23.1.6/bin
+        System configuration file directory: /opt/homebrew/Cellar/llvm/23.1.6/etc/clang
+        User configuration file directory: /Users/zoya/.config/clang
+         "/usr/bin/ld" -demangle -lto_library /opt/homebrew/Cellar/llvm/23.1.6/lib/libLTO.dylib -dynamic -arch arm64 -platform_version macos 26.0.0 15.2 -syslibroot /Library/Developer/CommandLineTools/SDKs/MacOSX15.2.sdk -mllvm -enable-linkonceodr-outlining -o cmTC_9d422 -v CMakeFiles/cmTC_9d422.dir/CMakeCXXCompilerABI.cpp.o -lc++ -lSystem /opt/homebrew/Cellar/llvm/23.1.6/lib/clang/23/lib/darwin/libclang_rt.osx.a
         @(#)PROGRAM:ld PROJECT:ld-1221.4
         BUILD 16:29:08 Aug 11 2025
         configured to support archs: armv6 armv7 armv7s arm64 arm64e arm64_32 i386 x86_64 x86_64h armv6m armv7k armv7m armv7em armv8m.main armv8.1m.main
         will use ld-classic for: armv6 armv7 armv7s i386 armv6m armv7k armv7m armv7em
-        LTO support using: LLVM version 17.0.0 (static support for 29, runtime is 29)
+        LTO support using: LLVM version 23.1.6 (static support for 29, runtime is 30)
         TAPI support using: Apple TAPI version 17.0.0 (tapi-1700.3.8)
         Library search paths:
-        	/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/lib
-        	/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/lib/swift
+        	/Library/Developer/CommandLineTools/SDKs/MacOSX15.2.sdk/usr/lib
+        	/Library/Developer/CommandLineTools/SDKs/MacOSX15.2.sdk/usr/lib/swift
         Framework search paths:
-        	/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks
-        /usr/bin/c++  -arch arm64  -v -Wl,-v CMakeFiles/cmTC_8e656.dir/CMakeCXXCompilerABI.cpp.o -o cmTC_8e656
+        	/Library/Developer/CommandLineTools/SDKs/MacOSX15.2.sdk/System/Library/Frameworks
+        /opt/homebrew/opt/llvm/bin/clang++  -arch arm64  -v -Wl,-v CMakeFiles/cmTC_9d422.dir/CMakeCXXCompilerABI.cpp.o -o cmTC_9d422
         
       exitCode: 0
   -
@@ -1518,18 +1748,14 @@ events:
       Parsed CXX implicit include dir info: rv=done
         found start of include info
         found start of implicit include info
-          add: [/usr/local/include]
-          add: [/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1]
-          add: [/Library/Developer/CommandLineTools/usr/lib/clang/17/include]
-          add: [/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include]
-          add: [/Library/Developer/CommandLineTools/usr/include]
+          add: [/opt/homebrew/Cellar/llvm/23.1.6/bin/../include/c++/v1]
+          add: [/opt/homebrew/Cellar/llvm/23.1.6/lib/clang/23/include]
+          add: [/Library/Developer/CommandLineTools/SDKs/MacOSX15.2.sdk/usr/include]
         end of search list found
-        collapse include dir [/usr/local/include] ==> [/usr/local/include]
-        collapse include dir [/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1] ==> [/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1]
-        collapse include dir [/Library/Developer/CommandLineTools/usr/lib/clang/17/include] ==> [/Library/Developer/CommandLineTools/usr/lib/clang/17/include]
-        collapse include dir [/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include] ==> [/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include]
-        collapse include dir [/Library/Developer/CommandLineTools/usr/include] ==> [/Library/Developer/CommandLineTools/usr/include]
-        implicit include dirs: [/usr/local/include;/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1;/Library/Developer/CommandLineTools/usr/lib/clang/17/include;/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include;/Library/Developer/CommandLineTools/usr/include]
+        collapse include dir [/opt/homebrew/Cellar/llvm/23.1.6/bin/../include/c++/v1] ==> [/opt/homebrew/Cellar/llvm/23.1.6/include/c++/v1]
+        collapse include dir [/opt/homebrew/Cellar/llvm/23.1.6/lib/clang/23/include] ==> [/opt/homebrew/Cellar/llvm/23.1.6/lib/clang/23/include]
+        collapse include dir [/Library/Developer/CommandLineTools/SDKs/MacOSX15.2.sdk/usr/include] ==> [/Library/Developer/CommandLineTools/SDKs/MacOSX15.2.sdk/usr/include]
+        implicit include dirs: [/opt/homebrew/Cellar/llvm/23.1.6/include/c++/v1;/opt/homebrew/Cellar/llvm/23.1.6/lib/clang/23/include;/Library/Developer/CommandLineTools/SDKs/MacOSX15.2.sdk/usr/include]
       
       
   -
@@ -1540,78 +1766,78 @@ events:
       - "CMakeLists.txt:2 (project)"
     message: |
       Parsed CXX implicit link information:
-        link line regex: [^( *|.*[/\\])(ld[0-9]*(|\\.[a-rt-z][a-z]*|\\.s[a-np-z][a-z]*|\\.so[a-z]+)|CMAKE_LINK_STARTFILE-NOTFOUND|([^/\\]+-)?ld|collect2)[^/\\]*( |$)]
-        linker tool regex: [^[ 	]*(->|"|[0-9]+>[ 	-]*Build:[ 	0-9]+ ms[ 	]*)?[ 	]*(([^"]*[/\\])?(ld[0-9]*(|\\.[a-rt-z][a-z]*|\\.s[a-np-z][a-z]*|\\.so[a-z]+)))("|,| |$)]
-        ignore line: [Change Dir: '/Users/zoya/DS-CP/build_ubsan/CMakeFiles/CMakeScratch/TryCompile-0UboX5']
+        link line regex: [^( *|.*[/\\])(ld[0-9]*(|\\.[a-rt-z][a-z]*|\\.s[a-np-z][a-z]*|\\.so[a-z]+)|wild|CMAKE_LINK_STARTFILE-NOTFOUND|([^/\\]+-)?ld|collect2)[^/\\]*( |$)]
+        linker tool regex: [^[ 	]*(->|"|[0-9]+>[ 	-]*Build:[ 	0-9]+ ms[ 	]*)?[ 	]*(([^"]*[/\\])?(ld[0-9]*(|\\.[a-rt-z][a-z]*|\\.s[a-np-z][a-z]*|\\.so[a-z]+)|wild))("|,| |$)]
+        ignore line: [Change Dir: '/Users/zoya/DS-CP/build_ubsan/CMakeFiles/CMakeScratch/TryCompile-ZTkeZd']
         ignore line: []
-        ignore line: [Run Build Command(s): /opt/homebrew/bin/cmake -E env VERBOSE=1 /usr/bin/make -f Makefile cmTC_8e656/fast]
-        ignore line: [/Library/Developer/CommandLineTools/usr/bin/make  -f CMakeFiles/cmTC_8e656.dir/build.make CMakeFiles/cmTC_8e656.dir/build]
-        ignore line: [Building CXX object CMakeFiles/cmTC_8e656.dir/CMakeCXXCompilerABI.cpp.o]
-        ignore line: [/usr/bin/c++   -arch arm64   -v -Wl -v -MD -MT CMakeFiles/cmTC_8e656.dir/CMakeCXXCompilerABI.cpp.o -MF CMakeFiles/cmTC_8e656.dir/CMakeCXXCompilerABI.cpp.o.d -o CMakeFiles/cmTC_8e656.dir/CMakeCXXCompilerABI.cpp.o -c /opt/homebrew/share/cmake/Modules/CMakeCXXCompilerABI.cpp]
-        ignore line: [Apple clang version 17.0.0 (clang-1700.3.19.1)]
+        ignore line: [Run Build Command(s): /opt/homebrew/bin/cmake -E env VERBOSE=1 /usr/bin/make -f Makefile cmTC_9d422/fast]
+        ignore line: [/Library/Developer/CommandLineTools/usr/bin/make  -f CMakeFiles/cmTC_9d422.dir/build.make CMakeFiles/cmTC_9d422.dir/build]
+        ignore line: [Building CXX object CMakeFiles/cmTC_9d422.dir/CMakeCXXCompilerABI.cpp.o]
+        ignore line: [/opt/homebrew/opt/llvm/bin/clang++   -arch arm64   -v -Wl -v -MD -MT CMakeFiles/cmTC_9d422.dir/CMakeCXXCompilerABI.cpp.o -MF CMakeFiles/cmTC_9d422.dir/CMakeCXXCompilerABI.cpp.o.d -o CMakeFiles/cmTC_9d422.dir/CMakeCXXCompilerABI.cpp.o -c /opt/homebrew/share/cmake/Modules/CMakeCXXCompilerABI.cpp]
+        ignore line: [Homebrew clang version 23.1.6]
         ignore line: [Target: arm64-apple-darwin25.6.0]
         ignore line: [Thread model: posix]
-        ignore line: [InstalledDir: /Library/Developer/CommandLineTools/usr/bin]
+        ignore line: [InstalledDir: /opt/homebrew/Cellar/llvm/23.1.6/bin]
+        ignore line: [System configuration file directory: /opt/homebrew/Cellar/llvm/23.1.6/etc/clang]
+        ignore line: [User configuration file directory: /Users/zoya/.config/clang]
         ignore line: [clang++: warning: -Wl -v: 'linker' input unused [-Wunused-command-line-argument]]
-        ignore line: [ignoring nonexistent directory "/Library/Developer/CommandLineTools/usr/bin/../include/c++/v1"]
-        ignore line: [ "/Library/Developer/CommandLineTools/usr/bin/clang" -cc1 -triple arm64-apple-macosx26.0.0 -Wundef-prefix=TARGET_OS_ -Wdeprecated-objc-isa-usage -Werror=deprecated-objc-isa-usage -Werror=implicit-function-declaration -emit-obj -disable-free -clear-ast-before-backend -disable-llvm-verifier -discard-value-names -main-file-name CMakeCXXCompilerABI.cpp -mrelocation-model pic -pic-level 2 -mframe-pointer=non-leaf -fno-strict-return -ffp-contract=on -fno-rounding-math -funwind-tables=1 -fobjc-msgsend-selector-stubs -target-sdk-version=26.0 -fvisibility-inlines-hidden-static-local-var -fdefine-target-os-macros -fno-assume-unique-vtables -fno-modulemap-allow-subdirectory-search -target-cpu apple-m1 -target-feature +zcm -target-feature +zcz -target-feature +v8.5a -target-feature +aes -target-feature +altnzcv -target-feature +ccdp -target-feature +complxnum -target-feature +crc -target-feature +dotprod -target-feature +fp-armv8 -target-feature +fp16fml -target-feature +fptoint -target-feature +fullfp16 -target-feature +jsconv -target-feature +lse -target-feature +neon -target-feature +pauth -target-feature +perfmon -target-feature +predres -target-feature +ras -target-feature +rcpc -target-feature +rdm -target-feature +sb -target-feature +sha2 -target-feature +sha3 -target-feature +specrestrict -target-feature +ssbs -target-abi darwinpcs -debugger-tuning=lldb -fdebug-compilation-dir=/Users/zoya/DS-CP/build_ubsan/CMakeFiles/CMakeScratch/TryCompile-0UboX5 -target-linker-version 1221.4 -v -fcoverage-compilation-dir=/Users/zoya/DS-CP/build_ubsan/CMakeFiles/CMakeScratch/TryCompile-0UboX5 -resource-dir /Library/Developer/CommandLineTools/usr/lib/clang/17 -dependency-file CMakeFiles/cmTC_8e656.dir/CMakeCXXCompilerABI.cpp.o.d -skip-unused-modulemap-deps -MT CMakeFiles/cmTC_8e656.dir/CMakeCXXCompilerABI.cpp.o -sys-header-deps -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk -I/usr/local/include -internal-isystem /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1 -internal-isystem /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/local/include -internal-isystem /Library/Developer/CommandLineTools/usr/lib/clang/17/include -internal-externc-isystem /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include -internal-externc-isystem /Library/Developer/CommandLineTools/usr/include -internal-iframework /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks -internal-iframework /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/SubFrameworks -internal-iframework /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/Library/Frameworks -Wno-reorder-init-list -Wno-implicit-int-float-conversion -Wno-c99-designator -Wno-final-dtor-non-final-class -Wno-extra-semi-stmt -Wno-misleading-indentation -Wno-quoted-include-in-framework-header -Wno-implicit-fallthrough -Wno-enum-enum-conversion -Wno-enum-float-conversion -Wno-elaborated-enum-base -fdeprecated-macro -ferror-limit 19 -stack-protector 1 -fstack-check -mdarwin-stkchk-strong-link -fblocks -fencode-extended-block-signature -fregister-global-dtors-with-atexit -fgnuc-version=4.2.1 -fno-cxx-modules -fskip-odr-check-in-gmf -fcxx-exceptions -fexceptions -fmax-type-align=16 -fcommon -clang-vendor-feature=+disableNonDependentMemberExprInCurrentInstantiation -fno-odr-hash-protocols -clang-vendor-feature=+enableAggressiveVLAFolding -clang-vendor-feature=+revert09abecef7bbf -clang-vendor-feature=+thisNoAlignAttr -clang-vendor-feature=+thisNoNullAttr -clang-vendor-feature=+disableAtImportPrivateFrameworkInImplementationError -D__GCC_HAVE_DWARF2_CFI_ASM=1 -o CMakeFiles/cmTC_8e656.dir/CMakeCXXCompilerABI.cpp.o -x c++ /opt/homebrew/share/cmake/Modules/CMakeCXXCompilerABI.cpp]
-        ignore line: [clang -cc1 version 17.0.0 (clang-1700.3.19.1) default target arm64-apple-darwin25.6.0]
-        ignore line: [ignoring nonexistent directory "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/local/include"]
-        ignore line: [ignoring nonexistent directory "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/Library/Frameworks"]
+        ignore line: [ (in-process)]
+        ignore line: [ "/opt/homebrew/Cellar/llvm/23.1.6/bin/clang-23" -cc1 -triple arm64-apple-macosx26.0.0 -Wundef-prefix=TARGET_OS_ -Werror=undef-prefix -Wdeprecated-objc-isa-usage -Werror=deprecated-objc-isa-usage -emit-obj -disable-free -clear-ast-before-backend -disable-llvm-verifier -discard-value-names -main-file-name CMakeCXXCompilerABI.cpp -mrelocation-model pic -pic-level 2 -mframe-pointer=non-leaf-no-reserve -ffp-contract=on -fno-rounding-math -funwind-tables=1 -fobjc-msgsend-selector-stubs -fobjc-msgsend-class-selector-stubs -target-sdk-version=15.2 -fdepfile-entry=/Library/Developer/CommandLineTools/SDKs/MacOSX15.2.sdk/SDKSettings.json -fcompatibility-qualified-id-block-type-checking -fvisibility-inlines-hidden-static-local-var -fdefine-target-os-macros -fno-modulemap-allow-subdirectory-search -enable-tlsdesc -target-cpu apple-m1 -target-feature +v8.4a -target-feature +aes -target-feature +altnzcv -target-feature +ccdp -target-feature +ccpp -target-feature +complxnum -target-feature +crc -target-feature +dotprod -target-feature +flagm -target-feature +fp-armv8 -target-feature +fp16fml -target-feature +fptoint -target-feature +fullfp16 -target-feature +jsconv -target-feature +lse -target-feature +neon -target-feature +pauth -target-feature +perfmon -target-feature +predres -target-feature +ras -target-feature +rcpc -target-feature +rdm -target-feature +sb -target-feature +sha2 -target-feature +sha3 -target-feature +specrestrict -target-feature +ssbs -target-abi darwinpcs -tune-cpu apple-m5 -debugger-tuning=lldb -gsimple-template-names=simple -debug-forward-template-params -fdebug-compilation-dir=/Users/zoya/DS-CP/build_ubsan/CMakeFiles/CMakeScratch/TryCompile-ZTkeZd -target-linker-version 27106.1 -v -fcoverage-compilation-dir=/Users/zoya/DS-CP/build_ubsan/CMakeFiles/CMakeScratch/TryCompile-ZTkeZd -resource-dir /opt/homebrew/Cellar/llvm/23.1.6/lib/clang/23 -dependency-file CMakeFiles/cmTC_9d422.dir/CMakeCXXCompilerABI.cpp.o.d -MT CMakeFiles/cmTC_9d422.dir/CMakeCXXCompilerABI.cpp.o -sys-header-deps -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX15.2.sdk -internal-isystem /opt/homebrew/Cellar/llvm/23.1.6/bin/../include/c++/v1 -internal-isystem /Library/Developer/CommandLineTools/SDKs/MacOSX15.2.sdk/usr/local/include -internal-isystem /opt/homebrew/Cellar/llvm/23.1.6/lib/clang/23/include -internal-externc-isystem /Library/Developer/CommandLineTools/SDKs/MacOSX15.2.sdk/usr/include -internal-iframework /Library/Developer/CommandLineTools/SDKs/MacOSX15.2.sdk/System/Library/Frameworks -internal-iframework /Library/Developer/CommandLineTools/SDKs/MacOSX15.2.sdk/System/Library/SubFrameworks -internal-iframework /Library/Developer/CommandLineTools/SDKs/MacOSX15.2.sdk/Library/Frameworks -fdeprecated-macro -ferror-limit 19 -stack-protector 1 -fblocks -fencode-extended-block-signature -fregister-global-dtors-with-atexit -fgnuc-version=4.2.1 -fskip-odr-check-in-gmf -fcxx-exceptions -fexceptions -fmax-type-align=16 -fdwarf2-cfi-asm -o CMakeFiles/cmTC_9d422.dir/CMakeCXXCompilerABI.cpp.o -x c++ /opt/homebrew/share/cmake/Modules/CMakeCXXCompilerABI.cpp]
+        ignore line: [clang -cc1 version 23.1.6 based upon LLVM 23.1.6 default target arm64-apple-darwin25.6.0]
+        ignore line: [ignoring nonexistent directory "/Library/Developer/CommandLineTools/SDKs/MacOSX15.2.sdk/usr/local/include"]
+        ignore line: [ignoring nonexistent directory "/Library/Developer/CommandLineTools/SDKs/MacOSX15.2.sdk/System/Library/SubFrameworks"]
+        ignore line: [ignoring nonexistent directory "/Library/Developer/CommandLineTools/SDKs/MacOSX15.2.sdk/Library/Frameworks"]
         ignore line: [#include "..." search starts here:]
         ignore line: [#include <...> search starts here:]
-        ignore line: [ /usr/local/include]
-        ignore line: [ /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1]
-        ignore line: [ /Library/Developer/CommandLineTools/usr/lib/clang/17/include]
-        ignore line: [ /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include]
-        ignore line: [ /Library/Developer/CommandLineTools/usr/include]
-        ignore line: [ /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks (framework directory)]
-        ignore line: [ /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/SubFrameworks (framework directory)]
+        ignore line: [ /opt/homebrew/Cellar/llvm/23.1.6/bin/../include/c++/v1]
+        ignore line: [ /opt/homebrew/Cellar/llvm/23.1.6/lib/clang/23/include]
+        ignore line: [ /Library/Developer/CommandLineTools/SDKs/MacOSX15.2.sdk/usr/include]
+        ignore line: [ /Library/Developer/CommandLineTools/SDKs/MacOSX15.2.sdk/System/Library/Frameworks (framework directory)]
         ignore line: [End of search list.]
-        ignore line: [Linking CXX executable cmTC_8e656]
-        ignore line: [/opt/homebrew/bin/cmake -E cmake_link_script CMakeFiles/cmTC_8e656.dir/link.txt --verbose=1]
-        ignore line: [Apple clang version 17.0.0 (clang-1700.3.19.1)]
+        ignore line: [Linking CXX executable cmTC_9d422]
+        ignore line: [/opt/homebrew/bin/cmake -E cmake_link_script CMakeFiles/cmTC_9d422.dir/link.txt --verbose=1]
+        ignore line: [Homebrew clang version 23.1.6]
         ignore line: [Target: arm64-apple-darwin25.6.0]
         ignore line: [Thread model: posix]
-        ignore line: [InstalledDir: /Library/Developer/CommandLineTools/usr/bin]
-        link line: [ "/Library/Developer/CommandLineTools/usr/bin/ld" -demangle -lto_library /Library/Developer/CommandLineTools/usr/lib/libLTO.dylib -dynamic -arch arm64 -platform_version macos 26.0.0 26.0 -syslibroot /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk -mllvm -enable-linkonceodr-outlining -o cmTC_8e656 -L/usr/local/lib -v CMakeFiles/cmTC_8e656.dir/CMakeCXXCompilerABI.cpp.o -lc++ -lSystem /Library/Developer/CommandLineTools/usr/lib/clang/17/lib/darwin/libclang_rt.osx.a] ==> linker [/Library/Developer/CommandLineTools/usr/bin/ld]
-        link line: [ "/Library/Developer/CommandLineTools/usr/bin/ld" -demangle -lto_library /Library/Developer/CommandLineTools/usr/lib/libLTO.dylib -dynamic -arch arm64 -platform_version macos 26.0.0 26.0 -syslibroot /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk -mllvm -enable-linkonceodr-outlining -o cmTC_8e656 -L/usr/local/lib -v CMakeFiles/cmTC_8e656.dir/CMakeCXXCompilerABI.cpp.o -lc++ -lSystem /Library/Developer/CommandLineTools/usr/lib/clang/17/lib/darwin/libclang_rt.osx.a]
-          arg [/Library/Developer/CommandLineTools/usr/bin/ld] ==> ignore
+        ignore line: [InstalledDir: /opt/homebrew/Cellar/llvm/23.1.6/bin]
+        ignore line: [System configuration file directory: /opt/homebrew/Cellar/llvm/23.1.6/etc/clang]
+        ignore line: [User configuration file directory: /Users/zoya/.config/clang]
+        link line: [ "/usr/bin/ld" -demangle -lto_library /opt/homebrew/Cellar/llvm/23.1.6/lib/libLTO.dylib -dynamic -arch arm64 -platform_version macos 26.0.0 15.2 -syslibroot /Library/Developer/CommandLineTools/SDKs/MacOSX15.2.sdk -mllvm -enable-linkonceodr-outlining -o cmTC_9d422 -v CMakeFiles/cmTC_9d422.dir/CMakeCXXCompilerABI.cpp.o -lc++ -lSystem /opt/homebrew/Cellar/llvm/23.1.6/lib/clang/23/lib/darwin/libclang_rt.osx.a] ==> linker [/usr/bin/ld]
+        link line: [ "/usr/bin/ld" -demangle -lto_library /opt/homebrew/Cellar/llvm/23.1.6/lib/libLTO.dylib -dynamic -arch arm64 -platform_version macos 26.0.0 15.2 -syslibroot /Library/Developer/CommandLineTools/SDKs/MacOSX15.2.sdk -mllvm -enable-linkonceodr-outlining -o cmTC_9d422 -v CMakeFiles/cmTC_9d422.dir/CMakeCXXCompilerABI.cpp.o -lc++ -lSystem /opt/homebrew/Cellar/llvm/23.1.6/lib/clang/23/lib/darwin/libclang_rt.osx.a]
+          arg [/usr/bin/ld] ==> ignore
           arg [-demangle] ==> ignore
           arg [-lto_library] ==> ignore, skip following value
-          arg [/Library/Developer/CommandLineTools/usr/lib/libLTO.dylib] ==> skip value of -lto_library
+          arg [/opt/homebrew/Cellar/llvm/23.1.6/lib/libLTO.dylib] ==> skip value of -lto_library
           arg [-dynamic] ==> ignore
           arg [-arch] ==> ignore
           arg [arm64] ==> ignore
           arg [-platform_version] ==> ignore
           arg [macos] ==> ignore
           arg [26.0.0] ==> ignore
-          arg [26.0] ==> ignore
+          arg [15.2] ==> ignore
           arg [-syslibroot] ==> ignore
-          arg [/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk] ==> ignore
+          arg [/Library/Developer/CommandLineTools/SDKs/MacOSX15.2.sdk] ==> ignore
           arg [-mllvm] ==> ignore
           arg [-enable-linkonceodr-outlining] ==> ignore
           arg [-o] ==> ignore
-          arg [cmTC_8e656] ==> ignore
-          arg [-L/usr/local/lib] ==> dir [/usr/local/lib]
+          arg [cmTC_9d422] ==> ignore
           arg [-v] ==> ignore
-          arg [CMakeFiles/cmTC_8e656.dir/CMakeCXXCompilerABI.cpp.o] ==> ignore
+          arg [CMakeFiles/cmTC_9d422.dir/CMakeCXXCompilerABI.cpp.o] ==> ignore
           arg [-lc++] ==> lib [c++]
           arg [-lSystem] ==> lib [System]
-          arg [/Library/Developer/CommandLineTools/usr/lib/clang/17/lib/darwin/libclang_rt.osx.a] ==> lib [/Library/Developer/CommandLineTools/usr/lib/clang/17/lib/darwin/libclang_rt.osx.a]
-        linker tool for 'CXX': /Library/Developer/CommandLineTools/usr/bin/ld 
-        Library search paths: [;/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/lib;/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/lib/swift]
-        Framework search paths: [;/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks]
+          arg [/opt/homebrew/Cellar/llvm/23.1.6/lib/clang/23/lib/darwin/libclang_rt.osx.a] ==> lib [/opt/homebrew/Cellar/llvm/23.1.6/lib/clang/23/lib/darwin/libclang_rt.osx.a]
+        linker tool for 'CXX': /usr/bin/ld 
+        Library search paths: [;/Library/Developer/CommandLineTools/SDKs/MacOSX15.2.sdk/usr/lib;/Library/Developer/CommandLineTools/SDKs/MacOSX15.2.sdk/usr/lib/swift]
+        Framework search paths: [;/Library/Developer/CommandLineTools/SDKs/MacOSX15.2.sdk/System/Library/Frameworks]
         remove lib [System]
-        remove lib [/Library/Developer/CommandLineTools/usr/lib/clang/17/lib/darwin/libclang_rt.osx.a]
-        collapse library dir [/usr/local/lib] ==> [/usr/local/lib]
-        collapse library dir [/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/lib] ==> [/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/lib]
-        collapse library dir [/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/lib/swift] ==> [/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/lib/swift]
-        collapse framework dir [/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks] ==> [/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks]
+        remove lib [/opt/homebrew/Cellar/llvm/23.1.6/lib/clang/23/lib/darwin/libclang_rt.osx.a]
+        collapse library dir [/Library/Developer/CommandLineTools/SDKs/MacOSX15.2.sdk/usr/lib] ==> [/Library/Developer/CommandLineTools/SDKs/MacOSX15.2.sdk/usr/lib]
+        collapse library dir [/Library/Developer/CommandLineTools/SDKs/MacOSX15.2.sdk/usr/lib/swift] ==> [/Library/Developer/CommandLineTools/SDKs/MacOSX15.2.sdk/usr/lib/swift]
+        collapse framework dir [/Library/Developer/CommandLineTools/SDKs/MacOSX15.2.sdk/System/Library/Frameworks] ==> [/Library/Developer/CommandLineTools/SDKs/MacOSX15.2.sdk/System/Library/Frameworks]
         implicit libs: [c++]
         implicit objs: []
-        implicit dirs: [/usr/local/lib;/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/lib;/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/lib/swift]
-        implicit fwks: [/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks]
+        implicit dirs: [/Library/Developer/CommandLineTools/SDKs/MacOSX15.2.sdk/usr/lib;/Library/Developer/CommandLineTools/SDKs/MacOSX15.2.sdk/usr/lib/swift]
+        implicit fwks: [/Library/Developer/CommandLineTools/SDKs/MacOSX15.2.sdk/System/Library/Frameworks]
       
       
   -
@@ -1622,7 +1848,7 @@ events:
       - "/opt/homebrew/share/cmake/Modules/CMakeTestCXXCompiler.cmake:26 (CMAKE_DETERMINE_COMPILER_ABI)"
       - "CMakeLists.txt:2 (project)"
     message: |
-      Running the CXX compiler's linker: "/Library/Developer/CommandLineTools/usr/bin/ld" "-v"
+      Running the CXX compiler's linker: "/usr/bin/ld" "-v"
       @(#)PROGRAM:ld PROJECT:ld-1221.4
       BUILD 16:29:08 Aug 11 2025
       configured to support archs: armv6 armv7 armv7s arm64 arm64e arm64_32 i386 x86_64 x86_64h armv6m armv7k armv7m armv7em armv8m.main armv8.1m.main

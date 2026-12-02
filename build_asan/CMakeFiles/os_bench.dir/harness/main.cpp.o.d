@@ -756,26 +756,32 @@ CMakeFiles/os_bench.dir/harness/main.cpp.o: \
   /opt/homebrew/Cellar/llvm/23.1.6/bin/../include/c++/v1/vector \
   /opt/homebrew/Cellar/llvm/23.1.6/bin/../include/c++/v1/__vector/vector_bool.h \
   /opt/homebrew/Cellar/llvm/23.1.6/bin/../include/c++/v1/__vector/pmr.h \
-  /Users/zoya/DS-CP/include/paging/fifo_replacer.hpp \
-  /Users/zoya/DS-CP/include/paging/ipage_replacer.hpp \
-  /opt/homebrew/Cellar/llvm/23.1.6/bin/../include/c++/v1/unordered_set \
-  /opt/homebrew/Cellar/llvm/23.1.6/bin/../include/c++/v1/__hash_table \
-  /opt/homebrew/Cellar/llvm/23.1.6/bin/../include/c++/v1/__new/launder.h \
-  /opt/homebrew/Cellar/llvm/23.1.6/bin/../include/c++/v1/__utility/try_key_extraction.h \
-  /opt/homebrew/Cellar/llvm/23.1.6/bin/../include/c++/v1/__type_traits/remove_const_ref.h \
-  /opt/homebrew/Cellar/llvm/23.1.6/bin/../include/c++/v1/__utility/priority_tag.h \
+  /Users/zoya/DS-CP/include/common/opcount.hpp \
+  /Users/zoya/DS-CP/include/analysis/mattson.hpp \
+  /opt/homebrew/Cellar/llvm/23.1.6/bin/../include/c++/v1/map \
   /opt/homebrew/Cellar/llvm/23.1.6/bin/../include/c++/v1/__iterator/erase_if_container.h \
+  /opt/homebrew/Cellar/llvm/23.1.6/bin/../include/c++/v1/__iterator/ranges_iterator_traits.h \
   /opt/homebrew/Cellar/llvm/23.1.6/bin/../include/c++/v1/__node_handle \
   /opt/homebrew/Cellar/llvm/23.1.6/bin/../include/c++/v1/__type_traits/is_specialization.h \
   /opt/homebrew/Cellar/llvm/23.1.6/bin/../include/c++/v1/optional \
   /opt/homebrew/Cellar/llvm/23.1.6/bin/../include/c++/v1/__fwd/format.h \
   /opt/homebrew/Cellar/llvm/23.1.6/bin/../include/c++/v1/__iterator/capacity_aware_iterator.h \
   /opt/homebrew/Cellar/llvm/23.1.6/bin/../include/c++/v1/__tuple/sfinae_helpers.h \
+  /opt/homebrew/Cellar/llvm/23.1.6/bin/../include/c++/v1/__tree \
+  /opt/homebrew/Cellar/llvm/23.1.6/bin/../include/c++/v1/__new/launder.h \
+  /opt/homebrew/Cellar/llvm/23.1.6/bin/../include/c++/v1/__utility/lazy_synth_three_way_comparator.h \
+  /opt/homebrew/Cellar/llvm/23.1.6/bin/../include/c++/v1/__utility/try_key_extraction.h \
+  /opt/homebrew/Cellar/llvm/23.1.6/bin/../include/c++/v1/__type_traits/remove_const_ref.h \
+  /opt/homebrew/Cellar/llvm/23.1.6/bin/../include/c++/v1/__utility/priority_tag.h \
+  /Users/zoya/DS-CP/include/paging/fifo_replacer.hpp \
+  /Users/zoya/DS-CP/include/paging/ipage_replacer.hpp \
+  /opt/homebrew/Cellar/llvm/23.1.6/bin/../include/c++/v1/unordered_set \
+  /opt/homebrew/Cellar/llvm/23.1.6/bin/../include/c++/v1/__hash_table \
   /Users/zoya/DS-CP/include/paging/lru_replacer.hpp \
   /opt/homebrew/Cellar/llvm/23.1.6/bin/../include/c++/v1/unordered_map \
-  /opt/homebrew/Cellar/llvm/23.1.6/bin/../include/c++/v1/__iterator/ranges_iterator_traits.h \
   /Users/zoya/DS-CP/include/paging/clock_replacer.hpp \
   /Users/zoya/DS-CP/include/paging/optimal_replacer.hpp \
+  /Users/zoya/DS-CP/include/paging/mru_replacer.hpp \
   /Users/zoya/DS-CP/include/paging/paging_simulation.hpp \
   /Users/zoya/DS-CP/workloads/paging_workloads.hpp \
   /Users/zoya/DS-CP/include/scheduler/heap_scheduler.hpp \
@@ -793,9 +799,6 @@ CMakeFiles/os_bench.dir/harness/main.cpp.o: \
   /Users/zoya/DS-CP/workloads/alloc_workloads.hpp \
   /Users/zoya/DS-CP/include/deadlock/adj_list_detector.hpp \
   /Users/zoya/DS-CP/include/deadlock/ideadlock_detector.hpp \
-  /opt/homebrew/Cellar/llvm/23.1.6/bin/../include/c++/v1/map \
-  /opt/homebrew/Cellar/llvm/23.1.6/bin/../include/c++/v1/__tree \
-  /opt/homebrew/Cellar/llvm/23.1.6/bin/../include/c++/v1/__utility/lazy_synth_three_way_comparator.h \
   /opt/homebrew/Cellar/llvm/23.1.6/bin/../include/c++/v1/set \
   /Users/zoya/DS-CP/include/deadlock/adj_matrix_detector.hpp \
   /Users/zoya/DS-CP/workloads/deadlock_workloads.hpp \

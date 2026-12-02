@@ -12,8 +12,8 @@ echo "Root: ${REPO_ROOT}"
 echo "=========================================================="
 
 # 1. Build targets
-echo "[1/4] Building project targets..."
-cmake -B build -DCMAKE_BUILD_TYPE=Release
+echo "[1/4] Building project targets (OS_COUNT_OPS=OFF)..."
+cmake -B build -DCMAKE_BUILD_TYPE=Release -DOS_COUNT_OPS=OFF
 cmake --build build -j 4
 
 # 2. Generate demo execution traces
@@ -35,8 +35,10 @@ else
     echo "Found existing benchmark CSVs in results/."
 fi
 if [ ! -f results/opcounts.csv ]; then
-    echo "Opcounts CSV missing. Running opcounts benchmark..."
-    ./build/os_bench --opcounts --trials 2 --out results/
+    echo "Opcounts CSV missing. Running opcounts benchmark with OS_COUNT_OPS=ON..."
+    cmake -B build_opcount -DCMAKE_BUILD_TYPE=Release -DOS_COUNT_OPS=ON
+    cmake --build build_opcount -j 4
+    ./build_opcount/os_bench --opcounts --trials 2 --out results/
 fi
 if [ ! -f results/mrc.csv ]; then
     echo "MRC CSV missing. Running paging benchmark for MRC..."

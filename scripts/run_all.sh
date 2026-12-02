@@ -12,8 +12,8 @@ echo "Root: ${REPO_ROOT}"
 echo "=========================================================="
 
 # 1. Build in Release
-echo "[1/4] Building targets in Release mode..."
-cmake -B build -DCMAKE_BUILD_TYPE=Release
+echo "[1/4] Building targets in Release mode (OS_COUNT_OPS=OFF)..."
+cmake -B build -DCMAKE_BUILD_TYPE=Release -DOS_COUNT_OPS=OFF
 cmake --build build -j 4
 
 # 2. Run unit tests
@@ -24,6 +24,12 @@ echo "[2/4] Running test suite to ensure green baseline..."
 echo "[3/4] Running complete benchmark harness across all components..."
 mkdir -p results/plots
 ./build/os_bench --component all --trials 3 --seed 1337 --out results/
+
+# Opcounts benchmark with OS_COUNT_OPS=ON in separate build directory
+echo "Building targets with OS_COUNT_OPS=ON in build_opcount/ for opcounts.csv..."
+cmake -B build_opcount -DCMAKE_BUILD_TYPE=Release -DOS_COUNT_OPS=ON
+cmake --build build_opcount -j 4
+./build_opcount/os_bench --opcounts --trials 2 --out results/
 
 # 4. Detect Python with pandas & matplotlib
 echo "[4/4] Generating publication-grade visualization plots..."
@@ -47,6 +53,12 @@ echo "Using Python binary: ${PY_BIN}"
 "${PY_BIN}" scripts/plot_scheduler.py results/scheduler.csv results/plots
 "${PY_BIN}" scripts/plot_allocator.py results/allocator.csv results/plots
 "${PY_BIN}" scripts/plot_deadlock.py results/deadlock.csv results/plots
+if [ -f results/mrc.csv ]; then
+    "${PY_BIN}" scripts/plot_mrc.py results/mrc.csv results/paging.csv results/plots || true
+fi
+if [ -f results/opcounts.csv ]; then
+    "${PY_BIN}" scripts/plot_pareto.py results/opcounts.csv results/plots || true
+fi
 
 echo "=========================================================="
 echo "Pipeline completed successfully!"

@@ -1,22 +1,24 @@
 #pragma once
 
-#include "common/json.hpp"
 #include <cstddef>
 #include <cstdint>
 #include <string>
 #include <vector>
 
+#include "allocator/iallocator.hpp"
+#include "common/json.hpp"
+
 namespace adversary {
 
 enum class AllocatorObjective {
-    ExternalFragmentation, // maximize frag(A) - frag(B) (or frag(A) if single)
-    FailedAllocations      // maximize failed_allocs(A) - failed_allocs(B) (or failed_allocs(A))
+    ExternalFragmentation,  // maximize frag(A) - frag(B) (or frag(A) if single)
+    FailedAllocations       // maximize failed_allocs(A) - failed_allocs(B) (or failed_allocs(A))
 };
 
 struct AllocatorOp {
-    bool is_alloc{true};  // true = allocate, false = free
-    size_t size{64};      // bytes requested (for alloc)
-    size_t target_idx{0}; // handle index mod active handles (for free)
+    bool is_alloc{true};   // true = allocate, false = free
+    size_t size{64};       // bytes requested (for alloc)
+    size_t target_idx{0};  // handle index mod active handles (for free)
 };
 
 struct AllocatorAdversaryConfig {
@@ -36,6 +38,8 @@ struct AllocatorAdversaryResult {
     double score_a{0.0};
     double score_b{0.0};
     double objective_value{0.0};
+    AllocStats stats_a;
+    AllocStats stats_b;
     size_t evaluations{0};
     uint64_t seed{0};
 
@@ -49,4 +53,4 @@ struct AllocatorAdversaryResult {
  */
 AllocatorAdversaryResult find_adversarial_allocator(const AllocatorAdversaryConfig& config);
 
-} // namespace adversary
+}  // namespace adversary

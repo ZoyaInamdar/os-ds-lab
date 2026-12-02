@@ -1,10 +1,11 @@
 #pragma once
 
-#include "paging/ipage_replacer.hpp"
 #include <cstddef>
 #include <string>
 #include <unordered_map>
 #include <vector>
+
+#include "paging/ipage_replacer.hpp"
 
 /**
  * ClockReplacer implements the Second-Chance page replacement algorithm:
@@ -15,7 +16,7 @@
  * - Fast O(1) membership and index lookup via std::unordered_map<int, size_t>.
  */
 class ClockReplacer : public IPageReplacer {
-public:
+   public:
     explicit ClockReplacer(size_t capacity);
 
     bool access(int page) override;
@@ -25,7 +26,7 @@ public:
     std::vector<int> get_frames() const override;
     int last_evicted() const override { return last_evicted_; }
 
-private:
+   private:
     struct Frame {
         int page{-1};
         bool ref_bit{false};

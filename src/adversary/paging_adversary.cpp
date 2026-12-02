@@ -1,34 +1,30 @@
 #include "adversary/paging_adversary.hpp"
 
-#include "common/rng.hpp"
-#include "paging/fifo_replacer.hpp"
-#include "paging/lru_replacer.hpp"
-#include "paging/clock_replacer.hpp"
-#include "paging/optimal_replacer.hpp"
-
 #include <algorithm>
+#include <cstddef>
+#include <cstdint>
 #include <fstream>
 #include <memory>
 #include <sstream>
 #include <stdexcept>
 #include <string>
 #include <unordered_map>
-#include <vector>
-#include <cstddef>
-#include <cstdint>
 #include <utility>
+#include <vector>
+
+#include "common/rng.hpp"
+#include "paging/clock_replacer.hpp"
+#include "paging/fifo_replacer.hpp"
+#include "paging/lru_replacer.hpp"
+#include "paging/optimal_replacer.hpp"
 
 namespace adversary {
 
-static std::unique_ptr<IPageReplacer> make_replacer(
-    const std::string& name,
-    size_t capacity,
-    const std::vector<int>& future_refs
-) {
+static std::unique_ptr<IPageReplacer> make_replacer(const std::string& name, size_t capacity,
+                                                    const std::vector<int>& future_refs) {
     std::string lower = name;
-    std::transform(lower.begin(), lower.end(), lower.begin(), [](unsigned char c) {
-        return static_cast<char>(std::tolower(c));
-    });
+    std::transform(lower.begin(), lower.end(), lower.begin(),
+                   [](unsigned char c) { return static_cast<char>(std::tolower(c)); });
 
     if (lower == "fifo") {
         return std::make_unique<FifoReplacer>(capacity);
@@ -41,11 +37,7 @@ static std::unique_ptr<IPageReplacer> make_replacer(
     }
 }
 
-static int count_faults(
-    const std::string& impl,
-    size_t capacity,
-    const std::vector<int>& ref_str
-) {
+static int count_faults(const std::string& impl, size_t capacity, const std::vector<int>& ref_str) {
     auto replacer = make_replacer(impl, capacity, ref_str);
     int faults = 0;
     for (int page : ref_str) {
@@ -88,8 +80,10 @@ os_json::JsonValue PagingAdversaryResult::to_trace_json(const std::string& which
     for (size_t i = 0; i < total_accesses; ++i) {
         int page = best_input[i];
         bool hit = replacer->access(page);
-        if (hit) hits++;
-        else faults++;
+        if (hit)
+            hits++;
+        else
+            faults++;
 
         int evicted = replacer->last_evicted();
         auto frames = replacer->get_frames();
@@ -112,7 +106,8 @@ os_json::JsonValue PagingAdversaryResult::to_trace_json(const std::string& which
                 step_obj.set("last_used_step", static_cast<long long>(prev_step + 1));
                 size_t ago = i - prev_step;
                 step_obj.set("reason", "Evicted page " + std::to_string(evicted) +
-                             " (last accessed " + std::to_string(ago) + " steps ago).");
+                                           " (last accessed " + std::to_string(ago) +
+                                           " steps ago).");
             } else {
                 step_obj.set("reason", "Evicted page " + std::to_string(evicted) + ".");
             }
@@ -121,7 +116,8 @@ os_json::JsonValue PagingAdversaryResult::to_trace_json(const std::string& which
             if (hit) {
                 step_obj.set("reason", "Page " + std::to_string(page) + " is resident (hit).");
             } else {
-                step_obj.set("reason", "Page " + std::to_string(page) + " loaded into empty frame.");
+                step_obj.set("reason",
+                             "Page " + std::to_string(page) + " loaded into empty frame.");
             }
         }
 
@@ -150,7 +146,8 @@ os_json::JsonValue PagingAdversaryResult::to_trace_json(const std::string& which
     return root;
 }
 
-void PagingAdversaryResult::export_trace_to_file(const std::string& filepath, const std::string& which) const {
+void PagingAdversaryResult::export_trace_to_file(const std::string& filepath,
+                                                 const std::string& which) const {
     auto json_data = to_trace_json(which);
     std::ofstream ofs(filepath);
     if (!ofs.is_open()) {
@@ -159,10 +156,8 @@ void PagingAdversaryResult::export_trace_to_file(const std::string& filepath, co
     ofs << json_data.dump(2);
 }
 
-static std::pair<int, std::pair<int, int>> eval_objective(
-    const PagingAdversaryConfig& config,
-    const std::vector<int>& ref_str
-) {
+static std::pair<int, std::pair<int, int>> eval_objective(const PagingAdversaryConfig& config,
+                                                          const std::vector<int>& ref_str) {
     if (config.objective == PagingObjective::Belady || config.impl_b == "belady") {
         int fa = count_faults(config.impl_a, config.frames + 1, ref_str);
         int fb = count_faults(config.impl_a, config.frames, ref_str);
@@ -195,9 +190,9 @@ PagingAdversaryResult find_adversarial_paging(const PagingAdversaryConfig& confi
     size_t total_evals = 0;
 
     for (size_t r = 0; r < restarts; ++r) {
-        // Generate initial sequence: alternate uniform random and permutation cycles
+        // Generate initial sequence: alternate uniform random and permutation cycles if enabled
         std::vector<int> current(N);
-        if (r % 2 == 1 && K > 0) {
+        if (config.allow_cyclic_starts && (r % 2 == 1) && K > 0) {
             std::vector<int> perm(K);
             for (int i = 0; i < K; ++i) perm[i] = i + 1;
             rng.shuffle(perm.begin(), perm.end());
@@ -316,4 +311,48 @@ PagingAdversaryResult find_optimal_paging_brute_force(const PagingAdversaryConfi
     return result;
 }
 
-} // namespace adversary
+BeladyEvaluationResult evaluate_belady_search(size_t num_seeds, uint64_t base_seed) {
+    BeladyEvaluationResult res;
+    res.num_seeds = num_seeds;
+    res.success_with_cyclic = 0;
+    res.success_without_cyclic = 0;
+
+    PagingAdversaryConfig cfg;
+    cfg.impl_a = "fifo";
+    cfg.impl_b = "belady";
+    cfg.objective = PagingObjective::Belady;
+    cfg.length = 12;
+    cfg.alphabet_size = 5;
+    cfg.frames = 3;
+    cfg.iterations = 500;
+    cfg.restarts = 10;
+
+    for (size_t s = 0; s < num_seeds; ++s) {
+        cfg.seed = base_seed + s;
+
+        // Run with cyclic starts enabled
+        cfg.allow_cyclic_starts = true;
+        auto r_cyclic = find_adversarial_paging(cfg);
+        if (r_cyclic.objective_value > 0) {
+            res.success_with_cyclic++;
+        }
+
+        // Run without cyclic starts (pure uniform random)
+        cfg.allow_cyclic_starts = false;
+        auto r_nocyclic = find_adversarial_paging(cfg);
+        if (r_nocyclic.objective_value > 0) {
+            res.success_without_cyclic++;
+        }
+    }
+
+    if (num_seeds > 0) {
+        res.success_rate_with_cyclic =
+            static_cast<double>(res.success_with_cyclic) / static_cast<double>(num_seeds);
+        res.success_rate_without_cyclic =
+            static_cast<double>(res.success_without_cyclic) / static_cast<double>(num_seeds);
+    }
+
+    return res;
+}
+
+}  // namespace adversary

@@ -11,6 +11,7 @@ set(CMAKE_DEPENDS_DEPENDENCY_FILES
   "/Users/zoya/DS-CP/src/paging/clock_replacer.cpp" "CMakeFiles/os_paging.dir/src/paging/clock_replacer.cpp.o" "gcc" "CMakeFiles/os_paging.dir/src/paging/clock_replacer.cpp.o.d"
   "/Users/zoya/DS-CP/src/paging/fifo_replacer.cpp" "CMakeFiles/os_paging.dir/src/paging/fifo_replacer.cpp.o" "gcc" "CMakeFiles/os_paging.dir/src/paging/fifo_replacer.cpp.o.d"
   "/Users/zoya/DS-CP/src/paging/lru_replacer.cpp" "CMakeFiles/os_paging.dir/src/paging/lru_replacer.cpp.o" "gcc" "CMakeFiles/os_paging.dir/src/paging/lru_replacer.cpp.o.d"
+  "/Users/zoya/DS-CP/src/paging/mru_replacer.cpp" "CMakeFiles/os_paging.dir/src/paging/mru_replacer.cpp.o" "gcc" "CMakeFiles/os_paging.dir/src/paging/mru_replacer.cpp.o.d"
   "/Users/zoya/DS-CP/src/paging/optimal_replacer.cpp" "CMakeFiles/os_paging.dir/src/paging/optimal_replacer.cpp.o" "gcc" "CMakeFiles/os_paging.dir/src/paging/optimal_replacer.cpp.o.d"
   "/Users/zoya/DS-CP/src/paging/page_replacer.cpp" "CMakeFiles/os_paging.dir/src/paging/page_replacer.cpp.o" "gcc" "CMakeFiles/os_paging.dir/src/paging/page_replacer.cpp.o.d"
   "/Users/zoya/DS-CP/src/paging/paging_simulation.cpp" "CMakeFiles/os_paging.dir/src/paging/paging_simulation.cpp.o" "gcc" "CMakeFiles/os_paging.dir/src/paging/paging_simulation.cpp.o.d"

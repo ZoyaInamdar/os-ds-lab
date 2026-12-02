@@ -114,10 +114,24 @@ CMakeFiles/os_paging.dir/src/paging/lru_replacer.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/os_paging.dir/src/paging/lru_replacer.cpp.s"
 	/opt/homebrew/opt/llvm/bin/clang++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/zoya/DS-CP/src/paging/lru_replacer.cpp -o CMakeFiles/os_paging.dir/src/paging/lru_replacer.cpp.s
 
+CMakeFiles/os_paging.dir/src/paging/mru_replacer.cpp.o: CMakeFiles/os_paging.dir/flags.make
+CMakeFiles/os_paging.dir/src/paging/mru_replacer.cpp.o: /Users/zoya/DS-CP/src/paging/mru_replacer.cpp
+CMakeFiles/os_paging.dir/src/paging/mru_replacer.cpp.o: CMakeFiles/os_paging.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/zoya/DS-CP/build_asan/CMakeFiles --progress-num=$(CMAKE_PROGRESS_4) "Building CXX object CMakeFiles/os_paging.dir/src/paging/mru_replacer.cpp.o"
+	/opt/homebrew/opt/llvm/bin/clang++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/os_paging.dir/src/paging/mru_replacer.cpp.o -MF CMakeFiles/os_paging.dir/src/paging/mru_replacer.cpp.o.d -o CMakeFiles/os_paging.dir/src/paging/mru_replacer.cpp.o -c /Users/zoya/DS-CP/src/paging/mru_replacer.cpp
+
+CMakeFiles/os_paging.dir/src/paging/mru_replacer.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/os_paging.dir/src/paging/mru_replacer.cpp.i"
+	/opt/homebrew/opt/llvm/bin/clang++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/zoya/DS-CP/src/paging/mru_replacer.cpp > CMakeFiles/os_paging.dir/src/paging/mru_replacer.cpp.i
+
+CMakeFiles/os_paging.dir/src/paging/mru_replacer.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/os_paging.dir/src/paging/mru_replacer.cpp.s"
+	/opt/homebrew/opt/llvm/bin/clang++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/zoya/DS-CP/src/paging/mru_replacer.cpp -o CMakeFiles/os_paging.dir/src/paging/mru_replacer.cpp.s
+
 CMakeFiles/os_paging.dir/src/paging/clock_replacer.cpp.o: CMakeFiles/os_paging.dir/flags.make
 CMakeFiles/os_paging.dir/src/paging/clock_replacer.cpp.o: /Users/zoya/DS-CP/src/paging/clock_replacer.cpp
 CMakeFiles/os_paging.dir/src/paging/clock_replacer.cpp.o: CMakeFiles/os_paging.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/zoya/DS-CP/build_asan/CMakeFiles --progress-num=$(CMAKE_PROGRESS_4) "Building CXX object CMakeFiles/os_paging.dir/src/paging/clock_replacer.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/zoya/DS-CP/build_asan/CMakeFiles --progress-num=$(CMAKE_PROGRESS_5) "Building CXX object CMakeFiles/os_paging.dir/src/paging/clock_replacer.cpp.o"
 	/opt/homebrew/opt/llvm/bin/clang++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/os_paging.dir/src/paging/clock_replacer.cpp.o -MF CMakeFiles/os_paging.dir/src/paging/clock_replacer.cpp.o.d -o CMakeFiles/os_paging.dir/src/paging/clock_replacer.cpp.o -c /Users/zoya/DS-CP/src/paging/clock_replacer.cpp
 
 CMakeFiles/os_paging.dir/src/paging/clock_replacer.cpp.i: cmake_force
@@ -131,7 +145,7 @@ CMakeFiles/os_paging.dir/src/paging/clock_replacer.cpp.s: cmake_force
 CMakeFiles/os_paging.dir/src/paging/optimal_replacer.cpp.o: CMakeFiles/os_paging.dir/flags.make
 CMakeFiles/os_paging.dir/src/paging/optimal_replacer.cpp.o: /Users/zoya/DS-CP/src/paging/optimal_replacer.cpp
 CMakeFiles/os_paging.dir/src/paging/optimal_replacer.cpp.o: CMakeFiles/os_paging.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/zoya/DS-CP/build_asan/CMakeFiles --progress-num=$(CMAKE_PROGRESS_5) "Building CXX object CMakeFiles/os_paging.dir/src/paging/optimal_replacer.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/zoya/DS-CP/build_asan/CMakeFiles --progress-num=$(CMAKE_PROGRESS_6) "Building CXX object CMakeFiles/os_paging.dir/src/paging/optimal_replacer.cpp.o"
 	/opt/homebrew/opt/llvm/bin/clang++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/os_paging.dir/src/paging/optimal_replacer.cpp.o -MF CMakeFiles/os_paging.dir/src/paging/optimal_replacer.cpp.o.d -o CMakeFiles/os_paging.dir/src/paging/optimal_replacer.cpp.o -c /Users/zoya/DS-CP/src/paging/optimal_replacer.cpp
 
 CMakeFiles/os_paging.dir/src/paging/optimal_replacer.cpp.i: cmake_force
@@ -145,7 +159,7 @@ CMakeFiles/os_paging.dir/src/paging/optimal_replacer.cpp.s: cmake_force
 CMakeFiles/os_paging.dir/src/paging/paging_simulation.cpp.o: CMakeFiles/os_paging.dir/flags.make
 CMakeFiles/os_paging.dir/src/paging/paging_simulation.cpp.o: /Users/zoya/DS-CP/src/paging/paging_simulation.cpp
 CMakeFiles/os_paging.dir/src/paging/paging_simulation.cpp.o: CMakeFiles/os_paging.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/zoya/DS-CP/build_asan/CMakeFiles --progress-num=$(CMAKE_PROGRESS_6) "Building CXX object CMakeFiles/os_paging.dir/src/paging/paging_simulation.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/zoya/DS-CP/build_asan/CMakeFiles --progress-num=$(CMAKE_PROGRESS_7) "Building CXX object CMakeFiles/os_paging.dir/src/paging/paging_simulation.cpp.o"
 	/opt/homebrew/opt/llvm/bin/clang++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/os_paging.dir/src/paging/paging_simulation.cpp.o -MF CMakeFiles/os_paging.dir/src/paging/paging_simulation.cpp.o.d -o CMakeFiles/os_paging.dir/src/paging/paging_simulation.cpp.o -c /Users/zoya/DS-CP/src/paging/paging_simulation.cpp
 
 CMakeFiles/os_paging.dir/src/paging/paging_simulation.cpp.i: cmake_force
@@ -159,7 +173,7 @@ CMakeFiles/os_paging.dir/src/paging/paging_simulation.cpp.s: cmake_force
 CMakeFiles/os_paging.dir/workloads/paging_workloads.cpp.o: CMakeFiles/os_paging.dir/flags.make
 CMakeFiles/os_paging.dir/workloads/paging_workloads.cpp.o: /Users/zoya/DS-CP/workloads/paging_workloads.cpp
 CMakeFiles/os_paging.dir/workloads/paging_workloads.cpp.o: CMakeFiles/os_paging.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/zoya/DS-CP/build_asan/CMakeFiles --progress-num=$(CMAKE_PROGRESS_7) "Building CXX object CMakeFiles/os_paging.dir/workloads/paging_workloads.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/zoya/DS-CP/build_asan/CMakeFiles --progress-num=$(CMAKE_PROGRESS_8) "Building CXX object CMakeFiles/os_paging.dir/workloads/paging_workloads.cpp.o"
 	/opt/homebrew/opt/llvm/bin/clang++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/os_paging.dir/workloads/paging_workloads.cpp.o -MF CMakeFiles/os_paging.dir/workloads/paging_workloads.cpp.o.d -o CMakeFiles/os_paging.dir/workloads/paging_workloads.cpp.o -c /Users/zoya/DS-CP/workloads/paging_workloads.cpp
 
 CMakeFiles/os_paging.dir/workloads/paging_workloads.cpp.i: cmake_force
@@ -175,6 +189,7 @@ os_paging_OBJECTS = \
 "CMakeFiles/os_paging.dir/src/paging/page_replacer.cpp.o" \
 "CMakeFiles/os_paging.dir/src/paging/fifo_replacer.cpp.o" \
 "CMakeFiles/os_paging.dir/src/paging/lru_replacer.cpp.o" \
+"CMakeFiles/os_paging.dir/src/paging/mru_replacer.cpp.o" \
 "CMakeFiles/os_paging.dir/src/paging/clock_replacer.cpp.o" \
 "CMakeFiles/os_paging.dir/src/paging/optimal_replacer.cpp.o" \
 "CMakeFiles/os_paging.dir/src/paging/paging_simulation.cpp.o" \
@@ -186,13 +201,14 @@ os_paging_EXTERNAL_OBJECTS =
 libos_paging.a: CMakeFiles/os_paging.dir/src/paging/page_replacer.cpp.o
 libos_paging.a: CMakeFiles/os_paging.dir/src/paging/fifo_replacer.cpp.o
 libos_paging.a: CMakeFiles/os_paging.dir/src/paging/lru_replacer.cpp.o
+libos_paging.a: CMakeFiles/os_paging.dir/src/paging/mru_replacer.cpp.o
 libos_paging.a: CMakeFiles/os_paging.dir/src/paging/clock_replacer.cpp.o
 libos_paging.a: CMakeFiles/os_paging.dir/src/paging/optimal_replacer.cpp.o
 libos_paging.a: CMakeFiles/os_paging.dir/src/paging/paging_simulation.cpp.o
 libos_paging.a: CMakeFiles/os_paging.dir/workloads/paging_workloads.cpp.o
 libos_paging.a: CMakeFiles/os_paging.dir/build.make
 libos_paging.a: CMakeFiles/os_paging.dir/link.txt
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/Users/zoya/DS-CP/build_asan/CMakeFiles --progress-num=$(CMAKE_PROGRESS_8) "Linking CXX static library libos_paging.a"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/Users/zoya/DS-CP/build_asan/CMakeFiles --progress-num=$(CMAKE_PROGRESS_9) "Linking CXX static library libos_paging.a"
 	$(CMAKE_COMMAND) -P CMakeFiles/os_paging.dir/cmake_clean_target.cmake
 	$(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/os_paging.dir/link.txt --verbose=$(VERBOSE)
 

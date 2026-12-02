@@ -1,8 +1,9 @@
 #pragma once
 
-#include "paging/ipage_replacer.hpp"
 #include <cstddef>
 #include <vector>
+
+#include "paging/ipage_replacer.hpp"
 
 struct PagingMetrics {
     size_t faults{0};

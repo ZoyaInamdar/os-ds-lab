@@ -1,5 +1,5 @@
 #include "deadlock/adj_list_detector.hpp"
-#include "common/opcount.hpp"
+
 #include <algorithm>
 #include <cstddef>
 #include <map>
@@ -7,22 +7,20 @@
 #include <string>
 #include <vector>
 
-void AdjListDetector::add_process(Pid p) {
-    adj_[{true, p}];
-}
+#include "common/opcount.hpp"
 
-void AdjListDetector::add_resource(int r) {
-    adj_[{false, r}];
-}
+void AdjListDetector::add_process(Pid p) { adj_[{true, p}]; }
+
+void AdjListDetector::add_resource(int r) { adj_[{false, r}]; }
 
 void AdjListDetector::add_request_edge(Pid p, int r) {
     adj_[{true, p}].insert({false, r});
-    adj_[{false, r}]; // Ensure resource node exists
+    adj_[{false, r}];  // Ensure resource node exists
 }
 
 void AdjListDetector::add_assignment_edge(int r, Pid p) {
     adj_[{false, r}].insert({true, p});
-    adj_[{true, p}]; // Ensure process node exists
+    adj_[{true, p}];  // Ensure process node exists
 }
 
 void AdjListDetector::remove_edge_request(Pid p, int r) {
@@ -39,14 +37,10 @@ void AdjListDetector::remove_edge_assignment(int r, Pid p) {
     }
 }
 
-bool AdjListDetector::dfs(
-    const NodeKey& curr,
-    std::map<NodeKey, int>& color,
-    std::vector<NodeKey>& path,
-    std::vector<Pid>& cycle_pids
-) {
+bool AdjListDetector::dfs(const NodeKey& curr, std::map<NodeKey, int>& color,
+                          std::vector<NodeKey>& path, std::vector<Pid>& cycle_pids) {
     OS_COUNT_HASH(1);
-    color[curr] = 1; // Gray (currently exploring on recursion stack)
+    color[curr] = 1;  // Gray (currently exploring on recursion stack)
     OS_COUNT_PTR(1);
     path.push_back(curr);
 
@@ -76,7 +70,7 @@ bool AdjListDetector::dfs(
 
     path.pop_back();
     OS_COUNT_HASH(1);
-    color[curr] = 2; // Black (fully explored)
+    color[curr] = 2;  // Black (fully explored)
     return false;
 }
 
@@ -103,9 +97,7 @@ std::vector<Pid> AdjListDetector::detect() {
     return {};
 }
 
-std::string AdjListDetector::name() const {
-    return "AdjListDetector";
-}
+std::string AdjListDetector::name() const { return "AdjListDetector"; }
 
 std::vector<GraphNode> AdjListDetector::get_nodes() const {
     std::vector<GraphNode> nodes;

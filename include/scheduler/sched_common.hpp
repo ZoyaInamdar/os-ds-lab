@@ -3,9 +3,9 @@
 #include "common/types.hpp"
 
 enum class SchedKeyType {
-    RemainingTime, // Shortest Remaining Time First (SJF/SRTF)
-    Priority,      // Priority Scheduling (lower number = higher priority)
-    BurstTime      // Shortest Job First based on total burst
+    RemainingTime,  // Shortest Remaining Time First (SJF/SRTF)
+    Priority,       // Priority Scheduling (lower number = higher priority)
+    BurstTime       // Shortest Job First based on total burst
 };
 
 inline int get_process_key(const Process* p, SchedKeyType key_type) {

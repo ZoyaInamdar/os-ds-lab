@@ -1,17 +1,15 @@
 #include "workloads/paging_workloads.hpp"
-#include "common/rng.hpp"
+
 #include <algorithm>
 #include <cstddef>
 #include <cstdint>
 #include <vector>
 
+#include "common/rng.hpp"
+
 namespace workloads {
 
-std::vector<int> generate_uniform_random(
-    size_t num_accesses,
-    int num_pages,
-    uint64_t seed
-) {
+std::vector<int> generate_uniform_random(size_t num_accesses, int num_pages, uint64_t seed) {
     if (num_accesses == 0 || num_pages <= 0) {
         return {};
     }
@@ -24,13 +22,8 @@ std::vector<int> generate_uniform_random(
     return result;
 }
 
-std::vector<int> generate_locality_heavy(
-    size_t num_accesses,
-    int num_pages,
-    uint64_t seed,
-    double hot_access_prob,
-    double hot_page_ratio
-) {
+std::vector<int> generate_locality_heavy(size_t num_accesses, int num_pages, uint64_t seed,
+                                         double hot_access_prob, double hot_page_ratio) {
     if (num_accesses == 0 || num_pages <= 0) {
         return {};
     }
@@ -55,12 +48,8 @@ std::vector<int> generate_locality_heavy(
     return result;
 }
 
-std::vector<int> generate_sequential_loops(
-    size_t num_accesses,
-    int loop_size,
-    uint64_t seed
-) {
-    (void)seed; // Loop pattern is deterministic given loop_size
+std::vector<int> generate_sequential_loops(size_t num_accesses, int loop_size, uint64_t seed) {
+    (void)seed;  // Loop pattern is deterministic given loop_size
     if (num_accesses == 0 || loop_size <= 0) {
         return {};
     }
@@ -72,13 +61,9 @@ std::vector<int> generate_sequential_loops(
     return result;
 }
 
-std::vector<int> generate_working_set_shift(
-    size_t num_accesses,
-    int total_pages,
-    int working_set_size,
-    size_t phase_length,
-    uint64_t seed
-) {
+std::vector<int> generate_working_set_shift(size_t num_accesses, int total_pages,
+                                            int working_set_size, size_t phase_length,
+                                            uint64_t seed) {
     if (num_accesses == 0 || total_pages <= 0 || working_set_size <= 0) {
         return {};
     }
@@ -103,4 +88,4 @@ std::vector<int> generate_working_set_shift(
     return result;
 }
 
-} // namespace workloads
+}  // namespace workloads

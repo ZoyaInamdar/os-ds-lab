@@ -76,71 +76,71 @@ CMakeFiles/os_alloc.dir/src/allocator/allocator.cpp.o: CMakeFiles/os_alloc.dir/f
 CMakeFiles/os_alloc.dir/src/allocator/allocator.cpp.o: /Users/zoya/DS-CP/src/allocator/allocator.cpp
 CMakeFiles/os_alloc.dir/src/allocator/allocator.cpp.o: CMakeFiles/os_alloc.dir/compiler_depend.ts
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/zoya/DS-CP/build_ubsan/CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "Building CXX object CMakeFiles/os_alloc.dir/src/allocator/allocator.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/os_alloc.dir/src/allocator/allocator.cpp.o -MF CMakeFiles/os_alloc.dir/src/allocator/allocator.cpp.o.d -o CMakeFiles/os_alloc.dir/src/allocator/allocator.cpp.o -c /Users/zoya/DS-CP/src/allocator/allocator.cpp
+	/opt/homebrew/opt/llvm/bin/clang++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/os_alloc.dir/src/allocator/allocator.cpp.o -MF CMakeFiles/os_alloc.dir/src/allocator/allocator.cpp.o.d -o CMakeFiles/os_alloc.dir/src/allocator/allocator.cpp.o -c /Users/zoya/DS-CP/src/allocator/allocator.cpp
 
 CMakeFiles/os_alloc.dir/src/allocator/allocator.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/os_alloc.dir/src/allocator/allocator.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/zoya/DS-CP/src/allocator/allocator.cpp > CMakeFiles/os_alloc.dir/src/allocator/allocator.cpp.i
+	/opt/homebrew/opt/llvm/bin/clang++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/zoya/DS-CP/src/allocator/allocator.cpp > CMakeFiles/os_alloc.dir/src/allocator/allocator.cpp.i
 
 CMakeFiles/os_alloc.dir/src/allocator/allocator.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/os_alloc.dir/src/allocator/allocator.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/zoya/DS-CP/src/allocator/allocator.cpp -o CMakeFiles/os_alloc.dir/src/allocator/allocator.cpp.s
+	/opt/homebrew/opt/llvm/bin/clang++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/zoya/DS-CP/src/allocator/allocator.cpp -o CMakeFiles/os_alloc.dir/src/allocator/allocator.cpp.s
 
 CMakeFiles/os_alloc.dir/src/allocator/free_list_allocator.cpp.o: CMakeFiles/os_alloc.dir/flags.make
 CMakeFiles/os_alloc.dir/src/allocator/free_list_allocator.cpp.o: /Users/zoya/DS-CP/src/allocator/free_list_allocator.cpp
 CMakeFiles/os_alloc.dir/src/allocator/free_list_allocator.cpp.o: CMakeFiles/os_alloc.dir/compiler_depend.ts
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/zoya/DS-CP/build_ubsan/CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Building CXX object CMakeFiles/os_alloc.dir/src/allocator/free_list_allocator.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/os_alloc.dir/src/allocator/free_list_allocator.cpp.o -MF CMakeFiles/os_alloc.dir/src/allocator/free_list_allocator.cpp.o.d -o CMakeFiles/os_alloc.dir/src/allocator/free_list_allocator.cpp.o -c /Users/zoya/DS-CP/src/allocator/free_list_allocator.cpp
+	/opt/homebrew/opt/llvm/bin/clang++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/os_alloc.dir/src/allocator/free_list_allocator.cpp.o -MF CMakeFiles/os_alloc.dir/src/allocator/free_list_allocator.cpp.o.d -o CMakeFiles/os_alloc.dir/src/allocator/free_list_allocator.cpp.o -c /Users/zoya/DS-CP/src/allocator/free_list_allocator.cpp
 
 CMakeFiles/os_alloc.dir/src/allocator/free_list_allocator.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/os_alloc.dir/src/allocator/free_list_allocator.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/zoya/DS-CP/src/allocator/free_list_allocator.cpp > CMakeFiles/os_alloc.dir/src/allocator/free_list_allocator.cpp.i
+	/opt/homebrew/opt/llvm/bin/clang++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/zoya/DS-CP/src/allocator/free_list_allocator.cpp > CMakeFiles/os_alloc.dir/src/allocator/free_list_allocator.cpp.i
 
 CMakeFiles/os_alloc.dir/src/allocator/free_list_allocator.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/os_alloc.dir/src/allocator/free_list_allocator.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/zoya/DS-CP/src/allocator/free_list_allocator.cpp -o CMakeFiles/os_alloc.dir/src/allocator/free_list_allocator.cpp.s
+	/opt/homebrew/opt/llvm/bin/clang++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/zoya/DS-CP/src/allocator/free_list_allocator.cpp -o CMakeFiles/os_alloc.dir/src/allocator/free_list_allocator.cpp.s
 
 CMakeFiles/os_alloc.dir/src/allocator/buddy_allocator.cpp.o: CMakeFiles/os_alloc.dir/flags.make
 CMakeFiles/os_alloc.dir/src/allocator/buddy_allocator.cpp.o: /Users/zoya/DS-CP/src/allocator/buddy_allocator.cpp
 CMakeFiles/os_alloc.dir/src/allocator/buddy_allocator.cpp.o: CMakeFiles/os_alloc.dir/compiler_depend.ts
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/zoya/DS-CP/build_ubsan/CMakeFiles --progress-num=$(CMAKE_PROGRESS_3) "Building CXX object CMakeFiles/os_alloc.dir/src/allocator/buddy_allocator.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/os_alloc.dir/src/allocator/buddy_allocator.cpp.o -MF CMakeFiles/os_alloc.dir/src/allocator/buddy_allocator.cpp.o.d -o CMakeFiles/os_alloc.dir/src/allocator/buddy_allocator.cpp.o -c /Users/zoya/DS-CP/src/allocator/buddy_allocator.cpp
+	/opt/homebrew/opt/llvm/bin/clang++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/os_alloc.dir/src/allocator/buddy_allocator.cpp.o -MF CMakeFiles/os_alloc.dir/src/allocator/buddy_allocator.cpp.o.d -o CMakeFiles/os_alloc.dir/src/allocator/buddy_allocator.cpp.o -c /Users/zoya/DS-CP/src/allocator/buddy_allocator.cpp
 
 CMakeFiles/os_alloc.dir/src/allocator/buddy_allocator.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/os_alloc.dir/src/allocator/buddy_allocator.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/zoya/DS-CP/src/allocator/buddy_allocator.cpp > CMakeFiles/os_alloc.dir/src/allocator/buddy_allocator.cpp.i
+	/opt/homebrew/opt/llvm/bin/clang++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/zoya/DS-CP/src/allocator/buddy_allocator.cpp > CMakeFiles/os_alloc.dir/src/allocator/buddy_allocator.cpp.i
 
 CMakeFiles/os_alloc.dir/src/allocator/buddy_allocator.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/os_alloc.dir/src/allocator/buddy_allocator.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/zoya/DS-CP/src/allocator/buddy_allocator.cpp -o CMakeFiles/os_alloc.dir/src/allocator/buddy_allocator.cpp.s
+	/opt/homebrew/opt/llvm/bin/clang++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/zoya/DS-CP/src/allocator/buddy_allocator.cpp -o CMakeFiles/os_alloc.dir/src/allocator/buddy_allocator.cpp.s
 
 CMakeFiles/os_alloc.dir/src/allocator/bitmap_allocator.cpp.o: CMakeFiles/os_alloc.dir/flags.make
 CMakeFiles/os_alloc.dir/src/allocator/bitmap_allocator.cpp.o: /Users/zoya/DS-CP/src/allocator/bitmap_allocator.cpp
 CMakeFiles/os_alloc.dir/src/allocator/bitmap_allocator.cpp.o: CMakeFiles/os_alloc.dir/compiler_depend.ts
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/zoya/DS-CP/build_ubsan/CMakeFiles --progress-num=$(CMAKE_PROGRESS_4) "Building CXX object CMakeFiles/os_alloc.dir/src/allocator/bitmap_allocator.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/os_alloc.dir/src/allocator/bitmap_allocator.cpp.o -MF CMakeFiles/os_alloc.dir/src/allocator/bitmap_allocator.cpp.o.d -o CMakeFiles/os_alloc.dir/src/allocator/bitmap_allocator.cpp.o -c /Users/zoya/DS-CP/src/allocator/bitmap_allocator.cpp
+	/opt/homebrew/opt/llvm/bin/clang++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/os_alloc.dir/src/allocator/bitmap_allocator.cpp.o -MF CMakeFiles/os_alloc.dir/src/allocator/bitmap_allocator.cpp.o.d -o CMakeFiles/os_alloc.dir/src/allocator/bitmap_allocator.cpp.o -c /Users/zoya/DS-CP/src/allocator/bitmap_allocator.cpp
 
 CMakeFiles/os_alloc.dir/src/allocator/bitmap_allocator.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/os_alloc.dir/src/allocator/bitmap_allocator.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/zoya/DS-CP/src/allocator/bitmap_allocator.cpp > CMakeFiles/os_alloc.dir/src/allocator/bitmap_allocator.cpp.i
+	/opt/homebrew/opt/llvm/bin/clang++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/zoya/DS-CP/src/allocator/bitmap_allocator.cpp > CMakeFiles/os_alloc.dir/src/allocator/bitmap_allocator.cpp.i
 
 CMakeFiles/os_alloc.dir/src/allocator/bitmap_allocator.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/os_alloc.dir/src/allocator/bitmap_allocator.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/zoya/DS-CP/src/allocator/bitmap_allocator.cpp -o CMakeFiles/os_alloc.dir/src/allocator/bitmap_allocator.cpp.s
+	/opt/homebrew/opt/llvm/bin/clang++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/zoya/DS-CP/src/allocator/bitmap_allocator.cpp -o CMakeFiles/os_alloc.dir/src/allocator/bitmap_allocator.cpp.s
 
 CMakeFiles/os_alloc.dir/workloads/alloc_workloads.cpp.o: CMakeFiles/os_alloc.dir/flags.make
 CMakeFiles/os_alloc.dir/workloads/alloc_workloads.cpp.o: /Users/zoya/DS-CP/workloads/alloc_workloads.cpp
 CMakeFiles/os_alloc.dir/workloads/alloc_workloads.cpp.o: CMakeFiles/os_alloc.dir/compiler_depend.ts
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/zoya/DS-CP/build_ubsan/CMakeFiles --progress-num=$(CMAKE_PROGRESS_5) "Building CXX object CMakeFiles/os_alloc.dir/workloads/alloc_workloads.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/os_alloc.dir/workloads/alloc_workloads.cpp.o -MF CMakeFiles/os_alloc.dir/workloads/alloc_workloads.cpp.o.d -o CMakeFiles/os_alloc.dir/workloads/alloc_workloads.cpp.o -c /Users/zoya/DS-CP/workloads/alloc_workloads.cpp
+	/opt/homebrew/opt/llvm/bin/clang++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/os_alloc.dir/workloads/alloc_workloads.cpp.o -MF CMakeFiles/os_alloc.dir/workloads/alloc_workloads.cpp.o.d -o CMakeFiles/os_alloc.dir/workloads/alloc_workloads.cpp.o -c /Users/zoya/DS-CP/workloads/alloc_workloads.cpp
 
 CMakeFiles/os_alloc.dir/workloads/alloc_workloads.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/os_alloc.dir/workloads/alloc_workloads.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/zoya/DS-CP/workloads/alloc_workloads.cpp > CMakeFiles/os_alloc.dir/workloads/alloc_workloads.cpp.i
+	/opt/homebrew/opt/llvm/bin/clang++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/zoya/DS-CP/workloads/alloc_workloads.cpp > CMakeFiles/os_alloc.dir/workloads/alloc_workloads.cpp.i
 
 CMakeFiles/os_alloc.dir/workloads/alloc_workloads.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/os_alloc.dir/workloads/alloc_workloads.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/zoya/DS-CP/workloads/alloc_workloads.cpp -o CMakeFiles/os_alloc.dir/workloads/alloc_workloads.cpp.s
+	/opt/homebrew/opt/llvm/bin/clang++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/zoya/DS-CP/workloads/alloc_workloads.cpp -o CMakeFiles/os_alloc.dir/workloads/alloc_workloads.cpp.s
 
 # Object files for target os_alloc
 os_alloc_OBJECTS = \

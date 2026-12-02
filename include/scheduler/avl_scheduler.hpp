@@ -1,11 +1,12 @@
 #pragma once
 
-#include "scheduler/ischeduler.hpp"
-#include "scheduler/sched_common.hpp"
 #include <cstddef>
 #include <string>
 #include <unordered_map>
 #include <vector>
+
+#include "scheduler/ischeduler.hpp"
+#include "scheduler/sched_common.hpp"
 
 /**
  * AvlScheduler implements IScheduler using a self-balancing AVL tree.
@@ -14,7 +15,7 @@
  * - Provides debug height-check and balance verification (is_balanced).
  */
 class AvlScheduler : public IScheduler {
-public:
+   public:
     explicit AvlScheduler(SchedKeyType key_type = SchedKeyType::RemainingTime);
     ~AvlScheduler() override;
 
@@ -34,7 +35,7 @@ public:
     bool is_balanced(std::string* error_msg = nullptr) const;
     int tree_height() const;
 
-private:
+   private:
     struct AvlNode {
         Process* p{nullptr};
         int height{1};

@@ -1,1 +1,1 @@
-/usr/bin/c++ -g -arch arm64 -Wl,-search_paths_first -Wl,-headerpad_max_install_names -fsanitize=undefined CMakeFiles/os_cli.dir/cli/main.cpp.o -o os_cli  libos_trace.a libos_integration.a libos_sched.a libos_alloc.a libos_paging.a libos_deadlock.a libos_common.a
+/opt/homebrew/opt/llvm/bin/clang++ -O3 -DNDEBUG -arch arm64 -Wl,-search_paths_first -Wl,-headerpad_max_install_names CMakeFiles/os_cli.dir/cli/main.cpp.o -o os_cli  libos_analysis.a libos_adversary.a libos_trace.a libos_integration.a libos_sched.a libos_alloc.a libos_paging.a libos_deadlock.a libos_common.a

@@ -1,8 +1,10 @@
 #include "scheduler/round_robin_scheduler.hpp"
-#include "common/opcount.hpp"
+
 #include <cstddef>
 #include <string>
 #include <vector>
+
+#include "common/opcount.hpp"
 
 RoundRobinScheduler::RoundRobinScheduler(int quantum) : quantum_(quantum) {
     head_sentinel_ = new Node(nullptr);
@@ -71,17 +73,11 @@ bool RoundRobinScheduler::remove(Pid pid) {
     return false;
 }
 
-bool RoundRobinScheduler::empty() const {
-    return size_ == 0;
-}
+bool RoundRobinScheduler::empty() const { return size_ == 0; }
 
-size_t RoundRobinScheduler::size() const {
-    return size_;
-}
+size_t RoundRobinScheduler::size() const { return size_; }
 
-std::string RoundRobinScheduler::name() const {
-    return "RoundRobinScheduler";
-}
+std::string RoundRobinScheduler::name() const { return "RoundRobinScheduler"; }
 
 std::vector<Pid> RoundRobinScheduler::get_ready_pids() const {
     std::vector<Pid> pids;

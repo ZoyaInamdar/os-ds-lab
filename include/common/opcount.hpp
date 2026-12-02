@@ -1,7 +1,7 @@
 #pragma once
 
-#include <cstdint>
 #include <cstddef>
+#include <cstdint>
 
 namespace opcount {
 
@@ -14,17 +14,22 @@ struct OpCountSnapshot {
 
     OpCountSnapshot operator-(const OpCountSnapshot& other) const {
         OpCountSnapshot diff;
-        diff.comparisons = (comparisons >= other.comparisons) ? (comparisons - other.comparisons) : 0;
-        diff.pointer_visits = (pointer_visits >= other.pointer_visits) ? (pointer_visits - other.pointer_visits) : 0;
-        diff.rotations_swaps = (rotations_swaps >= other.rotations_swaps) ? (rotations_swaps - other.rotations_swaps) : 0;
-        diff.hash_lookups = (hash_lookups >= other.hash_lookups) ? (hash_lookups - other.hash_lookups) : 0;
+        diff.comparisons =
+            (comparisons >= other.comparisons) ? (comparisons - other.comparisons) : 0;
+        diff.pointer_visits =
+            (pointer_visits >= other.pointer_visits) ? (pointer_visits - other.pointer_visits) : 0;
+        diff.rotations_swaps = (rotations_swaps >= other.rotations_swaps)
+                                   ? (rotations_swaps - other.rotations_swaps)
+                                   : 0;
+        diff.hash_lookups =
+            (hash_lookups >= other.hash_lookups) ? (hash_lookups - other.hash_lookups) : 0;
         diff.bookkeeping_bytes = bookkeeping_bytes;
         return diff;
     }
 };
 
 class OpCounts {
-public:
+   public:
     static OpCounts& instance() {
         static thread_local OpCounts inst;
         return inst;
@@ -57,7 +62,8 @@ public:
         if (delta < 0 && static_cast<uint64_t>(-delta) > bookkeeping_bytes_) {
             bookkeeping_bytes_ = 0;
         } else {
-            bookkeeping_bytes_ = static_cast<uint64_t>(static_cast<int64_t>(bookkeeping_bytes_) + delta);
+            bookkeeping_bytes_ =
+                static_cast<uint64_t>(static_cast<int64_t>(bookkeeping_bytes_) + delta);
         }
     }
 
@@ -67,7 +73,7 @@ public:
     uint64_t hash_lookups() const { return hash_lookups_; }
     uint64_t bookkeeping_bytes() const { return bookkeeping_bytes_; }
 
-private:
+   private:
     uint64_t comparisons_{0};
     uint64_t pointer_visits_{0};
     uint64_t rotations_swaps_{0};
@@ -75,7 +81,7 @@ private:
     uint64_t bookkeeping_bytes_{0};
 };
 
-} // namespace opcount
+}  // namespace opcount
 
 #ifdef OS_COUNT_OPS
 #define OS_COUNT_CMP(n) ::opcount::OpCounts::instance().add_comparisons(n)

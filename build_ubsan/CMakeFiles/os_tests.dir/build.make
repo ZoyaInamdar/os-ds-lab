@@ -76,113 +76,155 @@ CMakeFiles/os_tests.dir/tests/test_main.cpp.o: CMakeFiles/os_tests.dir/flags.mak
 CMakeFiles/os_tests.dir/tests/test_main.cpp.o: /Users/zoya/DS-CP/tests/test_main.cpp
 CMakeFiles/os_tests.dir/tests/test_main.cpp.o: CMakeFiles/os_tests.dir/compiler_depend.ts
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/zoya/DS-CP/build_ubsan/CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "Building CXX object CMakeFiles/os_tests.dir/tests/test_main.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/os_tests.dir/tests/test_main.cpp.o -MF CMakeFiles/os_tests.dir/tests/test_main.cpp.o.d -o CMakeFiles/os_tests.dir/tests/test_main.cpp.o -c /Users/zoya/DS-CP/tests/test_main.cpp
+	/opt/homebrew/opt/llvm/bin/clang++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/os_tests.dir/tests/test_main.cpp.o -MF CMakeFiles/os_tests.dir/tests/test_main.cpp.o.d -o CMakeFiles/os_tests.dir/tests/test_main.cpp.o -c /Users/zoya/DS-CP/tests/test_main.cpp
 
 CMakeFiles/os_tests.dir/tests/test_main.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/os_tests.dir/tests/test_main.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/zoya/DS-CP/tests/test_main.cpp > CMakeFiles/os_tests.dir/tests/test_main.cpp.i
+	/opt/homebrew/opt/llvm/bin/clang++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/zoya/DS-CP/tests/test_main.cpp > CMakeFiles/os_tests.dir/tests/test_main.cpp.i
 
 CMakeFiles/os_tests.dir/tests/test_main.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/os_tests.dir/tests/test_main.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/zoya/DS-CP/tests/test_main.cpp -o CMakeFiles/os_tests.dir/tests/test_main.cpp.s
+	/opt/homebrew/opt/llvm/bin/clang++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/zoya/DS-CP/tests/test_main.cpp -o CMakeFiles/os_tests.dir/tests/test_main.cpp.s
 
 CMakeFiles/os_tests.dir/tests/test_smoke.cpp.o: CMakeFiles/os_tests.dir/flags.make
 CMakeFiles/os_tests.dir/tests/test_smoke.cpp.o: /Users/zoya/DS-CP/tests/test_smoke.cpp
 CMakeFiles/os_tests.dir/tests/test_smoke.cpp.o: CMakeFiles/os_tests.dir/compiler_depend.ts
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/zoya/DS-CP/build_ubsan/CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Building CXX object CMakeFiles/os_tests.dir/tests/test_smoke.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/os_tests.dir/tests/test_smoke.cpp.o -MF CMakeFiles/os_tests.dir/tests/test_smoke.cpp.o.d -o CMakeFiles/os_tests.dir/tests/test_smoke.cpp.o -c /Users/zoya/DS-CP/tests/test_smoke.cpp
+	/opt/homebrew/opt/llvm/bin/clang++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/os_tests.dir/tests/test_smoke.cpp.o -MF CMakeFiles/os_tests.dir/tests/test_smoke.cpp.o.d -o CMakeFiles/os_tests.dir/tests/test_smoke.cpp.o -c /Users/zoya/DS-CP/tests/test_smoke.cpp
 
 CMakeFiles/os_tests.dir/tests/test_smoke.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/os_tests.dir/tests/test_smoke.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/zoya/DS-CP/tests/test_smoke.cpp > CMakeFiles/os_tests.dir/tests/test_smoke.cpp.i
+	/opt/homebrew/opt/llvm/bin/clang++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/zoya/DS-CP/tests/test_smoke.cpp > CMakeFiles/os_tests.dir/tests/test_smoke.cpp.i
 
 CMakeFiles/os_tests.dir/tests/test_smoke.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/os_tests.dir/tests/test_smoke.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/zoya/DS-CP/tests/test_smoke.cpp -o CMakeFiles/os_tests.dir/tests/test_smoke.cpp.s
+	/opt/homebrew/opt/llvm/bin/clang++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/zoya/DS-CP/tests/test_smoke.cpp -o CMakeFiles/os_tests.dir/tests/test_smoke.cpp.s
 
 CMakeFiles/os_tests.dir/tests/test_paging.cpp.o: CMakeFiles/os_tests.dir/flags.make
 CMakeFiles/os_tests.dir/tests/test_paging.cpp.o: /Users/zoya/DS-CP/tests/test_paging.cpp
 CMakeFiles/os_tests.dir/tests/test_paging.cpp.o: CMakeFiles/os_tests.dir/compiler_depend.ts
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/zoya/DS-CP/build_ubsan/CMakeFiles --progress-num=$(CMAKE_PROGRESS_3) "Building CXX object CMakeFiles/os_tests.dir/tests/test_paging.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/os_tests.dir/tests/test_paging.cpp.o -MF CMakeFiles/os_tests.dir/tests/test_paging.cpp.o.d -o CMakeFiles/os_tests.dir/tests/test_paging.cpp.o -c /Users/zoya/DS-CP/tests/test_paging.cpp
+	/opt/homebrew/opt/llvm/bin/clang++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/os_tests.dir/tests/test_paging.cpp.o -MF CMakeFiles/os_tests.dir/tests/test_paging.cpp.o.d -o CMakeFiles/os_tests.dir/tests/test_paging.cpp.o -c /Users/zoya/DS-CP/tests/test_paging.cpp
 
 CMakeFiles/os_tests.dir/tests/test_paging.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/os_tests.dir/tests/test_paging.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/zoya/DS-CP/tests/test_paging.cpp > CMakeFiles/os_tests.dir/tests/test_paging.cpp.i
+	/opt/homebrew/opt/llvm/bin/clang++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/zoya/DS-CP/tests/test_paging.cpp > CMakeFiles/os_tests.dir/tests/test_paging.cpp.i
 
 CMakeFiles/os_tests.dir/tests/test_paging.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/os_tests.dir/tests/test_paging.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/zoya/DS-CP/tests/test_paging.cpp -o CMakeFiles/os_tests.dir/tests/test_paging.cpp.s
+	/opt/homebrew/opt/llvm/bin/clang++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/zoya/DS-CP/tests/test_paging.cpp -o CMakeFiles/os_tests.dir/tests/test_paging.cpp.s
 
 CMakeFiles/os_tests.dir/tests/test_scheduler.cpp.o: CMakeFiles/os_tests.dir/flags.make
 CMakeFiles/os_tests.dir/tests/test_scheduler.cpp.o: /Users/zoya/DS-CP/tests/test_scheduler.cpp
 CMakeFiles/os_tests.dir/tests/test_scheduler.cpp.o: CMakeFiles/os_tests.dir/compiler_depend.ts
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/zoya/DS-CP/build_ubsan/CMakeFiles --progress-num=$(CMAKE_PROGRESS_4) "Building CXX object CMakeFiles/os_tests.dir/tests/test_scheduler.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/os_tests.dir/tests/test_scheduler.cpp.o -MF CMakeFiles/os_tests.dir/tests/test_scheduler.cpp.o.d -o CMakeFiles/os_tests.dir/tests/test_scheduler.cpp.o -c /Users/zoya/DS-CP/tests/test_scheduler.cpp
+	/opt/homebrew/opt/llvm/bin/clang++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/os_tests.dir/tests/test_scheduler.cpp.o -MF CMakeFiles/os_tests.dir/tests/test_scheduler.cpp.o.d -o CMakeFiles/os_tests.dir/tests/test_scheduler.cpp.o -c /Users/zoya/DS-CP/tests/test_scheduler.cpp
 
 CMakeFiles/os_tests.dir/tests/test_scheduler.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/os_tests.dir/tests/test_scheduler.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/zoya/DS-CP/tests/test_scheduler.cpp > CMakeFiles/os_tests.dir/tests/test_scheduler.cpp.i
+	/opt/homebrew/opt/llvm/bin/clang++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/zoya/DS-CP/tests/test_scheduler.cpp > CMakeFiles/os_tests.dir/tests/test_scheduler.cpp.i
 
 CMakeFiles/os_tests.dir/tests/test_scheduler.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/os_tests.dir/tests/test_scheduler.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/zoya/DS-CP/tests/test_scheduler.cpp -o CMakeFiles/os_tests.dir/tests/test_scheduler.cpp.s
+	/opt/homebrew/opt/llvm/bin/clang++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/zoya/DS-CP/tests/test_scheduler.cpp -o CMakeFiles/os_tests.dir/tests/test_scheduler.cpp.s
 
 CMakeFiles/os_tests.dir/tests/test_allocator.cpp.o: CMakeFiles/os_tests.dir/flags.make
 CMakeFiles/os_tests.dir/tests/test_allocator.cpp.o: /Users/zoya/DS-CP/tests/test_allocator.cpp
 CMakeFiles/os_tests.dir/tests/test_allocator.cpp.o: CMakeFiles/os_tests.dir/compiler_depend.ts
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/zoya/DS-CP/build_ubsan/CMakeFiles --progress-num=$(CMAKE_PROGRESS_5) "Building CXX object CMakeFiles/os_tests.dir/tests/test_allocator.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/os_tests.dir/tests/test_allocator.cpp.o -MF CMakeFiles/os_tests.dir/tests/test_allocator.cpp.o.d -o CMakeFiles/os_tests.dir/tests/test_allocator.cpp.o -c /Users/zoya/DS-CP/tests/test_allocator.cpp
+	/opt/homebrew/opt/llvm/bin/clang++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/os_tests.dir/tests/test_allocator.cpp.o -MF CMakeFiles/os_tests.dir/tests/test_allocator.cpp.o.d -o CMakeFiles/os_tests.dir/tests/test_allocator.cpp.o -c /Users/zoya/DS-CP/tests/test_allocator.cpp
 
 CMakeFiles/os_tests.dir/tests/test_allocator.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/os_tests.dir/tests/test_allocator.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/zoya/DS-CP/tests/test_allocator.cpp > CMakeFiles/os_tests.dir/tests/test_allocator.cpp.i
+	/opt/homebrew/opt/llvm/bin/clang++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/zoya/DS-CP/tests/test_allocator.cpp > CMakeFiles/os_tests.dir/tests/test_allocator.cpp.i
 
 CMakeFiles/os_tests.dir/tests/test_allocator.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/os_tests.dir/tests/test_allocator.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/zoya/DS-CP/tests/test_allocator.cpp -o CMakeFiles/os_tests.dir/tests/test_allocator.cpp.s
+	/opt/homebrew/opt/llvm/bin/clang++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/zoya/DS-CP/tests/test_allocator.cpp -o CMakeFiles/os_tests.dir/tests/test_allocator.cpp.s
 
 CMakeFiles/os_tests.dir/tests/test_deadlock.cpp.o: CMakeFiles/os_tests.dir/flags.make
 CMakeFiles/os_tests.dir/tests/test_deadlock.cpp.o: /Users/zoya/DS-CP/tests/test_deadlock.cpp
 CMakeFiles/os_tests.dir/tests/test_deadlock.cpp.o: CMakeFiles/os_tests.dir/compiler_depend.ts
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/zoya/DS-CP/build_ubsan/CMakeFiles --progress-num=$(CMAKE_PROGRESS_6) "Building CXX object CMakeFiles/os_tests.dir/tests/test_deadlock.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/os_tests.dir/tests/test_deadlock.cpp.o -MF CMakeFiles/os_tests.dir/tests/test_deadlock.cpp.o.d -o CMakeFiles/os_tests.dir/tests/test_deadlock.cpp.o -c /Users/zoya/DS-CP/tests/test_deadlock.cpp
+	/opt/homebrew/opt/llvm/bin/clang++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/os_tests.dir/tests/test_deadlock.cpp.o -MF CMakeFiles/os_tests.dir/tests/test_deadlock.cpp.o.d -o CMakeFiles/os_tests.dir/tests/test_deadlock.cpp.o -c /Users/zoya/DS-CP/tests/test_deadlock.cpp
 
 CMakeFiles/os_tests.dir/tests/test_deadlock.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/os_tests.dir/tests/test_deadlock.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/zoya/DS-CP/tests/test_deadlock.cpp > CMakeFiles/os_tests.dir/tests/test_deadlock.cpp.i
+	/opt/homebrew/opt/llvm/bin/clang++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/zoya/DS-CP/tests/test_deadlock.cpp > CMakeFiles/os_tests.dir/tests/test_deadlock.cpp.i
 
 CMakeFiles/os_tests.dir/tests/test_deadlock.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/os_tests.dir/tests/test_deadlock.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/zoya/DS-CP/tests/test_deadlock.cpp -o CMakeFiles/os_tests.dir/tests/test_deadlock.cpp.s
+	/opt/homebrew/opt/llvm/bin/clang++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/zoya/DS-CP/tests/test_deadlock.cpp -o CMakeFiles/os_tests.dir/tests/test_deadlock.cpp.s
 
 CMakeFiles/os_tests.dir/tests/test_integration.cpp.o: CMakeFiles/os_tests.dir/flags.make
 CMakeFiles/os_tests.dir/tests/test_integration.cpp.o: /Users/zoya/DS-CP/tests/test_integration.cpp
 CMakeFiles/os_tests.dir/tests/test_integration.cpp.o: CMakeFiles/os_tests.dir/compiler_depend.ts
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/zoya/DS-CP/build_ubsan/CMakeFiles --progress-num=$(CMAKE_PROGRESS_7) "Building CXX object CMakeFiles/os_tests.dir/tests/test_integration.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/os_tests.dir/tests/test_integration.cpp.o -MF CMakeFiles/os_tests.dir/tests/test_integration.cpp.o.d -o CMakeFiles/os_tests.dir/tests/test_integration.cpp.o -c /Users/zoya/DS-CP/tests/test_integration.cpp
+	/opt/homebrew/opt/llvm/bin/clang++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/os_tests.dir/tests/test_integration.cpp.o -MF CMakeFiles/os_tests.dir/tests/test_integration.cpp.o.d -o CMakeFiles/os_tests.dir/tests/test_integration.cpp.o -c /Users/zoya/DS-CP/tests/test_integration.cpp
 
 CMakeFiles/os_tests.dir/tests/test_integration.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/os_tests.dir/tests/test_integration.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/zoya/DS-CP/tests/test_integration.cpp > CMakeFiles/os_tests.dir/tests/test_integration.cpp.i
+	/opt/homebrew/opt/llvm/bin/clang++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/zoya/DS-CP/tests/test_integration.cpp > CMakeFiles/os_tests.dir/tests/test_integration.cpp.i
 
 CMakeFiles/os_tests.dir/tests/test_integration.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/os_tests.dir/tests/test_integration.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/zoya/DS-CP/tests/test_integration.cpp -o CMakeFiles/os_tests.dir/tests/test_integration.cpp.s
+	/opt/homebrew/opt/llvm/bin/clang++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/zoya/DS-CP/tests/test_integration.cpp -o CMakeFiles/os_tests.dir/tests/test_integration.cpp.s
 
 CMakeFiles/os_tests.dir/tests/test_trace.cpp.o: CMakeFiles/os_tests.dir/flags.make
 CMakeFiles/os_tests.dir/tests/test_trace.cpp.o: /Users/zoya/DS-CP/tests/test_trace.cpp
 CMakeFiles/os_tests.dir/tests/test_trace.cpp.o: CMakeFiles/os_tests.dir/compiler_depend.ts
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/zoya/DS-CP/build_ubsan/CMakeFiles --progress-num=$(CMAKE_PROGRESS_8) "Building CXX object CMakeFiles/os_tests.dir/tests/test_trace.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/os_tests.dir/tests/test_trace.cpp.o -MF CMakeFiles/os_tests.dir/tests/test_trace.cpp.o.d -o CMakeFiles/os_tests.dir/tests/test_trace.cpp.o -c /Users/zoya/DS-CP/tests/test_trace.cpp
+	/opt/homebrew/opt/llvm/bin/clang++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/os_tests.dir/tests/test_trace.cpp.o -MF CMakeFiles/os_tests.dir/tests/test_trace.cpp.o.d -o CMakeFiles/os_tests.dir/tests/test_trace.cpp.o -c /Users/zoya/DS-CP/tests/test_trace.cpp
 
 CMakeFiles/os_tests.dir/tests/test_trace.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/os_tests.dir/tests/test_trace.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/zoya/DS-CP/tests/test_trace.cpp > CMakeFiles/os_tests.dir/tests/test_trace.cpp.i
+	/opt/homebrew/opt/llvm/bin/clang++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/zoya/DS-CP/tests/test_trace.cpp > CMakeFiles/os_tests.dir/tests/test_trace.cpp.i
 
 CMakeFiles/os_tests.dir/tests/test_trace.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/os_tests.dir/tests/test_trace.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/zoya/DS-CP/tests/test_trace.cpp -o CMakeFiles/os_tests.dir/tests/test_trace.cpp.s
+	/opt/homebrew/opt/llvm/bin/clang++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/zoya/DS-CP/tests/test_trace.cpp -o CMakeFiles/os_tests.dir/tests/test_trace.cpp.s
+
+CMakeFiles/os_tests.dir/tests/test_adversary.cpp.o: CMakeFiles/os_tests.dir/flags.make
+CMakeFiles/os_tests.dir/tests/test_adversary.cpp.o: /Users/zoya/DS-CP/tests/test_adversary.cpp
+CMakeFiles/os_tests.dir/tests/test_adversary.cpp.o: CMakeFiles/os_tests.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/zoya/DS-CP/build_ubsan/CMakeFiles --progress-num=$(CMAKE_PROGRESS_9) "Building CXX object CMakeFiles/os_tests.dir/tests/test_adversary.cpp.o"
+	/opt/homebrew/opt/llvm/bin/clang++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/os_tests.dir/tests/test_adversary.cpp.o -MF CMakeFiles/os_tests.dir/tests/test_adversary.cpp.o.d -o CMakeFiles/os_tests.dir/tests/test_adversary.cpp.o -c /Users/zoya/DS-CP/tests/test_adversary.cpp
+
+CMakeFiles/os_tests.dir/tests/test_adversary.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/os_tests.dir/tests/test_adversary.cpp.i"
+	/opt/homebrew/opt/llvm/bin/clang++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/zoya/DS-CP/tests/test_adversary.cpp > CMakeFiles/os_tests.dir/tests/test_adversary.cpp.i
+
+CMakeFiles/os_tests.dir/tests/test_adversary.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/os_tests.dir/tests/test_adversary.cpp.s"
+	/opt/homebrew/opt/llvm/bin/clang++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/zoya/DS-CP/tests/test_adversary.cpp -o CMakeFiles/os_tests.dir/tests/test_adversary.cpp.s
+
+CMakeFiles/os_tests.dir/tests/test_opcount.cpp.o: CMakeFiles/os_tests.dir/flags.make
+CMakeFiles/os_tests.dir/tests/test_opcount.cpp.o: /Users/zoya/DS-CP/tests/test_opcount.cpp
+CMakeFiles/os_tests.dir/tests/test_opcount.cpp.o: CMakeFiles/os_tests.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/zoya/DS-CP/build_ubsan/CMakeFiles --progress-num=$(CMAKE_PROGRESS_10) "Building CXX object CMakeFiles/os_tests.dir/tests/test_opcount.cpp.o"
+	/opt/homebrew/opt/llvm/bin/clang++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/os_tests.dir/tests/test_opcount.cpp.o -MF CMakeFiles/os_tests.dir/tests/test_opcount.cpp.o.d -o CMakeFiles/os_tests.dir/tests/test_opcount.cpp.o -c /Users/zoya/DS-CP/tests/test_opcount.cpp
+
+CMakeFiles/os_tests.dir/tests/test_opcount.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/os_tests.dir/tests/test_opcount.cpp.i"
+	/opt/homebrew/opt/llvm/bin/clang++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/zoya/DS-CP/tests/test_opcount.cpp > CMakeFiles/os_tests.dir/tests/test_opcount.cpp.i
+
+CMakeFiles/os_tests.dir/tests/test_opcount.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/os_tests.dir/tests/test_opcount.cpp.s"
+	/opt/homebrew/opt/llvm/bin/clang++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/zoya/DS-CP/tests/test_opcount.cpp -o CMakeFiles/os_tests.dir/tests/test_opcount.cpp.s
+
+CMakeFiles/os_tests.dir/tests/test_analysis.cpp.o: CMakeFiles/os_tests.dir/flags.make
+CMakeFiles/os_tests.dir/tests/test_analysis.cpp.o: /Users/zoya/DS-CP/tests/test_analysis.cpp
+CMakeFiles/os_tests.dir/tests/test_analysis.cpp.o: CMakeFiles/os_tests.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/zoya/DS-CP/build_ubsan/CMakeFiles --progress-num=$(CMAKE_PROGRESS_11) "Building CXX object CMakeFiles/os_tests.dir/tests/test_analysis.cpp.o"
+	/opt/homebrew/opt/llvm/bin/clang++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/os_tests.dir/tests/test_analysis.cpp.o -MF CMakeFiles/os_tests.dir/tests/test_analysis.cpp.o.d -o CMakeFiles/os_tests.dir/tests/test_analysis.cpp.o -c /Users/zoya/DS-CP/tests/test_analysis.cpp
+
+CMakeFiles/os_tests.dir/tests/test_analysis.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/os_tests.dir/tests/test_analysis.cpp.i"
+	/opt/homebrew/opt/llvm/bin/clang++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/zoya/DS-CP/tests/test_analysis.cpp > CMakeFiles/os_tests.dir/tests/test_analysis.cpp.i
+
+CMakeFiles/os_tests.dir/tests/test_analysis.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/os_tests.dir/tests/test_analysis.cpp.s"
+	/opt/homebrew/opt/llvm/bin/clang++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/zoya/DS-CP/tests/test_analysis.cpp -o CMakeFiles/os_tests.dir/tests/test_analysis.cpp.s
 
 # Object files for target os_tests
 os_tests_OBJECTS = \
@@ -193,7 +235,10 @@ os_tests_OBJECTS = \
 "CMakeFiles/os_tests.dir/tests/test_allocator.cpp.o" \
 "CMakeFiles/os_tests.dir/tests/test_deadlock.cpp.o" \
 "CMakeFiles/os_tests.dir/tests/test_integration.cpp.o" \
-"CMakeFiles/os_tests.dir/tests/test_trace.cpp.o"
+"CMakeFiles/os_tests.dir/tests/test_trace.cpp.o" \
+"CMakeFiles/os_tests.dir/tests/test_adversary.cpp.o" \
+"CMakeFiles/os_tests.dir/tests/test_opcount.cpp.o" \
+"CMakeFiles/os_tests.dir/tests/test_analysis.cpp.o"
 
 # External object files for target os_tests
 os_tests_EXTERNAL_OBJECTS =
@@ -206,7 +251,12 @@ os_tests: CMakeFiles/os_tests.dir/tests/test_allocator.cpp.o
 os_tests: CMakeFiles/os_tests.dir/tests/test_deadlock.cpp.o
 os_tests: CMakeFiles/os_tests.dir/tests/test_integration.cpp.o
 os_tests: CMakeFiles/os_tests.dir/tests/test_trace.cpp.o
+os_tests: CMakeFiles/os_tests.dir/tests/test_adversary.cpp.o
+os_tests: CMakeFiles/os_tests.dir/tests/test_opcount.cpp.o
+os_tests: CMakeFiles/os_tests.dir/tests/test_analysis.cpp.o
 os_tests: CMakeFiles/os_tests.dir/build.make
+os_tests: libos_analysis.a
+os_tests: libos_adversary.a
 os_tests: libos_trace.a
 os_tests: libos_integration.a
 os_tests: libos_sched.a
@@ -215,7 +265,7 @@ os_tests: libos_paging.a
 os_tests: libos_deadlock.a
 os_tests: libos_common.a
 os_tests: CMakeFiles/os_tests.dir/link.txt
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/Users/zoya/DS-CP/build_ubsan/CMakeFiles --progress-num=$(CMAKE_PROGRESS_9) "Linking CXX executable os_tests"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/Users/zoya/DS-CP/build_ubsan/CMakeFiles --progress-num=$(CMAKE_PROGRESS_12) "Linking CXX executable os_tests"
 	$(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/os_tests.dir/link.txt --verbose=$(VERBOSE)
 
 # Rule to build all files generated by this target.

@@ -1,17 +1,17 @@
 #pragma once
 
-#include "common/types.hpp"
-#include "scheduler/ischeduler.hpp"
-#include "scheduler/simulator.hpp"
-#include "allocator/iallocator.hpp"
-#include "paging/ipage_replacer.hpp"
-#include "paging/paging_simulation.hpp"
-#include "deadlock/ideadlock_detector.hpp"
-
 #include <cstddef>
 #include <cstdint>
 #include <string>
 #include <vector>
+
+#include "allocator/iallocator.hpp"
+#include "common/types.hpp"
+#include "deadlock/ideadlock_detector.hpp"
+#include "paging/ipage_replacer.hpp"
+#include "paging/paging_simulation.hpp"
+#include "scheduler/ischeduler.hpp"
+#include "scheduler/simulator.hpp"
 
 struct IntegratedConfig {
     size_t num_processes{8};
@@ -42,10 +42,6 @@ struct IntegratedMetrics {
     PagingMetrics paging_metrics;
 };
 
-IntegratedMetrics run_integrated_simulation(
-    IScheduler& scheduler,
-    IAllocator& allocator,
-    IPageReplacer& replacer,
-    IDeadlockDetector& detector,
-    const IntegratedConfig& config = IntegratedConfig{}
-);
+IntegratedMetrics run_integrated_simulation(IScheduler& scheduler, IAllocator& allocator,
+                                            IPageReplacer& replacer, IDeadlockDetector& detector,
+                                            const IntegratedConfig& config = IntegratedConfig{});

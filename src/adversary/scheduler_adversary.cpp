@@ -1,30 +1,29 @@
 #include "adversary/scheduler_adversary.hpp"
 
-#include "scheduler/heap_scheduler.hpp"
-#include "scheduler/sorted_list_scheduler.hpp"
-#include "scheduler/avl_scheduler.hpp"
-#include "scheduler/round_robin_scheduler.hpp"
-#include "scheduler/simulator.hpp"
-#include "common/rng.hpp"
-
 #include <algorithm>
+#include <cstddef>
+#include <cstdint>
 #include <fstream>
 #include <memory>
 #include <sstream>
 #include <stdexcept>
 #include <string>
-#include <vector>
-#include <cstddef>
-#include <cstdint>
 #include <utility>
+#include <vector>
+
+#include "common/rng.hpp"
+#include "scheduler/avl_scheduler.hpp"
+#include "scheduler/heap_scheduler.hpp"
+#include "scheduler/round_robin_scheduler.hpp"
+#include "scheduler/simulator.hpp"
+#include "scheduler/sorted_list_scheduler.hpp"
 
 namespace adversary {
 
 static std::unique_ptr<IScheduler> make_scheduler(const std::string& name) {
     std::string lower = name;
-    std::transform(lower.begin(), lower.end(), lower.begin(), [](unsigned char c) {
-        return static_cast<char>(std::tolower(c));
-    });
+    std::transform(lower.begin(), lower.end(), lower.begin(),
+                   [](unsigned char c) { return static_cast<char>(std::tolower(c)); });
 
     if (lower == "sorted_list") {
         return std::make_unique<SortedListScheduler>(SchedKeyType::BurstTime);
@@ -39,9 +38,8 @@ static std::unique_ptr<IScheduler> make_scheduler(const std::string& name) {
 
 static SimulationMode get_mode_for_scheduler(const std::string& name) {
     std::string lower = name;
-    std::transform(lower.begin(), lower.end(), lower.begin(), [](unsigned char c) {
-        return static_cast<char>(std::tolower(c));
-    });
+    std::transform(lower.begin(), lower.end(), lower.begin(),
+                   [](unsigned char c) { return static_cast<char>(std::tolower(c)); });
 
     if (lower == "round_robin" || lower == "rr") {
         return SimulationMode::RoundRobin;
@@ -85,7 +83,8 @@ std::string SchedulerAdversaryResult::format_input() const {
 }
 
 os_json::JsonValue SchedulerAdversaryResult::to_trace_json(const std::string& which) const {
-    std::string impl_name = (which == "b" && !config.impl_b.empty()) ? config.impl_b : config.impl_a;
+    std::string impl_name =
+        (which == "b" && !config.impl_b.empty()) ? config.impl_b : config.impl_a;
     auto scheduler = make_scheduler(impl_name);
     SimulationMode mode = get_mode_for_scheduler(impl_name);
 
@@ -136,7 +135,8 @@ os_json::JsonValue SchedulerAdversaryResult::to_trace_json(const std::string& wh
         }
 
         // 2. Quantum expiration in Round Robin
-        if (mode == SimulationMode::RoundRobin && running != nullptr && current_slice >= rr_quantum) {
+        if (mode == SimulationMode::RoundRobin && running != nullptr &&
+            current_slice >= rr_quantum) {
             if (running->remaining > 0) {
                 running->state = ProcState::Ready;
                 scheduler->add(running);
@@ -155,7 +155,8 @@ os_json::JsonValue SchedulerAdversaryResult::to_trace_json(const std::string& wh
                 if (last_running_pid != -1 && last_running_pid != running->pid) {
                     context_switches++;
                     if (!event.empty()) event += "; ";
-                    event += "Context switch P" + std::to_string(last_running_pid) + " -> P" + std::to_string(running->pid);
+                    event += "Context switch P" + std::to_string(last_running_pid) + " -> P" +
+                             std::to_string(running->pid);
                 } else {
                     if (!event.empty()) event += "; ";
                     event += "Dispatch P" + std::to_string(running->pid);
@@ -245,8 +246,10 @@ os_json::JsonValue SchedulerAdversaryResult::to_trace_json(const std::string& wh
 
     os_json::JsonValue summary = os_json::JsonValue::object();
     summary.set("avg_waiting_time", evaluated_count > 0 ? (total_waiting / evaluated_count) : 0.0);
-    summary.set("avg_turnaround_time", evaluated_count > 0 ? (total_turnaround / evaluated_count) : 0.0);
-    summary.set("avg_response_time", evaluated_count > 0 ? (total_response / evaluated_count) : 0.0);
+    summary.set("avg_turnaround_time",
+                evaluated_count > 0 ? (total_turnaround / evaluated_count) : 0.0);
+    summary.set("avg_response_time",
+                evaluated_count > 0 ? (total_response / evaluated_count) : 0.0);
     summary.set("context_switches", static_cast<long long>(context_switches));
     summary.set("total_simulated_time", clock);
 
@@ -263,7 +266,8 @@ os_json::JsonValue SchedulerAdversaryResult::to_trace_json(const std::string& wh
     return root;
 }
 
-void SchedulerAdversaryResult::export_trace_to_file(const std::string& filepath, const std::string& which) const {
+void SchedulerAdversaryResult::export_trace_to_file(const std::string& filepath,
+                                                    const std::string& which) const {
     auto json_data = to_trace_json(which);
     std::ofstream ofs(filepath);
     if (!ofs.is_open()) {
@@ -273,15 +277,15 @@ void SchedulerAdversaryResult::export_trace_to_file(const std::string& filepath,
 }
 
 static std::pair<double, std::pair<double, double>> eval_sched_objective(
-    const SchedulerAdversaryConfig& config,
-    const std::vector<Process>& procs
-) {
+    const SchedulerAdversaryConfig& config, const std::vector<Process>& procs) {
     auto sa = run_sched(config.impl_a, procs);
-    double score_a = (config.objective == SchedulerObjective::AvgWaitGap) ? sa.avg_wait : sa.max_wait;
+    double score_a =
+        (config.objective == SchedulerObjective::AvgWaitGap) ? sa.avg_wait : sa.max_wait;
 
     if (!config.impl_b.empty() && config.impl_b != config.impl_a) {
         auto sb = run_sched(config.impl_b, procs);
-        double score_b = (config.objective == SchedulerObjective::AvgWaitGap) ? sb.avg_wait : sb.max_wait;
+        double score_b =
+            (config.objective == SchedulerObjective::AvgWaitGap) ? sb.avg_wait : sb.max_wait;
         return {score_a - score_b, {score_a, score_b}};
     } else {
         return {score_a, {score_a, 0.0}};
@@ -393,4 +397,4 @@ SchedulerAdversaryResult find_adversarial_scheduler(const SchedulerAdversaryConf
     return result;
 }
 
-} // namespace adversary
+}  // namespace adversary

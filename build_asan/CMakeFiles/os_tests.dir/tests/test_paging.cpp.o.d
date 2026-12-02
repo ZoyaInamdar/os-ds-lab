@@ -633,5 +633,6 @@ CMakeFiles/os_tests.dir/tests/test_paging.cpp.o: \
   /Users/zoya/DS-CP/include/paging/lru_replacer.hpp \
   /Users/zoya/DS-CP/include/paging/clock_replacer.hpp \
   /Users/zoya/DS-CP/include/paging/optimal_replacer.hpp \
+  /Users/zoya/DS-CP/include/paging/mru_replacer.hpp \
   /Users/zoya/DS-CP/include/paging/paging_simulation.hpp \
   /Users/zoya/DS-CP/workloads/paging_workloads.hpp

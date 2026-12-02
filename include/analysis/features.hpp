@@ -1,11 +1,12 @@
 #pragma once
 
-#include "common/types.hpp"
-#include "workloads/alloc_workloads.hpp"
 #include <cstddef>
 #include <string>
 #include <utility>
 #include <vector>
+
+#include "common/types.hpp"
+#include "workloads/alloc_workloads.hpp"
 
 namespace analysis {
 
@@ -27,7 +28,7 @@ struct AllocatorFeatures {
     size_t total_deallocations{0};
     double mean_alloc_size{0.0};
     double stddev_alloc_size{0.0};
-    double request_size_spread{0.0}; // stddev / mean
+    double request_size_spread{0.0};  // stddev / mean
     double power_of_two_fraction{0.0};
 
     std::string to_string() const;
@@ -38,7 +39,7 @@ struct SchedulerFeatures {
     double mean_burst{0.0};
     double burst_variance{0.0};
     double burst_stddev{0.0};
-    double burst_spread{0.0}; // stddev / mean
+    double burst_spread{0.0};  // stddev / mean
     double mean_arrival_gap{0.0};
 
     std::string to_string() const;
@@ -48,7 +49,7 @@ struct DeadlockFeatures {
     size_t process_count{0};
     size_t resource_count{0};
     size_t edge_count{0};
-    double edge_density{0.0}; // edges / (processes * resources)
+    double edge_density{0.0};  // edges / (processes * resources)
     size_t max_degree{0};
 
     std::string to_string() const;
@@ -61,8 +62,8 @@ AllocatorFeatures extract_allocator_features(const std::vector<workloads::AllocS
 
 SchedulerFeatures extract_scheduler_features(const std::vector<Process>& procs);
 
-DeadlockFeatures extract_deadlock_features(size_t num_procs, size_t num_resources,
-                                          const std::vector<std::pair<int, int>>& request_edges,
-                                          const std::vector<std::pair<int, int>>& assignment_edges);
+DeadlockFeatures extract_deadlock_features(
+    size_t num_procs, size_t num_resources, const std::vector<std::pair<int, int>>& request_edges,
+    const std::vector<std::pair<int, int>>& assignment_edges);
 
-} // namespace analysis
+}  // namespace analysis

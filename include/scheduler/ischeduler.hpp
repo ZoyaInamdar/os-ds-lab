@@ -1,12 +1,13 @@
 #pragma once
 
-#include "common/types.hpp"
 #include <cstddef>
 #include <string>
 #include <vector>
 
+#include "common/types.hpp"
+
 class IScheduler {
-public:
+   public:
     virtual void add(Process* p) = 0;
     virtual Process* pick_next() = 0; /*removes and returns, nullptr if empty*/
     virtual bool remove(Pid pid) = 0;

@@ -76,71 +76,71 @@ CMakeFiles/os_deadlock.dir/src/deadlock/deadlock_detector.cpp.o: CMakeFiles/os_d
 CMakeFiles/os_deadlock.dir/src/deadlock/deadlock_detector.cpp.o: /Users/zoya/DS-CP/src/deadlock/deadlock_detector.cpp
 CMakeFiles/os_deadlock.dir/src/deadlock/deadlock_detector.cpp.o: CMakeFiles/os_deadlock.dir/compiler_depend.ts
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/zoya/DS-CP/build_ubsan/CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "Building CXX object CMakeFiles/os_deadlock.dir/src/deadlock/deadlock_detector.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/os_deadlock.dir/src/deadlock/deadlock_detector.cpp.o -MF CMakeFiles/os_deadlock.dir/src/deadlock/deadlock_detector.cpp.o.d -o CMakeFiles/os_deadlock.dir/src/deadlock/deadlock_detector.cpp.o -c /Users/zoya/DS-CP/src/deadlock/deadlock_detector.cpp
+	/opt/homebrew/opt/llvm/bin/clang++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/os_deadlock.dir/src/deadlock/deadlock_detector.cpp.o -MF CMakeFiles/os_deadlock.dir/src/deadlock/deadlock_detector.cpp.o.d -o CMakeFiles/os_deadlock.dir/src/deadlock/deadlock_detector.cpp.o -c /Users/zoya/DS-CP/src/deadlock/deadlock_detector.cpp
 
 CMakeFiles/os_deadlock.dir/src/deadlock/deadlock_detector.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/os_deadlock.dir/src/deadlock/deadlock_detector.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/zoya/DS-CP/src/deadlock/deadlock_detector.cpp > CMakeFiles/os_deadlock.dir/src/deadlock/deadlock_detector.cpp.i
+	/opt/homebrew/opt/llvm/bin/clang++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/zoya/DS-CP/src/deadlock/deadlock_detector.cpp > CMakeFiles/os_deadlock.dir/src/deadlock/deadlock_detector.cpp.i
 
 CMakeFiles/os_deadlock.dir/src/deadlock/deadlock_detector.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/os_deadlock.dir/src/deadlock/deadlock_detector.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/zoya/DS-CP/src/deadlock/deadlock_detector.cpp -o CMakeFiles/os_deadlock.dir/src/deadlock/deadlock_detector.cpp.s
+	/opt/homebrew/opt/llvm/bin/clang++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/zoya/DS-CP/src/deadlock/deadlock_detector.cpp -o CMakeFiles/os_deadlock.dir/src/deadlock/deadlock_detector.cpp.s
 
 CMakeFiles/os_deadlock.dir/src/deadlock/adj_list_detector.cpp.o: CMakeFiles/os_deadlock.dir/flags.make
 CMakeFiles/os_deadlock.dir/src/deadlock/adj_list_detector.cpp.o: /Users/zoya/DS-CP/src/deadlock/adj_list_detector.cpp
 CMakeFiles/os_deadlock.dir/src/deadlock/adj_list_detector.cpp.o: CMakeFiles/os_deadlock.dir/compiler_depend.ts
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/zoya/DS-CP/build_ubsan/CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Building CXX object CMakeFiles/os_deadlock.dir/src/deadlock/adj_list_detector.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/os_deadlock.dir/src/deadlock/adj_list_detector.cpp.o -MF CMakeFiles/os_deadlock.dir/src/deadlock/adj_list_detector.cpp.o.d -o CMakeFiles/os_deadlock.dir/src/deadlock/adj_list_detector.cpp.o -c /Users/zoya/DS-CP/src/deadlock/adj_list_detector.cpp
+	/opt/homebrew/opt/llvm/bin/clang++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/os_deadlock.dir/src/deadlock/adj_list_detector.cpp.o -MF CMakeFiles/os_deadlock.dir/src/deadlock/adj_list_detector.cpp.o.d -o CMakeFiles/os_deadlock.dir/src/deadlock/adj_list_detector.cpp.o -c /Users/zoya/DS-CP/src/deadlock/adj_list_detector.cpp
 
 CMakeFiles/os_deadlock.dir/src/deadlock/adj_list_detector.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/os_deadlock.dir/src/deadlock/adj_list_detector.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/zoya/DS-CP/src/deadlock/adj_list_detector.cpp > CMakeFiles/os_deadlock.dir/src/deadlock/adj_list_detector.cpp.i
+	/opt/homebrew/opt/llvm/bin/clang++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/zoya/DS-CP/src/deadlock/adj_list_detector.cpp > CMakeFiles/os_deadlock.dir/src/deadlock/adj_list_detector.cpp.i
 
 CMakeFiles/os_deadlock.dir/src/deadlock/adj_list_detector.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/os_deadlock.dir/src/deadlock/adj_list_detector.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/zoya/DS-CP/src/deadlock/adj_list_detector.cpp -o CMakeFiles/os_deadlock.dir/src/deadlock/adj_list_detector.cpp.s
+	/opt/homebrew/opt/llvm/bin/clang++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/zoya/DS-CP/src/deadlock/adj_list_detector.cpp -o CMakeFiles/os_deadlock.dir/src/deadlock/adj_list_detector.cpp.s
 
 CMakeFiles/os_deadlock.dir/src/deadlock/adj_matrix_detector.cpp.o: CMakeFiles/os_deadlock.dir/flags.make
 CMakeFiles/os_deadlock.dir/src/deadlock/adj_matrix_detector.cpp.o: /Users/zoya/DS-CP/src/deadlock/adj_matrix_detector.cpp
 CMakeFiles/os_deadlock.dir/src/deadlock/adj_matrix_detector.cpp.o: CMakeFiles/os_deadlock.dir/compiler_depend.ts
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/zoya/DS-CP/build_ubsan/CMakeFiles --progress-num=$(CMAKE_PROGRESS_3) "Building CXX object CMakeFiles/os_deadlock.dir/src/deadlock/adj_matrix_detector.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/os_deadlock.dir/src/deadlock/adj_matrix_detector.cpp.o -MF CMakeFiles/os_deadlock.dir/src/deadlock/adj_matrix_detector.cpp.o.d -o CMakeFiles/os_deadlock.dir/src/deadlock/adj_matrix_detector.cpp.o -c /Users/zoya/DS-CP/src/deadlock/adj_matrix_detector.cpp
+	/opt/homebrew/opt/llvm/bin/clang++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/os_deadlock.dir/src/deadlock/adj_matrix_detector.cpp.o -MF CMakeFiles/os_deadlock.dir/src/deadlock/adj_matrix_detector.cpp.o.d -o CMakeFiles/os_deadlock.dir/src/deadlock/adj_matrix_detector.cpp.o -c /Users/zoya/DS-CP/src/deadlock/adj_matrix_detector.cpp
 
 CMakeFiles/os_deadlock.dir/src/deadlock/adj_matrix_detector.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/os_deadlock.dir/src/deadlock/adj_matrix_detector.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/zoya/DS-CP/src/deadlock/adj_matrix_detector.cpp > CMakeFiles/os_deadlock.dir/src/deadlock/adj_matrix_detector.cpp.i
+	/opt/homebrew/opt/llvm/bin/clang++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/zoya/DS-CP/src/deadlock/adj_matrix_detector.cpp > CMakeFiles/os_deadlock.dir/src/deadlock/adj_matrix_detector.cpp.i
 
 CMakeFiles/os_deadlock.dir/src/deadlock/adj_matrix_detector.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/os_deadlock.dir/src/deadlock/adj_matrix_detector.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/zoya/DS-CP/src/deadlock/adj_matrix_detector.cpp -o CMakeFiles/os_deadlock.dir/src/deadlock/adj_matrix_detector.cpp.s
+	/opt/homebrew/opt/llvm/bin/clang++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/zoya/DS-CP/src/deadlock/adj_matrix_detector.cpp -o CMakeFiles/os_deadlock.dir/src/deadlock/adj_matrix_detector.cpp.s
 
 CMakeFiles/os_deadlock.dir/src/deadlock/bankers_algorithm.cpp.o: CMakeFiles/os_deadlock.dir/flags.make
 CMakeFiles/os_deadlock.dir/src/deadlock/bankers_algorithm.cpp.o: /Users/zoya/DS-CP/src/deadlock/bankers_algorithm.cpp
 CMakeFiles/os_deadlock.dir/src/deadlock/bankers_algorithm.cpp.o: CMakeFiles/os_deadlock.dir/compiler_depend.ts
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/zoya/DS-CP/build_ubsan/CMakeFiles --progress-num=$(CMAKE_PROGRESS_4) "Building CXX object CMakeFiles/os_deadlock.dir/src/deadlock/bankers_algorithm.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/os_deadlock.dir/src/deadlock/bankers_algorithm.cpp.o -MF CMakeFiles/os_deadlock.dir/src/deadlock/bankers_algorithm.cpp.o.d -o CMakeFiles/os_deadlock.dir/src/deadlock/bankers_algorithm.cpp.o -c /Users/zoya/DS-CP/src/deadlock/bankers_algorithm.cpp
+	/opt/homebrew/opt/llvm/bin/clang++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/os_deadlock.dir/src/deadlock/bankers_algorithm.cpp.o -MF CMakeFiles/os_deadlock.dir/src/deadlock/bankers_algorithm.cpp.o.d -o CMakeFiles/os_deadlock.dir/src/deadlock/bankers_algorithm.cpp.o -c /Users/zoya/DS-CP/src/deadlock/bankers_algorithm.cpp
 
 CMakeFiles/os_deadlock.dir/src/deadlock/bankers_algorithm.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/os_deadlock.dir/src/deadlock/bankers_algorithm.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/zoya/DS-CP/src/deadlock/bankers_algorithm.cpp > CMakeFiles/os_deadlock.dir/src/deadlock/bankers_algorithm.cpp.i
+	/opt/homebrew/opt/llvm/bin/clang++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/zoya/DS-CP/src/deadlock/bankers_algorithm.cpp > CMakeFiles/os_deadlock.dir/src/deadlock/bankers_algorithm.cpp.i
 
 CMakeFiles/os_deadlock.dir/src/deadlock/bankers_algorithm.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/os_deadlock.dir/src/deadlock/bankers_algorithm.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/zoya/DS-CP/src/deadlock/bankers_algorithm.cpp -o CMakeFiles/os_deadlock.dir/src/deadlock/bankers_algorithm.cpp.s
+	/opt/homebrew/opt/llvm/bin/clang++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/zoya/DS-CP/src/deadlock/bankers_algorithm.cpp -o CMakeFiles/os_deadlock.dir/src/deadlock/bankers_algorithm.cpp.s
 
 CMakeFiles/os_deadlock.dir/workloads/deadlock_workloads.cpp.o: CMakeFiles/os_deadlock.dir/flags.make
 CMakeFiles/os_deadlock.dir/workloads/deadlock_workloads.cpp.o: /Users/zoya/DS-CP/workloads/deadlock_workloads.cpp
 CMakeFiles/os_deadlock.dir/workloads/deadlock_workloads.cpp.o: CMakeFiles/os_deadlock.dir/compiler_depend.ts
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/zoya/DS-CP/build_ubsan/CMakeFiles --progress-num=$(CMAKE_PROGRESS_5) "Building CXX object CMakeFiles/os_deadlock.dir/workloads/deadlock_workloads.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/os_deadlock.dir/workloads/deadlock_workloads.cpp.o -MF CMakeFiles/os_deadlock.dir/workloads/deadlock_workloads.cpp.o.d -o CMakeFiles/os_deadlock.dir/workloads/deadlock_workloads.cpp.o -c /Users/zoya/DS-CP/workloads/deadlock_workloads.cpp
+	/opt/homebrew/opt/llvm/bin/clang++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/os_deadlock.dir/workloads/deadlock_workloads.cpp.o -MF CMakeFiles/os_deadlock.dir/workloads/deadlock_workloads.cpp.o.d -o CMakeFiles/os_deadlock.dir/workloads/deadlock_workloads.cpp.o -c /Users/zoya/DS-CP/workloads/deadlock_workloads.cpp
 
 CMakeFiles/os_deadlock.dir/workloads/deadlock_workloads.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/os_deadlock.dir/workloads/deadlock_workloads.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/zoya/DS-CP/workloads/deadlock_workloads.cpp > CMakeFiles/os_deadlock.dir/workloads/deadlock_workloads.cpp.i
+	/opt/homebrew/opt/llvm/bin/clang++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/zoya/DS-CP/workloads/deadlock_workloads.cpp > CMakeFiles/os_deadlock.dir/workloads/deadlock_workloads.cpp.i
 
 CMakeFiles/os_deadlock.dir/workloads/deadlock_workloads.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/os_deadlock.dir/workloads/deadlock_workloads.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/zoya/DS-CP/workloads/deadlock_workloads.cpp -o CMakeFiles/os_deadlock.dir/workloads/deadlock_workloads.cpp.s
+	/opt/homebrew/opt/llvm/bin/clang++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/zoya/DS-CP/workloads/deadlock_workloads.cpp -o CMakeFiles/os_deadlock.dir/workloads/deadlock_workloads.cpp.s
 
 # Object files for target os_deadlock
 os_deadlock_OBJECTS = \

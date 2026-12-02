@@ -1,11 +1,13 @@
-#include <algorithm>
 #include "paging/optimal_replacer.hpp"
-#include "common/opcount.hpp"
+
+#include <algorithm>
+#include <cstddef>
 #include <limits>
 #include <stdexcept>
-#include <cstddef>
 #include <string>
 #include <vector>
+
+#include "common/opcount.hpp"
 
 OptimalReplacer::OptimalReplacer(size_t capacity, const std::vector<int>& ref_string)
     : capacity_(capacity), ref_string_(ref_string) {
@@ -115,14 +117,8 @@ std::vector<int> OptimalReplacer::get_frames() const {
     return frames;
 }
 
-size_t OptimalReplacer::frames_used() const {
-    return resident_pages_.size();
-}
+size_t OptimalReplacer::frames_used() const { return resident_pages_.size(); }
 
-size_t OptimalReplacer::capacity() const {
-    return capacity_;
-}
+size_t OptimalReplacer::capacity() const { return capacity_; }
 
-std::string OptimalReplacer::name() const {
-    return "Optimal";
-}
+std::string OptimalReplacer::name() const { return "Optimal"; }

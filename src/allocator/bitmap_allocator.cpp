@@ -1,11 +1,13 @@
 #include "allocator/bitmap_allocator.hpp"
-#include "common/opcount.hpp"
+
 #include <algorithm>
+#include <cstddef>
 #include <sstream>
 #include <stdexcept>
-#include <cstddef>
 #include <string>
 #include <vector>
+
+#include "common/opcount.hpp"
 
 BitmapAllocator::BitmapAllocator(size_t total_size, size_t unit_size)
     : total_size_(total_size), unit_size_(unit_size) {
@@ -87,7 +89,7 @@ bool BitmapAllocator::free(long offset) {
     OS_COUNT_HASH(1);
     auto it = allocated_.find(offset);
     if (it == allocated_.end()) {
-        return false; // Double free or invalid offset
+        return false;  // Double free or invalid offset
     }
 
     AllocInfo info = it->second;
@@ -144,15 +146,14 @@ AllocStats BitmapAllocator::stats() const {
     if (st.free_total == 0) {
         st.external_fragmentation = 0.0;
     } else {
-        st.external_fragmentation = 1.0 - (static_cast<double>(st.largest_free_block) / static_cast<double>(st.free_total));
+        st.external_fragmentation =
+            1.0 - (static_cast<double>(st.largest_free_block) / static_cast<double>(st.free_total));
     }
 
     return st;
 }
 
-std::string BitmapAllocator::name() const {
-    return "BitmapAllocator";
-}
+std::string BitmapAllocator::name() const { return "BitmapAllocator"; }
 
 std::vector<MemoryBlock> BitmapAllocator::get_blocks() const {
     std::vector<MemoryBlock> blocks;
@@ -166,7 +167,8 @@ std::vector<MemoryBlock> BitmapAllocator::get_blocks() const {
             curr_used = bitmap_[i];
         }
     }
-    blocks.push_back({start_unit * unit_size_, (total_units_ - start_unit) * unit_size_, curr_used});
+    blocks.push_back(
+        {start_unit * unit_size_, (total_units_ - start_unit) * unit_size_, curr_used});
     return blocks;
 }
 
@@ -180,7 +182,8 @@ bool BitmapAllocator::check_invariants(std::string* error_msg) const {
     if (used_bytes_ + free_bytes != total_size_) {
         if (error_msg) {
             std::ostringstream oss;
-            oss << "used (" << used_bytes_ << ") + free (" << free_bytes << ") != total (" << total_size_ << ")";
+            oss << "used (" << used_bytes_ << ") + free (" << free_bytes << ") != total ("
+                << total_size_ << ")";
             *error_msg = oss.str();
         }
         return false;

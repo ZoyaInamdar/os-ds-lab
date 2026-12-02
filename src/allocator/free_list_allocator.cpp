@@ -1,13 +1,15 @@
 #include "allocator/free_list_allocator.hpp"
-#include "common/opcount.hpp"
+
 #include <algorithm>
+#include <cstddef>
 #include <limits>
 #include <sstream>
 #include <stdexcept>
-#include <vector>
-#include <cstddef>
 #include <string>
 #include <utility>
+#include <vector>
+
+#include "common/opcount.hpp"
 
 FreeListAllocator::FreeListAllocator(size_t total_size, FreeListStrategy strategy)
     : total_size_(total_size), strategy_(strategy) {
@@ -123,7 +125,7 @@ bool FreeListAllocator::free(long offset) {
     OS_COUNT_HASH(1);
     auto it = allocated_.find(offset);
     if (it == allocated_.end()) {
-        return false; // Double free or invalid offset
+        return false;  // Double free or invalid offset
     }
 
     size_t block_size = it->second.size;
@@ -207,7 +209,8 @@ AllocStats FreeListAllocator::stats() const {
     if (st.free_total == 0) {
         st.external_fragmentation = 0.0;
     } else {
-        st.external_fragmentation = 1.0 - (static_cast<double>(largest) / static_cast<double>(st.free_total));
+        st.external_fragmentation =
+            1.0 - (static_cast<double>(largest) / static_cast<double>(st.free_total));
     }
 
     return st;
@@ -215,9 +218,12 @@ AllocStats FreeListAllocator::stats() const {
 
 std::string FreeListAllocator::name() const {
     switch (strategy_) {
-        case FreeListStrategy::FirstFit: return "FreeList_FirstFit";
-        case FreeListStrategy::BestFit:  return "FreeList_BestFit";
-        case FreeListStrategy::WorstFit: return "FreeList_WorstFit";
+        case FreeListStrategy::FirstFit:
+            return "FreeList_FirstFit";
+        case FreeListStrategy::BestFit:
+            return "FreeList_BestFit";
+        case FreeListStrategy::WorstFit:
+            return "FreeList_WorstFit";
     }
     return "FreeList";
 }
@@ -232,9 +238,8 @@ std::vector<MemoryBlock> FreeListAllocator::get_blocks() const {
         blocks.push_back({curr->offset, curr->size, false});
         curr = curr->next;
     }
-    std::sort(blocks.begin(), blocks.end(), [](const MemoryBlock& a, const MemoryBlock& b) {
-        return a.offset < b.offset;
-    });
+    std::sort(blocks.begin(), blocks.end(),
+              [](const MemoryBlock& a, const MemoryBlock& b) { return a.offset < b.offset; });
     return blocks;
 }
 
@@ -265,7 +270,8 @@ bool FreeListAllocator::check_invariants(std::string* error_msg) const {
     if (used_bytes_ + free_sum != total_size_) {
         if (error_msg) {
             std::ostringstream oss;
-            oss << "used (" << used_bytes_ << ") + free (" << free_sum << ") != total (" << total_size_ << ")";
+            oss << "used (" << used_bytes_ << ") + free (" << free_sum << ") != total ("
+                << total_size_ << ")";
             *error_msg = oss.str();
         }
         return false;

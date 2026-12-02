@@ -208,6 +208,32 @@ os_trace/fast:
 .PHONY : os_trace/fast
 
 #=============================================================================
+# Target rules for targets named os_adversary
+
+# Build rule for target.
+os_adversary: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 os_adversary
+.PHONY : os_adversary
+
+# fast build rule for target.
+os_adversary/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/os_adversary.dir/build.make CMakeFiles/os_adversary.dir/build
+.PHONY : os_adversary/fast
+
+#=============================================================================
+# Target rules for targets named os_analysis
+
+# Build rule for target.
+os_analysis: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 os_analysis
+.PHONY : os_analysis
+
+# fast build rule for target.
+os_analysis/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/os_analysis.dir/build.make CMakeFiles/os_analysis.dir/build
+.PHONY : os_analysis/fast
+
+#=============================================================================
 # Target rules for targets named os_tests
 
 # Build rule for target.
@@ -293,6 +319,78 @@ harness/main.s: harness/main.cpp.s
 harness/main.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/os_bench.dir/build.make CMakeFiles/os_bench.dir/harness/main.cpp.s
 .PHONY : harness/main.cpp.s
+
+src/adversary/allocator_adversary.o: src/adversary/allocator_adversary.cpp.o
+.PHONY : src/adversary/allocator_adversary.o
+
+# target to build an object file
+src/adversary/allocator_adversary.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/os_adversary.dir/build.make CMakeFiles/os_adversary.dir/src/adversary/allocator_adversary.cpp.o
+.PHONY : src/adversary/allocator_adversary.cpp.o
+
+src/adversary/allocator_adversary.i: src/adversary/allocator_adversary.cpp.i
+.PHONY : src/adversary/allocator_adversary.i
+
+# target to preprocess a source file
+src/adversary/allocator_adversary.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/os_adversary.dir/build.make CMakeFiles/os_adversary.dir/src/adversary/allocator_adversary.cpp.i
+.PHONY : src/adversary/allocator_adversary.cpp.i
+
+src/adversary/allocator_adversary.s: src/adversary/allocator_adversary.cpp.s
+.PHONY : src/adversary/allocator_adversary.s
+
+# target to generate assembly for a file
+src/adversary/allocator_adversary.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/os_adversary.dir/build.make CMakeFiles/os_adversary.dir/src/adversary/allocator_adversary.cpp.s
+.PHONY : src/adversary/allocator_adversary.cpp.s
+
+src/adversary/paging_adversary.o: src/adversary/paging_adversary.cpp.o
+.PHONY : src/adversary/paging_adversary.o
+
+# target to build an object file
+src/adversary/paging_adversary.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/os_adversary.dir/build.make CMakeFiles/os_adversary.dir/src/adversary/paging_adversary.cpp.o
+.PHONY : src/adversary/paging_adversary.cpp.o
+
+src/adversary/paging_adversary.i: src/adversary/paging_adversary.cpp.i
+.PHONY : src/adversary/paging_adversary.i
+
+# target to preprocess a source file
+src/adversary/paging_adversary.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/os_adversary.dir/build.make CMakeFiles/os_adversary.dir/src/adversary/paging_adversary.cpp.i
+.PHONY : src/adversary/paging_adversary.cpp.i
+
+src/adversary/paging_adversary.s: src/adversary/paging_adversary.cpp.s
+.PHONY : src/adversary/paging_adversary.s
+
+# target to generate assembly for a file
+src/adversary/paging_adversary.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/os_adversary.dir/build.make CMakeFiles/os_adversary.dir/src/adversary/paging_adversary.cpp.s
+.PHONY : src/adversary/paging_adversary.cpp.s
+
+src/adversary/scheduler_adversary.o: src/adversary/scheduler_adversary.cpp.o
+.PHONY : src/adversary/scheduler_adversary.o
+
+# target to build an object file
+src/adversary/scheduler_adversary.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/os_adversary.dir/build.make CMakeFiles/os_adversary.dir/src/adversary/scheduler_adversary.cpp.o
+.PHONY : src/adversary/scheduler_adversary.cpp.o
+
+src/adversary/scheduler_adversary.i: src/adversary/scheduler_adversary.cpp.i
+.PHONY : src/adversary/scheduler_adversary.i
+
+# target to preprocess a source file
+src/adversary/scheduler_adversary.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/os_adversary.dir/build.make CMakeFiles/os_adversary.dir/src/adversary/scheduler_adversary.cpp.i
+.PHONY : src/adversary/scheduler_adversary.cpp.i
+
+src/adversary/scheduler_adversary.s: src/adversary/scheduler_adversary.cpp.s
+.PHONY : src/adversary/scheduler_adversary.s
+
+# target to generate assembly for a file
+src/adversary/scheduler_adversary.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/os_adversary.dir/build.make CMakeFiles/os_adversary.dir/src/adversary/scheduler_adversary.cpp.s
+.PHONY : src/adversary/scheduler_adversary.cpp.s
 
 src/allocator/allocator.o: src/allocator/allocator.cpp.o
 .PHONY : src/allocator/allocator.o
@@ -389,6 +487,78 @@ src/allocator/free_list_allocator.s: src/allocator/free_list_allocator.cpp.s
 src/allocator/free_list_allocator.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/os_alloc.dir/build.make CMakeFiles/os_alloc.dir/src/allocator/free_list_allocator.cpp.s
 .PHONY : src/allocator/free_list_allocator.cpp.s
+
+src/analysis/features.o: src/analysis/features.cpp.o
+.PHONY : src/analysis/features.o
+
+# target to build an object file
+src/analysis/features.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/os_analysis.dir/build.make CMakeFiles/os_analysis.dir/src/analysis/features.cpp.o
+.PHONY : src/analysis/features.cpp.o
+
+src/analysis/features.i: src/analysis/features.cpp.i
+.PHONY : src/analysis/features.i
+
+# target to preprocess a source file
+src/analysis/features.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/os_analysis.dir/build.make CMakeFiles/os_analysis.dir/src/analysis/features.cpp.i
+.PHONY : src/analysis/features.cpp.i
+
+src/analysis/features.s: src/analysis/features.cpp.s
+.PHONY : src/analysis/features.s
+
+# target to generate assembly for a file
+src/analysis/features.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/os_analysis.dir/build.make CMakeFiles/os_analysis.dir/src/analysis/features.cpp.s
+.PHONY : src/analysis/features.cpp.s
+
+src/analysis/mattson.o: src/analysis/mattson.cpp.o
+.PHONY : src/analysis/mattson.o
+
+# target to build an object file
+src/analysis/mattson.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/os_analysis.dir/build.make CMakeFiles/os_analysis.dir/src/analysis/mattson.cpp.o
+.PHONY : src/analysis/mattson.cpp.o
+
+src/analysis/mattson.i: src/analysis/mattson.cpp.i
+.PHONY : src/analysis/mattson.i
+
+# target to preprocess a source file
+src/analysis/mattson.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/os_analysis.dir/build.make CMakeFiles/os_analysis.dir/src/analysis/mattson.cpp.i
+.PHONY : src/analysis/mattson.cpp.i
+
+src/analysis/mattson.s: src/analysis/mattson.cpp.s
+.PHONY : src/analysis/mattson.s
+
+# target to generate assembly for a file
+src/analysis/mattson.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/os_analysis.dir/build.make CMakeFiles/os_analysis.dir/src/analysis/mattson.cpp.s
+.PHONY : src/analysis/mattson.cpp.s
+
+src/analysis/recommender.o: src/analysis/recommender.cpp.o
+.PHONY : src/analysis/recommender.o
+
+# target to build an object file
+src/analysis/recommender.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/os_analysis.dir/build.make CMakeFiles/os_analysis.dir/src/analysis/recommender.cpp.o
+.PHONY : src/analysis/recommender.cpp.o
+
+src/analysis/recommender.i: src/analysis/recommender.cpp.i
+.PHONY : src/analysis/recommender.i
+
+# target to preprocess a source file
+src/analysis/recommender.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/os_analysis.dir/build.make CMakeFiles/os_analysis.dir/src/analysis/recommender.cpp.i
+.PHONY : src/analysis/recommender.cpp.i
+
+src/analysis/recommender.s: src/analysis/recommender.cpp.s
+.PHONY : src/analysis/recommender.s
+
+# target to generate assembly for a file
+src/analysis/recommender.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/os_analysis.dir/build.make CMakeFiles/os_analysis.dir/src/analysis/recommender.cpp.s
+.PHONY : src/analysis/recommender.cpp.s
 
 src/common/common.o: src/common/common.cpp.o
 .PHONY : src/common/common.o
@@ -630,6 +800,30 @@ src/paging/lru_replacer.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/os_paging.dir/build.make CMakeFiles/os_paging.dir/src/paging/lru_replacer.cpp.s
 .PHONY : src/paging/lru_replacer.cpp.s
 
+src/paging/mru_replacer.o: src/paging/mru_replacer.cpp.o
+.PHONY : src/paging/mru_replacer.o
+
+# target to build an object file
+src/paging/mru_replacer.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/os_paging.dir/build.make CMakeFiles/os_paging.dir/src/paging/mru_replacer.cpp.o
+.PHONY : src/paging/mru_replacer.cpp.o
+
+src/paging/mru_replacer.i: src/paging/mru_replacer.cpp.i
+.PHONY : src/paging/mru_replacer.i
+
+# target to preprocess a source file
+src/paging/mru_replacer.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/os_paging.dir/build.make CMakeFiles/os_paging.dir/src/paging/mru_replacer.cpp.i
+.PHONY : src/paging/mru_replacer.cpp.i
+
+src/paging/mru_replacer.s: src/paging/mru_replacer.cpp.s
+.PHONY : src/paging/mru_replacer.s
+
+# target to generate assembly for a file
+src/paging/mru_replacer.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/os_paging.dir/build.make CMakeFiles/os_paging.dir/src/paging/mru_replacer.cpp.s
+.PHONY : src/paging/mru_replacer.cpp.s
+
 src/paging/optimal_replacer.o: src/paging/optimal_replacer.cpp.o
 .PHONY : src/paging/optimal_replacer.o
 
@@ -870,6 +1064,30 @@ src/trace/trace_runner.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/os_trace.dir/build.make CMakeFiles/os_trace.dir/src/trace/trace_runner.cpp.s
 .PHONY : src/trace/trace_runner.cpp.s
 
+tests/test_adversary.o: tests/test_adversary.cpp.o
+.PHONY : tests/test_adversary.o
+
+# target to build an object file
+tests/test_adversary.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/os_tests.dir/build.make CMakeFiles/os_tests.dir/tests/test_adversary.cpp.o
+.PHONY : tests/test_adversary.cpp.o
+
+tests/test_adversary.i: tests/test_adversary.cpp.i
+.PHONY : tests/test_adversary.i
+
+# target to preprocess a source file
+tests/test_adversary.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/os_tests.dir/build.make CMakeFiles/os_tests.dir/tests/test_adversary.cpp.i
+.PHONY : tests/test_adversary.cpp.i
+
+tests/test_adversary.s: tests/test_adversary.cpp.s
+.PHONY : tests/test_adversary.s
+
+# target to generate assembly for a file
+tests/test_adversary.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/os_tests.dir/build.make CMakeFiles/os_tests.dir/tests/test_adversary.cpp.s
+.PHONY : tests/test_adversary.cpp.s
+
 tests/test_allocator.o: tests/test_allocator.cpp.o
 .PHONY : tests/test_allocator.o
 
@@ -893,6 +1111,30 @@ tests/test_allocator.s: tests/test_allocator.cpp.s
 tests/test_allocator.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/os_tests.dir/build.make CMakeFiles/os_tests.dir/tests/test_allocator.cpp.s
 .PHONY : tests/test_allocator.cpp.s
+
+tests/test_analysis.o: tests/test_analysis.cpp.o
+.PHONY : tests/test_analysis.o
+
+# target to build an object file
+tests/test_analysis.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/os_tests.dir/build.make CMakeFiles/os_tests.dir/tests/test_analysis.cpp.o
+.PHONY : tests/test_analysis.cpp.o
+
+tests/test_analysis.i: tests/test_analysis.cpp.i
+.PHONY : tests/test_analysis.i
+
+# target to preprocess a source file
+tests/test_analysis.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/os_tests.dir/build.make CMakeFiles/os_tests.dir/tests/test_analysis.cpp.i
+.PHONY : tests/test_analysis.cpp.i
+
+tests/test_analysis.s: tests/test_analysis.cpp.s
+.PHONY : tests/test_analysis.s
+
+# target to generate assembly for a file
+tests/test_analysis.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/os_tests.dir/build.make CMakeFiles/os_tests.dir/tests/test_analysis.cpp.s
+.PHONY : tests/test_analysis.cpp.s
 
 tests/test_deadlock.o: tests/test_deadlock.cpp.o
 .PHONY : tests/test_deadlock.o
@@ -965,6 +1207,30 @@ tests/test_main.s: tests/test_main.cpp.s
 tests/test_main.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/os_tests.dir/build.make CMakeFiles/os_tests.dir/tests/test_main.cpp.s
 .PHONY : tests/test_main.cpp.s
+
+tests/test_opcount.o: tests/test_opcount.cpp.o
+.PHONY : tests/test_opcount.o
+
+# target to build an object file
+tests/test_opcount.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/os_tests.dir/build.make CMakeFiles/os_tests.dir/tests/test_opcount.cpp.o
+.PHONY : tests/test_opcount.cpp.o
+
+tests/test_opcount.i: tests/test_opcount.cpp.i
+.PHONY : tests/test_opcount.i
+
+# target to preprocess a source file
+tests/test_opcount.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/os_tests.dir/build.make CMakeFiles/os_tests.dir/tests/test_opcount.cpp.i
+.PHONY : tests/test_opcount.cpp.i
+
+tests/test_opcount.s: tests/test_opcount.cpp.s
+.PHONY : tests/test_opcount.s
+
+# target to generate assembly for a file
+tests/test_opcount.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/os_tests.dir/build.make CMakeFiles/os_tests.dir/tests/test_opcount.cpp.s
+.PHONY : tests/test_opcount.cpp.s
 
 tests/test_paging.o: tests/test_paging.cpp.o
 .PHONY : tests/test_paging.o
@@ -1166,7 +1432,9 @@ help:
 	@echo "... depend"
 	@echo "... edit_cache"
 	@echo "... rebuild_cache"
+	@echo "... os_adversary"
 	@echo "... os_alloc"
+	@echo "... os_analysis"
 	@echo "... os_bench"
 	@echo "... os_cli"
 	@echo "... os_common"
@@ -1182,6 +1450,15 @@ help:
 	@echo "... harness/main.o"
 	@echo "... harness/main.i"
 	@echo "... harness/main.s"
+	@echo "... src/adversary/allocator_adversary.o"
+	@echo "... src/adversary/allocator_adversary.i"
+	@echo "... src/adversary/allocator_adversary.s"
+	@echo "... src/adversary/paging_adversary.o"
+	@echo "... src/adversary/paging_adversary.i"
+	@echo "... src/adversary/paging_adversary.s"
+	@echo "... src/adversary/scheduler_adversary.o"
+	@echo "... src/adversary/scheduler_adversary.i"
+	@echo "... src/adversary/scheduler_adversary.s"
 	@echo "... src/allocator/allocator.o"
 	@echo "... src/allocator/allocator.i"
 	@echo "... src/allocator/allocator.s"
@@ -1194,6 +1471,15 @@ help:
 	@echo "... src/allocator/free_list_allocator.o"
 	@echo "... src/allocator/free_list_allocator.i"
 	@echo "... src/allocator/free_list_allocator.s"
+	@echo "... src/analysis/features.o"
+	@echo "... src/analysis/features.i"
+	@echo "... src/analysis/features.s"
+	@echo "... src/analysis/mattson.o"
+	@echo "... src/analysis/mattson.i"
+	@echo "... src/analysis/mattson.s"
+	@echo "... src/analysis/recommender.o"
+	@echo "... src/analysis/recommender.i"
+	@echo "... src/analysis/recommender.s"
 	@echo "... src/common/common.o"
 	@echo "... src/common/common.i"
 	@echo "... src/common/common.s"
@@ -1224,6 +1510,9 @@ help:
 	@echo "... src/paging/lru_replacer.o"
 	@echo "... src/paging/lru_replacer.i"
 	@echo "... src/paging/lru_replacer.s"
+	@echo "... src/paging/mru_replacer.o"
+	@echo "... src/paging/mru_replacer.i"
+	@echo "... src/paging/mru_replacer.s"
 	@echo "... src/paging/optimal_replacer.o"
 	@echo "... src/paging/optimal_replacer.i"
 	@echo "... src/paging/optimal_replacer.s"
@@ -1254,9 +1543,15 @@ help:
 	@echo "... src/trace/trace_runner.o"
 	@echo "... src/trace/trace_runner.i"
 	@echo "... src/trace/trace_runner.s"
+	@echo "... tests/test_adversary.o"
+	@echo "... tests/test_adversary.i"
+	@echo "... tests/test_adversary.s"
 	@echo "... tests/test_allocator.o"
 	@echo "... tests/test_allocator.i"
 	@echo "... tests/test_allocator.s"
+	@echo "... tests/test_analysis.o"
+	@echo "... tests/test_analysis.i"
+	@echo "... tests/test_analysis.s"
 	@echo "... tests/test_deadlock.o"
 	@echo "... tests/test_deadlock.i"
 	@echo "... tests/test_deadlock.s"
@@ -1266,6 +1561,9 @@ help:
 	@echo "... tests/test_main.o"
 	@echo "... tests/test_main.i"
 	@echo "... tests/test_main.s"
+	@echo "... tests/test_opcount.o"
+	@echo "... tests/test_opcount.i"
+	@echo "... tests/test_opcount.s"
 	@echo "... tests/test_paging.o"
 	@echo "... tests/test_paging.i"
 	@echo "... tests/test_paging.s"

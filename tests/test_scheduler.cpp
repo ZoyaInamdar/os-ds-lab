@@ -1,16 +1,16 @@
-#include "common/test_util.hpp"
-#include "common/rng.hpp"
-#include "scheduler/heap_scheduler.hpp"
-#include "scheduler/sorted_list_scheduler.hpp"
-#include "scheduler/avl_scheduler.hpp"
-#include "scheduler/round_robin_scheduler.hpp"
-#include "scheduler/simulator.hpp"
-#include "workloads/process_workloads.hpp"
-
-#include <vector>
 #include <cstddef>
 #include <cstdint>
 #include <string>
+#include <vector>
+
+#include "common/rng.hpp"
+#include "common/test_util.hpp"
+#include "scheduler/avl_scheduler.hpp"
+#include "scheduler/heap_scheduler.hpp"
+#include "scheduler/round_robin_scheduler.hpp"
+#include "scheduler/simulator.hpp"
+#include "scheduler/sorted_list_scheduler.hpp"
+#include "workloads/process_workloads.hpp"
 
 TEST_CASE("Scheduler_HandComputed_4Process_SJF_NonPreemptive") {
     // Hand-computed 4-process example:
@@ -18,12 +18,10 @@ TEST_CASE("Scheduler_HandComputed_4Process_SJF_NonPreemptive") {
     // P2: arrival=1, burst=4
     // P3: arrival=2, burst=8
     // P4: arrival=3, burst=3
-    std::vector<Process> procs = {
-        {1, 0, 6, 6, 1, -1, -1, ProcState::New},
-        {2, 1, 4, 4, 1, -1, -1, ProcState::New},
-        {3, 2, 8, 8, 1, -1, -1, ProcState::New},
-        {4, 3, 3, 3, 1, -1, -1, ProcState::New}
-    };
+    std::vector<Process> procs = {{1, 0, 6, 6, 1, -1, -1, ProcState::New},
+                                  {2, 1, 4, 4, 1, -1, -1, ProcState::New},
+                                  {3, 2, 8, 8, 1, -1, -1, ProcState::New},
+                                  {4, 3, 3, 3, 1, -1, -1, ProcState::New}};
 
     HeapScheduler heap_s(SchedKeyType::BurstTime);
     SortedListScheduler list_s(SchedKeyType::BurstTime);
@@ -56,12 +54,10 @@ TEST_CASE("Scheduler_HandComputed_4Process_SJF_NonPreemptive") {
 }
 
 TEST_CASE("Scheduler_HandComputed_4Process_SRTF_Preemptive") {
-    std::vector<Process> procs = {
-        {1, 0, 6, 6, 1, -1, -1, ProcState::New},
-        {2, 1, 4, 4, 1, -1, -1, ProcState::New},
-        {3, 2, 8, 8, 1, -1, -1, ProcState::New},
-        {4, 3, 3, 3, 1, -1, -1, ProcState::New}
-    };
+    std::vector<Process> procs = {{1, 0, 6, 6, 1, -1, -1, ProcState::New},
+                                  {2, 1, 4, 4, 1, -1, -1, ProcState::New},
+                                  {3, 2, 8, 8, 1, -1, -1, ProcState::New},
+                                  {4, 3, 3, 3, 1, -1, -1, ProcState::New}};
 
     HeapScheduler heap_s(SchedKeyType::RemainingTime);
     SortedListScheduler list_s(SchedKeyType::RemainingTime);
@@ -98,16 +94,14 @@ TEST_CASE("Scheduler_CrossValidation_IdenticalMetrics_RandomWorkloads") {
     for (uint64_t seed : seeds) {
         std::vector<std::vector<Process>> workloads_to_test = {
             workloads::generate_many_short_jobs(30, seed),
-            workloads::generate_few_long_jobs(20, seed),
-            workloads::generate_mixed_jobs(25, seed),
-            workloads::generate_burst_arrivals(25, seed)
-        };
+            workloads::generate_few_long_jobs(20, seed), workloads::generate_mixed_jobs(25, seed),
+            workloads::generate_burst_arrivals(25, seed)};
 
         for (const auto& w : workloads_to_test) {
             for (auto mode : {SimulationMode::NonPreemptive, SimulationMode::PreemptiveSRTF}) {
                 SchedKeyType k = (mode == SimulationMode::NonPreemptive)
-                    ? SchedKeyType::BurstTime
-                    : SchedKeyType::RemainingTime;
+                                     ? SchedKeyType::BurstTime
+                                     : SchedKeyType::RemainingTime;
 
                 HeapScheduler heap(k);
                 SortedListScheduler list(k);
@@ -134,8 +128,10 @@ TEST_CASE("Scheduler_CrossValidation_IdenticalMetrics_RandomWorkloads") {
 
                 // Check individual finish times
                 for (size_t i = 0; i < w.size(); ++i) {
-                    CHECK_EQ(m_h.completed_processes[i].finish_time, m_l.completed_processes[i].finish_time);
-                    CHECK_EQ(m_h.completed_processes[i].finish_time, m_a.completed_processes[i].finish_time);
+                    CHECK_EQ(m_h.completed_processes[i].finish_time,
+                             m_l.completed_processes[i].finish_time);
+                    CHECK_EQ(m_h.completed_processes[i].finish_time,
+                             m_a.completed_processes[i].finish_time);
                 }
             }
         }
@@ -143,13 +139,11 @@ TEST_CASE("Scheduler_CrossValidation_IdenticalMetrics_RandomWorkloads") {
 }
 
 TEST_CASE("Scheduler_RemovePid_AllImplementations") {
-    std::vector<Process> procs = {
-        {10, 0, 5, 5, 3, -1, -1, ProcState::Ready},
-        {20, 0, 2, 2, 1, -1, -1, ProcState::Ready},
-        {30, 0, 8, 8, 4, -1, -1, ProcState::Ready},
-        {40, 0, 4, 4, 2, -1, -1, ProcState::Ready},
-        {50, 0, 1, 1, 5, -1, -1, ProcState::Ready}
-    };
+    std::vector<Process> procs = {{10, 0, 5, 5, 3, -1, -1, ProcState::Ready},
+                                  {20, 0, 2, 2, 1, -1, -1, ProcState::Ready},
+                                  {30, 0, 8, 8, 4, -1, -1, ProcState::Ready},
+                                  {40, 0, 4, 4, 2, -1, -1, ProcState::Ready},
+                                  {50, 0, 1, 1, 5, -1, -1, ProcState::Ready}};
 
     HeapScheduler heap(SchedKeyType::RemainingTime);
     SortedListScheduler list(SchedKeyType::RemainingTime);
@@ -188,7 +182,8 @@ TEST_CASE("Scheduler_RemovePid_AllImplementations") {
     CHECK_EQ(list.size(), 3);
     CHECK_EQ(avl.size(), 3);
 
-    // Remaining must be extracted in identical order: PID 20 (rem=2), PID 10 (rem=5), PID 30 (rem=8)
+    // Remaining must be extracted in identical order: PID 20 (rem=2), PID 10 (rem=5), PID 30
+    // (rem=8)
     Process* h1 = heap.pick_next();
     Process* l1 = list.pick_next();
     Process* a1 = avl.pick_next();
@@ -301,12 +296,10 @@ TEST_CASE("Scheduler_AvlStress_10000_RandomInsertsAndDeletes") {
 }
 
 TEST_CASE("Scheduler_RoundRobin_Baseline") {
-    std::vector<Process> procs = {
-        {1, 0, 5, 5, 1, -1, -1, ProcState::New},
-        {2, 0, 3, 3, 1, -1, -1, ProcState::New}
-    };
+    std::vector<Process> procs = {{1, 0, 5, 5, 1, -1, -1, ProcState::New},
+                                  {2, 0, 3, 3, 1, -1, -1, ProcState::New}};
 
-    RoundRobinScheduler rr(2); // Quantum = 2
+    RoundRobinScheduler rr(2);  // Quantum = 2
     auto m = run_scheduler_simulation(rr, procs, SimulationMode::RoundRobin, 2);
 
     // P1 runs t=0..2 (rem=3)

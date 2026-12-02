@@ -1,16 +1,17 @@
 #pragma once
 
-#include "scheduler/ischeduler.hpp"
 #include <cstddef>
 #include <string>
 #include <vector>
+
+#include "scheduler/ischeduler.hpp"
 
 /**
  * RoundRobinScheduler implements IScheduler as a FIFO queue of ready processes
  * with a configurable time quantum. Serves as a baseline scheduler.
  */
 class RoundRobinScheduler : public IScheduler {
-public:
+   public:
     explicit RoundRobinScheduler(int quantum = 2);
     ~RoundRobinScheduler() override;
 
@@ -29,7 +30,7 @@ public:
     int quantum() const { return quantum_; }
     void set_quantum(int q) { quantum_ = q; }
 
-private:
+   private:
     struct Node {
         Process* p{nullptr};
         Node* prev{nullptr};

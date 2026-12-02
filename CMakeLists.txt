@@ -85,6 +85,7 @@ add_library(os_paging STATIC
     src/paging/page_replacer.cpp
     src/paging/fifo_replacer.cpp
     src/paging/lru_replacer.cpp
+    src/paging/mru_replacer.cpp
     src/paging/clock_replacer.cpp
     src/paging/optimal_replacer.cpp
     src/paging/paging_simulation.cpp

@@ -76,29 +76,29 @@ CMakeFiles/os_common.dir/src/common/common.cpp.o: CMakeFiles/os_common.dir/flags
 CMakeFiles/os_common.dir/src/common/common.cpp.o: /Users/zoya/DS-CP/src/common/common.cpp
 CMakeFiles/os_common.dir/src/common/common.cpp.o: CMakeFiles/os_common.dir/compiler_depend.ts
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/zoya/DS-CP/build_ubsan/CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "Building CXX object CMakeFiles/os_common.dir/src/common/common.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/os_common.dir/src/common/common.cpp.o -MF CMakeFiles/os_common.dir/src/common/common.cpp.o.d -o CMakeFiles/os_common.dir/src/common/common.cpp.o -c /Users/zoya/DS-CP/src/common/common.cpp
+	/opt/homebrew/opt/llvm/bin/clang++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/os_common.dir/src/common/common.cpp.o -MF CMakeFiles/os_common.dir/src/common/common.cpp.o.d -o CMakeFiles/os_common.dir/src/common/common.cpp.o -c /Users/zoya/DS-CP/src/common/common.cpp
 
 CMakeFiles/os_common.dir/src/common/common.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/os_common.dir/src/common/common.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/zoya/DS-CP/src/common/common.cpp > CMakeFiles/os_common.dir/src/common/common.cpp.i
+	/opt/homebrew/opt/llvm/bin/clang++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/zoya/DS-CP/src/common/common.cpp > CMakeFiles/os_common.dir/src/common/common.cpp.i
 
 CMakeFiles/os_common.dir/src/common/common.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/os_common.dir/src/common/common.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/zoya/DS-CP/src/common/common.cpp -o CMakeFiles/os_common.dir/src/common/common.cpp.s
+	/opt/homebrew/opt/llvm/bin/clang++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/zoya/DS-CP/src/common/common.cpp -o CMakeFiles/os_common.dir/src/common/common.cpp.s
 
 CMakeFiles/os_common.dir/src/common/json.cpp.o: CMakeFiles/os_common.dir/flags.make
 CMakeFiles/os_common.dir/src/common/json.cpp.o: /Users/zoya/DS-CP/src/common/json.cpp
 CMakeFiles/os_common.dir/src/common/json.cpp.o: CMakeFiles/os_common.dir/compiler_depend.ts
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/zoya/DS-CP/build_ubsan/CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Building CXX object CMakeFiles/os_common.dir/src/common/json.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/os_common.dir/src/common/json.cpp.o -MF CMakeFiles/os_common.dir/src/common/json.cpp.o.d -o CMakeFiles/os_common.dir/src/common/json.cpp.o -c /Users/zoya/DS-CP/src/common/json.cpp
+	/opt/homebrew/opt/llvm/bin/clang++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/os_common.dir/src/common/json.cpp.o -MF CMakeFiles/os_common.dir/src/common/json.cpp.o.d -o CMakeFiles/os_common.dir/src/common/json.cpp.o -c /Users/zoya/DS-CP/src/common/json.cpp
 
 CMakeFiles/os_common.dir/src/common/json.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/os_common.dir/src/common/json.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/zoya/DS-CP/src/common/json.cpp > CMakeFiles/os_common.dir/src/common/json.cpp.i
+	/opt/homebrew/opt/llvm/bin/clang++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/zoya/DS-CP/src/common/json.cpp > CMakeFiles/os_common.dir/src/common/json.cpp.i
 
 CMakeFiles/os_common.dir/src/common/json.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/os_common.dir/src/common/json.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/zoya/DS-CP/src/common/json.cpp -o CMakeFiles/os_common.dir/src/common/json.cpp.s
+	/opt/homebrew/opt/llvm/bin/clang++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/zoya/DS-CP/src/common/json.cpp -o CMakeFiles/os_common.dir/src/common/json.cpp.s
 
 # Object files for target os_common
 os_common_OBJECTS = \

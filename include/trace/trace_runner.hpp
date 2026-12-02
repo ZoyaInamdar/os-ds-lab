@@ -1,10 +1,11 @@
 #pragma once
 
-#include "common/json.hpp"
 #include <cstddef>
 #include <cstdint>
 #include <string>
 #include <vector>
+
+#include "common/json.hpp"
 
 namespace trace {
 
@@ -36,6 +37,7 @@ void export_trace_to_file(const TraceConfig& config, const std::string& out_path
  *
  * Returns list of created file paths.
  */
-std::vector<std::string> generate_all_demo_traces(const std::string& out_dir, size_t max_steps = 200);
+std::vector<std::string> generate_all_demo_traces(const std::string& out_dir,
+                                                  size_t max_steps = 200);
 
-} // namespace trace
+}  // namespace trace

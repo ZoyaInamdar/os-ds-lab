@@ -1,16 +1,16 @@
 #include "deadlock/bankers_algorithm.hpp"
-#include "common/opcount.hpp"
+
 #include <algorithm>
-#include <stdexcept>
 #include <cstddef>
+#include <stdexcept>
 #include <vector>
 
-BankersAlgorithm::BankersAlgorithm(
-    const std::vector<Pid>& pids,
-    const std::vector<int>& available,
-    const std::vector<std::vector<int>>& max_matrix,
-    const std::vector<std::vector<int>>& alloc_matrix
-) : pids_(pids), available_(available), max_(max_matrix), allocation_(alloc_matrix) {
+#include "common/opcount.hpp"
+
+BankersAlgorithm::BankersAlgorithm(const std::vector<Pid>& pids, const std::vector<int>& available,
+                                   const std::vector<std::vector<int>>& max_matrix,
+                                   const std::vector<std::vector<int>>& alloc_matrix)
+    : pids_(pids), available_(available), max_(max_matrix), allocation_(alloc_matrix) {
     size_t n = pids_.size();
     size_t m = available_.size();
 
@@ -21,7 +21,8 @@ BankersAlgorithm::BankersAlgorithm(
     need_.assign(n, std::vector<int>(m, 0));
     for (size_t i = 0; i < n; ++i) {
         if (max_[i].size() != m || allocation_[i].size() != m) {
-            throw std::invalid_argument("Matrix column count does not match number of resource types");
+            throw std::invalid_argument(
+                "Matrix column count does not match number of resource types");
         }
         for (size_t j = 0; j < m; ++j) {
             if (max_[i][j] < allocation_[i][j]) {
@@ -72,7 +73,7 @@ bool BankersAlgorithm::is_safe(std::vector<Pid>* safe_sequence) const {
         }
 
         if (!found) {
-            return false; // Deadlock potential detected: no process can finish
+            return false;  // Deadlock potential detected: no process can finish
         }
     }
 
@@ -97,14 +98,14 @@ bool BankersAlgorithm::request(Pid pid, const std::vector<int>& req) {
     // Check 1: req <= need
     for (size_t j = 0; j < m; ++j) {
         if (req[j] > need_[i][j]) {
-            return false; // Error: process exceeded its maximum claim
+            return false;  // Error: process exceeded its maximum claim
         }
     }
 
     // Check 2: req <= available
     for (size_t j = 0; j < m; ++j) {
         if (req[j] > available_[j]) {
-            return false; // Must wait: resources currently unavailable
+            return false;  // Must wait: resources currently unavailable
         }
     }
 
@@ -117,7 +118,7 @@ bool BankersAlgorithm::request(Pid pid, const std::vector<int>& req) {
 
     // Check if speculative state is safe
     if (is_safe()) {
-        return true; // Granted
+        return true;  // Granted
     }
 
     // Unsafe: rollback state

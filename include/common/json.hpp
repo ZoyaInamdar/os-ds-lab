@@ -12,18 +12,10 @@
 
 namespace os_json {
 
-enum class JsonType {
-    Null,
-    Bool,
-    Int,
-    Double,
-    String,
-    Array,
-    Object
-};
+enum class JsonType { Null, Bool, Int, Double, String, Array, Object };
 
 class JsonValue {
-public:
+   public:
     JsonValue() : type_(JsonType::Null) {}
     JsonValue(std::nullptr_t) : type_(JsonType::Null) {}
     JsonValue(bool b) : type_(JsonType::Bool), bool_val_(b) {}
@@ -32,7 +24,8 @@ public:
     JsonValue(long long ll) : type_(JsonType::Int), int_val_(ll) {}
     JsonValue(unsigned int u) : type_(JsonType::Int), int_val_(static_cast<long long>(u)) {}
     JsonValue(unsigned long ul) : type_(JsonType::Int), int_val_(static_cast<long long>(ul)) {}
-    JsonValue(unsigned long long ull) : type_(JsonType::Int), int_val_(static_cast<long long>(ull)) {}
+    JsonValue(unsigned long long ull)
+        : type_(JsonType::Int), int_val_(static_cast<long long>(ull)) {}
     JsonValue(double d) : type_(JsonType::Double), double_val_(d) {}
     JsonValue(const char* s) : type_(JsonType::String), string_val_(s ? s : "") {}
     JsonValue(std::string s) : type_(JsonType::String), string_val_(std::move(s)) {}
@@ -135,7 +128,7 @@ public:
     std::string dump(int indent = 2) const;
     static JsonValue parse(const std::string& str);
 
-private:
+   private:
     void dump_internal(std::ostringstream& oss, int current_indent, int indent_step) const;
 
     JsonType type_{JsonType::Null};
@@ -147,4 +140,4 @@ private:
     std::vector<std::pair<std::string, JsonValue>> object_val_;
 };
 
-} // namespace os_json
+}  // namespace os_json

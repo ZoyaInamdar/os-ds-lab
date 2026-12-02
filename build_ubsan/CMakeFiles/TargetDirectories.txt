@@ -5,6 +5,8 @@
 /Users/zoya/DS-CP/build_ubsan/CMakeFiles/os_deadlock.dir
 /Users/zoya/DS-CP/build_ubsan/CMakeFiles/os_integration.dir
 /Users/zoya/DS-CP/build_ubsan/CMakeFiles/os_trace.dir
+/Users/zoya/DS-CP/build_ubsan/CMakeFiles/os_adversary.dir
+/Users/zoya/DS-CP/build_ubsan/CMakeFiles/os_analysis.dir
 /Users/zoya/DS-CP/build_ubsan/CMakeFiles/os_tests.dir
 /Users/zoya/DS-CP/build_ubsan/CMakeFiles/os_bench.dir
 /Users/zoya/DS-CP/build_ubsan/CMakeFiles/os_cli.dir

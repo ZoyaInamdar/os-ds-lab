@@ -1,17 +1,17 @@
 #include "scheduler/avl_scheduler.hpp"
-#include "common/opcount.hpp"
+
 #include <algorithm>
 #include <cmath>
-#include <sstream>
 #include <cstddef>
+#include <sstream>
 #include <string>
 #include <vector>
 
+#include "common/opcount.hpp"
+
 AvlScheduler::AvlScheduler(SchedKeyType key_type) : key_type_(key_type) {}
 
-AvlScheduler::~AvlScheduler() {
-    destroy_tree(root_);
-}
+AvlScheduler::~AvlScheduler() { destroy_tree(root_); }
 
 void AvlScheduler::destroy_tree(AvlNode* node) {
     if (node) {
@@ -21,13 +21,9 @@ void AvlScheduler::destroy_tree(AvlNode* node) {
     }
 }
 
-int AvlScheduler::height(AvlNode* n) {
-    return n ? n->height : 0;
-}
+int AvlScheduler::height(AvlNode* n) { return n ? n->height : 0; }
 
-int AvlScheduler::balance_factor(AvlNode* n) {
-    return n ? height(n->left) - height(n->right) : 0;
-}
+int AvlScheduler::balance_factor(AvlNode* n) { return n ? height(n->left) - height(n->right) : 0; }
 
 void AvlScheduler::update_height(AvlNode* n) {
     if (n) {
@@ -74,17 +70,17 @@ AvlScheduler::AvlNode* AvlScheduler::rebalance(AvlNode* node) {
     // Left heavy
     if (bf > 1) {
         if (balance_factor(node->left) < 0) {
-            node->left = rotate_left(node->left); // Left-Right case
+            node->left = rotate_left(node->left);  // Left-Right case
         }
-        return rotate_right(node); // Left-Left case
+        return rotate_right(node);  // Left-Left case
     }
 
     // Right heavy
     if (bf < -1) {
         if (balance_factor(node->right) > 0) {
-            node->right = rotate_right(node->right); // Right-Left case
+            node->right = rotate_right(node->right);  // Right-Left case
         }
-        return rotate_left(node); // Right-Right case
+        return rotate_left(node);  // Right-Right case
     }
 
     return node;
@@ -210,17 +206,11 @@ bool AvlScheduler::remove(Pid pid) {
     return removed;
 }
 
-bool AvlScheduler::empty() const {
-    return size_ == 0;
-}
+bool AvlScheduler::empty() const { return size_ == 0; }
 
-size_t AvlScheduler::size() const {
-    return size_;
-}
+size_t AvlScheduler::size() const { return size_; }
 
-std::string AvlScheduler::name() const {
-    return "AvlScheduler";
-}
+std::string AvlScheduler::name() const { return "AvlScheduler"; }
 
 void AvlScheduler::collect_inorder(AvlNode* node, std::vector<Pid>& pids) const {
     if (!node) return;
@@ -236,9 +226,7 @@ std::vector<Pid> AvlScheduler::get_ready_pids() const {
     return pids;
 }
 
-int AvlScheduler::tree_height() const {
-    return height(root_);
-}
+int AvlScheduler::tree_height() const { return height(root_); }
 
 bool AvlScheduler::check_node(AvlNode* node, std::string* error_msg) const {
     if (!node) return true;

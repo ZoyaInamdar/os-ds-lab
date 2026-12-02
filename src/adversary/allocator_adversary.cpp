@@ -1,28 +1,27 @@
 #include "adversary/allocator_adversary.hpp"
 
-#include "allocator/free_list_allocator.hpp"
-#include "allocator/buddy_allocator.hpp"
-#include "allocator/bitmap_allocator.hpp"
-#include "common/rng.hpp"
-
 #include <algorithm>
+#include <cstddef>
+#include <cstdint>
 #include <fstream>
 #include <memory>
 #include <sstream>
 #include <stdexcept>
 #include <string>
-#include <vector>
-#include <cstddef>
-#include <cstdint>
 #include <utility>
+#include <vector>
+
+#include "allocator/bitmap_allocator.hpp"
+#include "allocator/buddy_allocator.hpp"
+#include "allocator/free_list_allocator.hpp"
+#include "common/rng.hpp"
 
 namespace adversary {
 
 static std::unique_ptr<IAllocator> make_allocator(const std::string& name, size_t total_ram) {
     std::string lower = name;
-    std::transform(lower.begin(), lower.end(), lower.begin(), [](unsigned char c) {
-        return static_cast<char>(std::tolower(c));
-    });
+    std::transform(lower.begin(), lower.end(), lower.begin(),
+                   [](unsigned char c) { return static_cast<char>(std::tolower(c)); });
 
     if (lower == "freelist_bestfit" || lower == "bestfit") {
         return std::make_unique<FreeListAllocator>(total_ram, FreeListStrategy::BestFit);
@@ -70,15 +69,18 @@ std::string AllocatorAdversaryResult::format_input() const {
     size_t alloc_count = 0;
     size_t free_count = 0;
     for (const auto& op : best_ops) {
-        if (op.is_alloc) alloc_count++;
-        else free_count++;
+        if (op.is_alloc)
+            alloc_count++;
+        else
+            free_count++;
     }
     oss << alloc_count << " allocs, " << free_count << " frees)";
     return oss.str();
 }
 
 os_json::JsonValue AllocatorAdversaryResult::to_trace_json(const std::string& which) const {
-    std::string impl_name = (which == "b" && !config.impl_b.empty()) ? config.impl_b : config.impl_a;
+    std::string impl_name =
+        (which == "b" && !config.impl_b.empty()) ? config.impl_b : config.impl_a;
     auto allocator = make_allocator(impl_name, config.total_memory);
 
     std::vector<long> active_offsets;
@@ -115,15 +117,18 @@ os_json::JsonValue AllocatorAdversaryResult::to_trace_json(const std::string& wh
 
         if (op_str == "alloc") {
             if (success) {
-                step_obj.set("reason", "Allocated " + std::to_string(requested_size) + " bytes at offset " + std::to_string(offset) + ".");
+                step_obj.set("reason", "Allocated " + std::to_string(requested_size) +
+                                           " bytes at offset " + std::to_string(offset) + ".");
             } else {
-                step_obj.set("reason", "Failed to allocate " + std::to_string(requested_size) + " bytes (insufficient contiguous memory).");
+                step_obj.set("reason", "Failed to allocate " + std::to_string(requested_size) +
+                                           " bytes (insufficient contiguous memory).");
             }
         } else {
             if (success) {
                 step_obj.set("reason", "Freed block at offset " + std::to_string(offset) + ".");
             } else {
-                step_obj.set("reason", "Failed to free block at offset " + std::to_string(offset) + ".");
+                step_obj.set("reason",
+                             "Failed to free block at offset " + std::to_string(offset) + ".");
             }
         }
 
@@ -162,7 +167,8 @@ os_json::JsonValue AllocatorAdversaryResult::to_trace_json(const std::string& wh
     return root;
 }
 
-void AllocatorAdversaryResult::export_trace_to_file(const std::string& filepath, const std::string& which) const {
+void AllocatorAdversaryResult::export_trace_to_file(const std::string& filepath,
+                                                    const std::string& which) const {
     auto json_data = to_trace_json(which);
     std::ofstream ofs(filepath);
     if (!ofs.is_open()) {
@@ -172,9 +178,7 @@ void AllocatorAdversaryResult::export_trace_to_file(const std::string& filepath,
 }
 
 static std::pair<double, std::pair<double, double>> eval_alloc_objective(
-    const AllocatorAdversaryConfig& config,
-    const std::vector<AllocatorOp>& ops
-) {
+    const AllocatorAdversaryConfig& config, const std::vector<AllocatorOp>& ops) {
     auto alloc_a = make_allocator(config.impl_a, config.total_memory);
     auto stats_a = run_alloc_ops(*alloc_a, ops);
 
@@ -291,7 +295,17 @@ AllocatorAdversaryResult find_adversarial_allocator(const AllocatorAdversaryConf
     result.score_b = best_individual_scores.second;
     result.evaluations = total_evals;
 
+    if (!global_best.empty()) {
+        auto alloc_a = make_allocator(config.impl_a, config.total_memory);
+        auto sim_a = run_alloc_ops(*alloc_a, global_best);
+        result.stats_a = sim_a.final_stats;
+
+        auto alloc_b = make_allocator(config.impl_b, config.total_memory);
+        auto sim_b = run_alloc_ops(*alloc_b, global_best);
+        result.stats_b = sim_b.final_stats;
+    }
+
     return result;
 }
 
-} // namespace adversary
+}  // namespace adversary

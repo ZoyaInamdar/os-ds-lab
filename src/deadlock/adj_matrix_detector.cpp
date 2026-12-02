@@ -1,19 +1,17 @@
 #include "deadlock/adj_matrix_detector.hpp"
-#include "common/opcount.hpp"
+
 #include <algorithm>
-#include <map>
 #include <cstddef>
+#include <map>
 #include <string>
 #include <utility>
 #include <vector>
 
-void AdjMatrixDetector::add_process(Pid p) {
-    node_set_.insert({true, p});
-}
+#include "common/opcount.hpp"
 
-void AdjMatrixDetector::add_resource(int r) {
-    node_set_.insert({false, r});
-}
+void AdjMatrixDetector::add_process(Pid p) { node_set_.insert({true, p}); }
+
+void AdjMatrixDetector::add_resource(int r) { node_set_.insert({false, r}); }
 
 void AdjMatrixDetector::add_request_edge(Pid p, int r) {
     node_set_.insert({true, p});
@@ -35,22 +33,17 @@ void AdjMatrixDetector::remove_edge_assignment(int r, Pid p) {
     edge_set_.erase({{false, r}, {true, p}});
 }
 
-bool AdjMatrixDetector::dfs(
-    size_t u,
-    const std::vector<std::vector<bool>>& matrix,
-    const std::vector<NodeKey>& nodes,
-    std::vector<int>& color,
-    std::vector<size_t>& path,
-    std::vector<Pid>& cycle_pids
-) {
+bool AdjMatrixDetector::dfs(size_t u, const std::vector<std::vector<bool>>& matrix,
+                            const std::vector<NodeKey>& nodes, std::vector<int>& color,
+                            std::vector<size_t>& path, std::vector<Pid>& cycle_pids) {
     OS_COUNT_PTR(1);
-    color[u] = 1; // Gray
+    color[u] = 1;  // Gray
     OS_COUNT_PTR(1);
     path.push_back(u);
 
     size_t n = nodes.size();
     for (size_t v = 0; v < n; ++v) {
-        OS_COUNT_PTR(1); // Matrix cell access
+        OS_COUNT_PTR(1);  // Matrix cell access
         OS_COUNT_CMP(1);
         if (matrix[u][v]) {
             OS_COUNT_PTR(1);
@@ -75,7 +68,7 @@ bool AdjMatrixDetector::dfs(
 
     path.pop_back();
     OS_COUNT_PTR(1);
-    color[u] = 2; // Black
+    color[u] = 2;  // Black
     return false;
 }
 
@@ -100,7 +93,7 @@ std::vector<Pid> AdjMatrixDetector::detect() {
         }
     }
 
-    std::vector<int> color(n, 0); // 0 = White, 1 = Gray, 2 = Black
+    std::vector<int> color(n, 0);  // 0 = White, 1 = Gray, 2 = Black
     std::vector<size_t> path;
     std::vector<Pid> cycle_pids;
 
@@ -115,9 +108,7 @@ std::vector<Pid> AdjMatrixDetector::detect() {
     return {};
 }
 
-std::string AdjMatrixDetector::name() const {
-    return "AdjMatrixDetector";
-}
+std::string AdjMatrixDetector::name() const { return "AdjMatrixDetector"; }
 
 std::vector<GraphNode> AdjMatrixDetector::get_nodes() const {
     std::vector<GraphNode> nodes;

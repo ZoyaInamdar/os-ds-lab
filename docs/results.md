@@ -55,9 +55,23 @@ This report presents findings from the empirical benchmarks executed by `os_benc
 
 ### Plain-Language Tradeoffs
 - **The Pitfall of $\mathcal{O}(1)$ Pick**: `SortedListScheduler` achieves an ultra-fast $8\text{ ns}$ `pick_next()` by simply unlinking the head sentinel. However, its $\mathcal{O}(N)$ insertion time scales quadratically with workload size, becoming **over $170\times$ slower** than the heap at $N = 10{,}000$.
-- **Heap vs. AVL**:
-  - `HeapScheduler` is faster in raw throughput because contiguous arrays have superior CPU cache locality compared to pointer-heavy tree nodes.
-  - Both structures scale gracefully as $\mathcal{O}(\log N)$, keeping operations under $150\text{ ns}$ regardless of process count.
+- **Heap vs. AVL vs. Sorted List (Measured OpCounts per Operation)**:
+  - **`add(p)`**:
+    - `HeapScheduler`: $2.15\text{ cmps}$, $7.66\text{ ptr visits}$, $1.17\text{ swaps}$ (**WINS**). Contiguous vector cache locality and minimal branch mispredictions give fast $\mathcal{O}(\log N)$ sift-up.
+    - `AvlScheduler`: $8.81\text{ cmps}$, $11.86\text{ ptr visits}$, $0.76\text{ rotations}$. Dynamic BST descent, allocation overhead, and rebalancing rotations.
+    - `SortedListScheduler`: $947.90\text{ cmps}$, $951.90\text{ ptr visits}$, $0.00\text{ swaps}$ (**LOSES**). $\mathcal{O}(N)$ linear scan through the linked list to find insertion point.
+  - **`pick_next()`**:
+    - `SortedListScheduler`: $0.00\text{ cmps}$, $2.00\text{ ptr visits}$, $0.00\text{ swaps}$ (**WINS**). Ultra-fast $\mathcal{O}(1)$ unlinking of the head sentinel.
+    - `AvlScheduler`: $0.00\text{ cmps}$, $10.91\text{ ptr visits}$, $0.67\text{ rotations}$. Walks to the leftmost node in $\mathcal{O}(\log N)$ with zero comparisons (left subtree always smaller), then retraces for rebalancing.
+    - `HeapScheduler`: $16.97\text{ cmps}$, $53.60\text{ ptr visits}$, $8.33\text{ swaps}$ (**LOSES**). Root replacement requires an $\mathcal{O}(\log N)$ `sift_down()` that must compare both left and right children at each level before swapping with the smaller child.
+  - **`remove(pid)`**:
+    - `HeapScheduler`: $2.96\text{ cmps}$, $9.70\text{ ptr visits}$, $0.90\text{ swaps}$ (**WINS**). $\mathcal{O}(1)$ hash map lookup immediately indexes the array position, followed by a single sift-up or sift-down.
+    - `AvlScheduler`: $13.09\text{ cmps}$, $10.60\text{ ptr visits}$, $0.39\text{ rotations}$. Tree descent, successor swap, and rebalancing retrace.
+    - `SortedListScheduler`: $2021.45\text{ cmps}$, $2023.45\text{ ptr visits}$, $0.00\text{ swaps}$ (**LOSES**). $\mathcal{O}(N)$ linear scan to find and unlink the target process.
+  - **Plain Win/Loss Summary**:
+    - `HeapScheduler` **wins** on `add` and `remove` due to array locality and hash-indexed removal, but **loses** on `pick_next` due to two-child sift-down comparisons.
+    - `SortedListScheduler` **wins** on `pick_next` ($\mathcal{O}(1)$ sentinel unlinking), but **loses catastrophically** on `add` and `remove` ($\mathcal{O}(N)$ traversal).
+    - `AvlScheduler` provides balanced $\mathcal{O}(\log N)$ operations with zero comparisons on `pick_next`, but loses to the heap on `add` and `remove` due to pointer-chasing and tree rotations.
 - **Simulation Invariance**: Across all workloads and seeds, `HeapScheduler`, `SortedListScheduler`, and `AvlScheduler` produced **identical** waiting times and turnaround times down to the microsecond, proving that the abstract scheduling behavior is mathematically independent of the underlying ready queue data structure.
 
 ---
@@ -102,3 +116,51 @@ This report presents findings from the empirical benchmarks executed by `os_benc
 - **Latency Scaling**:
   - On sparse graphs, `AdjListDetector` is $3{-}4\times$ faster because DFS only visits existing edges rather than scanning empty matrix rows.
   - On dense graphs ($D = 0.5$), `AdjMatrixDetector` becomes competitive due to continuous cache line prefetching across contiguous memory rows.
+
+---
+
+## 5. Adversarial Workload Finder & Belady Anomaly
+
+### What Was Measured
+- Hill-climbing with random restarts searching for worst-case inputs separating algorithms:
+  - Paging: maximizing fault differential $\text{faults}(A) - \text{faults}(B)$, and searching for Belady's Anomaly where $\text{faults}(\text{FIFO}, F+1) > \text{faults}(\text{FIFO}, F)$.
+  - Allocator: maximizing external fragmentation or allocation failures under constrained memory.
+  - Scheduler: maximizing average waiting time divergence between policies.
+
+### Belady Anomaly Empirical Success Rate
+- In `tests/test_adversary.cpp`, the unit test `Adversary_Paging_BeladyAnomaly_ReachesPositiveGap` uses a pre-found seed (`seed 32ULL`).
+- Across 50 random seeds with $N = 12$, alphabet $K = 5$, frames $F = 3$ vs. $F = 4$, 500 iterations, and 10 restarts, the measured empirical success rate of finding a positive Belady gap is:
+  - **$4\%$ with cyclic starts** ($2/50$ seeds)
+  - **$0\%$ without cyclic starts** ($0/50$ seeds)
+
+---
+
+## 6. Workload Recommender & Honest Evaluation
+
+### Rules Formulated Before Unseen-Parameter Testing
+The initial heuristic rules were designed based on architectural analysis before evaluating unseen parameter spaces:
+1. **Paging**:
+   - Locality-heavy / Working set shift ($\text{reuse\_median} \le 8$ or $\text{working\_set} \le \text{frames}$): Recommend `LRUReplacer` to exploit recency.
+   - Uniform random / high spread: Recommend `ClockReplacer` for low $\mathcal{O}(1)$ bookkeeping overhead with miss ratios matching LRU within $\approx 0.5\%$.
+2. **Scheduler**:
+   - High burst variance ($\sigma^2 > 1.0$) with interactive short jobs: Recommend `HeapScheduler` (preemptive SRTF) to minimize waiting time.
+   - Low burst variance / uniform bursts: Recommend `RoundRobin` to ensure fairness without waiting time penalty.
+   - Small process sets ($N \le 20$): Recommend `SortedListScheduler` for zero heap-allocation overhead.
+3. **Allocator**:
+   - High churn / power-of-two size distribution: Recommend `BuddyAllocator` for $35\text{ ns}$ throughput and buddy coalescing.
+   - Varied sizes / zero internal waste preference: Recommend `FreeList_BestFit` to minimize external fragmentation.
+   - Fast linear allocations: Recommend `FreeList_FirstFit`.
+4. **Deadlock**:
+   - Sparse graphs ($\text{edge\_density} < 0.15$): Recommend `AdjListDetector` ($\mathcal{O}(V + E)$ traversal).
+   - Dense graphs ($\text{edge\_density} \ge 0.15$): Recommend `AdjMatrixDetector` ($\mathcal{O}(1)$ edge queries, contiguous memory scanning).
+
+### Rule Changes After Unseen-Parameter Testing
+- **Paging Sequential Loops Rule Update**:
+  - Evaluation on cyclic sequential loops where loop length $K > \text{frames } F$ demonstrated complete cyclic thrashing for FIFO, LRU, and Clock (100% miss rate, 0 hits).
+  - In Phase 12e, `MruReplacer` was added. On cyclic loops with $K > F$, MRU preserves $F - 1$ pages in cache, yielding a non-zero hit ratio of $\approx (F - 1) / K$ and strictly outperforming all other online policies.
+  - The loop rule was updated: when $\text{scan\_fraction} > 0.35$ and $\text{working\_set\_size} > \text{frames}$, the recommender recommends `MRU` instead of `Clock`.
+
+### Honest Evaluation & Tie Reporting
+- **1% Decision Rule**: A prediction is counted as correct if its quality metric is within 1% of the best option.
+- **Tie Evaluation**: Evaluations where all candidate implementations achieve quality within 1% of the best option are reported as ties.
+- Non-tie accuracy and evaluations per component are reported separately alongside an "Always First Implementation" baseline (FIFO, Heap, FirstFit, AdjList).

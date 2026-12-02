@@ -22,7 +22,7 @@ struct MemoryBlock {
 };
 
 class IAllocator {
-public:
+   public:
     virtual long allocate(size_t size) = 0; /*returns offset into simulated RAM, or -1 on failure*/
     virtual bool free(long offset) = 0;
     virtual AllocStats stats() const = 0;

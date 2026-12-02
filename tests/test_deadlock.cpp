@@ -1,11 +1,11 @@
+#include <cstdint>
+#include <vector>
+
 #include "common/test_util.hpp"
 #include "deadlock/adj_list_detector.hpp"
 #include "deadlock/adj_matrix_detector.hpp"
 #include "deadlock/bankers_algorithm.hpp"
 #include "workloads/deadlock_workloads.hpp"
-
-#include <vector>
-#include <cstdint>
 
 TEST_CASE("Deadlock_HandDrawn_2Process_Cycle") {
     // P1 holds R1, requests R2
@@ -19,10 +19,10 @@ TEST_CASE("Deadlock_HandDrawn_2Process_Cycle") {
         det->add_resource(1);
         det->add_resource(2);
 
-        det->add_assignment_edge(1, 1); // R1 -> P1 (R1 held by P1)
-        det->add_request_edge(1, 2);    // P1 -> R2 (P1 waits for R2)
-        det->add_assignment_edge(2, 2); // R2 -> P2 (R2 held by P2)
-        det->add_request_edge(2, 1);    // P2 -> R1 (P2 waits for R1)
+        det->add_assignment_edge(1, 1);  // R1 -> P1 (R1 held by P1)
+        det->add_request_edge(1, 2);     // P1 -> R2 (P1 waits for R2)
+        det->add_assignment_edge(2, 2);  // R2 -> P2 (R2 held by P2)
+        det->add_request_edge(2, 1);     // P2 -> R1 (P2 waits for R1)
     }
 
     auto cycle_list = list_det.detect();
@@ -113,19 +113,19 @@ TEST_CASE("Deadlock_BankersAlgorithm_TextbookExample") {
     std::vector<int> available = {3, 3, 2};
 
     std::vector<std::vector<int>> max = {
-        {7, 5, 3}, // P0
-        {3, 2, 2}, // P1
-        {9, 0, 2}, // P2
-        {2, 2, 2}, // P3
-        {4, 3, 3}  // P4
+        {7, 5, 3},  // P0
+        {3, 2, 2},  // P1
+        {9, 0, 2},  // P2
+        {2, 2, 2},  // P3
+        {4, 3, 3}   // P4
     };
 
     std::vector<std::vector<int>> alloc = {
-        {0, 1, 0}, // P0
-        {2, 0, 0}, // P1
-        {3, 0, 2}, // P2
-        {2, 1, 1}, // P3
-        {0, 0, 2}  // P4
+        {0, 1, 0},  // P0
+        {2, 0, 0},  // P1
+        {3, 0, 2},  // P2
+        {2, 1, 1},  // P3
+        {0, 0, 2}   // P4
     };
 
     BankersAlgorithm banker(pids, available, max, alloc);
@@ -143,7 +143,8 @@ TEST_CASE("Deadlock_BankersAlgorithm_TextbookExample") {
     // 3. Process 4 requests (3, 3, 0): cannot be granted because available is only (2, 3, 0)
     CHECK(!banker.request(4, {3, 3, 0}));
 
-    // 4. Process 0 requests (0, 5, 0): cannot be granted because its need is only (7, 4, 3) (exceeds max claim)
+    // 4. Process 0 requests (0, 5, 0): cannot be granted because its need is only (7, 4, 3)
+    // (exceeds max claim)
     CHECK(!banker.request(0, {0, 5, 0}));
 }
 
@@ -153,8 +154,8 @@ TEST_CASE("Deadlock_RandomCrossCheck_1000Graphs") {
         AdjListDetector list_det;
         AdjMatrixDetector mat_det;
 
-        int num_p = 4 + (seed % 8); // 4 to 11 processes
-        int num_r = 3 + (seed % 6); // 3 to 8 resources
+        int num_p = 4 + (seed % 8);  // 4 to 11 processes
+        int num_r = 3 + (seed % 6);  // 3 to 8 resources
         double density = 0.05 + (static_cast<double>(seed % 35) / 100.0);
 
         workloads::build_random_graph(list_det, num_p, num_r, density, seed);

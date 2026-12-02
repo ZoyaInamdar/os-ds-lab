@@ -43,8 +43,10 @@ def main():
         plt = None
 
     # Parse long CSV format: component,implementation,workload,seed,trial,param,metric,value
-    # Group by (component, workload, param) -> implementation -> metric -> list of values
+    # Group by (component, workload) -> implementation -> metric -> list of values
     data = defaultdict(lambda: defaultdict(lambda: defaultdict(list)))
+    # Track per-operation costs: (component, implementation, op_name) -> metric -> list of values
+    op_data = defaultdict(lambda: defaultdict(list))
 
     with open(csv_path, 'r', newline='') as f:
         reader = csv.reader(f)
@@ -57,6 +59,13 @@ def main():
                 val = float(val_str)
             except ValueError:
                 continue
+
+            if ",op=" in param:
+                op_name = param.split(",op=")[1]
+                op_data[(comp, impl, op_name)][metric].append(val)
+                if not param.endswith(",op=all"):
+                    continue
+
             data[(comp, wkl)][impl][metric].append(val)
 
     os.makedirs("results", exist_ok=True)
@@ -159,6 +168,17 @@ def main():
             plt.savefig(out_img, dpi=150)
             plt.close(fig)
             generated_plots.append(out_img)
+
+    if op_data:
+        print("\n----------------------------------------------------------")
+        print("Hardware-Independent OpCount Breakdown by Operation:")
+        print(f"{'Component':<12} | {'Implementation':<22} | {'Operation':<12} | {'Cmp/Op':<8} | {'Ptr/Op':<8} | {'Rot/Op':<8}")
+        print("-" * 78)
+        for (comp, impl, op), m in sorted(op_data.items()):
+            c_val = sum(m.get("cmp_per_op", [0.0])) / len(m.get("cmp_per_op", [1.0])) if m.get("cmp_per_op") else 0.0
+            p_val = sum(m.get("ptr_visits_per_op", [0.0])) / len(m.get("ptr_visits_per_op", [1.0])) if m.get("ptr_visits_per_op") else 0.0
+            r_val = sum(m.get("rotations_per_op", [0.0])) / len(m.get("rotations_per_op", [1.0])) if m.get("rotations_per_op") else 0.0
+            print(f"{comp:<12} | {impl:<22} | {op:<12} | {c_val:8.2f} | {p_val:8.2f} | {r_val:8.2f}")
 
     print("\n==========================================================")
     if generated_plots:

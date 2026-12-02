@@ -1,21 +1,22 @@
 #pragma once
 
-#include "common/json.hpp"
 #include <cstddef>
 #include <cstdint>
 #include <string>
 #include <vector>
 
+#include "common/json.hpp"
+
 namespace adversary {
 
 enum class PagingObjective {
-    Difference, // faults(A, F) - faults(B, F)
-    Belady      // faults(A, F+1) - faults(A, F)
+    Difference,  // faults(A, F) - faults(B, F)
+    Belady       // faults(A, F+1) - faults(A, F)
 };
 
 struct PagingAdversaryConfig {
     std::string impl_a{"fifo"};
-    std::string impl_b{"lru"}; // or "belady"
+    std::string impl_b{"lru"};  // or "belady"
     PagingObjective objective{PagingObjective::Difference};
     size_t length{13};        // N: length of reference string
     size_t alphabet_size{5};  // K: alphabet size (pages 1..K)
@@ -23,6 +24,7 @@ struct PagingAdversaryConfig {
     size_t iterations{500};
     size_t restarts{5};
     uint64_t seed{42ULL};
+    bool allow_cyclic_starts{true};
 };
 
 struct PagingAdversaryResult {
@@ -49,4 +51,18 @@ PagingAdversaryResult find_adversarial_paging(const PagingAdversaryConfig& confi
  */
 PagingAdversaryResult find_optimal_paging_brute_force(const PagingAdversaryConfig& config);
 
-} // namespace adversary
+struct BeladyEvaluationResult {
+    size_t num_seeds{50};
+    size_t success_with_cyclic{0};
+    size_t success_without_cyclic{0};
+    double success_rate_with_cyclic{0.0};
+    double success_rate_without_cyclic{0.0};
+};
+
+/**
+ * Runs Belady anomaly search over multiple seeds with fixed budget,
+ * once with and once without cyclic starting permutations.
+ */
+BeladyEvaluationResult evaluate_belady_search(size_t num_seeds = 50, uint64_t base_seed = 1);
+
+}  // namespace adversary

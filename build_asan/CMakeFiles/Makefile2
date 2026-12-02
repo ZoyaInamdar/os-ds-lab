@@ -70,6 +70,8 @@ all: CMakeFiles/os_paging.dir/all
 all: CMakeFiles/os_deadlock.dir/all
 all: CMakeFiles/os_integration.dir/all
 all: CMakeFiles/os_trace.dir/all
+all: CMakeFiles/os_adversary.dir/all
+all: CMakeFiles/os_analysis.dir/all
 all: CMakeFiles/os_tests.dir/all
 all: CMakeFiles/os_bench.dir/all
 all: CMakeFiles/os_cli.dir/all
@@ -83,6 +85,8 @@ codegen: CMakeFiles/os_paging.dir/codegen
 codegen: CMakeFiles/os_deadlock.dir/codegen
 codegen: CMakeFiles/os_integration.dir/codegen
 codegen: CMakeFiles/os_trace.dir/codegen
+codegen: CMakeFiles/os_adversary.dir/codegen
+codegen: CMakeFiles/os_analysis.dir/codegen
 codegen: CMakeFiles/os_tests.dir/codegen
 codegen: CMakeFiles/os_bench.dir/codegen
 codegen: CMakeFiles/os_cli.dir/codegen
@@ -100,6 +104,8 @@ clean: CMakeFiles/os_paging.dir/clean
 clean: CMakeFiles/os_deadlock.dir/clean
 clean: CMakeFiles/os_integration.dir/clean
 clean: CMakeFiles/os_trace.dir/clean
+clean: CMakeFiles/os_adversary.dir/clean
+clean: CMakeFiles/os_analysis.dir/clean
 clean: CMakeFiles/os_tests.dir/clean
 clean: CMakeFiles/os_bench.dir/clean
 clean: CMakeFiles/os_cli.dir/clean
@@ -112,7 +118,7 @@ clean: CMakeFiles/os_cli.dir/clean
 CMakeFiles/os_common.dir/all:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/os_common.dir/build.make CMakeFiles/os_common.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/os_common.dir/build.make CMakeFiles/os_common.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/zoya/DS-CP/build_asan/CMakeFiles --progress-num=11,12,13 "Built target os_common"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/zoya/DS-CP/build_asan/CMakeFiles --progress-num=19,20,21 "Built target os_common"
 .PHONY : CMakeFiles/os_common.dir/all
 
 # Build rule for subdir invocation for target.
@@ -129,7 +135,7 @@ os_common: CMakeFiles/os_common.dir/rule
 # codegen rule for target.
 CMakeFiles/os_common.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/os_common.dir/build.make CMakeFiles/os_common.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/zoya/DS-CP/build_asan/CMakeFiles --progress-num=11,12,13 "Finished codegen for target os_common"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/zoya/DS-CP/build_asan/CMakeFiles --progress-num=19,20,21 "Finished codegen for target os_common"
 .PHONY : CMakeFiles/os_common.dir/codegen
 
 # clean rule for target.
@@ -144,7 +150,7 @@ CMakeFiles/os_common.dir/clean:
 CMakeFiles/os_sched.dir/all: CMakeFiles/os_common.dir/all
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/os_sched.dir/build.make CMakeFiles/os_sched.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/os_sched.dir/build.make CMakeFiles/os_sched.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/zoya/DS-CP/build_asan/CMakeFiles --progress-num=30,31,32,33,34,35,36,37 "Built target os_sched"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/zoya/DS-CP/build_asan/CMakeFiles --progress-num=39,40,41,42,43,44,45,46 "Built target os_sched"
 .PHONY : CMakeFiles/os_sched.dir/all
 
 # Build rule for subdir invocation for target.
@@ -161,7 +167,7 @@ os_sched: CMakeFiles/os_sched.dir/rule
 # codegen rule for target.
 CMakeFiles/os_sched.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/os_sched.dir/build.make CMakeFiles/os_sched.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/zoya/DS-CP/build_asan/CMakeFiles --progress-num=30,31,32,33,34,35,36,37 "Finished codegen for target os_sched"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/zoya/DS-CP/build_asan/CMakeFiles --progress-num=39,40,41,42,43,44,45,46 "Finished codegen for target os_sched"
 .PHONY : CMakeFiles/os_sched.dir/codegen
 
 # clean rule for target.
@@ -176,7 +182,7 @@ CMakeFiles/os_sched.dir/clean:
 CMakeFiles/os_alloc.dir/all: CMakeFiles/os_common.dir/all
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/os_alloc.dir/build.make CMakeFiles/os_alloc.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/os_alloc.dir/build.make CMakeFiles/os_alloc.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/zoya/DS-CP/build_asan/CMakeFiles --progress-num=1,2,3,4,5,6 "Built target os_alloc"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/zoya/DS-CP/build_asan/CMakeFiles --progress-num=5,6,7,8,9,10 "Built target os_alloc"
 .PHONY : CMakeFiles/os_alloc.dir/all
 
 # Build rule for subdir invocation for target.
@@ -193,7 +199,7 @@ os_alloc: CMakeFiles/os_alloc.dir/rule
 # codegen rule for target.
 CMakeFiles/os_alloc.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/os_alloc.dir/build.make CMakeFiles/os_alloc.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/zoya/DS-CP/build_asan/CMakeFiles --progress-num=1,2,3,4,5,6 "Finished codegen for target os_alloc"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/zoya/DS-CP/build_asan/CMakeFiles --progress-num=5,6,7,8,9,10 "Finished codegen for target os_alloc"
 .PHONY : CMakeFiles/os_alloc.dir/codegen
 
 # clean rule for target.
@@ -208,12 +214,12 @@ CMakeFiles/os_alloc.dir/clean:
 CMakeFiles/os_paging.dir/all: CMakeFiles/os_common.dir/all
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/os_paging.dir/build.make CMakeFiles/os_paging.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/os_paging.dir/build.make CMakeFiles/os_paging.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/zoya/DS-CP/build_asan/CMakeFiles --progress-num=22,23,24,25,26,27,28,29 "Built target os_paging"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/zoya/DS-CP/build_asan/CMakeFiles --progress-num=30,31,32,33,34,35,36,37,38 "Built target os_paging"
 .PHONY : CMakeFiles/os_paging.dir/all
 
 # Build rule for subdir invocation for target.
 CMakeFiles/os_paging.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start /Users/zoya/DS-CP/build_asan/CMakeFiles 11
+	$(CMAKE_COMMAND) -E cmake_progress_start /Users/zoya/DS-CP/build_asan/CMakeFiles 12
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/os_paging.dir/all
 	$(CMAKE_COMMAND) -E cmake_progress_start /Users/zoya/DS-CP/build_asan/CMakeFiles 0
 .PHONY : CMakeFiles/os_paging.dir/rule
@@ -225,7 +231,7 @@ os_paging: CMakeFiles/os_paging.dir/rule
 # codegen rule for target.
 CMakeFiles/os_paging.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/os_paging.dir/build.make CMakeFiles/os_paging.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/zoya/DS-CP/build_asan/CMakeFiles --progress-num=22,23,24,25,26,27,28,29 "Finished codegen for target os_paging"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/zoya/DS-CP/build_asan/CMakeFiles --progress-num=30,31,32,33,34,35,36,37,38 "Finished codegen for target os_paging"
 .PHONY : CMakeFiles/os_paging.dir/codegen
 
 # clean rule for target.
@@ -240,7 +246,7 @@ CMakeFiles/os_paging.dir/clean:
 CMakeFiles/os_deadlock.dir/all: CMakeFiles/os_common.dir/all
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/os_deadlock.dir/build.make CMakeFiles/os_deadlock.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/os_deadlock.dir/build.make CMakeFiles/os_deadlock.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/zoya/DS-CP/build_asan/CMakeFiles --progress-num=14,15,16,17,18,19 "Built target os_deadlock"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/zoya/DS-CP/build_asan/CMakeFiles --progress-num=22,23,24,25,26,27 "Built target os_deadlock"
 .PHONY : CMakeFiles/os_deadlock.dir/all
 
 # Build rule for subdir invocation for target.
@@ -257,7 +263,7 @@ os_deadlock: CMakeFiles/os_deadlock.dir/rule
 # codegen rule for target.
 CMakeFiles/os_deadlock.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/os_deadlock.dir/build.make CMakeFiles/os_deadlock.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/zoya/DS-CP/build_asan/CMakeFiles --progress-num=14,15,16,17,18,19 "Finished codegen for target os_deadlock"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/zoya/DS-CP/build_asan/CMakeFiles --progress-num=22,23,24,25,26,27 "Finished codegen for target os_deadlock"
 .PHONY : CMakeFiles/os_deadlock.dir/codegen
 
 # clean rule for target.
@@ -276,12 +282,12 @@ CMakeFiles/os_integration.dir/all: CMakeFiles/os_paging.dir/all
 CMakeFiles/os_integration.dir/all: CMakeFiles/os_deadlock.dir/all
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/os_integration.dir/build.make CMakeFiles/os_integration.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/os_integration.dir/build.make CMakeFiles/os_integration.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/zoya/DS-CP/build_asan/CMakeFiles --progress-num=20,21 "Built target os_integration"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/zoya/DS-CP/build_asan/CMakeFiles --progress-num=28,29 "Built target os_integration"
 .PHONY : CMakeFiles/os_integration.dir/all
 
 # Build rule for subdir invocation for target.
 CMakeFiles/os_integration.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start /Users/zoya/DS-CP/build_asan/CMakeFiles 33
+	$(CMAKE_COMMAND) -E cmake_progress_start /Users/zoya/DS-CP/build_asan/CMakeFiles 34
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/os_integration.dir/all
 	$(CMAKE_COMMAND) -E cmake_progress_start /Users/zoya/DS-CP/build_asan/CMakeFiles 0
 .PHONY : CMakeFiles/os_integration.dir/rule
@@ -293,7 +299,7 @@ os_integration: CMakeFiles/os_integration.dir/rule
 # codegen rule for target.
 CMakeFiles/os_integration.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/os_integration.dir/build.make CMakeFiles/os_integration.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/zoya/DS-CP/build_asan/CMakeFiles --progress-num=20,21 "Finished codegen for target os_integration"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/zoya/DS-CP/build_asan/CMakeFiles --progress-num=28,29 "Finished codegen for target os_integration"
 .PHONY : CMakeFiles/os_integration.dir/codegen
 
 # clean rule for target.
@@ -312,12 +318,12 @@ CMakeFiles/os_trace.dir/all: CMakeFiles/os_paging.dir/all
 CMakeFiles/os_trace.dir/all: CMakeFiles/os_deadlock.dir/all
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/os_trace.dir/build.make CMakeFiles/os_trace.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/os_trace.dir/build.make CMakeFiles/os_trace.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/zoya/DS-CP/build_asan/CMakeFiles --progress-num=47,48 "Built target os_trace"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/zoya/DS-CP/build_asan/CMakeFiles --progress-num=59,60 "Built target os_trace"
 .PHONY : CMakeFiles/os_trace.dir/all
 
 # Build rule for subdir invocation for target.
 CMakeFiles/os_trace.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start /Users/zoya/DS-CP/build_asan/CMakeFiles 33
+	$(CMAKE_COMMAND) -E cmake_progress_start /Users/zoya/DS-CP/build_asan/CMakeFiles 34
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/os_trace.dir/all
 	$(CMAKE_COMMAND) -E cmake_progress_start /Users/zoya/DS-CP/build_asan/CMakeFiles 0
 .PHONY : CMakeFiles/os_trace.dir/rule
@@ -329,13 +335,85 @@ os_trace: CMakeFiles/os_trace.dir/rule
 # codegen rule for target.
 CMakeFiles/os_trace.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/os_trace.dir/build.make CMakeFiles/os_trace.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/zoya/DS-CP/build_asan/CMakeFiles --progress-num=47,48 "Finished codegen for target os_trace"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/zoya/DS-CP/build_asan/CMakeFiles --progress-num=59,60 "Finished codegen for target os_trace"
 .PHONY : CMakeFiles/os_trace.dir/codegen
 
 # clean rule for target.
 CMakeFiles/os_trace.dir/clean:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/os_trace.dir/build.make CMakeFiles/os_trace.dir/clean
 .PHONY : CMakeFiles/os_trace.dir/clean
+
+#=============================================================================
+# Target rules for target CMakeFiles/os_adversary.dir
+
+# All Build rule for target.
+CMakeFiles/os_adversary.dir/all: CMakeFiles/os_common.dir/all
+CMakeFiles/os_adversary.dir/all: CMakeFiles/os_sched.dir/all
+CMakeFiles/os_adversary.dir/all: CMakeFiles/os_alloc.dir/all
+CMakeFiles/os_adversary.dir/all: CMakeFiles/os_paging.dir/all
+CMakeFiles/os_adversary.dir/all: CMakeFiles/os_deadlock.dir/all
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/os_adversary.dir/build.make CMakeFiles/os_adversary.dir/depend
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/os_adversary.dir/build.make CMakeFiles/os_adversary.dir/build
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/zoya/DS-CP/build_asan/CMakeFiles --progress-num=1,2,3,4 "Built target os_adversary"
+.PHONY : CMakeFiles/os_adversary.dir/all
+
+# Build rule for subdir invocation for target.
+CMakeFiles/os_adversary.dir/rule: cmake_check_build_system
+	$(CMAKE_COMMAND) -E cmake_progress_start /Users/zoya/DS-CP/build_asan/CMakeFiles 36
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/os_adversary.dir/all
+	$(CMAKE_COMMAND) -E cmake_progress_start /Users/zoya/DS-CP/build_asan/CMakeFiles 0
+.PHONY : CMakeFiles/os_adversary.dir/rule
+
+# Convenience name for target.
+os_adversary: CMakeFiles/os_adversary.dir/rule
+.PHONY : os_adversary
+
+# codegen rule for target.
+CMakeFiles/os_adversary.dir/codegen:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/os_adversary.dir/build.make CMakeFiles/os_adversary.dir/codegen
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/zoya/DS-CP/build_asan/CMakeFiles --progress-num=1,2,3,4 "Finished codegen for target os_adversary"
+.PHONY : CMakeFiles/os_adversary.dir/codegen
+
+# clean rule for target.
+CMakeFiles/os_adversary.dir/clean:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/os_adversary.dir/build.make CMakeFiles/os_adversary.dir/clean
+.PHONY : CMakeFiles/os_adversary.dir/clean
+
+#=============================================================================
+# Target rules for target CMakeFiles/os_analysis.dir
+
+# All Build rule for target.
+CMakeFiles/os_analysis.dir/all: CMakeFiles/os_common.dir/all
+CMakeFiles/os_analysis.dir/all: CMakeFiles/os_sched.dir/all
+CMakeFiles/os_analysis.dir/all: CMakeFiles/os_alloc.dir/all
+CMakeFiles/os_analysis.dir/all: CMakeFiles/os_paging.dir/all
+CMakeFiles/os_analysis.dir/all: CMakeFiles/os_deadlock.dir/all
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/os_analysis.dir/build.make CMakeFiles/os_analysis.dir/depend
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/os_analysis.dir/build.make CMakeFiles/os_analysis.dir/build
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/zoya/DS-CP/build_asan/CMakeFiles --progress-num=11,12,13,14 "Built target os_analysis"
+.PHONY : CMakeFiles/os_analysis.dir/all
+
+# Build rule for subdir invocation for target.
+CMakeFiles/os_analysis.dir/rule: cmake_check_build_system
+	$(CMAKE_COMMAND) -E cmake_progress_start /Users/zoya/DS-CP/build_asan/CMakeFiles 36
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/os_analysis.dir/all
+	$(CMAKE_COMMAND) -E cmake_progress_start /Users/zoya/DS-CP/build_asan/CMakeFiles 0
+.PHONY : CMakeFiles/os_analysis.dir/rule
+
+# Convenience name for target.
+os_analysis: CMakeFiles/os_analysis.dir/rule
+.PHONY : os_analysis
+
+# codegen rule for target.
+CMakeFiles/os_analysis.dir/codegen:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/os_analysis.dir/build.make CMakeFiles/os_analysis.dir/codegen
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/zoya/DS-CP/build_asan/CMakeFiles --progress-num=11,12,13,14 "Finished codegen for target os_analysis"
+.PHONY : CMakeFiles/os_analysis.dir/codegen
+
+# clean rule for target.
+CMakeFiles/os_analysis.dir/clean:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/os_analysis.dir/build.make CMakeFiles/os_analysis.dir/clean
+.PHONY : CMakeFiles/os_analysis.dir/clean
 
 #=============================================================================
 # Target rules for target CMakeFiles/os_tests.dir
@@ -348,14 +426,16 @@ CMakeFiles/os_tests.dir/all: CMakeFiles/os_paging.dir/all
 CMakeFiles/os_tests.dir/all: CMakeFiles/os_deadlock.dir/all
 CMakeFiles/os_tests.dir/all: CMakeFiles/os_integration.dir/all
 CMakeFiles/os_tests.dir/all: CMakeFiles/os_trace.dir/all
+CMakeFiles/os_tests.dir/all: CMakeFiles/os_adversary.dir/all
+CMakeFiles/os_tests.dir/all: CMakeFiles/os_analysis.dir/all
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/os_tests.dir/build.make CMakeFiles/os_tests.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/os_tests.dir/build.make CMakeFiles/os_tests.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/zoya/DS-CP/build_asan/CMakeFiles --progress-num=38,39,40,41,42,43,44,45,46 "Built target os_tests"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/zoya/DS-CP/build_asan/CMakeFiles --progress-num=47,48,49,50,51,52,53,54,55,56,57,58 "Built target os_tests"
 .PHONY : CMakeFiles/os_tests.dir/all
 
 # Build rule for subdir invocation for target.
 CMakeFiles/os_tests.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start /Users/zoya/DS-CP/build_asan/CMakeFiles 44
+	$(CMAKE_COMMAND) -E cmake_progress_start /Users/zoya/DS-CP/build_asan/CMakeFiles 56
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/os_tests.dir/all
 	$(CMAKE_COMMAND) -E cmake_progress_start /Users/zoya/DS-CP/build_asan/CMakeFiles 0
 .PHONY : CMakeFiles/os_tests.dir/rule
@@ -367,7 +447,7 @@ os_tests: CMakeFiles/os_tests.dir/rule
 # codegen rule for target.
 CMakeFiles/os_tests.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/os_tests.dir/build.make CMakeFiles/os_tests.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/zoya/DS-CP/build_asan/CMakeFiles --progress-num=38,39,40,41,42,43,44,45,46 "Finished codegen for target os_tests"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/zoya/DS-CP/build_asan/CMakeFiles --progress-num=47,48,49,50,51,52,53,54,55,56,57,58 "Finished codegen for target os_tests"
 .PHONY : CMakeFiles/os_tests.dir/codegen
 
 # clean rule for target.
@@ -385,14 +465,15 @@ CMakeFiles/os_bench.dir/all: CMakeFiles/os_alloc.dir/all
 CMakeFiles/os_bench.dir/all: CMakeFiles/os_paging.dir/all
 CMakeFiles/os_bench.dir/all: CMakeFiles/os_deadlock.dir/all
 CMakeFiles/os_bench.dir/all: CMakeFiles/os_integration.dir/all
+CMakeFiles/os_bench.dir/all: CMakeFiles/os_analysis.dir/all
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/os_bench.dir/build.make CMakeFiles/os_bench.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/os_bench.dir/build.make CMakeFiles/os_bench.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/zoya/DS-CP/build_asan/CMakeFiles --progress-num=7,8 "Built target os_bench"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/zoya/DS-CP/build_asan/CMakeFiles --progress-num=15,16 "Built target os_bench"
 .PHONY : CMakeFiles/os_bench.dir/all
 
 # Build rule for subdir invocation for target.
 CMakeFiles/os_bench.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start /Users/zoya/DS-CP/build_asan/CMakeFiles 35
+	$(CMAKE_COMMAND) -E cmake_progress_start /Users/zoya/DS-CP/build_asan/CMakeFiles 40
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/os_bench.dir/all
 	$(CMAKE_COMMAND) -E cmake_progress_start /Users/zoya/DS-CP/build_asan/CMakeFiles 0
 .PHONY : CMakeFiles/os_bench.dir/rule
@@ -404,7 +485,7 @@ os_bench: CMakeFiles/os_bench.dir/rule
 # codegen rule for target.
 CMakeFiles/os_bench.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/os_bench.dir/build.make CMakeFiles/os_bench.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/zoya/DS-CP/build_asan/CMakeFiles --progress-num=7,8 "Finished codegen for target os_bench"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/zoya/DS-CP/build_asan/CMakeFiles --progress-num=15,16 "Finished codegen for target os_bench"
 .PHONY : CMakeFiles/os_bench.dir/codegen
 
 # clean rule for target.
@@ -423,14 +504,16 @@ CMakeFiles/os_cli.dir/all: CMakeFiles/os_paging.dir/all
 CMakeFiles/os_cli.dir/all: CMakeFiles/os_deadlock.dir/all
 CMakeFiles/os_cli.dir/all: CMakeFiles/os_integration.dir/all
 CMakeFiles/os_cli.dir/all: CMakeFiles/os_trace.dir/all
+CMakeFiles/os_cli.dir/all: CMakeFiles/os_adversary.dir/all
+CMakeFiles/os_cli.dir/all: CMakeFiles/os_analysis.dir/all
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/os_cli.dir/build.make CMakeFiles/os_cli.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/os_cli.dir/build.make CMakeFiles/os_cli.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/zoya/DS-CP/build_asan/CMakeFiles --progress-num=9,10 "Built target os_cli"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/zoya/DS-CP/build_asan/CMakeFiles --progress-num=17,18 "Built target os_cli"
 .PHONY : CMakeFiles/os_cli.dir/all
 
 # Build rule for subdir invocation for target.
 CMakeFiles/os_cli.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start /Users/zoya/DS-CP/build_asan/CMakeFiles 37
+	$(CMAKE_COMMAND) -E cmake_progress_start /Users/zoya/DS-CP/build_asan/CMakeFiles 46
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/os_cli.dir/all
 	$(CMAKE_COMMAND) -E cmake_progress_start /Users/zoya/DS-CP/build_asan/CMakeFiles 0
 .PHONY : CMakeFiles/os_cli.dir/rule
@@ -442,7 +525,7 @@ os_cli: CMakeFiles/os_cli.dir/rule
 # codegen rule for target.
 CMakeFiles/os_cli.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/os_cli.dir/build.make CMakeFiles/os_cli.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/zoya/DS-CP/build_asan/CMakeFiles --progress-num=9,10 "Finished codegen for target os_cli"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/zoya/DS-CP/build_asan/CMakeFiles --progress-num=17,18 "Finished codegen for target os_cli"
 .PHONY : CMakeFiles/os_cli.dir/codegen
 
 # clean rule for target.

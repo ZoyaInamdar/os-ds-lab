@@ -76,15 +76,15 @@ CMakeFiles/os_cli.dir/cli/main.cpp.o: CMakeFiles/os_cli.dir/flags.make
 CMakeFiles/os_cli.dir/cli/main.cpp.o: /Users/zoya/DS-CP/cli/main.cpp
 CMakeFiles/os_cli.dir/cli/main.cpp.o: CMakeFiles/os_cli.dir/compiler_depend.ts
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/zoya/DS-CP/build_ubsan/CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "Building CXX object CMakeFiles/os_cli.dir/cli/main.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/os_cli.dir/cli/main.cpp.o -MF CMakeFiles/os_cli.dir/cli/main.cpp.o.d -o CMakeFiles/os_cli.dir/cli/main.cpp.o -c /Users/zoya/DS-CP/cli/main.cpp
+	/opt/homebrew/opt/llvm/bin/clang++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/os_cli.dir/cli/main.cpp.o -MF CMakeFiles/os_cli.dir/cli/main.cpp.o.d -o CMakeFiles/os_cli.dir/cli/main.cpp.o -c /Users/zoya/DS-CP/cli/main.cpp
 
 CMakeFiles/os_cli.dir/cli/main.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/os_cli.dir/cli/main.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/zoya/DS-CP/cli/main.cpp > CMakeFiles/os_cli.dir/cli/main.cpp.i
+	/opt/homebrew/opt/llvm/bin/clang++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/zoya/DS-CP/cli/main.cpp > CMakeFiles/os_cli.dir/cli/main.cpp.i
 
 CMakeFiles/os_cli.dir/cli/main.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/os_cli.dir/cli/main.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/zoya/DS-CP/cli/main.cpp -o CMakeFiles/os_cli.dir/cli/main.cpp.s
+	/opt/homebrew/opt/llvm/bin/clang++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/zoya/DS-CP/cli/main.cpp -o CMakeFiles/os_cli.dir/cli/main.cpp.s
 
 # Object files for target os_cli
 os_cli_OBJECTS = \
@@ -95,6 +95,8 @@ os_cli_EXTERNAL_OBJECTS =
 
 os_cli: CMakeFiles/os_cli.dir/cli/main.cpp.o
 os_cli: CMakeFiles/os_cli.dir/build.make
+os_cli: libos_analysis.a
+os_cli: libos_adversary.a
 os_cli: libos_trace.a
 os_cli: libos_integration.a
 os_cli: libos_sched.a

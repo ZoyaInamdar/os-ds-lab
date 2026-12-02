@@ -1,14 +1,15 @@
+#include <cstddef>
+#include <cstdint>
+#include <vector>
+
 #include "common/test_util.hpp"
+#include "paging/clock_replacer.hpp"
 #include "paging/fifo_replacer.hpp"
 #include "paging/lru_replacer.hpp"
-#include "paging/clock_replacer.hpp"
+#include "paging/mru_replacer.hpp"
 #include "paging/optimal_replacer.hpp"
 #include "paging/paging_simulation.hpp"
 #include "workloads/paging_workloads.hpp"
-
-#include <vector>
-#include <cstddef>
-#include <cstdint>
 
 TEST_CASE("Paging_StandardReferenceString_FaultCounts") {
     // Reference string from classic OS literature:
@@ -100,7 +101,7 @@ TEST_CASE("Paging_EdgeCase_SingleFrame") {
 
 TEST_CASE("Paging_EdgeCase_FramesExceedDistinctPages") {
     // When capacity >= distinct pages, there are only cold-start faults and 0 evictions
-    const std::vector<int> seq = {1, 2, 3, 1, 2, 3, 1, 2, 3}; // 3 distinct pages
+    const std::vector<int> seq = {1, 2, 3, 1, 2, 3, 1, 2, 3};  // 3 distinct pages
     const size_t frames = 5;
 
     FifoReplacer fifo(frames);
@@ -171,4 +172,46 @@ TEST_CASE("Paging_WorkloadGenerators_Determinism") {
     auto ws2 = workloads::generate_working_set_shift(100, 50, 10, 25, seed);
     CHECK_EQ(ws1.size(), 100);
     CHECK_EQ(ws1, ws2);
+}
+
+TEST_CASE("Paging_Mru_EvictionOrderAndLoopHitRate") {
+    // 1. Verify MRU eviction order:
+    // Capacity 3 frames
+    MruReplacer mru(3);
+    CHECK(mru.access(1) == false);  // fault, frames: [1]
+    CHECK(mru.access(2) == false);  // fault, frames: [2, 1]
+    CHECK(mru.access(3) == false);  // fault, frames: [3, 2, 1] - MRU is 3
+
+    // Accessing 4 should evict MRU page 3
+    CHECK(mru.access(4) == false);  // fault
+    CHECK_EQ(mru.last_evicted(), 3);
+    // Now resident: [4, 2, 1] - MRU is 4
+
+    // Access 1: resident hit, promotes 1 to MRU
+    CHECK(mru.access(1) == true);
+    // Now resident: [1, 4, 2] - MRU is 1
+
+    // Access 5: should evict MRU page 1
+    CHECK(mru.access(5) == false);
+    CHECK_EQ(mru.last_evicted(), 1);
+
+    // 2. Loop superior hit rate:
+    // Sequential cyclic loop of period 5 on 4 frames:
+    // 0, 1, 2, 3, 4, 0, 1, 2, 3, 4, ... for 100 accesses
+    auto loop_ref = workloads::generate_sequential_loops(100, 5, 42ULL);
+    FifoReplacer fifo_loop(4);
+    LruReplacer lru_loop(4);
+    MruReplacer mru_loop(4);
+
+    auto sim_fifo = run_paging_simulation(fifo_loop, loop_ref);
+    auto sim_lru = run_paging_simulation(lru_loop, loop_ref);
+    auto sim_mru = run_paging_simulation(mru_loop, loop_ref);
+
+    // FIFO and LRU suffer complete cyclic thrashing (0 hits)
+    CHECK_EQ(sim_fifo.hits, 0UL);
+    CHECK_EQ(sim_lru.hits, 0UL);
+
+    // MRU preserves F-1 resident frames and hits on every loop pass
+    CHECK(sim_mru.hits > 0UL);
+    CHECK(sim_mru.hit_ratio > 0.50);
 }

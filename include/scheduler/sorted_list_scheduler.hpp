@@ -1,10 +1,11 @@
 #pragma once
 
-#include "scheduler/ischeduler.hpp"
-#include "scheduler/sched_common.hpp"
 #include <cstddef>
 #include <string>
 #include <vector>
+
+#include "scheduler/ischeduler.hpp"
+#include "scheduler/sched_common.hpp"
 
 /**
  * SortedListScheduler implements IScheduler using a hand-written doubly linked list
@@ -14,7 +15,7 @@
  * - remove(pid): O(n) search and unlink.
  */
 class SortedListScheduler : public IScheduler {
-public:
+   public:
     explicit SortedListScheduler(SchedKeyType key_type = SchedKeyType::RemainingTime);
     ~SortedListScheduler() override;
 
@@ -30,7 +31,7 @@ public:
     std::string name() const override;
     std::vector<Pid> get_ready_pids() const override;
 
-private:
+   private:
     struct Node {
         Process* p{nullptr};
         Node* prev{nullptr};

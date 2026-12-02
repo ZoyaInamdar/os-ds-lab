@@ -1,27 +1,21 @@
 #pragma once
 
 #include <algorithm>
+#include <cstddef>
 #include <cstdint>
 #include <random>
 #include <type_traits>
 #include <vector>
-#include <cstddef>
 
 class RNG {
-public:
+   public:
     explicit RNG(uint64_t seed_val = 1337ULL) : engine_(seed_val) {}
 
-    void seed(uint64_t seed_val) {
-        engine_.seed(seed_val);
-    }
+    void seed(uint64_t seed_val) { engine_.seed(seed_val); }
 
-    std::mt19937_64& engine() {
-        return engine_;
-    }
+    std::mt19937_64& engine() { return engine_; }
 
-    uint64_t next_u64() {
-        return engine_();
-    }
+    uint64_t next_u64() { return engine_(); }
 
     // Uniform integer in [low, high] inclusive
     template <typename IntType = int>
@@ -70,6 +64,6 @@ public:
         return vec[idx];
     }
 
-private:
+   private:
     std::mt19937_64 engine_;
 };
