@@ -1,0 +1,601 @@
+{
+  "component": "deadlock",
+  "mode": "bankers",
+  "implementation": "BankersAlgorithm",
+  "workload": "bankers_textbook",
+  "seed": 42,
+  "max_steps": 200,
+  "summary": {
+    "deadlock_detected": false,
+    "safe": true,
+    "safe_sequence": [
+      1,
+      3,
+      0,
+      2,
+      4
+    ]
+  },
+  "steps": [
+    {
+      "step": 0,
+      "event": "Initial state safety check",
+      "pids": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "available": [
+        3,
+        3,
+        2
+      ],
+      "allocation": [
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          2,
+          0,
+          0
+        ],
+        [
+          3,
+          0,
+          2
+        ],
+        [
+          2,
+          1,
+          1
+        ],
+        [
+          0,
+          0,
+          2
+        ]
+      ],
+      "max": [
+        [
+          7,
+          5,
+          3
+        ],
+        [
+          3,
+          2,
+          2
+        ],
+        [
+          9,
+          0,
+          2
+        ],
+        [
+          2,
+          2,
+          2
+        ],
+        [
+          4,
+          3,
+          3
+        ]
+      ],
+      "need": [
+        [
+          7,
+          4,
+          3
+        ],
+        [
+          1,
+          2,
+          2
+        ],
+        [
+          6,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          4,
+          3,
+          1
+        ]
+      ],
+      "safe_sequence": [
+        1,
+        3,
+        0,
+        2,
+        4
+      ],
+      "safe": true,
+      "request": {
+        "pid": -1,
+        "vector": [
+          0,
+          0,
+          0
+        ],
+        "granted": true,
+        "action": "check"
+      },
+      "reason": "Initial state: Available=(3,3,2). Safety check finds safe sequence."
+    },
+    {
+      "step": 1,
+      "event": "P1 requests (1, 0, 2)",
+      "pids": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "available": [
+        2,
+        3,
+        0
+      ],
+      "allocation": [
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          3,
+          0,
+          2
+        ],
+        [
+          3,
+          0,
+          2
+        ],
+        [
+          2,
+          1,
+          1
+        ],
+        [
+          0,
+          0,
+          2
+        ]
+      ],
+      "max": [
+        [
+          7,
+          5,
+          3
+        ],
+        [
+          3,
+          2,
+          2
+        ],
+        [
+          9,
+          0,
+          2
+        ],
+        [
+          2,
+          2,
+          2
+        ],
+        [
+          4,
+          3,
+          3
+        ]
+      ],
+      "need": [
+        [
+          7,
+          4,
+          3
+        ],
+        [
+          0,
+          2,
+          0
+        ],
+        [
+          6,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          4,
+          3,
+          1
+        ]
+      ],
+      "safe_sequence": [
+        1,
+        3,
+        0,
+        2,
+        4
+      ],
+      "safe": true,
+      "request": {
+        "pid": 1,
+        "vector": [
+          1,
+          0,
+          2
+        ],
+        "granted": true,
+        "action": "grant"
+      },
+      "reason": "P1 request (1,0,2) fits Available=(3,3,2) and leaves system safe; GRANTED."
+    },
+    {
+      "step": 2,
+      "event": "P4 requests (3, 3, 0)",
+      "pids": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "available": [
+        2,
+        3,
+        0
+      ],
+      "allocation": [
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          3,
+          0,
+          2
+        ],
+        [
+          3,
+          0,
+          2
+        ],
+        [
+          2,
+          1,
+          1
+        ],
+        [
+          0,
+          0,
+          2
+        ]
+      ],
+      "max": [
+        [
+          7,
+          5,
+          3
+        ],
+        [
+          3,
+          2,
+          2
+        ],
+        [
+          9,
+          0,
+          2
+        ],
+        [
+          2,
+          2,
+          2
+        ],
+        [
+          4,
+          3,
+          3
+        ]
+      ],
+      "need": [
+        [
+          7,
+          4,
+          3
+        ],
+        [
+          0,
+          2,
+          0
+        ],
+        [
+          6,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          4,
+          3,
+          1
+        ]
+      ],
+      "safe_sequence": [
+        1,
+        3,
+        0,
+        2,
+        4
+      ],
+      "safe": true,
+      "request": {
+        "pid": 4,
+        "vector": [
+          3,
+          3,
+          0
+        ],
+        "granted": false,
+        "action": "wait"
+      },
+      "reason": "P4 request (3,3,0) exceeds Available=(2,3,0); P4 must WAIT."
+    },
+    {
+      "step": 3,
+      "event": "P0 requests (0, 2, 0) — UNSAFE check",
+      "pids": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "available": [
+        2,
+        3,
+        0
+      ],
+      "allocation": [
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          3,
+          0,
+          2
+        ],
+        [
+          3,
+          0,
+          2
+        ],
+        [
+          2,
+          1,
+          1
+        ],
+        [
+          0,
+          0,
+          2
+        ]
+      ],
+      "max": [
+        [
+          7,
+          5,
+          3
+        ],
+        [
+          3,
+          2,
+          2
+        ],
+        [
+          9,
+          0,
+          2
+        ],
+        [
+          2,
+          2,
+          2
+        ],
+        [
+          4,
+          3,
+          3
+        ]
+      ],
+      "need": [
+        [
+          7,
+          4,
+          3
+        ],
+        [
+          0,
+          2,
+          0
+        ],
+        [
+          6,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          4,
+          3,
+          1
+        ]
+      ],
+      "safe_sequence": [
+        1,
+        3,
+        0,
+        2,
+        4
+      ],
+      "safe": true,
+      "request": {
+        "pid": 0,
+        "vector": [
+          0,
+          2,
+          0
+        ],
+        "granted": false,
+        "action": "rollback"
+      },
+      "reason": "Banker's safety test shows granting (0,2,0) leaves Available=(2,1,0) with NO safe sequence; ROLLED BACK."
+    },
+    {
+      "step": 4,
+      "event": "P1 finishes & releases (3, 0, 2)",
+      "pids": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "available": [
+        5,
+        3,
+        2
+      ],
+      "allocation": [
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          3,
+          0,
+          2
+        ],
+        [
+          2,
+          1,
+          1
+        ],
+        [
+          0,
+          0,
+          2
+        ]
+      ],
+      "max": [
+        [
+          7,
+          5,
+          3
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          9,
+          0,
+          2
+        ],
+        [
+          2,
+          2,
+          2
+        ],
+        [
+          4,
+          3,
+          3
+        ]
+      ],
+      "need": [
+        [
+          7,
+          4,
+          3
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          6,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          4,
+          3,
+          1
+        ]
+      ],
+      "safe_sequence": [
+        1,
+        3,
+        0,
+        2,
+        4
+      ],
+      "safe": true,
+      "request": {
+        "pid": 1,
+        "vector": [
+          0,
+          0,
+          0
+        ],
+        "granted": true,
+        "action": "release"
+      },
+      "reason": "System stayed safe: P1 runs first and releases (3,0,2), bringing Available=(5,3,2)."
+    }
+  ]
+}

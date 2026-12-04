@@ -1,0 +1,318 @@
+{
+  "component": "deadlock",
+  "implementation": "AdjListDetector",
+  "workload": "dag_safe",
+  "seed": 42,
+  "max_steps": 200,
+  "summary": {
+    "deadlock_detected": false,
+    "cycle_length": 0,
+    "cycle_pids": []
+  },
+  "steps": [
+    {
+      "step": 0,
+      "event": "Process P1 acquires Resource R1",
+      "nodes": [
+        {
+          "id": 1,
+          "type": "process"
+        },
+        {
+          "id": 2,
+          "type": "process"
+        },
+        {
+          "id": 3,
+          "type": "process"
+        },
+        {
+          "id": 1,
+          "type": "resource"
+        },
+        {
+          "id": 2,
+          "type": "resource"
+        },
+        {
+          "id": 3,
+          "type": "resource"
+        }
+      ],
+      "edges": [
+        {
+          "from": 1,
+          "to": 1,
+          "kind": "assignment"
+        }
+      ],
+      "cycle": [],
+      "reason": "Process P1 acquires Resource R1; acyclic graph."
+    },
+    {
+      "step": 1,
+      "event": "Process P2 acquires Resource R2",
+      "nodes": [
+        {
+          "id": 1,
+          "type": "process"
+        },
+        {
+          "id": 2,
+          "type": "process"
+        },
+        {
+          "id": 3,
+          "type": "process"
+        },
+        {
+          "id": 1,
+          "type": "resource"
+        },
+        {
+          "id": 2,
+          "type": "resource"
+        },
+        {
+          "id": 3,
+          "type": "resource"
+        }
+      ],
+      "edges": [
+        {
+          "from": 1,
+          "to": 1,
+          "kind": "assignment"
+        },
+        {
+          "from": 2,
+          "to": 2,
+          "kind": "assignment"
+        }
+      ],
+      "cycle": [],
+      "reason": "Process P2 acquires Resource R2; acyclic graph."
+    },
+    {
+      "step": 2,
+      "event": "Process P3 acquires Resource R3",
+      "nodes": [
+        {
+          "id": 1,
+          "type": "process"
+        },
+        {
+          "id": 2,
+          "type": "process"
+        },
+        {
+          "id": 3,
+          "type": "process"
+        },
+        {
+          "id": 1,
+          "type": "resource"
+        },
+        {
+          "id": 2,
+          "type": "resource"
+        },
+        {
+          "id": 3,
+          "type": "resource"
+        }
+      ],
+      "edges": [
+        {
+          "from": 1,
+          "to": 1,
+          "kind": "assignment"
+        },
+        {
+          "from": 2,
+          "to": 2,
+          "kind": "assignment"
+        },
+        {
+          "from": 3,
+          "to": 3,
+          "kind": "assignment"
+        }
+      ],
+      "cycle": [],
+      "reason": "Process P3 acquires Resource R3; acyclic graph."
+    },
+    {
+      "step": 3,
+      "event": "Process P1 requests Resource R2 (held by P2)",
+      "nodes": [
+        {
+          "id": 1,
+          "type": "process"
+        },
+        {
+          "id": 2,
+          "type": "process"
+        },
+        {
+          "id": 3,
+          "type": "process"
+        },
+        {
+          "id": 1,
+          "type": "resource"
+        },
+        {
+          "id": 2,
+          "type": "resource"
+        },
+        {
+          "id": 3,
+          "type": "resource"
+        }
+      ],
+      "edges": [
+        {
+          "from": 1,
+          "to": 2,
+          "kind": "request"
+        },
+        {
+          "from": 1,
+          "to": 1,
+          "kind": "assignment"
+        },
+        {
+          "from": 2,
+          "to": 2,
+          "kind": "assignment"
+        },
+        {
+          "from": 3,
+          "to": 3,
+          "kind": "assignment"
+        }
+      ],
+      "cycle": [],
+      "reason": "Process P1 requests Resource R2 (held by P2); acyclic graph."
+    },
+    {
+      "step": 4,
+      "event": "Process P2 requests Resource R3 (held by P3)",
+      "nodes": [
+        {
+          "id": 1,
+          "type": "process"
+        },
+        {
+          "id": 2,
+          "type": "process"
+        },
+        {
+          "id": 3,
+          "type": "process"
+        },
+        {
+          "id": 1,
+          "type": "resource"
+        },
+        {
+          "id": 2,
+          "type": "resource"
+        },
+        {
+          "id": 3,
+          "type": "resource"
+        }
+      ],
+      "edges": [
+        {
+          "from": 1,
+          "to": 2,
+          "kind": "request"
+        },
+        {
+          "from": 2,
+          "to": 3,
+          "kind": "request"
+        },
+        {
+          "from": 1,
+          "to": 1,
+          "kind": "assignment"
+        },
+        {
+          "from": 2,
+          "to": 2,
+          "kind": "assignment"
+        },
+        {
+          "from": 3,
+          "to": 3,
+          "kind": "assignment"
+        }
+      ],
+      "cycle": [],
+      "reason": "Process P2 requests Resource R3 (held by P3); acyclic graph."
+    },
+    {
+      "step": 5,
+      "event": "Process P3 skips Resource R1 (acyclic hierarchy avoids deadlock)",
+      "nodes": [
+        {
+          "id": 1,
+          "type": "process"
+        },
+        {
+          "id": 2,
+          "type": "process"
+        },
+        {
+          "id": 3,
+          "type": "process"
+        },
+        {
+          "id": 1,
+          "type": "resource"
+        },
+        {
+          "id": 2,
+          "type": "resource"
+        },
+        {
+          "id": 3,
+          "type": "resource"
+        }
+      ],
+      "edges": [
+        {
+          "from": 1,
+          "to": 2,
+          "kind": "request"
+        },
+        {
+          "from": 2,
+          "to": 3,
+          "kind": "request"
+        },
+        {
+          "from": 1,
+          "to": 1,
+          "kind": "assignment"
+        },
+        {
+          "from": 2,
+          "to": 2,
+          "kind": "assignment"
+        },
+        {
+          "from": 3,
+          "to": 3,
+          "kind": "assignment"
+        }
+      ],
+      "cycle": [],
+      "reason": "Process P3 skips Resource R1 (acyclic hierarchy avoids deadlock); acyclic graph."
+    }
+  ]
+}

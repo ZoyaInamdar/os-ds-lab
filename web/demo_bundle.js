@@ -2353,6 +2353,1839 @@ window.DEMO_BUNDLE = {
         }
       ]
     },
+    "deadlock_bankers_safe.json": {
+      "component": "deadlock",
+      "mode": "bankers",
+      "implementation": "BankersAlgorithm",
+      "workload": "bankers_textbook",
+      "seed": 42,
+      "max_steps": 200,
+      "summary": {
+        "deadlock_detected": false,
+        "safe": true,
+        "safe_sequence": [
+          1,
+          3,
+          0,
+          2,
+          4
+        ]
+      },
+      "steps": [
+        {
+          "step": 0,
+          "event": "Initial state safety check",
+          "pids": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "available": [
+            3,
+            3,
+            2
+          ],
+          "allocation": [
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              2,
+              0,
+              0
+            ],
+            [
+              3,
+              0,
+              2
+            ],
+            [
+              2,
+              1,
+              1
+            ],
+            [
+              0,
+              0,
+              2
+            ]
+          ],
+          "max": [
+            [
+              7,
+              5,
+              3
+            ],
+            [
+              3,
+              2,
+              2
+            ],
+            [
+              9,
+              0,
+              2
+            ],
+            [
+              2,
+              2,
+              2
+            ],
+            [
+              4,
+              3,
+              3
+            ]
+          ],
+          "need": [
+            [
+              7,
+              4,
+              3
+            ],
+            [
+              1,
+              2,
+              2
+            ],
+            [
+              6,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              1
+            ],
+            [
+              4,
+              3,
+              1
+            ]
+          ],
+          "safe_sequence": [
+            1,
+            3,
+            0,
+            2,
+            4
+          ],
+          "safe": true,
+          "request": {
+            "pid": -1,
+            "vector": [
+              0,
+              0,
+              0
+            ],
+            "granted": true,
+            "action": "check"
+          },
+          "reason": "Initial state: Available=(3,3,2). Safety check finds safe sequence."
+        },
+        {
+          "step": 1,
+          "event": "P1 requests (1, 0, 2)",
+          "pids": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "available": [
+            2,
+            3,
+            0
+          ],
+          "allocation": [
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              3,
+              0,
+              2
+            ],
+            [
+              3,
+              0,
+              2
+            ],
+            [
+              2,
+              1,
+              1
+            ],
+            [
+              0,
+              0,
+              2
+            ]
+          ],
+          "max": [
+            [
+              7,
+              5,
+              3
+            ],
+            [
+              3,
+              2,
+              2
+            ],
+            [
+              9,
+              0,
+              2
+            ],
+            [
+              2,
+              2,
+              2
+            ],
+            [
+              4,
+              3,
+              3
+            ]
+          ],
+          "need": [
+            [
+              7,
+              4,
+              3
+            ],
+            [
+              0,
+              2,
+              0
+            ],
+            [
+              6,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              1
+            ],
+            [
+              4,
+              3,
+              1
+            ]
+          ],
+          "safe_sequence": [
+            1,
+            3,
+            0,
+            2,
+            4
+          ],
+          "safe": true,
+          "request": {
+            "pid": 1,
+            "vector": [
+              1,
+              0,
+              2
+            ],
+            "granted": true,
+            "action": "grant"
+          },
+          "reason": "P1 request (1,0,2) fits Available=(3,3,2) and leaves system safe; GRANTED."
+        },
+        {
+          "step": 2,
+          "event": "P4 requests (3, 3, 0)",
+          "pids": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "available": [
+            2,
+            3,
+            0
+          ],
+          "allocation": [
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              3,
+              0,
+              2
+            ],
+            [
+              3,
+              0,
+              2
+            ],
+            [
+              2,
+              1,
+              1
+            ],
+            [
+              0,
+              0,
+              2
+            ]
+          ],
+          "max": [
+            [
+              7,
+              5,
+              3
+            ],
+            [
+              3,
+              2,
+              2
+            ],
+            [
+              9,
+              0,
+              2
+            ],
+            [
+              2,
+              2,
+              2
+            ],
+            [
+              4,
+              3,
+              3
+            ]
+          ],
+          "need": [
+            [
+              7,
+              4,
+              3
+            ],
+            [
+              0,
+              2,
+              0
+            ],
+            [
+              6,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              1
+            ],
+            [
+              4,
+              3,
+              1
+            ]
+          ],
+          "safe_sequence": [
+            1,
+            3,
+            0,
+            2,
+            4
+          ],
+          "safe": true,
+          "request": {
+            "pid": 4,
+            "vector": [
+              3,
+              3,
+              0
+            ],
+            "granted": false,
+            "action": "wait"
+          },
+          "reason": "P4 request (3,3,0) exceeds Available=(2,3,0); P4 must WAIT."
+        },
+        {
+          "step": 3,
+          "event": "P0 requests (0, 2, 0) — UNSAFE check",
+          "pids": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "available": [
+            2,
+            3,
+            0
+          ],
+          "allocation": [
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              3,
+              0,
+              2
+            ],
+            [
+              3,
+              0,
+              2
+            ],
+            [
+              2,
+              1,
+              1
+            ],
+            [
+              0,
+              0,
+              2
+            ]
+          ],
+          "max": [
+            [
+              7,
+              5,
+              3
+            ],
+            [
+              3,
+              2,
+              2
+            ],
+            [
+              9,
+              0,
+              2
+            ],
+            [
+              2,
+              2,
+              2
+            ],
+            [
+              4,
+              3,
+              3
+            ]
+          ],
+          "need": [
+            [
+              7,
+              4,
+              3
+            ],
+            [
+              0,
+              2,
+              0
+            ],
+            [
+              6,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              1
+            ],
+            [
+              4,
+              3,
+              1
+            ]
+          ],
+          "safe_sequence": [
+            1,
+            3,
+            0,
+            2,
+            4
+          ],
+          "safe": true,
+          "request": {
+            "pid": 0,
+            "vector": [
+              0,
+              2,
+              0
+            ],
+            "granted": false,
+            "action": "rollback"
+          },
+          "reason": "Banker's safety test shows granting (0,2,0) leaves Available=(2,1,0) with NO safe sequence; ROLLED BACK."
+        },
+        {
+          "step": 4,
+          "event": "P1 finishes & releases (3, 0, 2)",
+          "pids": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "available": [
+            5,
+            3,
+            2
+          ],
+          "allocation": [
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              3,
+              0,
+              2
+            ],
+            [
+              2,
+              1,
+              1
+            ],
+            [
+              0,
+              0,
+              2
+            ]
+          ],
+          "max": [
+            [
+              7,
+              5,
+              3
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              9,
+              0,
+              2
+            ],
+            [
+              2,
+              2,
+              2
+            ],
+            [
+              4,
+              3,
+              3
+            ]
+          ],
+          "need": [
+            [
+              7,
+              4,
+              3
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              6,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              1
+            ],
+            [
+              4,
+              3,
+              1
+            ]
+          ],
+          "safe_sequence": [
+            1,
+            3,
+            0,
+            2,
+            4
+          ],
+          "safe": true,
+          "request": {
+            "pid": 1,
+            "vector": [
+              0,
+              0,
+              0
+            ],
+            "granted": true,
+            "action": "release"
+          },
+          "reason": "System stayed safe: P1 runs first and releases (3,0,2), bringing Available=(5,3,2)."
+        }
+      ]
+    },
+    "deadlock_bankers_unsafe.json": {
+      "component": "deadlock",
+      "mode": "bankers",
+      "implementation": "Greedy_NoAvoidance",
+      "workload": "bankers_textbook",
+      "seed": 42,
+      "max_steps": 200,
+      "summary": {
+        "deadlock_detected": true,
+        "safe": false,
+        "safe_sequence": []
+      },
+      "steps": [
+        {
+          "step": 0,
+          "event": "Initial state safety check",
+          "pids": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "available": [
+            3,
+            3,
+            2
+          ],
+          "allocation": [
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              2,
+              0,
+              0
+            ],
+            [
+              3,
+              0,
+              2
+            ],
+            [
+              2,
+              1,
+              1
+            ],
+            [
+              0,
+              0,
+              2
+            ]
+          ],
+          "max": [
+            [
+              7,
+              5,
+              3
+            ],
+            [
+              3,
+              2,
+              2
+            ],
+            [
+              9,
+              0,
+              2
+            ],
+            [
+              2,
+              2,
+              2
+            ],
+            [
+              4,
+              3,
+              3
+            ]
+          ],
+          "need": [
+            [
+              7,
+              4,
+              3
+            ],
+            [
+              1,
+              2,
+              2
+            ],
+            [
+              6,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              1
+            ],
+            [
+              4,
+              3,
+              1
+            ]
+          ],
+          "safe_sequence": [
+            1,
+            3,
+            0,
+            2,
+            4
+          ],
+          "safe": true,
+          "request": {
+            "pid": -1,
+            "vector": [
+              0,
+              0,
+              0
+            ],
+            "granted": true,
+            "action": "check"
+          },
+          "reason": "Initial state: Available=(3,3,2). Safety check finds safe sequence."
+        },
+        {
+          "step": 1,
+          "event": "P1 requests (1, 0, 2)",
+          "pids": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "available": [
+            2,
+            3,
+            0
+          ],
+          "allocation": [
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              3,
+              0,
+              2
+            ],
+            [
+              3,
+              0,
+              2
+            ],
+            [
+              2,
+              1,
+              1
+            ],
+            [
+              0,
+              0,
+              2
+            ]
+          ],
+          "max": [
+            [
+              7,
+              5,
+              3
+            ],
+            [
+              3,
+              2,
+              2
+            ],
+            [
+              9,
+              0,
+              2
+            ],
+            [
+              2,
+              2,
+              2
+            ],
+            [
+              4,
+              3,
+              3
+            ]
+          ],
+          "need": [
+            [
+              7,
+              4,
+              3
+            ],
+            [
+              0,
+              2,
+              0
+            ],
+            [
+              6,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              1
+            ],
+            [
+              4,
+              3,
+              1
+            ]
+          ],
+          "safe_sequence": [
+            1,
+            3,
+            0,
+            2,
+            4
+          ],
+          "safe": true,
+          "request": {
+            "pid": 1,
+            "vector": [
+              1,
+              0,
+              2
+            ],
+            "granted": true,
+            "action": "grant"
+          },
+          "reason": "P1 request (1,0,2) fits Available=(3,3,2) and leaves system safe; GRANTED."
+        },
+        {
+          "step": 2,
+          "event": "P4 requests (3, 3, 0)",
+          "pids": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "available": [
+            2,
+            3,
+            0
+          ],
+          "allocation": [
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              3,
+              0,
+              2
+            ],
+            [
+              3,
+              0,
+              2
+            ],
+            [
+              2,
+              1,
+              1
+            ],
+            [
+              0,
+              0,
+              2
+            ]
+          ],
+          "max": [
+            [
+              7,
+              5,
+              3
+            ],
+            [
+              3,
+              2,
+              2
+            ],
+            [
+              9,
+              0,
+              2
+            ],
+            [
+              2,
+              2,
+              2
+            ],
+            [
+              4,
+              3,
+              3
+            ]
+          ],
+          "need": [
+            [
+              7,
+              4,
+              3
+            ],
+            [
+              0,
+              2,
+              0
+            ],
+            [
+              6,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              1
+            ],
+            [
+              4,
+              3,
+              1
+            ]
+          ],
+          "safe_sequence": [
+            1,
+            3,
+            0,
+            2,
+            4
+          ],
+          "safe": true,
+          "request": {
+            "pid": 4,
+            "vector": [
+              3,
+              3,
+              0
+            ],
+            "granted": false,
+            "action": "wait"
+          },
+          "reason": "P4 request (3,3,0) exceeds Available=(2,3,0); P4 must WAIT."
+        },
+        {
+          "step": 3,
+          "event": "P0 requests (0, 2, 0) — Greedy grants blindly",
+          "pids": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "available": [
+            2,
+            1,
+            0
+          ],
+          "allocation": [
+            [
+              0,
+              3,
+              0
+            ],
+            [
+              3,
+              0,
+              2
+            ],
+            [
+              3,
+              0,
+              2
+            ],
+            [
+              2,
+              1,
+              1
+            ],
+            [
+              0,
+              0,
+              2
+            ]
+          ],
+          "max": [
+            [
+              7,
+              5,
+              3
+            ],
+            [
+              3,
+              2,
+              2
+            ],
+            [
+              9,
+              0,
+              2
+            ],
+            [
+              2,
+              2,
+              2
+            ],
+            [
+              4,
+              3,
+              3
+            ]
+          ],
+          "need": [
+            [
+              7,
+              2,
+              3
+            ],
+            [
+              0,
+              2,
+              0
+            ],
+            [
+              6,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              1
+            ],
+            [
+              4,
+              3,
+              1
+            ]
+          ],
+          "safe_sequence": [],
+          "safe": false,
+          "request": {
+            "pid": 0,
+            "vector": [
+              0,
+              2,
+              0
+            ],
+            "granted": true,
+            "action": "unsafe_grant"
+          },
+          "reason": "Greedy granted (0,2,0) without safety check -> Available=(2,1,0). NO process can meet its Need -> UNSAFE!"
+        },
+        {
+          "step": 4,
+          "event": "P1 needs (0, 2, 0) — Deadlocked!",
+          "pids": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "available": [
+            2,
+            1,
+            0
+          ],
+          "allocation": [
+            [
+              0,
+              3,
+              0
+            ],
+            [
+              3,
+              0,
+              2
+            ],
+            [
+              3,
+              0,
+              2
+            ],
+            [
+              2,
+              1,
+              1
+            ],
+            [
+              0,
+              0,
+              2
+            ]
+          ],
+          "max": [
+            [
+              7,
+              5,
+              3
+            ],
+            [
+              3,
+              2,
+              2
+            ],
+            [
+              9,
+              0,
+              2
+            ],
+            [
+              2,
+              2,
+              2
+            ],
+            [
+              4,
+              3,
+              3
+            ]
+          ],
+          "need": [
+            [
+              7,
+              2,
+              3
+            ],
+            [
+              0,
+              2,
+              0
+            ],
+            [
+              6,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              1
+            ],
+            [
+              4,
+              3,
+              1
+            ]
+          ],
+          "safe_sequence": [],
+          "safe": false,
+          "request": {
+            "pid": 1,
+            "vector": [
+              0,
+              2,
+              0
+            ],
+            "granted": false,
+            "action": "deadlocked"
+          },
+          "reason": "P1 requires B=2 while Available=(2,1,0); all 5 processes wait forever (deadlock!)."
+        }
+      ]
+    },
+    "deadlock_cycle_3proc.json": {
+      "component": "deadlock",
+      "implementation": "AdjListDetector",
+      "workload": "cycle_3proc",
+      "seed": 42,
+      "max_steps": 200,
+      "summary": {
+        "deadlock_detected": true,
+        "cycle_length": 3,
+        "cycle_pids": [
+          1,
+          2,
+          3
+        ]
+      },
+      "steps": [
+        {
+          "step": 0,
+          "event": "Process P1 acquires Resource R1",
+          "nodes": [
+            {
+              "id": 1,
+              "type": "process"
+            },
+            {
+              "id": 2,
+              "type": "process"
+            },
+            {
+              "id": 3,
+              "type": "process"
+            },
+            {
+              "id": 1,
+              "type": "resource"
+            },
+            {
+              "id": 2,
+              "type": "resource"
+            },
+            {
+              "id": 3,
+              "type": "resource"
+            }
+          ],
+          "edges": [
+            {
+              "from": 1,
+              "to": 1,
+              "kind": "assignment"
+            }
+          ],
+          "cycle": [],
+          "reason": "Process P1 acquires Resource R1; acyclic graph."
+        },
+        {
+          "step": 1,
+          "event": "Process P2 acquires Resource R2",
+          "nodes": [
+            {
+              "id": 1,
+              "type": "process"
+            },
+            {
+              "id": 2,
+              "type": "process"
+            },
+            {
+              "id": 3,
+              "type": "process"
+            },
+            {
+              "id": 1,
+              "type": "resource"
+            },
+            {
+              "id": 2,
+              "type": "resource"
+            },
+            {
+              "id": 3,
+              "type": "resource"
+            }
+          ],
+          "edges": [
+            {
+              "from": 1,
+              "to": 1,
+              "kind": "assignment"
+            },
+            {
+              "from": 2,
+              "to": 2,
+              "kind": "assignment"
+            }
+          ],
+          "cycle": [],
+          "reason": "Process P2 acquires Resource R2; acyclic graph."
+        },
+        {
+          "step": 2,
+          "event": "Process P3 acquires Resource R3",
+          "nodes": [
+            {
+              "id": 1,
+              "type": "process"
+            },
+            {
+              "id": 2,
+              "type": "process"
+            },
+            {
+              "id": 3,
+              "type": "process"
+            },
+            {
+              "id": 1,
+              "type": "resource"
+            },
+            {
+              "id": 2,
+              "type": "resource"
+            },
+            {
+              "id": 3,
+              "type": "resource"
+            }
+          ],
+          "edges": [
+            {
+              "from": 1,
+              "to": 1,
+              "kind": "assignment"
+            },
+            {
+              "from": 2,
+              "to": 2,
+              "kind": "assignment"
+            },
+            {
+              "from": 3,
+              "to": 3,
+              "kind": "assignment"
+            }
+          ],
+          "cycle": [],
+          "reason": "Process P3 acquires Resource R3; acyclic graph."
+        },
+        {
+          "step": 3,
+          "event": "Process P1 requests Resource R2 (held by P2)",
+          "nodes": [
+            {
+              "id": 1,
+              "type": "process"
+            },
+            {
+              "id": 2,
+              "type": "process"
+            },
+            {
+              "id": 3,
+              "type": "process"
+            },
+            {
+              "id": 1,
+              "type": "resource"
+            },
+            {
+              "id": 2,
+              "type": "resource"
+            },
+            {
+              "id": 3,
+              "type": "resource"
+            }
+          ],
+          "edges": [
+            {
+              "from": 1,
+              "to": 2,
+              "kind": "request"
+            },
+            {
+              "from": 1,
+              "to": 1,
+              "kind": "assignment"
+            },
+            {
+              "from": 2,
+              "to": 2,
+              "kind": "assignment"
+            },
+            {
+              "from": 3,
+              "to": 3,
+              "kind": "assignment"
+            }
+          ],
+          "cycle": [],
+          "reason": "Process P1 requests Resource R2 (held by P2); acyclic graph."
+        },
+        {
+          "step": 4,
+          "event": "Process P2 requests Resource R3 (held by P3)",
+          "nodes": [
+            {
+              "id": 1,
+              "type": "process"
+            },
+            {
+              "id": 2,
+              "type": "process"
+            },
+            {
+              "id": 3,
+              "type": "process"
+            },
+            {
+              "id": 1,
+              "type": "resource"
+            },
+            {
+              "id": 2,
+              "type": "resource"
+            },
+            {
+              "id": 3,
+              "type": "resource"
+            }
+          ],
+          "edges": [
+            {
+              "from": 1,
+              "to": 2,
+              "kind": "request"
+            },
+            {
+              "from": 2,
+              "to": 3,
+              "kind": "request"
+            },
+            {
+              "from": 1,
+              "to": 1,
+              "kind": "assignment"
+            },
+            {
+              "from": 2,
+              "to": 2,
+              "kind": "assignment"
+            },
+            {
+              "from": 3,
+              "to": 3,
+              "kind": "assignment"
+            }
+          ],
+          "cycle": [],
+          "reason": "Process P2 requests Resource R3 (held by P3); acyclic graph."
+        },
+        {
+          "step": 5,
+          "event": "Process P3 requests Resource R1 (held by P1)",
+          "nodes": [
+            {
+              "id": 1,
+              "type": "process"
+            },
+            {
+              "id": 2,
+              "type": "process"
+            },
+            {
+              "id": 3,
+              "type": "process"
+            },
+            {
+              "id": 1,
+              "type": "resource"
+            },
+            {
+              "id": 2,
+              "type": "resource"
+            },
+            {
+              "id": 3,
+              "type": "resource"
+            }
+          ],
+          "edges": [
+            {
+              "from": 1,
+              "to": 2,
+              "kind": "request"
+            },
+            {
+              "from": 2,
+              "to": 3,
+              "kind": "request"
+            },
+            {
+              "from": 3,
+              "to": 1,
+              "kind": "request"
+            },
+            {
+              "from": 1,
+              "to": 1,
+              "kind": "assignment"
+            },
+            {
+              "from": 2,
+              "to": 2,
+              "kind": "assignment"
+            },
+            {
+              "from": 3,
+              "to": 3,
+              "kind": "assignment"
+            }
+          ],
+          "cycle": [
+            1,
+            2,
+            3
+          ],
+          "reason": "Process P3 requests Resource R1 (held by P1); 3-process cycle detected!"
+        }
+      ]
+    },
+    "deadlock_dag_safe.json": {
+      "component": "deadlock",
+      "implementation": "AdjListDetector",
+      "workload": "dag_safe",
+      "seed": 42,
+      "max_steps": 200,
+      "summary": {
+        "deadlock_detected": false,
+        "cycle_length": 0,
+        "cycle_pids": []
+      },
+      "steps": [
+        {
+          "step": 0,
+          "event": "Process P1 acquires Resource R1",
+          "nodes": [
+            {
+              "id": 1,
+              "type": "process"
+            },
+            {
+              "id": 2,
+              "type": "process"
+            },
+            {
+              "id": 3,
+              "type": "process"
+            },
+            {
+              "id": 1,
+              "type": "resource"
+            },
+            {
+              "id": 2,
+              "type": "resource"
+            },
+            {
+              "id": 3,
+              "type": "resource"
+            }
+          ],
+          "edges": [
+            {
+              "from": 1,
+              "to": 1,
+              "kind": "assignment"
+            }
+          ],
+          "cycle": [],
+          "reason": "Process P1 acquires Resource R1; acyclic graph."
+        },
+        {
+          "step": 1,
+          "event": "Process P2 acquires Resource R2",
+          "nodes": [
+            {
+              "id": 1,
+              "type": "process"
+            },
+            {
+              "id": 2,
+              "type": "process"
+            },
+            {
+              "id": 3,
+              "type": "process"
+            },
+            {
+              "id": 1,
+              "type": "resource"
+            },
+            {
+              "id": 2,
+              "type": "resource"
+            },
+            {
+              "id": 3,
+              "type": "resource"
+            }
+          ],
+          "edges": [
+            {
+              "from": 1,
+              "to": 1,
+              "kind": "assignment"
+            },
+            {
+              "from": 2,
+              "to": 2,
+              "kind": "assignment"
+            }
+          ],
+          "cycle": [],
+          "reason": "Process P2 acquires Resource R2; acyclic graph."
+        },
+        {
+          "step": 2,
+          "event": "Process P3 acquires Resource R3",
+          "nodes": [
+            {
+              "id": 1,
+              "type": "process"
+            },
+            {
+              "id": 2,
+              "type": "process"
+            },
+            {
+              "id": 3,
+              "type": "process"
+            },
+            {
+              "id": 1,
+              "type": "resource"
+            },
+            {
+              "id": 2,
+              "type": "resource"
+            },
+            {
+              "id": 3,
+              "type": "resource"
+            }
+          ],
+          "edges": [
+            {
+              "from": 1,
+              "to": 1,
+              "kind": "assignment"
+            },
+            {
+              "from": 2,
+              "to": 2,
+              "kind": "assignment"
+            },
+            {
+              "from": 3,
+              "to": 3,
+              "kind": "assignment"
+            }
+          ],
+          "cycle": [],
+          "reason": "Process P3 acquires Resource R3; acyclic graph."
+        },
+        {
+          "step": 3,
+          "event": "Process P1 requests Resource R2 (held by P2)",
+          "nodes": [
+            {
+              "id": 1,
+              "type": "process"
+            },
+            {
+              "id": 2,
+              "type": "process"
+            },
+            {
+              "id": 3,
+              "type": "process"
+            },
+            {
+              "id": 1,
+              "type": "resource"
+            },
+            {
+              "id": 2,
+              "type": "resource"
+            },
+            {
+              "id": 3,
+              "type": "resource"
+            }
+          ],
+          "edges": [
+            {
+              "from": 1,
+              "to": 2,
+              "kind": "request"
+            },
+            {
+              "from": 1,
+              "to": 1,
+              "kind": "assignment"
+            },
+            {
+              "from": 2,
+              "to": 2,
+              "kind": "assignment"
+            },
+            {
+              "from": 3,
+              "to": 3,
+              "kind": "assignment"
+            }
+          ],
+          "cycle": [],
+          "reason": "Process P1 requests Resource R2 (held by P2); acyclic graph."
+        },
+        {
+          "step": 4,
+          "event": "Process P2 requests Resource R3 (held by P3)",
+          "nodes": [
+            {
+              "id": 1,
+              "type": "process"
+            },
+            {
+              "id": 2,
+              "type": "process"
+            },
+            {
+              "id": 3,
+              "type": "process"
+            },
+            {
+              "id": 1,
+              "type": "resource"
+            },
+            {
+              "id": 2,
+              "type": "resource"
+            },
+            {
+              "id": 3,
+              "type": "resource"
+            }
+          ],
+          "edges": [
+            {
+              "from": 1,
+              "to": 2,
+              "kind": "request"
+            },
+            {
+              "from": 2,
+              "to": 3,
+              "kind": "request"
+            },
+            {
+              "from": 1,
+              "to": 1,
+              "kind": "assignment"
+            },
+            {
+              "from": 2,
+              "to": 2,
+              "kind": "assignment"
+            },
+            {
+              "from": 3,
+              "to": 3,
+              "kind": "assignment"
+            }
+          ],
+          "cycle": [],
+          "reason": "Process P2 requests Resource R3 (held by P3); acyclic graph."
+        },
+        {
+          "step": 5,
+          "event": "Process P3 skips Resource R1 (acyclic hierarchy avoids deadlock)",
+          "nodes": [
+            {
+              "id": 1,
+              "type": "process"
+            },
+            {
+              "id": 2,
+              "type": "process"
+            },
+            {
+              "id": 3,
+              "type": "process"
+            },
+            {
+              "id": 1,
+              "type": "resource"
+            },
+            {
+              "id": 2,
+              "type": "resource"
+            },
+            {
+              "id": 3,
+              "type": "resource"
+            }
+          ],
+          "edges": [
+            {
+              "from": 1,
+              "to": 2,
+              "kind": "request"
+            },
+            {
+              "from": 2,
+              "to": 3,
+              "kind": "request"
+            },
+            {
+              "from": 1,
+              "to": 1,
+              "kind": "assignment"
+            },
+            {
+              "from": 2,
+              "to": 2,
+              "kind": "assignment"
+            },
+            {
+              "from": 3,
+              "to": 3,
+              "kind": "assignment"
+            }
+          ],
+          "cycle": [],
+          "reason": "Process P3 skips Resource R1 (acyclic hierarchy avoids deadlock); acyclic graph."
+        }
+      ]
+    },
     "deadlock_dining_philosophers_deadlocked.json": {
       "component": "deadlock",
       "implementation": "AdjListDetector",

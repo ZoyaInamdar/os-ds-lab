@@ -4,38 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Operating system data structure laboratory</title>
-  <!-- Embedded demo bundle (traces, CSVs, base64 fonts) -->
   <script src="demo_bundle.js"></script>
   <style>
-    /* LOCAL FONT FACES */
-    @font-face {
-      font-family: "Atkinson Hyperlegible";
-      src: url("fonts/Atkinson-Hyperlegible-Regular-102a.woff2") format("woff2");
-      font-weight: 400;
-      font-style: normal;
-      font-display: swap;
-    }
-    @font-face {
-      font-family: "Atkinson Hyperlegible";
-      src: url("fonts/Atkinson-Hyperlegible-Bold-102a.woff2") format("woff2");
-      font-weight: 700;
-      font-style: normal;
-      font-display: swap;
-    }
-    @font-face {
-      font-family: "JetBrains Mono";
-      src: url("fonts/JetBrainsMono-Regular.ttf") format("truetype");
-      font-weight: 400;
-      font-style: normal;
-      font-display: swap;
-    }
-    @font-face {
-      font-family: "JetBrains Mono";
-      src: url("fonts/JetBrainsMono-Bold.ttf") format("truetype");
-      font-weight: 700;
-      font-style: normal;
-      font-display: swap;
-    }
+    @font-face { font-family: "Atkinson Hyperlegible"; src: url("fonts/Atkinson-Hyperlegible-Regular-102a.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+    @font-face { font-family: "Atkinson Hyperlegible"; src: url("fonts/Atkinson-Hyperlegible-Bold-102a.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+    @font-face { font-family: "JetBrains Mono"; src: url("fonts/JetBrainsMono-Regular.ttf") format("truetype"); font-weight: 400; font-style: normal; font-display: swap; }
+    @font-face { font-family: "JetBrains Mono"; src: url("fonts/JetBrainsMono-Bold.ttf") format("truetype"); font-weight: 700; font-style: normal; font-display: swap; }
 
     :root {
       --canvas-bg: #EEF0F2;
@@ -45,11 +19,9 @@
       --ink-secondary: #3E4C59;
       --line-border: #CBD2D9;
       --line-focus: #1F2933;
-
       --hit: #1F8A70;
       --fault: #D1495B;
       --evicted: #E0A100;
-
       --p1: #1E40AF;
       --p2: #60A5FA;
       --p3: #6D28D9;
@@ -57,228 +29,80 @@
       --p5: #C084FC;
       --p6: #312E81;
       --idle: #D8DEE4;
-
       --font-body: "Atkinson Hyperlegible", system-ui, -apple-system, sans-serif;
       --font-code: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
-
-    body {
-      background-color: var(--canvas-bg);
-      color: var(--ink-primary);
-      font-family: var(--font-body);
-      font-size: 18px;
-      line-height: 1.45;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      overflow-x: hidden;
-    }
-
+    body { background: var(--canvas-bg); color: var(--ink-primary); font-family: var(--font-body); font-size: 18px; line-height: 1.45; min-height: 100vh; display: flex; flex-direction: column; overflow-x: hidden; }
     *:focus-visible { outline: 2px solid var(--line-focus); outline-offset: 2px; }
 
-    header {
-      background: var(--surface);
-      border-bottom: 1px solid var(--line-border);
-      padding: 0.75rem 1.5rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 1rem;
-      flex-wrap: wrap;
-    }
-
+    header { background: var(--surface); border-bottom: 1px solid var(--line-border); padding: 0.75rem 1.5rem; display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
     .brand-title { font-size: 1.25rem; font-weight: 700; display: flex; align-items: baseline; gap: 0.75rem; flex-wrap: wrap; }
     .brand-sub { font-size: 1rem; font-weight: 400; color: var(--ink-secondary); }
     .header-actions { display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; }
 
-    .btn {
-      background: var(--surface);
-      color: var(--ink-primary);
-      border: 1px solid var(--line-border);
-      padding: 0.45rem 0.9rem;
-      font-family: var(--font-body);
-      font-size: 1rem;
-      font-weight: 600;
-      border-radius: 4px;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      text-decoration: none;
-    }
+    .btn { background: var(--surface); color: var(--ink-primary); border: 1px solid var(--line-border); padding: 0.45rem 0.9rem; font-family: var(--font-body); font-size: 1rem; font-weight: 600; border-radius: 4px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; text-decoration: none; }
     .btn:hover { background: #F8F9FA; border-color: var(--line-focus); }
     .btn-primary { background: var(--ink-primary); color: #FFFFFF; border-color: var(--ink-primary); }
     .btn-primary:hover { background: #323F4B; border-color: #323F4B; }
 
     .app-layout { flex: 1; display: flex; min-height: calc(100vh - 130px); }
-
-    aside.rail {
-      width: 290px;
-      background: var(--rail-bg);
-      border-right: 1px solid var(--line-border);
-      padding: 1.25rem 1rem;
-      display: flex;
-      flex-direction: column;
-      gap: 1.25rem;
-      flex-shrink: 0;
-    }
-
+    aside.rail { width: 290px; background: var(--rail-bg); border-right: 1px solid var(--line-border); padding: 1.25rem 1rem; display: flex; flex-direction: column; gap: 1.25rem; flex-shrink: 0; }
     .rail-group { display: flex; flex-direction: column; gap: 0.45rem; }
     .rail-label { font-size: 0.95rem; font-weight: 700; color: var(--ink-secondary); }
-    .rail-select {
-      width: 100%;
-      background: var(--surface);
-      border: 1px solid var(--line-border);
-      color: var(--ink-primary);
-      padding: 0.45rem 0.65rem;
-      border-radius: 4px;
-      font-family: var(--font-body);
-      font-size: 1rem;
-    }
-
+    .rail-select { width: 100%; background: var(--surface); border: 1px solid var(--line-border); color: var(--ink-primary); padding: 0.45rem 0.65rem; border-radius: 4px; font-family: var(--font-body); font-size: 1rem; }
     .rail-nav { display: flex; flex-direction: column; gap: 0.25rem; }
-    .rail-tab-btn {
-      text-align: left;
-      background: transparent;
-      border: 1px solid transparent;
-      color: var(--ink-primary);
-      padding: 0.5rem 0.75rem;
-      border-radius: 4px;
-      font-family: var(--font-body);
-      font-size: 1.05rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
+    .rail-tab-btn { text-align: left; background: transparent; border: 1px solid transparent; color: var(--ink-primary); padding: 0.5rem 0.75rem; border-radius: 4px; font-family: var(--font-body); font-size: 1.05rem; font-weight: 600; cursor: pointer; }
     .rail-tab-btn:hover { background: #D8DEE4; }
     .rail-tab-btn.active { background: var(--surface); border-color: var(--line-border); }
 
-    main.stage {
-      flex: 1;
-      background: var(--canvas-bg);
-      padding: 1.5rem;
-      display: flex;
-      flex-direction: column;
-      gap: 1.15rem;
-      overflow-y: auto;
-    }
-
-    .timing-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      border-bottom: 1px solid var(--line-border);
-      padding-bottom: 0.65rem;
-      flex-wrap: wrap;
-      gap: 0.75rem;
-    }
+    main.stage { flex: 1; background: var(--canvas-bg); padding: 1.35rem; display: flex; flex-direction: column; gap: 1rem; overflow-y: auto; }
+    .timing-header { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 1px solid var(--line-border); padding-bottom: 0.6rem; flex-wrap: wrap; gap: 0.75rem; }
     .timing-title { font-size: 1.35rem; font-weight: 700; }
-    .timing-status { font-size: 1rem; color: var(--ink-secondary); display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
+    .timing-status { font-size: 0.98rem; color: var(--ink-secondary); display: flex; align-items: center; gap: 0.85rem; flex-wrap: wrap; }
 
-    .status-badge {
-      font-family: var(--font-code);
-      font-weight: 700;
-      padding: 0.15rem 0.5rem;
-      border-radius: 4px;
-      border: 1px solid var(--line-border);
-    }
+    .status-badge { font-family: var(--font-code); font-weight: 700; padding: 0.15rem 0.5rem; border-radius: 4px; border: 1px solid var(--line-border); font-size: 0.92rem; }
     .status-badge.divergence { background: #FEF3C7; border-color: #F59E0B; color: #92400E; }
+    .status-badge.diff-summary { background: #FFFFFF; border-color: #94A3B8; color: var(--ink-primary); }
 
-    .step-axis-container {
-      background: var(--surface);
-      border: 1px solid var(--line-border);
-      border-radius: 4px;
-      padding: 0.75rem 1rem;
-      overflow-x: auto;
-    }
+    .resolve-banner { background: #FEF2F2; border: 1px solid var(--fault); border-left: 4px solid var(--fault); border-radius: 4px; padding: 0.75rem 1rem; display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
+    .resolve-text { font-size: 1rem; font-weight: 600; color: #7F1D1D; }
+    .resolve-actions { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+
+    .step-axis-container { background: var(--surface); border: 1px solid var(--line-border); border-radius: 4px; padding: 0.7rem 1rem; overflow-x: auto; }
     .step-axis-label { font-size: 0.95rem; font-weight: 700; color: var(--ink-secondary); margin-bottom: 0.45rem; }
     .axis-tape { display: flex; gap: 0.35rem; align-items: flex-end; }
-    .axis-node {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 0.25rem;
-      min-width: 42px;
-      padding: 0.35rem 0.25rem;
-      border-radius: 4px;
-      border: 1px solid transparent;
-      cursor: pointer;
-    }
+    .axis-node { display: flex; flex-direction: column; align-items: center; gap: 0.2rem; min-width: 48px; padding: 0.35rem 0.25rem; border-radius: 4px; border: 1px solid transparent; cursor: pointer; }
     .axis-node:hover { background: #F1F5F9; }
     .axis-node.active { border-color: var(--line-focus); background: #E2E8F0; }
     .axis-node.divergence-node { border-bottom: 3px solid #D97706; }
-    .axis-node-num { font-family: var(--font-code); font-size: 0.85rem; color: var(--ink-secondary); }
-    .axis-node-val { font-family: var(--font-code); font-size: 1.1rem; font-weight: 700; }
-    .axis-node-marker { display: inline-flex; align-items: center; justify-content: center; width: 14px; height: 14px; }
+    .axis-node-num { font-family: var(--font-code); font-size: 0.8rem; color: var(--ink-secondary); }
+    .axis-node-val { font-family: var(--font-code); font-size: 1.05rem; font-weight: 700; }
+    .axis-node-pair { display: inline-flex; align-items: center; gap: 4px; font-family: var(--font-code); font-size: 0.72rem; color: var(--ink-secondary); }
 
-    .lanes-stack { display: flex; flex-direction: column; gap: 1rem; }
-    .lane {
-      background: var(--surface);
-      border: 1px solid var(--line-border);
-      border-radius: 4px;
-      padding: 1.1rem 1.25rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.8rem;
+    .lanes-stack { display: flex; flex-direction: column; gap: 0.95rem; }
+    @media (min-width: 960px) {
+      .lanes-stack.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; align-items: start; }
     }
-    .lane-header { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 1px solid #E2E8F0; padding-bottom: 0.45rem; gap: 1rem; flex-wrap: wrap; }
-    .lane-name { font-size: 1.15rem; font-weight: 700; }
-    .lane-metrics { font-family: var(--font-code); font-size: 1rem; color: var(--ink-secondary); }
+    .lane { background: var(--surface); border: 1px solid var(--line-border); border-radius: 4px; padding: 1rem 1.2rem; display: flex; flex-direction: column; gap: 0.75rem; min-width: 0; }
+    .lane-header { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 1px solid #E2E8F0; padding-bottom: 0.45rem; gap: 0.75rem; flex-wrap: wrap; }
+    .lane-name { font-size: 1.1rem; font-weight: 700; }
+    .lane-metrics { font-family: var(--font-code); font-size: 0.94rem; color: var(--ink-secondary); }
 
-    @keyframes changedPulse {
-      0% { transform: scale(1.04); }
-      100% { transform: scale(1); }
-    }
+    @keyframes changedPulse { 0% { transform: scale(1.03); } 100% { transform: scale(1); } }
 
-    .frames-row { display: flex; gap: 0.75rem; flex-wrap: wrap; align-items: center; }
-    .frame-box {
-      border: 1px solid var(--line-border);
-      background: var(--canvas-bg);
-      border-radius: 4px;
-      padding: 0.55rem 0.85rem;
-      min-width: 88px;
-      text-align: center;
-      display: flex;
-      flex-direction: column;
-      gap: 0.2rem;
-    }
+    .frames-row { display: flex; gap: 0.7rem; flex-wrap: wrap; align-items: center; }
+    .frame-box { border: 1px solid var(--line-border); background: var(--canvas-bg); border-radius: 4px; padding: 0.5rem 0.8rem; min-width: 84px; text-align: center; display: flex; flex-direction: column; gap: 0.15rem; }
     .frame-box.occupied { background: var(--surface); border-color: #94A3B8; }
     .frame-box.updated { border-color: var(--evicted); border-width: 2px; animation: changedPulse 180ms ease-out; }
-    .frame-idx { font-size: 0.8rem; color: var(--ink-secondary); font-family: var(--font-code); }
-    .frame-page { font-family: var(--font-code); font-size: 1.3rem; font-weight: 700; }
+    .frame-idx { font-size: 0.78rem; color: var(--ink-secondary); font-family: var(--font-code); }
+    .frame-page { font-family: var(--font-code); font-size: 1.25rem; font-weight: 700; }
 
-    .eviction-indicator {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      padding: 0.4rem 0.75rem;
-      border-radius: 4px;
-      background: #FEF3C7;
-      border: 1px solid var(--evicted);
-      color: #92400E;
-      font-size: 0.95rem;
-      font-weight: 600;
-    }
+    .eviction-indicator { display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.35rem 0.7rem; border-radius: 4px; background: #FEF3C7; border: 1px solid var(--evicted); color: #92400E; font-size: 0.92rem; font-weight: 600; }
 
-    .gantt-chart {
-      display: flex;
-      height: 46px;
-      border: 1px solid var(--line-border);
-      border-radius: 4px;
-      background: var(--canvas-bg);
-      overflow-x: auto;
-    }
-    .gantt-block {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      min-width: 38px;
-      font-family: var(--font-code);
-      font-weight: 700;
-      font-size: 0.95rem;
-      border-right: 1px solid rgba(255, 255, 255, 0.2);
-    }
+    .gantt-chart { display: flex; height: 44px; border: 1px solid var(--line-border); border-radius: 4px; background: var(--canvas-bg); overflow-x: auto; }
+    .gantt-block { display: flex; align-items: center; justify-content: center; min-width: 36px; font-family: var(--font-code); font-weight: 700; font-size: 0.92rem; border-right: 1px solid rgba(255, 255, 255, 0.2); }
     .gantt-block.changed { outline: 2px solid var(--evicted); outline-offset: -2px; animation: changedPulse 180ms ease-out; }
     .gantt-block.idle { background: var(--idle); color: var(--ink-secondary); }
     .gantt-block.p1 { background: var(--p1); color: #FFFFFF; }
@@ -287,63 +111,35 @@
     .gantt-block.p4 { background: var(--p4); color: #FFFFFF; }
     .gantt-block.p5 { background: var(--p5); color: #0F172A; }
     .gantt-block.p6 { background: var(--p6); color: #FFFFFF; }
-    .gantt-block.hatched {
-      background-image: repeating-linear-gradient(45deg, transparent, transparent 4px, rgba(255, 255, 255, 0.35) 4px, rgba(255, 255, 255, 0.35) 8px);
-    }
+    .gantt-block.hatched { background-image: repeating-linear-gradient(45deg, transparent, transparent 4px, rgba(255, 255, 255, 0.35) 4px, rgba(255, 255, 255, 0.35) 8px); }
 
-    .ready-queue-bar { display: flex; align-items: center; gap: 0.5rem; font-size: 0.98rem; color: var(--ink-secondary); flex-wrap: wrap; }
-    .queue-pill { font-family: var(--font-code); font-weight: 700; background: #E2E8F0; padding: 0.2rem 0.5rem; border-radius: 4px; color: var(--ink-primary); }
+    .ready-queue-bar { display: flex; align-items: center; gap: 0.45rem; font-size: 0.95rem; color: var(--ink-secondary); flex-wrap: wrap; }
+    .queue-pill { font-family: var(--font-code); font-weight: 700; background: #E2E8F0; padding: 0.18rem 0.5rem; border-radius: 4px; color: var(--ink-primary); font-size: 0.88rem; }
+    .queue-pill.safe { background: #E6F4EA; color: #134E4A; border: 1px solid var(--hit); }
+    .queue-pill.unsafe { background: #FEE2E2; color: #7F1D1D; border: 1px solid var(--fault); }
 
-    .proc-table { width: 100%; border-collapse: collapse; font-family: var(--font-code); font-size: 0.92rem; }
-    .proc-table th, .proc-table td { border: 1px solid var(--line-border); padding: 0.35rem 0.55rem; text-align: left; }
+    .proc-table { width: 100%; border-collapse: collapse; font-family: var(--font-code); font-size: 0.88rem; }
+    .proc-table th, .proc-table td { border: 1px solid var(--line-border); padding: 0.32rem 0.5rem; text-align: left; }
     .proc-table th { background: var(--canvas-bg); font-family: var(--font-body); font-weight: 700; color: var(--ink-secondary); }
+    .proc-table tr.changed { background: #FEF3C7; animation: changedPulse 180ms ease-out; }
+    .proc-table tr.unsafe-row { background: #FEE2E2; }
 
-    .ram-bar-container {
-      border: 1px solid var(--line-border);
-      border-radius: 4px;
-      background: #CBD2D9;
-      height: 50px;
-      position: relative;
-      overflow: hidden;
-    }
+    .ram-bar-container { border: 1px solid var(--line-border); border-radius: 4px; background: #CBD2D9; height: 48px; position: relative; overflow: hidden; }
     .ram-segment { height: 100%; position: absolute; top: 0; border-right: 1px solid rgba(255, 255, 255, 0.4); }
     .ram-segment.used { background: var(--p1); }
     .ram-segment.free { background: #E2E8F0; }
     .ram-segment.changed { outline: 2px solid var(--evicted); z-index: 2; animation: changedPulse 180ms ease-out; }
-    .ram-metrics-row { display: flex; gap: 1.5rem; font-size: 0.98rem; color: var(--ink-secondary); flex-wrap: wrap; }
+    .ram-metrics-row { display: flex; gap: 1.25rem; font-size: 0.95rem; color: var(--ink-secondary); flex-wrap: wrap; }
     .ram-metric-val { font-family: var(--font-code); font-weight: 700; color: var(--ink-primary); }
 
-    .deadlock-svg-wrap { display: flex; align-items: center; justify-content: center; gap: 1.5rem; flex-wrap: wrap; }
+    .deadlock-svg-wrap { display: flex; align-items: center; justify-content: center; }
     .deadlock-svg { background: #FAFAFA; border: 1px solid var(--line-border); border-radius: 4px; max-width: 100%; height: auto; }
     .dl-edge-changed { animation: changedPulse 180ms ease-out; }
 
-    .step-narrative {
-      background: var(--surface);
-      border: 1px solid var(--line-border);
-      border-left: 4px solid var(--line-focus);
-      border-radius: 4px;
-      padding: 0.85rem 1.25rem;
-    }
-    .narrative-text {
-      font-size: 1.05rem;
-      color: var(--ink-primary);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
+    .step-narrative { background: var(--surface); border: 1px solid var(--line-border); border-left: 4px solid var(--line-focus); border-radius: 4px; padding: 0.8rem 1.2rem; }
+    .narrative-text { font-size: 1rem; color: var(--ink-primary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-    footer.transport {
-      background: var(--rail-bg);
-      border-top: 1px solid var(--line-border);
-      padding: 0.75rem 1.5rem;
-      display: flex;
-      align-items: center;
-      gap: 1.25rem;
-      position: sticky;
-      bottom: 0;
-      z-index: 100;
-      flex-wrap: wrap;
-    }
+    footer.transport { background: var(--rail-bg); border-top: 1px solid var(--line-border); padding: 0.75rem 1.5rem; display: flex; align-items: center; gap: 1.25rem; position: sticky; bottom: 0; z-index: 100; flex-wrap: wrap; }
     .transport-buttons { display: flex; align-items: center; gap: 0.5rem; }
     .scrubber-zone { flex: 1; min-width: 160px; }
     .scrubber-axis-bar { width: 100%; height: 20px; position: relative; }
@@ -404,7 +200,15 @@
         <div class="timing-title" id="stageTitle">Paging subsystem timing diagram</div>
         <div class="timing-status">
           <span id="divergenceCallout" class="status-badge divergence" style="display: none;">First divergence</span>
-          <span id="stageRunningDiff" style="font-weight: 600;"></span>
+          <span id="stageRunningDiff" class="status-badge diff-summary" style="display: none;"></span>
+        </div>
+      </div>
+
+      <div class="resolve-banner" id="deadlockResolveBar" style="display: none;">
+        <div class="resolve-text" id="deadlockResolveText">Deadlock detected. Deal with this deadlock using Banker's Algorithm?</div>
+        <div class="resolve-actions">
+          <button class="btn btn-primary" id="btnUseBanker">Use Banker's Algorithm</button>
+          <button class="btn" id="btnDismissBanker">Keep viewing</button>
         </div>
       </div>
 
@@ -413,7 +217,7 @@
         <div class="axis-tape" id="axisTape"></div>
       </div>
 
-      <div class="lanes-stack">
+      <div class="lanes-stack" id="lanesStack">
         <div class="lane" id="laneA">
           <div class="lane-header">
             <span class="lane-name" id="laneNameA">Implementation A</span>
@@ -528,10 +332,26 @@
       deadlock: [
         {
           id: "dining_philosophers",
-          label: "Dining philosophers (5 processes)",
+          label: "Dining philosophers (5 processes — cycle vs safe)",
           items: [
             { label: "Deadlocked order (AdjList)", path: "traces/deadlock_dining_philosophers_deadlocked.json" },
             { label: "Resource hierarchy safe (AdjList)", path: "traces/deadlock_dining_philosophers_safe.json" }
+          ]
+        },
+        {
+          id: "cycle_vs_dag",
+          label: "3-process wait graph (cycle vs safe DAG)",
+          items: [
+            { label: "3-process cycle (Deadlocked)", path: "traces/deadlock_cycle_3proc.json" },
+            { label: "Acyclic order (No deadlock)", path: "traces/deadlock_dag_safe.json" }
+          ]
+        },
+        {
+          id: "bankers_textbook",
+          label: "Banker's algorithm (5 processes, 3 resources)",
+          items: [
+            { label: "BankersAlgorithm (Safe avoidance)", path: "traces/deadlock_bankers_safe.json" },
+            { label: "Greedy allocation (Unsafe deadlock)", path: "traces/deadlock_bankers_unsafe.json" }
           ]
         }
       ]
@@ -544,23 +364,16 @@
     let currentStep = 0;
     let isPlaying = false;
     let playTimer = null;
+    let bankerBannerDismissed = false;
 
     function initEmbeddedFonts() {
       if (!window.DEMO_BUNDLE || !window.DEMO_BUNDLE.fonts) return;
       const f = window.DEMO_BUNDLE.fonts;
       let css = "";
-      if (f["Atkinson-Hyperlegible-Regular-102a.woff2"]) {
-        css += `@font-face { font-family: "Atkinson Hyperlegible"; src: url("data:font/woff2;base64,${f["Atkinson-Hyperlegible-Regular-102a.woff2"]}") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }\n`;
-      }
-      if (f["Atkinson-Hyperlegible-Bold-102a.woff2"]) {
-        css += `@font-face { font-family: "Atkinson Hyperlegible"; src: url("data:font/woff2;base64,${f["Atkinson-Hyperlegible-Bold-102a.woff2"]}") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }\n`;
-      }
-      if (f["JetBrainsMono-Regular.ttf"]) {
-        css += `@font-face { font-family: "JetBrains Mono"; src: url("data:font/truetype;base64,${f["JetBrainsMono-Regular.ttf"]}") format("truetype"); font-weight: 400; font-style: normal; font-display: swap; }\n`;
-      }
-      if (f["JetBrainsMono-Bold.ttf"]) {
-        css += `@font-face { font-family: "JetBrains Mono"; src: url("data:font/truetype;base64,${f["JetBrainsMono-Bold.ttf"]}") format("truetype"); font-weight: 700; font-style: normal; font-display: swap; }\n`;
-      }
+      if (f["Atkinson-Hyperlegible-Regular-102a.woff2"]) css += `@font-face { font-family: "Atkinson Hyperlegible"; src: url("data:font/woff2;base64,${f["Atkinson-Hyperlegible-Regular-102a.woff2"]}") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }\n`;
+      if (f["Atkinson-Hyperlegible-Bold-102a.woff2"]) css += `@font-face { font-family: "Atkinson Hyperlegible"; src: url("data:font/woff2;base64,${f["Atkinson-Hyperlegible-Bold-102a.woff2"]}") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }\n`;
+      if (f["JetBrainsMono-Regular.ttf"]) css += `@font-face { font-family: "JetBrains Mono"; src: url("data:font/truetype;base64,${f["JetBrainsMono-Regular.ttf"]}") format("truetype"); font-weight: 400; font-style: normal; font-display: swap; }\n`;
+      if (f["JetBrainsMono-Bold.ttf"]) css += `@font-face { font-family: "JetBrains Mono"; src: url("data:font/truetype;base64,${f["JetBrainsMono-Bold.ttf"]}") format("truetype"); font-weight: 700; font-style: normal; font-display: swap; }\n`;
       if (!css) return;
       const styleEl = document.createElement("style");
       styleEl.id = "bundle-fonts-style";
@@ -581,17 +394,15 @@
       if (CUSTOM_TRACES[path]) return CUSTOM_TRACES[path];
       if (!window.DEMO_BUNDLE || !window.DEMO_BUNDLE.traces) return null;
       if (window.DEMO_BUNDLE.traces[path]) return window.DEMO_BUNDLE.traces[path];
-      const base = path.replace(/^traces\//, "");
-      return window.DEMO_BUNDLE.traces[base] || null;
+      return window.DEMO_BUNDLE.traces[path.replace(/^traces\//, "")] || null;
     }
 
     function selectTab(tab) {
       pause();
       activeTab = tab;
       currentStep = 0;
-      document.querySelectorAll(".rail-tab-btn").forEach(b => {
-        b.classList.toggle("active", b.dataset.tab === tab);
-      });
+      bankerBannerDismissed = false;
+      document.querySelectorAll(".rail-tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
       populateWorkloadSelect();
       loadSelectedTraces();
     }
@@ -616,7 +427,6 @@
       selA.innerHTML = "";
       selB.innerHTML = "";
       if (!wkl) return;
-
       wkl.items.forEach(item => {
         selA.add(new Option(item.label, item.path));
         selB.add(new Option(item.label, item.path));
@@ -625,11 +435,10 @@
     }
 
     function loadSelectedTraces() {
-      const pathA = document.getElementById("implASelect").value;
-      const pathB = document.getElementById("implBSelect").value;
-      traceA = resolveTrace(pathA);
-      traceB = resolveTrace(pathB);
+      traceA = resolveTrace(document.getElementById("implASelect").value);
+      traceB = resolveTrace(document.getElementById("implBSelect").value);
       currentStep = 0;
+      bankerBannerDismissed = false;
       updateScrubberTicks();
       renderView();
     }
@@ -644,29 +453,26 @@
     function computeFirstDivergence() {
       if (!traceA || !traceB) return null;
       if (activeTab === "paging" && traceA.steps && traceB.steps) {
-        const n = Math.min(traceA.steps.length, traceB.steps.length);
-        for (let i = 0; i < n; ++i) {
+        for (let i = 0; i < Math.min(traceA.steps.length, traceB.steps.length); ++i) {
           const a = [...(traceA.steps[i].frames || [])].sort();
           const b = [...(traceB.steps[i].frames || [])].sort();
           if (JSON.stringify(a) !== JSON.stringify(b)) return i + 1;
         }
       } else if (activeTab === "scheduler" && traceA.ticks && traceB.ticks) {
-        const n = Math.min(traceA.ticks.length, traceB.ticks.length);
-        for (let i = 0; i < n; ++i) {
+        for (let i = 0; i < Math.min(traceA.ticks.length, traceB.ticks.length); ++i) {
           if (traceA.ticks[i].running_pid !== traceB.ticks[i].running_pid) return i + 1;
         }
       } else if (activeTab === "memory" && traceA.steps && traceB.steps) {
-        const n = Math.min(traceA.steps.length, traceB.steps.length);
-        for (let i = 0; i < n; ++i) {
-          if (traceA.steps[i].offset !== traceB.steps[i].offset || traceA.steps[i].success !== traceB.steps[i].success) {
-            return i + 1;
-          }
+        for (let i = 0; i < Math.min(traceA.steps.length, traceB.steps.length); ++i) {
+          if (traceA.steps[i].offset !== traceB.steps[i].offset || traceA.steps[i].success !== traceB.steps[i].success) return i + 1;
         }
       } else if (activeTab === "deadlock" && traceA.steps && traceB.steps) {
-        const n = Math.min(traceA.steps.length, traceB.steps.length);
-        for (let i = 0; i < n; ++i) {
-          if (JSON.stringify(traceA.steps[i].edges) !== JSON.stringify(traceB.steps[i].edges) ||
-              JSON.stringify(traceA.steps[i].cycle) !== JSON.stringify(traceB.steps[i].cycle)) {
+        for (let i = 0; i < Math.min(traceA.steps.length, traceB.steps.length); ++i) {
+          if (traceA.mode === "bankers" || traceB.mode === "bankers") {
+            if (traceA.steps[i].safe !== traceB.steps[i].safe ||
+                JSON.stringify(traceA.steps[i].available) !== JSON.stringify(traceB.steps[i].available)) return i + 1;
+          } else if (JSON.stringify(traceA.steps[i].edges) !== JSON.stringify(traceB.steps[i].edges) ||
+                     JSON.stringify(traceA.steps[i].cycle) !== JSON.stringify(traceB.steps[i].cycle)) {
             return i + 1;
           }
         }
@@ -676,8 +482,7 @@
 
     function getStepNoun() {
       if (activeTab === "scheduler") return "Tick";
-      if (activeTab === "memory") return "Step";
-      if (activeTab === "deadlock") return "Step";
+      if (activeTab === "memory" || activeTab === "deadlock") return "Step";
       return "Access";
     }
 
@@ -685,11 +490,7 @@
       const node = document.createElement("div");
       node.className = "axis-node" + (index === currentStep ? " active" : "");
       if (divergenceStep === index + 1) node.classList.add("divergence-node");
-
-      const numSpan = document.createElement("span");
-      numSpan.className = "axis-node-num";
-      numSpan.textContent = index + 1;
-      node.appendChild(numSpan);
+      node.innerHTML = `<span class="axis-node-num">${index + 1}</span>`;
 
       const valSpan = document.createElement("span");
       valSpan.className = "axis-node-val";
@@ -697,10 +498,17 @@
       if (activeTab === "paging" && traceA.steps[index]) {
         valSpan.textContent = traceA.steps[index].page;
         node.appendChild(valSpan);
-        const mSpan = document.createElement("span");
-        mSpan.className = "axis-node-marker";
-        mSpan.innerHTML = traceA.steps[index].hit ? getHitSvg(13) : getFaultSvg(13);
-        node.appendChild(mSpan);
+        const pair = document.createElement("span");
+        pair.className = "axis-node-pair";
+        const iconA = traceA.steps[index].hit ? getHitSvg(10) : getFaultSvg(10);
+        if (traceB && traceB.steps && traceB.steps[index]) {
+          const iconB = traceB.steps[index].hit ? getHitSvg(10) : getFaultSvg(10);
+          pair.innerHTML = `${iconA}${iconB}`;
+          pair.title = `A: ${traceA.steps[index].hit ? "Hit" : "Fault"} | B: ${traceB.steps[index].hit ? "Hit" : "Fault"}`;
+        } else {
+          pair.innerHTML = iconA;
+        }
+        node.appendChild(pair);
       } else if (activeTab === "scheduler" && traceA.ticks[index]) {
         const pid = traceA.ticks[index].running_pid;
         valSpan.textContent = pid !== null ? `P${pid}` : "—";
@@ -710,7 +518,11 @@
         node.appendChild(valSpan);
       } else if (activeTab === "deadlock" && traceA.steps[index]) {
         const st = traceA.steps[index];
-        valSpan.textContent = (st.cycle && st.cycle.length > 0) ? "!" : `E${(st.edges || []).length}`;
+        if (traceA.mode === "bankers") {
+          valSpan.textContent = st.safe ? "OK" : "!";
+        } else {
+          valSpan.textContent = (st.cycle && st.cycle.length > 0) ? "!" : `E${(st.edges || []).length}`;
+        }
         node.appendChild(valSpan);
       }
 
@@ -742,11 +554,10 @@
       const step = data.steps[idx];
       const cap = (data.summary && data.summary.capacity) ? data.summary.capacity : 3;
       let faults = 0;
-      for (let i = 0; i <= idx; ++i) {
-        if (!data.steps[i].hit) faults++;
-      }
+      for (let i = 0; i <= idx; ++i) if (!data.steps[i].hit) faults++;
+      const hitPct = ((idx + 1 - faults) / (idx + 1) * 100).toFixed(0);
       document.getElementById(nameId).textContent = data.implementation;
-      document.getElementById(metricsId).textContent = `Faults: ${faults} | Capacity: ${cap}`;
+      document.getElementById(metricsId).textContent = `Faults: ${faults} | Hits: ${idx + 1 - faults} (${hitPct}%) | Cap: ${cap}`;
 
       const container = document.getElementById(contentId);
       container.innerHTML = "";
@@ -765,9 +576,7 @@
           box.classList.add("occupied");
           val.textContent = frames[f];
           if (frames[f] === step.page && prevFrames[f] !== frames[f]) box.classList.add("updated");
-        } else {
-          val.textContent = "—";
-        }
+        } else val.textContent = "—";
         box.appendChild(val);
         row.appendChild(box);
       }
@@ -792,8 +601,9 @@
 
     function renderSchedulerLane(contentId, nameId, metricsId, data) {
       const idx = Math.min(currentStep, data.ticks.length - 1);
+      const avgWait = (data.summary && data.summary.avg_waiting_time !== undefined) ? data.summary.avg_waiting_time : 0;
       document.getElementById(nameId).textContent = data.implementation;
-      document.getElementById(metricsId).textContent = `Context switches: ${data.summary.context_switches || 0}`;
+      document.getElementById(metricsId).textContent = `Avg wait: ${avgWait.toFixed(2)} ticks | Switches: ${data.summary.context_switches || 0}`;
 
       const container = document.getElementById(contentId);
       container.innerHTML = "";
@@ -803,8 +613,7 @@
       for (let i = 0; i <= idx; ++i) {
         const t = data.ticks[i];
         const block = document.createElement("div");
-        block.className = "gantt-block";
-        if (i === idx) block.classList.add("changed");
+        block.className = "gantt-block" + (i === idx ? " changed" : "");
         if (t.running_pid !== null) {
           block.textContent = `P${t.running_pid}`;
           block.classList.add(`p${((t.running_pid - 1) % 6) + 1}`);
@@ -821,83 +630,66 @@
       qBar.className = "ready-queue-bar";
       qBar.innerHTML = "<span>Ready queue:</span>";
       const rq = data.ticks[idx].ready_queue || [];
-      if (rq.length === 0) {
-        qBar.innerHTML += "<span>Empty</span>";
-      } else {
-        rq.forEach(pid => {
-          const pill = document.createElement("span");
-          pill.className = "queue-pill";
-          pill.textContent = `P${pid}`;
-          qBar.appendChild(pill);
-        });
-      }
+      if (rq.length === 0) qBar.innerHTML += "<span>Empty</span>";
+      else rq.forEach(pid => { qBar.innerHTML += `<span class="queue-pill">P${pid}</span>`; });
       container.appendChild(qBar);
 
       if (data.processes && data.processes.length > 0) {
         const table = document.createElement("table");
         table.className = "proc-table";
-        table.innerHTML = `
-          <thead><tr><th>Process</th><th>Arrival</th><th>Burst</th><th>Start</th><th>Finish</th><th>Waiting</th><th>Turnaround</th></tr></thead>
-          <tbody>${data.processes.map(p => `<tr><td><strong>P${p.pid}</strong></td><td>${p.arrival}</td><td>${p.burst}</td><td>${p.start}</td><td>${p.finish}</td><td>${p.waiting}</td><td>${p.turnaround}</td></tr>`).join("")}</tbody>
-        `;
+        table.innerHTML = `<thead><tr><th>PID</th><th>Arr</th><th>Burst</th><th>Start</th><th>Finish</th><th>Wait</th><th>TAT</th></tr></thead><tbody>${data.processes.map(p => `<tr><td><strong>P${p.pid}</strong></td><td>${p.arrival}</td><td>${p.burst}</td><td>${p.start}</td><td>${p.finish}</td><td>${p.waiting}</td><td>${p.turnaround}</td></tr>`).join("")}</tbody>`;
         container.appendChild(table);
       }
+    }
+
+    function computeMemoryStats(step, data) {
+      const total = (data.summary && data.summary.total) ? data.summary.total : 1024;
+      const blocks = step.blocks || [];
+      let used = 0, freeTotal = 0, maxFree = 0;
+      blocks.forEach(b => {
+        if (b.used) used += b.size;
+        else { freeTotal += b.size; if (b.size > maxFree) maxFree = b.size; }
+      });
+      const frag = freeTotal > 0 ? (1.0 - maxFree / freeTotal) * 100 : 0;
+      const waste = (step.internal_waste !== undefined) ? step.internal_waste : (data.summary.internal_waste || 0);
+      return { total, blocks, used, freeTotal, frag, waste };
     }
 
     function renderMemoryLane(contentId, nameId, metricsId, data) {
       const idx = Math.min(currentStep, data.steps.length - 1);
       const step = data.steps[idx];
-      const total = (data.summary && data.summary.total) ? data.summary.total : 1024;
-      const blocks = step.blocks || [];
-
-      let used = 0, freeTotal = 0, maxFree = 0;
-      blocks.forEach(b => {
-        if (b.used) used += b.size;
-        else {
-          freeTotal += b.size;
-          if (b.size > maxFree) maxFree = b.size;
-        }
-      });
-      const frag = freeTotal > 0 ? (1.0 - maxFree / freeTotal) * 100 : 0;
-
+      const st = computeMemoryStats(step, data);
       document.getElementById(nameId).textContent = data.implementation;
-      document.getElementById(metricsId).textContent = `Ext frag: ${frag.toFixed(1)}%`;
+      document.getElementById(metricsId).textContent = `Ext frag: ${st.frag.toFixed(1)}% | Waste: ${st.waste} B`;
 
       const container = document.getElementById(contentId);
       container.innerHTML = "";
       const bar = document.createElement("div");
       bar.className = "ram-bar-container";
-      blocks.forEach(b => {
+      st.blocks.forEach(b => {
         const seg = document.createElement("div");
-        seg.className = "ram-segment " + (b.used ? "used" : "free");
-        seg.style.left = `${(b.offset / total) * 100}%`;
-        seg.style.width = `${Math.max((b.size / total) * 100, 0.4)}%`;
+        seg.className = "ram-segment " + (b.used ? "used" : "free") + (step.offset === b.offset ? " changed" : "");
+        seg.style.left = `${(b.offset / st.total) * 100}%`;
+        seg.style.width = `${Math.max((b.size / st.total) * 100, 0.4)}%`;
         seg.title = `${b.used ? "Allocated" : "Free"}: [${b.offset}, ${b.offset + b.size}) (${b.size} B)`;
-        if (step.offset === b.offset) seg.classList.add("changed");
         bar.appendChild(seg);
       });
       container.appendChild(bar);
 
       const metrics = document.createElement("div");
       metrics.className = "ram-metrics-row";
-      metrics.innerHTML = `
-        <div>In use: <span class="ram-metric-val">${used} B</span></div>
-        <div>Free total: <span class="ram-metric-val">${freeTotal} B</span></div>
-        <div>External fragmentation: <span class="ram-metric-val">${frag.toFixed(1)}%</span></div>
-      `;
+      metrics.innerHTML = `<div>In use: <span class="ram-metric-val">${st.used} B</span></div><div>Free: <span class="ram-metric-val">${st.freeTotal} B</span></div><div>Ext frag: <span class="ram-metric-val">${st.frag.toFixed(1)}%</span></div><div>Internal waste: <span class="ram-metric-val">${st.waste} B</span></div>`;
       container.appendChild(metrics);
+      return st;
     }
 
     function buildDeadlockSvg(step, prevStep) {
-      const nodes = step.nodes || [];
-      const edges = step.edges || [];
-      const prevEdgeCount = prevStep && prevStep.edges ? prevStep.edges.length : 0;
-      const cycle = step.cycle || [];
-      const cx = 190, cy = 150, rProc = 110, rRes = 56;
+      const nodes = step.nodes || [], edges = step.edges || [], cycle = step.cycle || [];
+      const prevEdges = prevStep && prevStep.edges ? prevStep.edges.length : 0;
+      const cx = 190, cy = 145, rProc = 105, rRes = 54;
       const procs = nodes.filter(n => n.type === "process");
       const ress = nodes.filter(n => n.type === "resource");
       const pos = {};
-
       procs.forEach((n, i) => {
         const a = (i / Math.max(procs.length, 1)) * 2 * Math.PI - Math.PI / 2;
         pos[`p_${n.id}`] = { x: cx + rProc * Math.cos(a), y: cy + rProc * Math.sin(a) };
@@ -907,7 +699,7 @@
         pos[`r_${n.id}`] = { x: cx + rRes * Math.cos(a), y: cy + rRes * Math.sin(a) };
       });
 
-      let svg = `<svg class="deadlock-svg" width="380" height="300" viewBox="0 0 380 300" aria-label="Resource allocation graph">`;
+      let svg = `<svg class="deadlock-svg" width="380" height="290" viewBox="0 0 380 290" aria-label="Resource allocation graph">`;
       edges.forEach((e, idx) => {
         const p1 = e.kind === "request" ? pos[`p_${e.from}`] : pos[`r_${e.from}`];
         const p2 = e.kind === "request" ? pos[`r_${e.to}`] : pos[`p_${e.to}`];
@@ -916,60 +708,116 @@
         const col = inCycle ? "#D1495B" : (e.kind === "assignment" ? "#1F8A70" : "#1D4ED8");
         const dash = (e.kind === "request" && !inCycle) ? 'stroke-dasharray="4 4"' : "";
         const ang = Math.atan2(p2.y - p1.y, p2.x - p1.x);
-        const ax = p2.x - 16 * Math.cos(ang);
-        const ay = p2.y - 16 * Math.sin(ang);
-        const cls = idx >= prevEdgeCount ? 'class="dl-edge-changed"' : "";
-        svg += `<g ${cls}><line x1="${p1.x.toFixed(1)}" y1="${p1.y.toFixed(1)}" x2="${ax.toFixed(1)}" y2="${ay.toFixed(1)}" stroke="${col}" stroke-width="${inCycle ? 3 : 2}" ${dash}/>`;
-        svg += `<polygon points="${p2.x.toFixed(1)},${p2.y.toFixed(1)} ${(ax - 5 * Math.sin(ang)).toFixed(1)},${(ay + 5 * Math.cos(ang)).toFixed(1)} ${(ax + 5 * Math.sin(ang)).toFixed(1)},${(ay - 5 * Math.cos(ang)).toFixed(1)}" fill="${col}"/></g>`;
+        const ax = p2.x - 16 * Math.cos(ang), ay = p2.y - 16 * Math.sin(ang);
+        svg += `<g ${idx >= prevEdges ? 'class="dl-edge-changed"' : ""}><line x1="${p1.x.toFixed(1)}" y1="${p1.y.toFixed(1)}" x2="${ax.toFixed(1)}" y2="${ay.toFixed(1)}" stroke="${col}" stroke-width="${inCycle ? 3 : 2}" ${dash}/><polygon points="${p2.x.toFixed(1)},${p2.y.toFixed(1)} ${(ax - 5 * Math.sin(ang)).toFixed(1)},${(ay + 5 * Math.cos(ang)).toFixed(1)} ${(ax + 5 * Math.sin(ang)).toFixed(1)},${(ay - 5 * Math.cos(ang)).toFixed(1)}" fill="${col}"/></g>`;
       });
-
       ress.forEach(n => {
         const p = pos[`r_${n.id}`];
-        svg += `<rect x="${(p.x - 12).toFixed(1)}" y="${(p.y - 12).toFixed(1)}" width="24" height="24" fill="#E4E7EB" stroke="#3E4C59" stroke-width="2" rx="2"/>`;
-        svg += `<text x="${p.x.toFixed(1)}" y="${(p.y + 4).toFixed(1)}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#1F2933">R${n.id}</text>`;
+        svg += `<rect x="${(p.x - 12).toFixed(1)}" y="${(p.y - 12).toFixed(1)}" width="24" height="24" fill="#E4E7EB" stroke="#3E4C59" stroke-width="2" rx="2"/><text x="${p.x.toFixed(1)}" y="${(p.y + 4).toFixed(1)}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#1F2933">R${n.id}</text>`;
       });
-
       procs.forEach(n => {
-        const p = pos[`p_${n.id}`];
-        const inC = cycle.includes(n.id);
-        svg += `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="15" fill="${inC ? "#FEE2E2" : "#FFFFFF"}" stroke="${inC ? "#D1495B" : "#1D4ED8"}" stroke-width="${inC ? 3 : 2}"/>`;
-        svg += `<text x="${p.x.toFixed(1)}" y="${(p.y + 4).toFixed(1)}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="${inC ? "#D1495B" : "#1F2933"}">P${n.id}</text>`;
+        const p = pos[`p_${n.id}`], inC = cycle.includes(n.id);
+        svg += `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="15" fill="${inC ? "#FEE2E2" : "#FFFFFF"}" stroke="${inC ? "#D1495B" : "#1D4ED8"}" stroke-width="${inC ? 3 : 2}"/><text x="${p.x.toFixed(1)}" y="${(p.y + 4).toFixed(1)}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="${inC ? "#D1495B" : "#1F2933"}">P${n.id}</text>`;
       });
       return svg + `</svg>`;
     }
 
+    function renderBankersLane(contentId, nameId, metricsId, data) {
+      const idx = Math.min(currentStep, data.steps.length - 1);
+      const step = data.steps[idx];
+      const seq = step.safe_sequence || [];
+      document.getElementById(nameId).textContent = data.implementation;
+      document.getElementById(metricsId).textContent = step.safe ? `SAFE | Avail: (${step.available.join(", ")})` : `UNSAFE / DEADLOCKED | Avail: (${step.available.join(", ")})`;
+
+      const container = document.getElementById(contentId);
+      const req = step.request || {};
+      const seqHtml = seq.length > 0 ? seq.map(p => `<span class="queue-pill safe">P${p}</span>`).join("") : `<span class="queue-pill unsafe">NONE — NO SAFE SEQUENCE</span>`;
+      const rowsHtml = (step.pids || []).map((pid, rIdx) => {
+        const cls = !step.safe ? "unsafe-row" : (req.pid === pid ? "changed" : "");
+        return `<tr class="${cls}"><td><strong>P${pid}</strong></td><td>(${step.allocation[rIdx].join(", ")})</td><td>(${step.max[rIdx].join(", ")})</td><td>(${step.need[rIdx].join(", ")})</td></tr>`;
+      }).join("");
+
+      container.innerHTML = `
+        <div class="ready-queue-bar"><span>Available (A, B, C):</span><span class="queue-pill">(${step.available.join(", ")})</span><span>Safe sequence:</span>${seqHtml}</div>
+        <table class="proc-table"><thead><tr><th>Process</th><th>Allocation</th><th>Max</th><th>Need</th></tr></thead><tbody>${rowsHtml}</tbody></table>
+      `;
+    }
+
     function renderDeadlockLane(contentId, nameId, metricsId, data) {
+      if (data.mode === "bankers") {
+        renderBankersLane(contentId, nameId, metricsId, data);
+        return;
+      }
       const idx = Math.min(currentStep, data.steps.length - 1);
       const step = data.steps[idx];
       const prev = idx > 0 ? data.steps[idx - 1] : null;
       const inCycle = step.cycle && step.cycle.length > 0;
-
-      document.getElementById(nameId).textContent = `${data.implementation} (${data.workload})`;
-      document.getElementById(metricsId).textContent = inCycle ? `Cycle: [${step.cycle.map(p => "P" + p).join(", ")}]` : "Acyclic (safe)";
-
-      const container = document.getElementById(contentId);
-      container.innerHTML = `<div class="deadlock-svg-wrap">${buildDeadlockSvg(step, prev)}</div>`;
+      document.getElementById(nameId).textContent = `${data.implementation} (${data.workload.replace(/_/g, " ")})`;
+      document.getElementById(metricsId).textContent = inCycle ? `CYCLE: [${step.cycle.map(p => "P" + p).join(", ")}]` : "Acyclic (safe)";
+      document.getElementById(contentId).innerHTML = `<div class="deadlock-svg-wrap">${buildDeadlockSvg(step, prev)}</div>`;
     }
 
-    function renderStepCaption(divergenceStep) {
-      let msg = "";
-      if (activeTab === "paging") {
-        const sA = traceA.steps[currentStep];
-        msg = (currentStep === 5 && traceB && traceA.implementation === "FIFO" && traceB.implementation === "LRU")
-          ? "Access 6: FIFO evicted page 0 even though it was just used, so it faults on page 0 next; LRU evicted page 1."
-          : (sA.reason || `Access ${currentStep + 1}: page ${sA.page} referenced (${sA.hit ? "hit" : "fault"}).`);
-      } else if (activeTab === "scheduler") {
-        const tA = traceA.ticks[currentStep];
-        msg = tA.reason || tA.event || `Tick ${currentStep + 1}: ${tA.running_pid !== null ? `P${tA.running_pid} running` : "CPU idle"}.`;
-      } else if (activeTab === "memory") {
-        const sA = traceA.steps[currentStep];
-        msg = sA.reason || `Step ${currentStep + 1}: ${sA.op} ${sA.requested_size} B at offset ${sA.offset}.`;
-      } else if (activeTab === "deadlock") {
-        const sA = traceA.steps[Math.min(currentStep, traceA.steps.length - 1)];
-        msg = sA.reason || sA.event || `Step ${currentStep + 1}: graph updated.`;
+    function updateDeadlockResolvePrompt() {
+      const bar = document.getElementById("deadlockResolveBar");
+      if (activeTab !== "deadlock" || bankerBannerDismissed || !traceA || !traceA.steps) {
+        bar.style.display = "none";
+        return;
       }
-      if (divergenceStep !== null && currentStep + 1 === divergenceStep && activeTab !== "paging") {
-        msg += ` (First divergence with ${traceB.implementation}.)`;
+      const idx = Math.min(currentStep, traceA.steps.length - 1);
+      const stepA = traceA.steps[idx];
+      const hasGraphCycle = (traceA.mode !== "bankers" && stepA.cycle && stepA.cycle.length > 0);
+      const hasUnsafeBanker = (traceA.mode === "bankers" && stepA.safe === false);
+
+      if (hasGraphCycle) {
+        document.getElementById("deadlockResolveText").textContent =
+          `Deadlock cycle detected (${stepA.cycle.map(p => "P" + p).join(" -> ")}). Deal with this deadlock using Banker's Algorithm?`;
+        document.getElementById("btnUseBanker").textContent = "Use Banker's Algorithm";
+        bar.style.display = "flex";
+      } else if (hasUnsafeBanker) {
+        document.getElementById("deadlockResolveText").textContent =
+          "Greedy allocation entered an unsafe state. Switch Lane A to Banker's Algorithm avoidance?";
+        document.getElementById("btnUseBanker").textContent = "Show Banker's Safe Resolution";
+        bar.style.display = "flex";
+      } else {
+        bar.style.display = "none";
+      }
+    }
+
+    function updateRunningDiffBadge(extra) {
+      const diffEl = document.getElementById("stageRunningDiff");
+      if (!traceB) { diffEl.style.display = "none"; return; }
+      diffEl.style.display = "inline-block";
+
+      if (activeTab === "paging") {
+        const diff = extra.fA - extra.fB;
+        diffEl.textContent = diff === 0 ? `Equal faults (${extra.fA})` : (diff > 0 ? `${traceB.implementation}: ${diff} fewer fault${diff > 1 ? "s" : ""}` : `${traceA.implementation}: ${Math.abs(diff)} fewer fault${Math.abs(diff) > 1 ? "s" : ""}`);
+      } else if (activeTab === "scheduler") {
+        const wA = (traceA.summary.avg_waiting_time || 0), wB = (traceB.summary.avg_waiting_time || 0);
+        diffEl.textContent = Math.abs(wA - wB) < 1e-4 ? "Identical schedule (differs in DS ops/cost)" : `${traceA.implementation}: ${wA.toFixed(2)}t vs ${traceB.implementation}: ${wB.toFixed(2)}t avg wait`;
+      } else if (activeTab === "memory") {
+        diffEl.textContent = `A: ${extra.stA.frag.toFixed(1)}% frag, ${extra.stA.waste}B waste | B: ${extra.stB.frag.toFixed(1)}% frag, ${extra.stB.waste}B waste`;
+      } else if (activeTab === "deadlock") {
+        const idxA = Math.min(currentStep, traceA.steps.length - 1), idxB = Math.min(currentStep, traceB.steps.length - 1);
+        const sA = traceA.steps[idxA], sB = traceB.steps[idxB];
+        const statusA = traceA.mode === "bankers" ? (sA.safe ? "Safe" : "UNSAFE") : (sA.cycle.length > 0 ? "Deadlocked" : "Safe");
+        const statusB = traceB.mode === "bankers" ? (sB.safe ? "Safe" : "UNSAFE") : (sB.cycle.length > 0 ? "Deadlocked" : "Safe");
+        diffEl.textContent = `A: ${statusA} vs B: ${statusB}`;
+      }
+    }
+
+    function renderStepCaption() {
+      const sA = (traceA.steps || traceA.ticks)[Math.min(currentStep, getTraceLength() - 1)];
+      let msg = sA.reason || sA.event || `Step ${currentStep + 1}`;
+      if (traceB && (traceB.steps || traceB.ticks)) {
+        const arrB = traceB.steps || traceB.ticks;
+        const sB = arrB[Math.min(currentStep, arrB.length - 1)];
+        const diffPaging = activeTab === "paging" && (sA.hit !== sB.hit || sA.evicted !== sB.evicted);
+        const diffSched = activeTab === "scheduler" && sA.running_pid !== sB.running_pid;
+        const diffMem = activeTab === "memory" && (sA.offset !== sB.offset || sA.success !== sB.success);
+        const diffDeadlock = activeTab === "deadlock" && ((sA.cycle && sB.cycle && sA.cycle.length !== sB.cycle.length) || sA.safe !== sB.safe);
+        if (diffPaging || diffSched || diffMem || diffDeadlock) {
+          msg = `${traceA.implementation}: ${sA.reason || sA.event} | ${traceB.implementation}: ${sB.reason || sB.event}`;
+        }
       }
       document.getElementById("stepNarrativeText").textContent = msg;
     }
@@ -985,43 +833,36 @@
       scrubber.value = currentStep;
       document.getElementById("transportMeta").textContent = `${getStepNoun()} ${currentStep + 1} of ${len}`;
 
-      const titles = {
-        paging: "Paging subsystem timing diagram",
-        scheduler: "Scheduler subsystem timing diagram",
-        memory: "Memory allocator timing diagram",
-        deadlock: "Deadlock detection timing diagram"
-      };
+      const titles = { paging: "Paging subsystem timing diagram", scheduler: "Scheduler subsystem timing diagram", memory: "Memory allocator timing diagram", deadlock: "Deadlock detection & avoidance" };
       document.getElementById("stageTitle").textContent = titles[activeTab];
+
+      const lanesStack = document.getElementById("lanesStack");
+      lanesStack.classList.toggle("two-col", activeTab === "deadlock" && Boolean(traceB));
 
       const divergenceStep = computeFirstDivergence();
       renderStepAxis(len, divergenceStep);
 
       const hasB = Boolean(traceB);
       document.getElementById("laneB").style.display = hasB ? "flex" : "none";
-      const diffEl = document.getElementById("stageRunningDiff");
+      const extra = {};
 
       if (activeTab === "paging") {
-        const fA = renderPagingLane("laneContentA", "laneNameA", "laneMetricsA", traceA);
-        if (hasB) {
-          const fB = renderPagingLane("laneContentB", "laneNameB", "laneMetricsB", traceB);
-          const diff = fA - fB;
-          diffEl.textContent = diff === 0 ? "Equal fault count" : (diff > 0 ? `${traceB.implementation}: ${diff} fewer fault${diff > 1 ? "s" : ""}` : `${traceA.implementation}: ${Math.abs(diff)} fewer fault${Math.abs(diff) > 1 ? "s" : ""}`);
-        } else diffEl.textContent = "";
+        extra.fA = renderPagingLane("laneContentA", "laneNameA", "laneMetricsA", traceA);
+        if (hasB) extra.fB = renderPagingLane("laneContentB", "laneNameB", "laneMetricsB", traceB);
       } else if (activeTab === "scheduler") {
         renderSchedulerLane("laneContentA", "laneNameA", "laneMetricsA", traceA);
         if (hasB) renderSchedulerLane("laneContentB", "laneNameB", "laneMetricsB", traceB);
-        diffEl.textContent = "";
       } else if (activeTab === "memory") {
-        renderMemoryLane("laneContentA", "laneNameA", "laneMetricsA", traceA);
-        if (hasB) renderMemoryLane("laneContentB", "laneNameB", "laneMetricsB", traceB);
-        diffEl.textContent = "";
+        extra.stA = renderMemoryLane("laneContentA", "laneNameA", "laneMetricsA", traceA);
+        if (hasB) extra.stB = renderMemoryLane("laneContentB", "laneNameB", "laneMetricsB", traceB);
       } else if (activeTab === "deadlock") {
         renderDeadlockLane("laneContentA", "laneNameA", "laneMetricsA", traceA);
         if (hasB) renderDeadlockLane("laneContentB", "laneNameB", "laneMetricsB", traceB);
-        diffEl.textContent = "";
       }
 
-      renderStepCaption(divergenceStep);
+      updateRunningDiffBadge(extra);
+      updateDeadlockResolvePrompt();
+      renderStepCaption();
     }
 
     function updateScrubberTicks() {
@@ -1053,16 +894,23 @@
       }, interval);
     }
 
-    function pause() {
-      isPlaying = false;
-      clearInterval(playTimer);
-      document.getElementById("btnPlayPause").textContent = "Play";
-    }
-
+    function pause() { isPlaying = false; clearInterval(playTimer); document.getElementById("btnPlayPause").textContent = "Play"; }
     function togglePlayPause() { if (isPlaying) pause(); else play(); }
     function stepForward() { if (currentStep < getTraceLength() - 1) { currentStep++; renderView(); } }
     function stepBack() { if (currentStep > 0) { currentStep--; renderView(); } }
     function goToStep(stepIdx) { currentStep = stepIdx; renderView(); }
+
+    function switchToBankersResolution() {
+      pause();
+      bankerBannerDismissed = true;
+      document.getElementById("workloadSelect").value = "bankers_textbook";
+      populateImplSelects();
+      traceA = resolveTrace("traces/deadlock_bankers_safe.json");
+      traceB = resolveTrace("traces/deadlock_bankers_unsafe.json");
+      currentStep = 3;
+      updateScrubberTicks();
+      renderView();
+    }
 
     function handleFileUpload(e) {
       const file = e.target.files[0];
@@ -1087,23 +935,19 @@
           populateImplSelects();
           document.getElementById("implASelect").value = key;
           loadSelectedTraces();
-        } catch (err) {
-          alert("Could not parse trace JSON: " + err.message);
-        }
+        } catch (err) { alert("Could not parse trace JSON: " + err.message); }
       };
       reader.readAsText(file);
     }
 
     function setupEventListeners() {
-      document.querySelectorAll(".rail-tab-btn").forEach(btn => {
-        btn.addEventListener("click", () => selectTab(btn.dataset.tab));
-      });
-      document.getElementById("workloadSelect").addEventListener("change", () => {
-        populateImplSelects();
-        loadSelectedTraces();
-      });
+      document.querySelectorAll(".rail-tab-btn").forEach(btn => btn.addEventListener("click", () => selectTab(btn.dataset.tab)));
+      document.getElementById("workloadSelect").addEventListener("change", () => { populateImplSelects(); loadSelectedTraces(); });
       document.getElementById("implASelect").addEventListener("change", loadSelectedTraces);
       document.getElementById("implBSelect").addEventListener("change", loadSelectedTraces);
+
+      document.getElementById("btnUseBanker").addEventListener("click", switchToBankersResolution);
+      document.getElementById("btnDismissBanker").addEventListener("click", () => { bankerBannerDismissed = true; updateDeadlockResolvePrompt(); });
 
       document.getElementById("btnPlayPause").addEventListener("click", togglePlayPause);
       document.getElementById("btnStepForward").addEventListener("click", () => { pause(); stepForward(); });

@@ -20,6 +20,7 @@
 #include "common/rng.hpp"
 #include "deadlock/adj_list_detector.hpp"
 #include "deadlock/adj_matrix_detector.hpp"
+#include "deadlock/bankers_algorithm.hpp"
 #include "paging/clock_replacer.hpp"
 #include "paging/fifo_replacer.hpp"
 #include "paging/lru_replacer.hpp"
@@ -500,7 +501,188 @@ static JsonValue generate_allocator_trace(const TraceConfig& config) {
     return root;
 }
 
+static JsonValue make_bankers_step(int step_idx, const std::string& event,
+                                   const std::vector<Pid>& pids,
+                                   const std::vector<int>& available,
+                                   const std::vector<std::vector<int>>& alloc,
+                                   const std::vector<std::vector<int>>& max_mat,
+                                   const std::vector<std::vector<int>>& need_mat,
+                                   const std::vector<Pid>& safe_seq, bool is_safe,
+                                   int req_pid, const std::vector<int>& req_vec,
+                                   bool granted, const std::string& action,
+                                   const std::string& reason) {
+    auto int_vec_to_json = [](const std::vector<int>& v) {
+        JsonValue arr = JsonValue::array();
+        for (int x : v) arr.push_back(x);
+        return arr;
+    };
+    auto mat_to_json = [&](const std::vector<std::vector<int>>& m) {
+        JsonValue arr = JsonValue::array();
+        for (const auto& row : m) arr.push_back(int_vec_to_json(row));
+        return arr;
+    };
+
+    JsonValue step_obj = JsonValue::object();
+    step_obj.set("step", step_idx);
+    step_obj.set("event", event);
+
+    JsonValue pid_arr = JsonValue::array();
+    for (Pid p : pids) pid_arr.push_back(p);
+    step_obj.set("pids", pid_arr);
+    step_obj.set("available", int_vec_to_json(available));
+    step_obj.set("allocation", mat_to_json(alloc));
+    step_obj.set("max", mat_to_json(max_mat));
+    step_obj.set("need", mat_to_json(need_mat));
+
+    JsonValue seq_arr = JsonValue::array();
+    for (Pid p : safe_seq) seq_arr.push_back(p);
+    step_obj.set("safe_sequence", seq_arr);
+    step_obj.set("safe", is_safe);
+
+    JsonValue req_obj = JsonValue::object();
+    req_obj.set("pid", req_pid);
+    req_obj.set("vector", int_vec_to_json(req_vec));
+    req_obj.set("granted", granted);
+    req_obj.set("action", action);
+    step_obj.set("request", req_obj);
+    step_obj.set("reason", reason);
+    return step_obj;
+}
+
+static JsonValue generate_bankers_trace(const TraceConfig& config) {
+    bool is_greedy = (config.implementation == "bankers_greedy" ||
+                      config.workload == "bankers_unsafe");
+
+    std::vector<Pid> pids = {0, 1, 2, 3, 4};
+    std::vector<int> available = {3, 3, 2};
+    std::vector<std::vector<int>> max_mat = {
+        {7, 5, 3}, {3, 2, 2}, {9, 0, 2}, {2, 2, 2}, {4, 3, 3}};
+    std::vector<std::vector<int>> alloc_mat = {
+        {0, 1, 0}, {2, 0, 0}, {3, 0, 2}, {2, 1, 1}, {0, 0, 2}};
+
+    BankersAlgorithm banker(pids, available, max_mat, alloc_mat);
+    JsonValue steps = JsonValue::array();
+
+    std::vector<Pid> seq;
+    bool safe = banker.is_safe(&seq);
+    steps.push_back(make_bankers_step(
+        0, "Initial state safety check", pids, banker.available(), banker.allocation(),
+        banker.max_matrix(), banker.need(), seq, safe, -1, {0, 0, 0}, true, "check",
+        "Initial state: Available=(3,3,2). Safety check finds safe sequence."));
+
+    // Step 1: P1 requests (1, 0, 2) -> Safe & granted in both
+    bool g1 = banker.request(1, {1, 0, 2});
+    seq.clear();
+    safe = banker.is_safe(&seq);
+    steps.push_back(make_bankers_step(
+        1, "P1 requests (1, 0, 2)", pids, banker.available(), banker.allocation(),
+        banker.max_matrix(), banker.need(), seq, safe, 1, {1, 0, 2}, g1, "grant",
+        "P1 request (1,0,2) fits Available=(3,3,2) and leaves system safe; GRANTED."));
+
+    // Step 2: P4 requests (3, 3, 0) -> Exceeds Available (2, 3, 0)
+    bool g2 = banker.request(4, {3, 3, 0});
+    seq.clear();
+    safe = banker.is_safe(&seq);
+    steps.push_back(make_bankers_step(
+        2, "P4 requests (3, 3, 0)", pids, banker.available(), banker.allocation(),
+        banker.max_matrix(), banker.need(), seq, safe, 4, {3, 3, 0}, g2, "wait",
+        "P4 request (3,3,0) exceeds Available=(2,3,0); P4 must WAIT."));
+
+    // Step 3: P0 requests (0, 2, 0) -> Unsafe! Banker rolls back; Greedy grants & enters deadlock!
+    if (!is_greedy) {
+        bool g3 = banker.request(0, {0, 2, 0});
+        seq.clear();
+        safe = banker.is_safe(&seq);
+        steps.push_back(make_bankers_step(
+            3, "P0 requests (0, 2, 0) — UNSAFE check", pids, banker.available(),
+            banker.allocation(), banker.max_matrix(), banker.need(), seq, safe, 0, {0, 2, 0},
+            g3, "rollback",
+            "Banker's safety test shows granting (0,2,0) leaves Available=(2,1,0) with NO safe sequence; ROLLED BACK."));
+
+        // Step 4: P1 completes and releases its allocation (3, 0, 2)
+        auto cur_avail = banker.available();
+        auto cur_alloc = banker.allocation();
+        auto cur_max = banker.max_matrix();
+        for (size_t j = 0; j < 3; ++j) {
+            cur_avail[j] += cur_alloc[1][j];
+            cur_alloc[1][j] = 0;
+            cur_max[1][j] = 0;
+        }
+        BankersAlgorithm next_banker(pids, cur_avail, cur_max, cur_alloc);
+        seq.clear();
+        safe = next_banker.is_safe(&seq);
+        steps.push_back(make_bankers_step(
+            4, "P1 finishes & releases (3, 0, 2)", pids, next_banker.available(),
+            next_banker.allocation(), next_banker.max_matrix(), next_banker.need(), seq, safe,
+            1, {0, 0, 0}, true, "release",
+            "System stayed safe: P1 runs first and releases (3,0,2), bringing Available=(5,3,2)."));
+
+        JsonValue summary = JsonValue::object();
+        summary.set("deadlock_detected", false);
+        summary.set("safe", true);
+        JsonValue s_arr = JsonValue::array();
+        for (Pid p : seq) s_arr.push_back(p);
+        summary.set("safe_sequence", s_arr);
+
+        JsonValue root = JsonValue::object();
+        root.set("component", "deadlock");
+        root.set("mode", "bankers");
+        root.set("implementation", "BankersAlgorithm");
+        root.set("workload", config.workload);
+        root.set("seed", static_cast<long long>(config.seed));
+        root.set("max_steps", static_cast<long long>(config.max_steps));
+        root.set("summary", summary);
+        root.set("steps", steps);
+        return root;
+    }
+
+    // Greedy path: blindly grants P0 request (0, 2, 0) without running is_safe()
+    auto g_avail = banker.available();
+    auto g_alloc = banker.allocation();
+    auto g_max = banker.max_matrix();
+    for (size_t j = 0; j < 3; ++j) {
+        g_avail[j] -= std::vector<int>{0, 2, 0}[j];
+        g_alloc[0][j] += std::vector<int>{0, 2, 0}[j];
+    }
+    BankersAlgorithm unsafe_banker(pids, g_avail, g_max, g_alloc);
+    seq.clear();
+    safe = unsafe_banker.is_safe(&seq);
+    steps.push_back(make_bankers_step(
+        3, "P0 requests (0, 2, 0) — Greedy grants blindly", pids, unsafe_banker.available(),
+        unsafe_banker.allocation(), unsafe_banker.max_matrix(), unsafe_banker.need(), seq, safe,
+        0, {0, 2, 0}, true, "unsafe_grant",
+        "Greedy granted (0,2,0) without safety check -> Available=(2,1,0). NO process can meet its Need -> UNSAFE!"));
+
+    steps.push_back(make_bankers_step(
+        4, "P1 needs (0, 2, 0) — Deadlocked!", pids, unsafe_banker.available(),
+        unsafe_banker.allocation(), unsafe_banker.max_matrix(), unsafe_banker.need(), seq, safe,
+        1, {0, 2, 0}, false, "deadlocked",
+        "P1 requires B=2 while Available=(2,1,0); all 5 processes wait forever (deadlock!)."));
+
+    JsonValue summary = JsonValue::object();
+    summary.set("deadlock_detected", true);
+    summary.set("safe", false);
+    summary.set("safe_sequence", JsonValue::array());
+
+    JsonValue root = JsonValue::object();
+    root.set("component", "deadlock");
+    root.set("mode", "bankers");
+    root.set("implementation", "Greedy_NoAvoidance");
+    root.set("workload", config.workload);
+    root.set("seed", static_cast<long long>(config.seed));
+    root.set("max_steps", static_cast<long long>(config.max_steps));
+    root.set("summary", summary);
+    root.set("steps", steps);
+    return root;
+}
+
 static JsonValue generate_deadlock_trace(const TraceConfig& config) {
+    if (config.implementation == "bankers" || config.implementation == "bankers_greedy" ||
+        config.workload == "bankers_textbook" || config.workload == "bankers_safe" ||
+        config.workload == "bankers_unsafe") {
+        return generate_bankers_trace(config);
+    }
+
     std::unique_ptr<IDeadlockDetector> detector;
     if (config.implementation == "adj_matrix") {
         detector = std::make_unique<AdjMatrixDetector>();
@@ -511,6 +693,8 @@ static JsonValue generate_deadlock_trace(const TraceConfig& config) {
     JsonValue steps = JsonValue::array();
     bool is_safe_variant = (config.workload == "dining_philosophers_safe" ||
                             config.workload == "dining_safe" || config.workload == "demo_safe");
+    bool is_3proc_cycle = (config.workload == "cycle_3proc");
+    bool is_dag_safe = (config.workload == "dag_safe");
 
     if (config.workload == "random_graph" || config.workload == "random") {
         // Random graph stepped trace
@@ -570,6 +754,63 @@ static JsonValue generate_deadlock_trace(const TraceConfig& config) {
 
             steps.push_back(step_obj);
             if (!cycle.empty()) break;  // Cycle encountered!
+        }
+    } else if (is_3proc_cycle || is_dag_safe) {
+        int n = 3;
+        for (int i = 1; i <= n; ++i) {
+            detector->add_process(i);
+            detector->add_resource(i);
+        }
+        struct ActionStep {
+            std::string event;
+            bool is_request;
+            int p;
+            int r;
+        };
+        std::vector<ActionStep> action_steps = {
+            {"Process P1 acquires Resource R1", false, 1, 1},
+            {"Process P2 acquires Resource R2", false, 2, 2},
+            {"Process P3 acquires Resource R3", false, 3, 3},
+            {"Process P1 requests Resource R2 (held by P2)", true, 1, 2},
+            {"Process P2 requests Resource R3 (held by P3)", true, 2, 3},
+            {is_dag_safe ? "Process P3 skips Resource R1 (acyclic hierarchy avoids deadlock)"
+                         : "Process P3 requests Resource R1 (held by P1)",
+             true, is_dag_safe ? 0 : 3, is_dag_safe ? 0 : 1}
+        };
+        size_t step_idx = 0;
+        for (const auto& as : action_steps) {
+            if (step_idx >= config.max_steps) break;
+            if (as.p > 0 && as.r > 0) {
+                if (as.is_request) detector->add_request_edge(as.p, as.r);
+                else detector->add_assignment_edge(as.r, as.p);
+            }
+            auto cycle = detector->detect();
+            JsonValue step_obj = JsonValue::object();
+            step_obj.set("step", static_cast<long long>(step_idx++));
+            step_obj.set("event", as.event);
+            JsonValue nodes_arr = JsonValue::array();
+            for (const auto& nd : detector->get_nodes()) {
+                JsonValue nobj = JsonValue::object();
+                nobj.set("id", nd.id);
+                nobj.set("type", nd.type);
+                nodes_arr.push_back(nobj);
+            }
+            step_obj.set("nodes", nodes_arr);
+            JsonValue edges_arr = JsonValue::array();
+            for (const auto& ed : detector->get_edges()) {
+                JsonValue eobj = JsonValue::object();
+                eobj.set("from", ed.from);
+                eobj.set("to", ed.to);
+                eobj.set("kind", ed.kind);
+                edges_arr.push_back(eobj);
+            }
+            step_obj.set("edges", edges_arr);
+            JsonValue cycle_arr = JsonValue::array();
+            for (Pid cpid : cycle) cycle_arr.push_back(cpid);
+            step_obj.set("cycle", cycle_arr);
+            step_obj.set("reason", cycle.empty() ? (as.event + "; acyclic graph.")
+                                                 : (as.event + "; 3-process cycle detected!"));
+            steps.push_back(step_obj);
         }
     } else {
         // Dining philosophers stepped trace
@@ -738,11 +979,19 @@ std::vector<std::string> generate_all_demo_traces(const std::string& out_dir, si
     write_file({"allocator", "bitmap", "demo_frag", 42ULL, max_steps},
                "allocator_bitmap_demo.json");
 
-    // 4. Deadlock: Dining Philosophers deadlocked and safe
+    // 4. Deadlock: predefined graph cycles, safe DAGs, and Banker's Algorithm
     write_file({"deadlock", "adj_list", "dining_philosophers_deadlocked", 42ULL, max_steps},
                "deadlock_dining_philosophers_deadlocked.json");
     write_file({"deadlock", "adj_list", "dining_philosophers_safe", 42ULL, max_steps},
                "deadlock_dining_philosophers_safe.json");
+    write_file({"deadlock", "adj_list", "cycle_3proc", 42ULL, max_steps},
+               "deadlock_cycle_3proc.json");
+    write_file({"deadlock", "adj_list", "dag_safe", 42ULL, max_steps},
+               "deadlock_dag_safe.json");
+    write_file({"deadlock", "bankers", "bankers_textbook", 42ULL, max_steps},
+               "deadlock_bankers_safe.json");
+    write_file({"deadlock", "bankers_greedy", "bankers_textbook", 42ULL, max_steps},
+               "deadlock_bankers_unsafe.json");
 
     return files;
 }
@@ -900,9 +1149,25 @@ void validate_deadlock_schema(const JsonValue& data, const std::string& name) {
                  name + ": missing 'steps' array");
     const auto& steps = data.get("steps").as_array();
     require_true(!steps.empty(), name + ": 'steps' array is empty");
+
+    bool is_bankers = data.has_key("mode") && data.get("mode").is_string() &&
+                      data.get("mode").as_string() == "bankers";
     for (const auto& st : steps) {
         require_true(st.has_key("step") && st.get("step").is_int(), name + ": invalid step");
         require_true(st.has_key("event") && st.get("event").is_string(), name + ": invalid event");
+        if (is_bankers) {
+            require_true(st.has_key("pids") && st.get("pids").is_array(), name + ": invalid pids");
+            require_true(st.has_key("available") && st.get("available").is_array(),
+                         name + ": invalid available");
+            require_true(st.has_key("allocation") && st.get("allocation").is_array(),
+                         name + ": invalid allocation");
+            require_true(st.has_key("max") && st.get("max").is_array(), name + ": invalid max");
+            require_true(st.has_key("need") && st.get("need").is_array(), name + ": invalid need");
+            require_true(st.has_key("safe_sequence") && st.get("safe_sequence").is_array(),
+                         name + ": invalid safe_sequence");
+            require_true(st.has_key("safe") && st.get("safe").is_bool(), name + ": invalid safe");
+            continue;
+        }
         require_true(st.has_key("nodes") && st.get("nodes").is_array(), name + ": invalid nodes");
         for (const auto& n : st.get("nodes").as_array()) {
             require_true(n.has_key("id") && n.has_key("type") &&
