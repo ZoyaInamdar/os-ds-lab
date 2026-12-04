@@ -350,8 +350,7 @@
           id: "bankers_textbook",
           label: "Banker's algorithm (5 processes, 3 resources)",
           items: [
-            { label: "BankersAlgorithm (Safe avoidance)", path: "traces/deadlock_bankers_safe.json" },
-            { label: "Greedy allocation (Unsafe deadlock)", path: "traces/deadlock_bankers_unsafe.json" }
+            { label: "BankersAlgorithm (Safe avoidance)", path: "traces/deadlock_bankers_safe.json" }
           ]
         }
       ]
@@ -431,7 +430,14 @@
         selA.add(new Option(item.label, item.path));
         selB.add(new Option(item.label, item.path));
       });
-      if (wkl.items.length > 1) selB.selectedIndex = 1;
+      if (wkl.items.length > 1) {
+        selB.selectedIndex = 1;
+        selB.disabled = false;
+      } else {
+        selB.innerHTML = "";
+        selB.add(new Option("Single lane (no comparison)", ""));
+        selB.disabled = true;
+      }
     }
 
     function loadSelectedTraces() {
@@ -731,6 +737,15 @@
 
       const container = document.getElementById(contentId);
       const req = step.request || {};
+      const vecStr = req.vector ? `(${req.vector.join(", ")})` : "";
+      const actionMap = {
+        check: { cls: "queue-pill safe", text: "Initial safety check -> SAFE" },
+        grant: { cls: "queue-pill safe", text: `Request P${req.pid} ${vecStr} -> GRANTED (safe)` },
+        wait: { cls: "queue-pill", text: `Request P${req.pid} ${vecStr} -> WAIT (exceeds Available)` },
+        rollback: { cls: "queue-pill unsafe", text: `Request P${req.pid} ${vecStr} -> UNSAFE, ROLLED BACK` },
+        release: { cls: "queue-pill safe", text: `P${req.pid} finished -> RELEASED resources` }
+      };
+      const badge = actionMap[req.action] || { cls: "queue-pill", text: step.event || "Step" };
       const seqHtml = seq.length > 0 ? seq.map(p => `<span class="queue-pill safe">P${p}</span>`).join("") : `<span class="queue-pill unsafe">NONE — NO SAFE SEQUENCE</span>`;
       const rowsHtml = (step.pids || []).map((pid, rIdx) => {
         const cls = !step.safe ? "unsafe-row" : (req.pid === pid ? "changed" : "");
@@ -738,6 +753,7 @@
       }).join("");
 
       container.innerHTML = `
+        <div class="ready-queue-bar"><span>Action:</span><span class="${badge.cls}">${badge.text}</span></div>
         <div class="ready-queue-bar"><span>Available (A, B, C):</span><span class="queue-pill">(${step.available.join(", ")})</span><span>Safe sequence:</span>${seqHtml}</div>
         <table class="proc-table"><thead><tr><th>Process</th><th>Allocation</th><th>Max</th><th>Need</th></tr></thead><tbody>${rowsHtml}</tbody></table>
       `;
@@ -766,17 +782,11 @@
       const idx = Math.min(currentStep, traceA.steps.length - 1);
       const stepA = traceA.steps[idx];
       const hasGraphCycle = (traceA.mode !== "bankers" && stepA.cycle && stepA.cycle.length > 0);
-      const hasUnsafeBanker = (traceA.mode === "bankers" && stepA.safe === false);
 
       if (hasGraphCycle) {
         document.getElementById("deadlockResolveText").textContent =
           `Deadlock cycle detected (${stepA.cycle.map(p => "P" + p).join(" -> ")}). Deal with this deadlock using Banker's Algorithm?`;
         document.getElementById("btnUseBanker").textContent = "Use Banker's Algorithm";
-        bar.style.display = "flex";
-      } else if (hasUnsafeBanker) {
-        document.getElementById("deadlockResolveText").textContent =
-          "Greedy allocation entered an unsafe state. Switch Lane A to Banker's Algorithm avoidance?";
-        document.getElementById("btnUseBanker").textContent = "Show Banker's Safe Resolution";
         bar.style.display = "flex";
       } else {
         bar.style.display = "none";
@@ -906,7 +916,7 @@
       document.getElementById("workloadSelect").value = "bankers_textbook";
       populateImplSelects();
       traceA = resolveTrace("traces/deadlock_bankers_safe.json");
-      traceB = resolveTrace("traces/deadlock_bankers_unsafe.json");
+      traceB = null;
       currentStep = 3;
       updateScrubberTicks();
       renderView();

@@ -48,6 +48,7 @@ void SortedListScheduler::add(Process* p) {
     OS_COUNT_MEM_SET(size_ * sizeof(Node));
 }
 
+//already sorted so first node deleted thats wyhy O(1)
 Process* SortedListScheduler::pick_next() {
     if (size_ == 0) {
         return nullptr;
@@ -67,6 +68,7 @@ Process* SortedListScheduler::pick_next() {
     return p;
 }
 
+//removes process using pid
 bool SortedListScheduler::remove(Pid pid) {
     Node* curr = head_sentinel_->next;
     while (curr != tail_sentinel_) {

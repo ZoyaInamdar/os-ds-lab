@@ -1,5 +1,4 @@
 #include "scheduler/heap_scheduler.hpp"
-
 #include <cstddef>
 #include <string>
 #include <utility>
@@ -7,17 +6,21 @@
 
 #include "common/opcount.hpp"
 
+//initialises key type, default is remaining time
 HeapScheduler::HeapScheduler(SchedKeyType key_type) : key_type_(key_type) {}
 
+//swaos the two process pointers in the heap and updates their position in hash map
 void HeapScheduler::swap_nodes(size_t i, size_t j) {
-    OS_COUNT_ROT_SWAP(1);
-    OS_COUNT_PTR(2);
+    OS_COUNT_ROT_SWAP(1); //records one swap operation 
+    OS_COUNT_PTR(2);//records 2 ptr access associated with the two heap entries being swapped
     std::swap(heap_[i], heap_[j]);
-    OS_COUNT_HASH(2);
+    OS_COUNT_HASH(2);//records the 2 hash-map lookup or update operations
     pid_to_idx_[heap_[i]->pid] = i;
     pid_to_idx_[heap_[j]->pid] = j;
+    //after swapping the map must be updated
 }
 
+//restores the min heap property
 void HeapScheduler::sift_up(size_t i) {
     while (i > 0) {
         size_t parent = (i - 1) / 2;
@@ -32,6 +35,7 @@ void HeapScheduler::sift_up(size_t i) {
     }
 }
 
+//max heap
 void HeapScheduler::sift_down(size_t i) {
     size_t n = heap_.size();
     while (true) {
@@ -63,25 +67,33 @@ void HeapScheduler::sift_down(size_t i) {
     }
 }
 
+
 void HeapScheduler::add(Process* p) {
-    if (!p) return;
+    if (!p) return; //check whether ptr is valid
     OS_COUNT_PTR(1);
-    heap_.push_back(p);
+    heap_.push_back(p); //add process to end of vector
+    
+    //record its pid and index in map
     size_t idx = heap_.size() - 1;
     OS_COUNT_HASH(1);
     pid_to_idx_[p->pid] = idx;
+
+    //call sift up to restor map 
     sift_up(idx);
     OS_COUNT_MEM_SET(heap_.capacity() * sizeof(Process*) + pid_to_idx_.size() * 32);
 }
 
+//removes root bcs root has smallest scheduling key
 Process* HeapScheduler::pick_next() {
     if (heap_.empty()) {
         return nullptr;
     }
 
     OS_COUNT_PTR(1);
+    //storing root process bcs we need to return it
     Process* root = heap_[0];
     OS_COUNT_HASH(1);
+    //removing root pid from map
     pid_to_idx_.erase(root->pid);
 
     if (heap_.size() == 1) {
@@ -102,6 +114,7 @@ Process* HeapScheduler::pick_next() {
     return root;
 }
 
+//can remove any process
 bool HeapScheduler::remove(Pid pid) {
     OS_COUNT_HASH(1);
     auto it = pid_to_idx_.find(pid);

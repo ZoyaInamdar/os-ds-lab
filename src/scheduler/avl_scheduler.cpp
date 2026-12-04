@@ -21,16 +21,26 @@ void AvlScheduler::destroy_tree(AvlNode* node) {
     }
 }
 
-int AvlScheduler::height(AvlNode* n) { return n ? n->height : 0; }
+int AvlScheduler::height(AvlNode* n) { 
+    return n ? n->height : 0; 
+}
 
-int AvlScheduler::balance_factor(AvlNode* n) { return n ? height(n->left) - height(n->right) : 0; }
+//root balance factor, must have factor of -1,0 or +1
+int AvlScheduler::balance_factor(AvlNode* n) { 
+    return n ? height(n->left) - height(n->right) : 0; 
+}
 
 void AvlScheduler::update_height(AvlNode* n) {
     if (n) {
-        n->height = 1 + std::max(height(n->left), height(n->right));
+        n->height = 
+        1 + std::max(
+            height(n->left), 
+            height(n->right)
+        );
     }
 }
 
+//left child moves up and og root moves down to right
 AvlScheduler::AvlNode* AvlScheduler::rotate_right(AvlNode* y) {
     OS_COUNT_ROT_SWAP(1);
     OS_COUNT_PTR(4);
@@ -46,6 +56,7 @@ AvlScheduler::AvlNode* AvlScheduler::rotate_right(AvlNode* y) {
     return x;
 }
 
+//right child mpves up and og root moves down to left
 AvlScheduler::AvlNode* AvlScheduler::rotate_left(AvlNode* x) {
     OS_COUNT_ROT_SWAP(1);
     OS_COUNT_PTR(4);
@@ -269,3 +280,5 @@ bool AvlScheduler::check_node(AvlNode* node, std::string* error_msg) const {
 bool AvlScheduler::is_balanced(std::string* error_msg) const {
     return check_node(root_, error_msg);
 }
+
+

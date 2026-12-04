@@ -151,22 +151,18 @@ TEST_CASE("Trace_Deadlock_DiningDeadlockedVsSafe") {
     JsonValue dag_safe = trace::generate_trace({"deadlock", "adj_list", "dag_safe", 42ULL, 200});
     CHECK(!dag_safe.get("summary").get("deadlock_detected").as_bool());
 
-    // Banker's safe avoidance vs Greedy unsafe allocation
+    // Banker's safe avoidance
     JsonValue banker_safe = trace::generate_trace({"deadlock", "bankers", "bankers_textbook", 42ULL, 200});
     CHECK_EQ(banker_safe.get("mode").as_string(), "bankers");
     CHECK(banker_safe.get("summary").get("safe").as_bool());
     CHECK(!banker_safe.get("summary").get("deadlock_detected").as_bool());
-
-    JsonValue banker_unsafe = trace::generate_trace({"deadlock", "bankers_greedy", "bankers_textbook", 42ULL, 200});
-    CHECK(!banker_unsafe.get("summary").get("safe").as_bool());
-    CHECK(banker_unsafe.get("summary").get("deadlock_detected").as_bool());
 }
 
 TEST_CASE("Trace_GenerateAllDemoTraces_WritesAllFiles") {
     std::string test_dir = "results/test_traces_demo";
     auto files = trace::generate_all_demo_traces(test_dir, 50);
 
-    CHECK_EQ(files.size(), 17);
+    CHECK_EQ(files.size(), 16);
     for (const auto& f : files) {
         CHECK(std::filesystem::exists(f));
         std::ifstream ifs(f);
@@ -193,7 +189,7 @@ TEST_CASE("Trace_BundleAndValidateRoundTrip") {
     std::filesystem::create_directories(fonts_dir);
 
     auto files = trace::generate_all_demo_traces(traces_dir, 50);
-    CHECK_EQ(files.size(), 17);
+    CHECK_EQ(files.size(), 16);
 
     for (const char* name : {"paging.csv", "scheduler.csv", "allocator.csv", "deadlock.csv"}) {
         std::ofstream ofs(csv_dir + "/" + name);

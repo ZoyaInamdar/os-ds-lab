@@ -39,8 +39,8 @@ class SortedListScheduler : public IScheduler {
         explicit Node(Process* proc) : p(proc) {}
     };
 
-    SchedKeyType key_type_;
-    Node* head_sentinel_{nullptr};
-    Node* tail_sentinel_{nullptr};
-    size_t size_{0};
+    SchedKeyType key_type_;//tells us how to compare processes
+    Node* head_sentinel_{nullptr};//dummy node at beg
+    Node* tail_sentinel_{nullptr};//dummy node at end
+    size_t size_{0};//no of actual process nodes
 };

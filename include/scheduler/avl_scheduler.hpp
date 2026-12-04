@@ -60,8 +60,8 @@ class AvlScheduler : public IScheduler {
     void destroy_tree(AvlNode* node);
     bool check_node(AvlNode* node, std::string* error_msg) const;
 
-    SchedKeyType key_type_;
+    SchedKeyType key_type_;//determines how nodes are ordered
     AvlNode* root_{nullptr};
     size_t size_{0};
-    std::unordered_map<Pid, Process*> pid_to_proc_;
+    std::unordered_map<Pid, Process*> pid_to_proc_;//maps pid to its process pointer
 };

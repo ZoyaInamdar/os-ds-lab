@@ -32,7 +32,7 @@ class HeapScheduler : public IScheduler {
     void sift_up(size_t i);
     void sift_down(size_t i);
 
-    SchedKeyType key_type_;
-    std::vector<Process*> heap_;
-    std::unordered_map<Pid, size_t> pid_to_idx_;
+    SchedKeyType key_type_; //which scheduling key we are gonna use
+    std::vector<Process*> heap_;//stores process pointers in heap order
+    std::unordered_map<Pid, size_t> pid_to_idx_;//stores pid in its curr index in heap
 };

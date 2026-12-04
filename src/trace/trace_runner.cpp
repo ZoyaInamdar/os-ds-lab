@@ -550,9 +550,6 @@ static JsonValue make_bankers_step(int step_idx, const std::string& event,
 }
 
 static JsonValue generate_bankers_trace(const TraceConfig& config) {
-    bool is_greedy = (config.implementation == "bankers_greedy" ||
-                      config.workload == "bankers_unsafe");
-
     std::vector<Pid> pids = {0, 1, 2, 3, 4};
     std::vector<int> available = {3, 3, 2};
     std::vector<std::vector<int>> max_mat = {
@@ -570,7 +567,7 @@ static JsonValue generate_bankers_trace(const TraceConfig& config) {
         banker.max_matrix(), banker.need(), seq, safe, -1, {0, 0, 0}, true, "check",
         "Initial state: Available=(3,3,2). Safety check finds safe sequence."));
 
-    // Step 1: P1 requests (1, 0, 2) -> Safe & granted in both
+    // Step 1: P1 requests (1, 0, 2) -> Safe & granted
     bool g1 = banker.request(1, {1, 0, 2});
     seq.clear();
     safe = banker.is_safe(&seq);
@@ -588,86 +585,45 @@ static JsonValue generate_bankers_trace(const TraceConfig& config) {
         banker.max_matrix(), banker.need(), seq, safe, 4, {3, 3, 0}, g2, "wait",
         "P4 request (3,3,0) exceeds Available=(2,3,0); P4 must WAIT."));
 
-    // Step 3: P0 requests (0, 2, 0) -> Unsafe! Banker rolls back; Greedy grants & enters deadlock!
-    if (!is_greedy) {
-        bool g3 = banker.request(0, {0, 2, 0});
-        seq.clear();
-        safe = banker.is_safe(&seq);
-        steps.push_back(make_bankers_step(
-            3, "P0 requests (0, 2, 0) — UNSAFE check", pids, banker.available(),
-            banker.allocation(), banker.max_matrix(), banker.need(), seq, safe, 0, {0, 2, 0},
-            g3, "rollback",
-            "Banker's safety test shows granting (0,2,0) leaves Available=(2,1,0) with NO safe sequence; ROLLED BACK."));
-
-        // Step 4: P1 completes and releases its allocation (3, 0, 2)
-        auto cur_avail = banker.available();
-        auto cur_alloc = banker.allocation();
-        auto cur_max = banker.max_matrix();
-        for (size_t j = 0; j < 3; ++j) {
-            cur_avail[j] += cur_alloc[1][j];
-            cur_alloc[1][j] = 0;
-            cur_max[1][j] = 0;
-        }
-        BankersAlgorithm next_banker(pids, cur_avail, cur_max, cur_alloc);
-        seq.clear();
-        safe = next_banker.is_safe(&seq);
-        steps.push_back(make_bankers_step(
-            4, "P1 finishes & releases (3, 0, 2)", pids, next_banker.available(),
-            next_banker.allocation(), next_banker.max_matrix(), next_banker.need(), seq, safe,
-            1, {0, 0, 0}, true, "release",
-            "System stayed safe: P1 runs first and releases (3,0,2), bringing Available=(5,3,2)."));
-
-        JsonValue summary = JsonValue::object();
-        summary.set("deadlock_detected", false);
-        summary.set("safe", true);
-        JsonValue s_arr = JsonValue::array();
-        for (Pid p : seq) s_arr.push_back(p);
-        summary.set("safe_sequence", s_arr);
-
-        JsonValue root = JsonValue::object();
-        root.set("component", "deadlock");
-        root.set("mode", "bankers");
-        root.set("implementation", "BankersAlgorithm");
-        root.set("workload", config.workload);
-        root.set("seed", static_cast<long long>(config.seed));
-        root.set("max_steps", static_cast<long long>(config.max_steps));
-        root.set("summary", summary);
-        root.set("steps", steps);
-        return root;
-    }
-
-    // Greedy path: blindly grants P0 request (0, 2, 0) without running is_safe()
-    auto g_avail = banker.available();
-    auto g_alloc = banker.allocation();
-    auto g_max = banker.max_matrix();
-    for (size_t j = 0; j < 3; ++j) {
-        g_avail[j] -= std::vector<int>{0, 2, 0}[j];
-        g_alloc[0][j] += std::vector<int>{0, 2, 0}[j];
-    }
-    BankersAlgorithm unsafe_banker(pids, g_avail, g_max, g_alloc);
+    // Step 3: P0 requests (0, 2, 0) -> Unsafe! Banker's Algorithm rolls back
+    bool g3 = banker.request(0, {0, 2, 0});
     seq.clear();
-    safe = unsafe_banker.is_safe(&seq);
+    safe = banker.is_safe(&seq);
     steps.push_back(make_bankers_step(
-        3, "P0 requests (0, 2, 0) — Greedy grants blindly", pids, unsafe_banker.available(),
-        unsafe_banker.allocation(), unsafe_banker.max_matrix(), unsafe_banker.need(), seq, safe,
-        0, {0, 2, 0}, true, "unsafe_grant",
-        "Greedy granted (0,2,0) without safety check -> Available=(2,1,0). NO process can meet its Need -> UNSAFE!"));
+        3, "P0 requests (0, 2, 0) — UNSAFE check", pids, banker.available(),
+        banker.allocation(), banker.max_matrix(), banker.need(), seq, safe, 0, {0, 2, 0},
+        g3, "rollback",
+        "Banker's safety test shows granting (0,2,0) leaves Available=(2,1,0) with NO safe sequence; ROLLED BACK."));
 
+    // Step 4: P1 completes and releases its allocation (3, 0, 2)
+    auto cur_avail = banker.available();
+    auto cur_alloc = banker.allocation();
+    auto cur_max = banker.max_matrix();
+    for (size_t j = 0; j < 3; ++j) {
+        cur_avail[j] += cur_alloc[1][j];
+        cur_alloc[1][j] = 0;
+        cur_max[1][j] = 0;
+    }
+    BankersAlgorithm next_banker(pids, cur_avail, cur_max, cur_alloc);
+    seq.clear();
+    safe = next_banker.is_safe(&seq);
     steps.push_back(make_bankers_step(
-        4, "P1 needs (0, 2, 0) — Deadlocked!", pids, unsafe_banker.available(),
-        unsafe_banker.allocation(), unsafe_banker.max_matrix(), unsafe_banker.need(), seq, safe,
-        1, {0, 2, 0}, false, "deadlocked",
-        "P1 requires B=2 while Available=(2,1,0); all 5 processes wait forever (deadlock!)."));
+        4, "P1 finishes & releases (3, 0, 2)", pids, next_banker.available(),
+        next_banker.allocation(), next_banker.max_matrix(), next_banker.need(), seq, safe,
+        1, {0, 0, 0}, true, "release",
+        "System stayed safe: P1 runs first and releases (3,0,2), bringing Available=(5,3,2)."));
 
     JsonValue summary = JsonValue::object();
-    summary.set("deadlock_detected", true);
-    summary.set("safe", false);
-    summary.set("safe_sequence", JsonValue::array());
+    summary.set("deadlock_detected", false);
+    summary.set("safe", true);
+    JsonValue s_arr = JsonValue::array();
+    for (Pid p : seq) s_arr.push_back(p);
+    summary.set("safe_sequence", s_arr);
 
     JsonValue root = JsonValue::object();
     root.set("component", "deadlock");
     root.set("mode", "bankers");
-    root.set("implementation", "Greedy_NoAvoidance");
+    root.set("implementation", "BankersAlgorithm");
     root.set("workload", config.workload);
     root.set("seed", static_cast<long long>(config.seed));
     root.set("max_steps", static_cast<long long>(config.max_steps));
@@ -677,9 +633,8 @@ static JsonValue generate_bankers_trace(const TraceConfig& config) {
 }
 
 static JsonValue generate_deadlock_trace(const TraceConfig& config) {
-    if (config.implementation == "bankers" || config.implementation == "bankers_greedy" ||
-        config.workload == "bankers_textbook" || config.workload == "bankers_safe" ||
-        config.workload == "bankers_unsafe") {
+    if (config.implementation == "bankers" || config.workload == "bankers_textbook" ||
+        config.workload == "bankers_safe") {
         return generate_bankers_trace(config);
     }
 
@@ -990,8 +945,6 @@ std::vector<std::string> generate_all_demo_traces(const std::string& out_dir, si
                "deadlock_dag_safe.json");
     write_file({"deadlock", "bankers", "bankers_textbook", 42ULL, max_steps},
                "deadlock_bankers_safe.json");
-    write_file({"deadlock", "bankers_greedy", "bankers_textbook", 42ULL, max_steps},
-               "deadlock_bankers_unsafe.json");
 
     return files;
 }

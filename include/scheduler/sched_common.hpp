@@ -1,9 +1,9 @@
+//will decide whcih scheduler will come first
 #pragma once
-
 #include "common/types.hpp"
 
 enum class SchedKeyType {
-    RemainingTime,  // Shortest Remaining Time First (SJF/SRTF)
+    RemainingTime,  // Shortest Remaining execution Time First (SJF/SRTF)
     Priority,       // Priority Scheduling (lower number = higher priority)
     BurstTime       // Shortest Job First based on total burst
 };
